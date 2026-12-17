@@ -1,41 +1,61 @@
-/* Design tokens, element defaults. */
+/* Design tokens, element defaults.
+
+   Design language (one system, four rules):
+   - Radius: --r-xs 4px (kbd, inline code, chips) < --r-sm 8px (buttons, nav items,
+     items nested inside a card) < --r-md 12px (cards, panels, callouts) < --r-lg 16px
+     (shell cards: rail, deck, inspector; and the palette) < --r-pill (fully round).
+     Every border-radius in the set is one of these five.
+   - Shadow: exactly two tiers. --shadow-card sits on surfaces resting on the page
+     background (rail, deck card, inspector, casebar, mobile nav and controls).
+     --shadow-pop sits on overlays (command palette, toast). In-card elements
+     (panel-card, state-item, callout, diagram, codebox, branches, pills) carry no
+     elevation shadow; the inset accent bars on focused code lines and active loop
+     stages are focus indicators, not shadows.
+   - Border: 1px --line for separators, hairlines and cards; 1px --line-strong for
+     interactive controls. The 3px accent bar on callouts and the 3px warning bar on
+     roadblock cards are the only heavier edges.
+   - Ink: --ink-1..--ink-5, dark to light. Steps 1-3 pass 4.5:1 on white for body
+     copy, step 4 passes 4.5:1 for muted text, step 5 is faint and decorative only
+     (>= 3:1). Colours keep their distinct roles: accent, warning, good, terminal,
+     code surfaces and syntax hues. */
 :root {
       color-scheme: light;
-      --bg: #f4f5f6; --surface: #fff; --surface-soft: #f8f9fa;
-      --ink: #20272d; --muted: #65717b; --line: #dce2e6; --line-strong: #bdc8d0;
-      --accent: #236b75; --accent-dark: #174d55; --accent-soft: #e4f0f1;
-      --highlight: #e8f1f2; --warning-soft: #f6f1e8; --warning-line: #b78b4b;
-      --good-soft: #edf5ef; --good-line: #6d9274;
-      --shadow: 0 10px 30px rgba(22,34,43,.055);
-      /* B1 semantic tokens: every former hardcoded colour, values unchanged. */
-      --surface-sunken: #fbfcfc; --code-bg: #f7f9fa; --code-hover: #f1f7f8; --code-focus: #eaf4f4;
-      --code-preview: #edf5f6; --link-hover: #f6fbfb; --runbox-head: #f2f6f7;
+      /* surfaces */
+      --bg: #f4f5f6; --surface: #fff; --surface-soft: #f8f9fa; --surface-sunken: #fbfcfc;
+      /* ink ramp */
+      --ink-1: #20272d; --ink-2: #34424a; --ink-3: #52616a; --ink-4: #65717b; --ink-5: #87939a;
+      --ink-inverse: #fff; --hint-glyph: #b9c4cb;
+      /* lines: --line for hairlines and cards, --line-strong for interactive controls */
+      --line: #dce2e6; --line-strong: #bdc8d0;
+      --accent-line: #a8c9cd; --callout-line: #c9dfe1; --warning-border: #e5d8c1; --good-border: #ccdfd0;
+      --warning-line: #b78b4b; --good-line: #6d9274;
+      /* radius scale */
+      --r-xs: 4px; --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-pill: 999px;
+      /* shadow tiers: card for page-level surfaces, pop for overlays */
+      --shadow-card: 0 10px 30px rgba(22,34,43,.055);
+      --shadow-pop: 0 26px 64px rgba(22,34,43,.24);
+      /* accent */
+      --accent: #236b75; --accent-dark: #174d55; --accent-soft: #e4f0f1; --accent-muted: #4e7278;
+      /* warning + good */
+      --warning-soft: #f6f1e8; --warning-ink: #5d594f; --warning-ink-deep: #514735;
+      --good-soft: #edf5ef;
+      /* code + terminal */
+      --code-bg: #f7f9fa; --code-hover: #f1f7f8; --code-focus: #eaf4f4; --code-preview: #edf5f6;
+      --link-hover: #f6fbfb; --runbox-head: #f2f6f7;
       --terminal-bg: #1d262b; --terminal-head: #232e34; --terminal-line: #2b363d;
       --terminal-ink: #dbe7ec; --terminal-head-ink: #9db0ba; --terminal-prompt: #7fd3ca;
       --mark-bg: #ffe6a3; --mark-ink: #4a3c10;
-      --glass-bg: rgba(244,245,246,.95); --glass-line: rgba(220,226,230,.92);
       --glass-surface: rgba(255,255,255,.96); --toast-bg: rgba(255,255,255,.97);
       --backdrop: rgba(22,34,43,.34);
-      --shadow-pop: 0 26px 64px rgba(22,34,43,.24); --shadow-toast: 0 10px 28px rgba(22,34,43,.16);
-      --line-soft: #e5eaed; --line-faint: #edf0f2; --line-ghost: #e3eaee; --line-code: #d9e0e4;
-      --edge-line: #dde5e9; --accent-line: #a8c9cd; --done-line: #c6dde0; --callout-line: #c9dfe1;
-      --warning-border: #e5d8c1; --good-border: #ccdfd0; --runbox-line: #cfd9de;
-      --ink-inverse: #fff; --ink-body: #53616a; --ink-subhead: #52616a; --ink-cell: #4f5c64;
-      --ink-quiet: #4b5961; --ink-label: #77838b; --ink-strong: #37454d; --ink-title: #34424a;
-      --ink-soft: #56646d; --ink-faint: #87939a; --ink-placeholder: #93a0a8; --snippet-dim: #7b8891;
-      --lead-ink: #35434b; --code-ink: #2f3d45; --inline-ink: #334149; --accent-muted: #4e7278;
-      --graph-title: #22313a; --graph-sub: #7b8a93; --graph-detail: #4f5e67; --diagram-ink: #7a8991;
-      --file-ink: #415059; --runbox-ink: #5d6b74; --note-ink: #5b6972;
-      --hint-ink: #8d99a1; --hint-glyph: #b9c4cb; --hint-strong: #5f737a; --track-ink: #6c7a83;
-      --warning-ink: #5d594f; --warning-ink-deep: #514735;
+      /* syntax hues */
       --tok-kw: #7b3fa0; --tok-str: #1c7a56; --tok-num: #a3562a; --tok-call: #1c5f7a;
       --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.58; text-rendering: optimizeLegibility; }
+body { margin: 0; background: var(--bg); color: var(--ink-1); font-family: var(--sans); line-height: 1.58; text-rendering: optimizeLegibility; }
 button, a { font: inherit; }
 a { color: var(--accent-dark); text-underline-offset: .18em; }
 button { color: inherit; }
-kbd { display: inline-block; padding: .08rem .32rem; border: 1px solid var(--line); border-radius: 4px; background: var(--surface-soft); color: var(--ink-quiet); font: 700 .6rem var(--mono); }
+kbd { display: inline-block; padding: .1rem .25rem; border: 1px solid var(--line); border-radius: var(--r-xs); background: var(--surface-soft); color: var(--ink-3); font: 700 .55rem var(--mono); white-space: nowrap; }
