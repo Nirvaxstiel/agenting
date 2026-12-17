@@ -2,55 +2,61 @@
 (() => {
   const slides = window.Deck.slides;
   const slideData = () => window.DECK_SLIDES || {};
-  const trackLabel = (n) => {
-    const id = slides[n].dataset.track || 'atlas';
-    const cfg = (window.DECK_TRACKS || {})[id] || {};
-    return cfg.label || id;
-  };
+  const trackLabel = (n) => window.Deck.trackLabel(n);
 
-  const BLOCK_SELECTOR = 'h2, h3, p, li, td, th, .criterion, .diagram-box, .branch, .file-row, .pill, .codebox, .code-line';
-  const KIND_LABEL = { h2: 'section', h3: 'heading', p: 'paragraph', li: 'list item', td: 'table cell', th: 'table header', criterion: 'criterion', 'diagram-box': 'diagram', branch: 'branch', 'file-row': 'file', pill: 'label', codebox: 'loop', 'code-line': 'code' };
-  const KIND_WEIGHT = { slide: 150, roadblock: 95, concept: 110, h2: 80, h3: 70, p: 40, li: 35, td: 35, th: 35, criterion: 35, 'diagram-box': 35, branch: 35, 'file-row': 25, pill: 20, codebox: 40, 'code-line': 30 };
+  const BLOCK_SELECTOR = 'h2, h3, p, li, td, th, .criterion, .diagram-box, .branch, .file-row, .pill, .codebox, .code-line, .loop-stage, .n-title, .n-sub';
+  const KIND_CLASSES = ['code-line', 'criterion', 'diagram-box', 'branch', 'file-row', 'pill', 'codebox', 'loop-stage', 'n-title', 'n-sub'];
+  const KIND_LABEL = { h2: 'section', h3: 'heading', p: 'paragraph', li: 'list item', td: 'table cell', th: 'table header', criterion: 'criterion', 'diagram-box': 'diagram', branch: 'branch', 'file-row': 'file', pill: 'label', codebox: 'loop', 'code-line': 'code', 'loop-stage': 'loop step', 'n-title': 'concept', 'n-sub': 'concept note' };
+  const KIND_WEIGHT = { slide: 150, roadblock: 95, concept: 110, h2: 80, h3: 70, p: 40, li: 35, td: 35, th: 35, criterion: 35, 'diagram-box': 35, branch: 35, 'file-row': 25, pill: 20, codebox: 40, 'code-line': 30, 'loop-stage': 40, 'n-title': 70, 'n-sub': 35 };
 
   /* ── 1. index ─────────────────────────────────────────────────────── */
   const index = [];
+  let indexBuilt = false;
   const addEntry = (entry) => { entry.lower = entry.text.toLowerCase(); index.push(entry); };
 
-  slides.forEach((slide, slideIndex) => {
-    addEntry({ slide: slideIndex, anchor: null, kind: 'slide', weight: KIND_WEIGHT.slide,
-      text: `${slide.dataset.title}: ${slide.dataset.subtitle}` });
-    let blockNo = 0;
-    slide.querySelectorAll(BLOCK_SELECTOR).forEach((el) => {
-      if (el.parentElement && el.parentElement.closest(BLOCK_SELECTOR)) return;
-      const text = (el.textContent || '').replace(/\s+/g, ' ').trim();
-      if (text.length < 3) return;
-      const id = el.id || `s${slideIndex}-b${blockNo}`;
-      el.id = id;
-      blockNo += 1;
-      const tag = el.tagName.toLowerCase();
-      const cls = el.classList.contains('code-line') ? 'code-line' : tag;
-      addEntry({ slide: slideIndex, anchor: id, kind: KIND_LABEL[cls] || cls, weight: KIND_WEIGHT[cls] || 30, text });
-    });
-  });
+  /* Built lazily on first open. 05-loop-demo and 07-atlas-map render after
+     this file, so an index taken at parse time would miss their stage labels
+     and graph node text. By first open every module has rendered. */
+  function buildIndex() {
+    if (indexBuilt) return;
+    indexBuilt = true;
 
-  const seenConcepts = new Set();
-  Object.keys(slideData()).forEach((key) => {
-    const slideIndex = Number(key);
-    const info = slideData()[key] || {};
-    (info.roadblocks || []).forEach((item, itemIndex) => {
-      addEntry({ slide: slideIndex, anchor: `rb-${slideIndex}-${itemIndex}`, kind: 'roadblock', weight: KIND_WEIGHT.roadblock,
-        text: `${item[0]}: ${item[1]} ${item[2]}` });
+    slides.forEach((slide, slideIndex) => {
+      addEntry({ slide: slideIndex, anchor: null, kind: 'slide', weight: KIND_WEIGHT.slide,
+        text: `${slide.dataset.title}: ${slide.dataset.subtitle}` });
+      let blockNo = 0;
+      slide.querySelectorAll(BLOCK_SELECTOR).forEach((el) => {
+        if (el.parentElement && el.parentElement.closest(BLOCK_SELECTOR)) return;
+        const text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+        if (text.length < 3) return;
+        const id = el.id || `s${slideIndex}-b${blockNo}`;
+        el.id = id;
+        blockNo += 1;
+        const tag = el.tagName.toLowerCase();
+        const cls = KIND_CLASSES.find((c) => el.classList.contains(c)) || tag;
+        addEntry({ slide: slideIndex, anchor: id, kind: KIND_LABEL[cls] || cls, weight: KIND_WEIGHT[cls] || 30, text });
+      });
     });
-    (info.related || []).forEach((item) => {
-      const label = String(item[0]);
-      const target = Number(item[1]);
-      const signature = `${label}→${target}`;
-      if (seenConcepts.has(signature)) return;
-      seenConcepts.add(signature);
-      addEntry({ slide: target, anchor: null, kind: 'concept', weight: KIND_WEIGHT.concept, title: label,
-        text: `${label}: ${slides[target].dataset.title}` });
+
+    const seenConcepts = new Set();
+    Object.keys(slideData()).forEach((key) => {
+      const slideIndex = Number(key);
+      const info = slideData()[key] || {};
+      (info.roadblocks || []).forEach((item, itemIndex) => {
+        addEntry({ slide: slideIndex, anchor: `rb-${slideIndex}-${itemIndex}`, kind: 'roadblock', weight: KIND_WEIGHT.roadblock,
+          text: `${item[0]}: ${item[1]} ${item[2]}` });
+      });
+      (info.related || []).forEach((item) => {
+        const label = String(item[0]);
+        const target = Number(item[1]);
+        const signature = `${label}→${target}`;
+        if (seenConcepts.has(signature)) return;
+        seenConcepts.add(signature);
+        addEntry({ slide: target, anchor: null, kind: 'concept', weight: KIND_WEIGHT.concept, title: label,
+          text: `${label}: ${slides[target].dataset.title}` });
+      });
     });
-  });
+  }
 
   /* ── 2. search ────────────────────────────────────────────────────── */
   const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -136,11 +142,15 @@
   let results = [];
   let selected = 0;
   let partial = false;
+  let lastFocus = null;
 
   const isOpen = () => !palette.hidden;
 
   function open() {
+    buildIndex();
+    lastFocus = document.activeElement;
     palette.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
     input.value = '';
     input.focus();
     refresh();
@@ -148,7 +158,10 @@
 
   function close() {
     palette.hidden = true;
+    input.setAttribute('aria-expanded', 'false');
     input.blur();
+    if (lastFocus && lastFocus.isConnected) lastFocus.focus();
+    lastFocus = null;
   }
 
   const toggle = () => (isOpen() ? close() : open());
@@ -184,6 +197,7 @@
       empty.className = 'cmdk-empty';
       empty.textContent = `No matches for “${input.value.trim()}”. Try one concept: harness, permissions, context, prompt injection, cost.`;
       resultsEl.append(empty);
+      input.removeAttribute('aria-activedescendant');
       return;
     }
     results.slice(0, RESULT_LIMIT).forEach((result, i) => {
@@ -192,6 +206,7 @@
       button.type = 'button';
       button.className = 'cmdk-hit';
       button.setAttribute('role', 'option');
+      button.id = `cmdk-opt-${i}`;
       button.setAttribute('aria-selected', String(i === selected));
 
       const top = document.createElement('span');
@@ -238,18 +253,27 @@
       more.textContent = `+ ${results.length - RESULT_LIMIT} more matches. Narrow the query to see the rest.`;
       resultsEl.append(more);
     }
+    updateSelection();
   }
 
   function updateSelection() {
     const buttons = resultsEl.querySelectorAll('.cmdk-hit');
     buttons.forEach((button, i) => button.setAttribute('aria-selected', String(i === selected)));
     const active = buttons[selected];
-    if (active) active.scrollIntoView({ block: 'nearest' });
+    if (active) {
+      active.scrollIntoView({ block: 'nearest' });
+      input.setAttribute('aria-activedescendant', active.id);
+    } else {
+      input.removeAttribute('aria-activedescendant');
+    }
   }
 
   function move(delta) {
-    if (!results.length) return;
-    selected = (selected + delta + results.length) % results.length;
+    /* Wrap over the rendered rows, not the full result set: only the first
+       RESULT_LIMIT entries have buttons, so selection must never leave them. */
+    const visible = Math.min(results.length, RESULT_LIMIT);
+    if (!visible) return;
+    selected = (selected + delta + visible) % visible;
     updateSelection();
   }
 
@@ -296,5 +320,8 @@
   document.querySelectorAll('.cmdk-key').forEach((el) => { el.textContent = isMac ? '⌘K' : 'Ctrl K'; });
 
   palette.hidden = true;
-  window.Palette = { open, close, toggle, refresh };
+  input.setAttribute('aria-expanded', 'false');
+  /* open is the entry point; isOpen lets the deck know a modal is up (F4).
+     close/toggle/refresh stay module-private. */
+  window.Palette = { open, isOpen };
 })();

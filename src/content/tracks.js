@@ -106,8 +106,7 @@ window.DECK_TRACKS = {
       "29": 8,
       "30": 8,
       "15": 0
-    },
-    "status": {}
+    }
   },
   "local": {
     "label": "Run locally",
@@ -145,8 +144,7 @@ window.DECK_TRACKS = {
       "37": 3,
       "38": 3,
       "39": 4
-    },
-    "status": {}
+    }
   },
   "map": {
     "label": "The whole map",

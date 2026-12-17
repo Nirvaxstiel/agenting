@@ -52,9 +52,11 @@
     if (anchor.startsWith('rb-')) {
       const match = /^rb-(\d+)-(\d+)$/.exec(anchor);
       if (!match) return;
+      /* The slide number in rb-N-M must be the slide we landed on; a stale
+         or hand-edited link must not open another slide's roadblock (F16). */
+      if (Number(match[1]) !== window.Deck.current()) return;
       window.Deck.selectPanel('roadblocks');
-      const card = document.querySelectorAll('#roadblockList .roadblock-card')[Number(match[2])];
-      if (card) card.click();
+      window.Deck.openRoadblock(Number(match[2]));
       flashTarget(document.querySelector('#roadblockDetail .detail-box'), smooth);
       return;
     }
@@ -64,14 +66,12 @@
   function applyRoute(hash, smooth) {
     const { slide, anchor } = parseHash(hash);
     if (appliedHash !== null && appliedHash !== hash) {
-      /* Prefer the position captured before the deck swapped content. */
-      const hint = window.__deckMemoHint;
-      const top = hint && hint.hash === appliedHash ? hint.top : getScrollTop();
-      scrollMemo.set(appliedHash, top);
-      window.__deckMemoHint = null;
+      /* Deck.go has not run yet, so this is still the outgoing slide's
+         layout: the memo records where the reader actually was (F11). */
+      scrollMemo.set(appliedHash, getScrollTop());
     }
     appliedHash = hash;
-    window.Deck.go(slide, false);
+    window.Deck.go(slide);
     if (anchor) { applyAnchor(anchor, smooth); return; }
     const remembered = scrollMemo.get(hash);
     setScrollTop(remembered === undefined ? 0 : remembered, 'auto');
@@ -83,14 +83,10 @@
     location.hash = hash;
   }
 
-  window.__deckRoute = (state) => {
-    const hash = routeFor(state.slide, null);
-    if (location.hash === hash) return;
-    location.hash = hash;
-  };
-
   window.addEventListener('hashchange', () => applyRoute(location.hash, true));
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
-  window.Route = { goTo, applyRoute, routeFor, parseHash, boot: () => applyRoute(location.hash, false) };
+  /* goTo and boot are the public surface; routeFor/parseHash/applyRoute are
+     module-private, and the old __deckRoute bridge is gone with F10. */
+  window.Route = { goTo, boot: () => applyRoute(location.hash, false) };
 })();
