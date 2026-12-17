@@ -18,11 +18,12 @@
   <link rel="stylesheet" href="styles/05-tracks.css">
   <link rel="stylesheet" href="styles/06-experiments.css">
   <link rel="stylesheet" href="styles/07-responsive.css">
+  <link rel="stylesheet" href="styles/08-scroll.css">
   <script src="js/09-theme.js"></script>
 </head>
 <body>
   <div class="app-shell">
-    <nav class="side-nav card card--scroll" aria-label="Guide navigation" id="desktopNav">
+    <nav class="side-nav card card--scroll" data-scroller aria-label="Guide navigation" id="desktopNav">
       <div class="rail-head">
         <a class="brand" href="#slide-0" aria-label="Your AI Subscription Can Do More, start">
           <span class="brand-mark">AI</span><span>Your AI Subscription Can Do More</span>
@@ -65,7 +66,7 @@
         <div class="phase-track" id="phaseTrack"></div>
       </div>
 
-      <section class="deck-card card card--scroll" aria-label="Slide">
+      <section class="deck-card card card--scroll" data-scroller aria-label="Slide">
         <header class="slide-head">
           <div class="slide-meta"><span class="kicker" id="slideKicker"></span><span class="slide-count" id="slideCount"></span></div>
           <h1 id="slideTitle"></h1>
@@ -93,7 +94,7 @@
         <button class="inspector-tab" role="tab" id="tab-roadblocks" aria-controls="panel-roadblocks" data-panel="roadblocks" aria-selected="false">Roadblocks</button>
         <button class="inspector-tab" role="tab" id="tab-state" aria-controls="panel-state" data-panel="state" aria-selected="false">State</button>
       </div>
-      <div class="inspector-body">
+      <div class="inspector-body" data-scroller>
         <section class="panel-view active" id="panel-related" role="tabpanel" aria-labelledby="tab-related"><p class="panel-intro">These ideas connect to the current slide. Select one to jump to its explanation.</p><div id="relatedList"></div></section>
         <section class="panel-view" id="panel-roadblocks" role="tabpanel" aria-labelledby="tab-roadblocks"><p class="panel-intro">Common things that interrupt this part of the work. Open one to see a cause and a practical response.</p><div id="roadblockList"></div><div id="roadblockDetail" aria-live="polite"></div></section>
         <section class="panel-view" id="panel-state" role="tabpanel" aria-labelledby="tab-state"><p class="panel-intro">What exists at this point in the example. This changes as the story progresses.</p><div class="state-list" id="stateList"></div></section>
@@ -125,6 +126,7 @@
   <script src="content/local.data.js"></script>
   <script src="content/map.data.js"></script>
   <script src="content/map.graph.js"></script>
+  <script src="js/00-scroll.js"></script>
   <script src="js/01-deck.js"></script>
   <script src="js/02-route.js"></script>
   <script src="js/03-palette.js"></script>
