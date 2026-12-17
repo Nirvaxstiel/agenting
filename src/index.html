@@ -22,7 +22,7 @@
 </head>
 <body>
   <div class="app-shell">
-    <nav class="side-nav" aria-label="Guide navigation" id="desktopNav">
+    <nav class="side-nav card card--scroll" aria-label="Guide navigation" id="desktopNav">
       <div class="rail-head">
         <a class="brand" href="#slide-0" aria-label="Your AI Subscription Can Do More, start">
           <span class="brand-mark">AI</span><span>Your AI Subscription Can Do More</span>
@@ -39,7 +39,7 @@
       <div class="rail-groups" id="railGroups"></div>
     </nav>
 
-    <div class="mobile-controls" aria-label="Guide controls">
+    <div class="mobile-controls card" aria-label="Guide controls">
       <a class="brand" href="#slide-0" aria-label="Your AI Subscription Can Do More, start">
         <span class="brand-mark">AI</span><span>Your AI Subscription Can Do More</span>
       </a>
@@ -51,13 +51,13 @@
       <button class="top-link icon theme-toggle" id="mThemeToggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-glyph" aria-hidden="true">☀</span></button>
     </div>
 
-    <details class="mobile-nav" id="mobileNav">
+    <details class="mobile-nav card" id="mobileNav">
       <summary id="mobileNavSummary">Your learning route · Slide 00</summary>
       <div class="mobile-list" id="mobileNavList"></div>
     </details>
 
     <main class="deck-column">
-      <div class="casebar">
+      <div class="casebar card card--bar">
         <div class="casebar-top">
           <div class="case-title"><strong id="caseTitle">Running example</strong><span id="caseNote"></span></div>
           <span class="case-status" id="caseStatus" aria-live="polite"></span>
@@ -65,7 +65,7 @@
         <div class="phase-track" id="phaseTrack"></div>
       </div>
 
-      <section class="deck-card" aria-label="Slide">
+      <section class="deck-card card card--scroll" aria-label="Slide">
         <header class="slide-head">
           <div class="slide-meta"><span class="kicker" id="slideKicker"></span><span class="slide-count" id="slideCount"></span></div>
           <h1 id="slideTitle"></h1>
@@ -86,7 +86,7 @@
       </section>
     </main>
 
-    <aside class="inspector" aria-label="Contextual information">
+    <aside class="inspector card" aria-label="Contextual information">
       <div class="inspector-head"><strong>Explore this point</strong><span>Related ideas, roadblocks, and the current state.</span></div>
       <div class="inspector-tabs" role="tablist" aria-label="Inspector panels">
         <button class="inspector-tab" role="tab" id="tab-related" aria-controls="panel-related" data-panel="related" aria-selected="true">Related</button>
