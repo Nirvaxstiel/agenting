@@ -96,8 +96,8 @@
             <h2>Estimating memory before downloading</h2>
             <p>Start with bytes per parameter times the parameter count. Add working memory for the context, meaning the tokens in the prompt and every token generated so far. Each of those tokens needs state that the model keeps during the request, and that state grows with length. Add a margin for the runtime. If you know those three figures, you can predict whether a model fits before spending an hour on the download.</p>
             <div class="table-wrap"><table><thead><tr><th>Model size</th><th>Weights at 4-bit</th><th>Weights at 16-bit</th><th>Fits where</th></tr></thead><tbody>
-              <tr><td>7B parameters</td><td>About 4 GB</td><td>About 14 GB</td><td>4-bit fits many laptops with a modest GPU; 16-bit wants a large GPU or generous unified memory.</td></tr>
-              <tr><td>13B parameters</td><td>About 7 GB</td><td>About 26 GB</td><td>Fits a mid-range discrete GPU at 4-bit.</td></tr>
+              <tr><td>7B parameters</td><td>About 3.5 GB</td><td>About 14 GB</td><td>4-bit fits many laptops with a modest GPU; 16-bit wants a large GPU or generous unified memory.</td></tr>
+              <tr><td>13B parameters</td><td>About 6.5 GB</td><td>About 26 GB</td><td>Fits a mid-range discrete GPU at 4-bit.</td></tr>
               <tr><td>70B parameters</td><td>About 35 GB</td><td>About 140 GB</td><td>Needs a multi-GPU machine or a server at 4-bit.</td></tr>
             </tbody></table></div>
             <p class="muted small">Illustrative arithmetic for the weights alone. A 70B model at 4-bit is about 35 GB before context and overhead.</p>
@@ -137,7 +137,7 @@
               </div>
               <div class="branch-grid two">
                 <div class="branch"><strong>Text model</strong><span>produces tokens, one at a time</span></div>
-                <div class="branch"><strong>Image model</strong><span>produces an image, in one pass</span></div>
+                <div class="branch"><strong>Image model</strong><span>produces an image, in a series of steps</span></div>
               </div>
             </div>
             <h2>What each cannot do</h2>

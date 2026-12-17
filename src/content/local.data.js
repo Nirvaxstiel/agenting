@@ -192,7 +192,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "7B weights at 4-bit",
-    "About 4 GB"
+    "About 3.5 GB"
    ],
    [
     "Working memory",
