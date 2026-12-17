@@ -126,7 +126,18 @@
    short rule under each h2 instead of a full-width line. */
 .slide-content h2::after { content: ""; display: block; width: 200px; max-width: 100%; height: 4px; margin-top: var(--s3); background-image: var(--rule-bars); }
 .slide-content h2:first-child { margin-top: 0; }
-.slide-content h3 { margin: 0 0 var(--s2); font-size: var(--fs-lg); }
+.slide-content h3 { margin: 0 0 var(--s2); color: var(--accent-dark); font-size: var(--fs-lg); }
+/* Prose colour anchors: the reader's eyes land on bold terms, headings, table
+   heads, inline code and list markers without a rainbow. Bold terms take the
+   theme's strong ink (light keyword crimson, dark neon accent; both >= 5.2:1 on
+   surface, callout and warning grounds). More specific rules later in
+   03-components.css and 06-runtime.css still win for code notes, criteria and
+   diagram returns. */
+.slide-content b, .slide-content strong { color: var(--strong); }
+/* Diagram and branch labels are structure, not prose emphasis: keep them in
+   ink-1 so the boxes stay calm under the coloured headings. */
+.slide-content .diagram-box strong, .slide-content .branch strong { color: var(--ink-1); }
+.slide-content li::marker { color: var(--accent); }
 .slide-content p { color: var(--ink-3); font-size: var(--fs-base); }
 .nav-controls { display: flex; justify-content: space-between; align-items: center; gap: var(--s5); padding: var(--s5) var(--s6); border-top: 1px solid var(--line); background-color: var(--surface-sunken);
   background-image: linear-gradient(var(--reg-mark), var(--reg-mark)), linear-gradient(var(--reg-mark), var(--reg-mark)), linear-gradient(var(--reg-mark), var(--reg-mark)), linear-gradient(var(--reg-mark), var(--reg-mark));
