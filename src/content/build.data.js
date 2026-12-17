@@ -635,6 +635,10 @@ Object.assign(window.DECK_SLIDES, {
    [
     "What it does not buy",
     "Trust in the publisher"
+   ],
+   [
+    "What a skill is",
+    "Instructions and files, not a new agent"
    ]
   ],
   "related": [
@@ -649,6 +653,10 @@ Object.assign(window.DECK_SLIDES, {
    [
     "Connecting to services",
     27
+   ],
+   [
+    "Context and memory",
+    11
    ]
   ],
   "roadblocks": [
@@ -656,6 +664,11 @@ Object.assign(window.DECK_SLIDES, {
     "The tool server works but the harness ignores it",
     "The tool list was not passed, or names collide.",
     "Check the tools the harness advertises before the call; rename on collision."
+   ],
+   [
+    "The agent ignores the skill",
+    "Only the name and description were loaded, or the folder is outside the paths the harness scans.",
+    "Check where the harness looks and whether the description matches the task."
    ]
   ]
  },
