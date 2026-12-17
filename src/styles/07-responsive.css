@@ -32,7 +32,7 @@
       .deck-card { min-height: 600px; }
       .slide-head { padding: var(--s7) var(--s6) var(--s6); }
       .slide-content { padding: var(--s6); }
-      .two-col, .three-col, .branch-grid { grid-template-columns: 1fr; }
+      .two-col, .three-col, .branch-grid, .switch-cols { grid-template-columns: 1fr; }
       .file-list { grid-template-columns: 1fr; }
       .criteria { grid-template-columns: 1fr; }
       .inspector { margin-top: var(--s5); }

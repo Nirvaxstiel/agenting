@@ -112,7 +112,7 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .switches { display: grid; gap: var(--s3); margin: var(--s4) 0; }
 .switch-row { display: grid; gap: var(--s2); padding: var(--s5) var(--s5); }
 .switch-row h3 { margin: 0; font-size: var(--fs-md); }
-.switch-question { margin: 0; color: var(--ink-4); font-size: var(--fs-sm); }
+.slide-content .switch-question { margin: 0; color: var(--ink-4); font-size: var(--fs-sm); }
 .switch-cols { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--s4); }
 .switch-cell { display: grid; gap: var(--s2); align-content: start; }
 .switch-cell p { margin: 0; font-size: var(--fs-base); }
