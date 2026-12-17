@@ -323,7 +323,7 @@ else:
   <div class="callout"><p><b>Read it as five steps.</b> Ask the model. Read the reply. Decide whether to act. Act. Report what happened. Then do it again.</p></div>
   <div class="mini-card"><span class="tag">HOW TO READ THESE LINES</span><h3>Three Python shapes</h3>
     <p><b>A dictionary</b> is a lookup from a name to a value: <code class="inline-code">TOOLS</code> maps each action name to the function that does it.</p>
-    <p><b>**fields</b> unpacks a dictionary into named arguments: <code class="inline-code">TOOLS[decision["action"]](**fields)</code> calls a tool with the fields as its arguments.</p>
+    <p><b><code class="inline-code">**fields</code></b> unpacks a dictionary into named arguments: <code class="inline-code">TOOLS[decision["action"]](**fields)</code> calls a tool with the fields as its arguments.</p>
     <p><b>A comprehension</b> builds a new dictionary in one line: <code class="inline-code">fields</code> is every field of <code class="inline-code">decision</code> except <code class="inline-code">action</code>. You only need to read these lines, not write them from memory.</p>
   </div>
 
