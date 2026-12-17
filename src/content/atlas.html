@@ -1,4 +1,4 @@
-<article data-track="atlas" class="slide active" data-slide="0" data-kicker="UNDERSTAND · START HERE" data-title="Your AI subscription can do more" data-subtitle="AI agents are everywhere. Understanding what you're actually using is still harder than it should be.">
+<article data-key="intro" class="slide active" data-kicker="UNDERSTAND · START HERE" data-title="Your AI subscription can do more" data-subtitle="AI agents are everywhere. Understanding what you're actually using is still harder than it should be.">
             <p class="lead">You want to try AI agents, but the entry point is confusing. People talk about models, harnesses, tools, memory, MCP, ACP, agents, subagents, gateways, subscriptions, API keys, and swarms as though everyone already knows how those pieces fit together.</p>
             <div class="callout"><h3>Why the entry point is confusing</h3><p>You may already be paying for an AI service. You may have seen someone use the same model or product to do impressive work, while your own results are inconsistent. You may not know whether you need a different model, a different application, better instructions, more access, or simply a clearer way to approach the task.</p><p>This guide starts by separating those moving parts. It explains what each one does, why it exists, and how the pieces work together.</p></div>
             <h2>Seven places an agent can show up</h2>
@@ -11,7 +11,7 @@
     if decision["action"] == "done":
         break
     result = TOOLS[decision["action"]](**fields)</pre>
-                <figcaption><b>A script you run</b><span>A file, a loop and a model call. No window at all. This is the shape the build track assembles.</span><button class="concept-link button" type="button" data-go="15">Open slide 15</button></figcaption>
+                <figcaption><b>A script you run</b><span>A file, a loop and a model call. No window at all. This is the shape the build track assembles.</span><button class="concept-link button" type="button" data-go="{{num:whole-program}}">Open {{slide:whole-program}}</button></figcaption>
               </figure>
               <figure class="iface box box--md">
                 <img src="assets/interfaces/terminal-codex-cli.webp" alt="A terminal window running Codex CLI: a prompt, an inline diff of a Python file, a test run and a passing result." loading="lazy">
@@ -67,7 +67,7 @@
             <div class="callout good"><p><b>The question this guide answers:</b> what has to exist between a request from a person and a useful change in the world?</p></div>
           </article>
 
-<article data-track="atlas" class="slide" data-slide="1" data-kicker="UNDERSTAND · THE REQUEST" data-title="A familiar task: organize a messy folder" data-subtitle="A folder you already want sorted, with no software terms until the task needs one.">
+<article data-key="request" class="slide" data-kicker="UNDERSTAND · THE REQUEST" data-title="A familiar task: organize a messy folder" data-subtitle="A folder you already want sorted, with no software terms until the task needs one.">
             <p class="lead">Your Downloads folder has become a dumping ground. There are invoices, photographs, receipts, spreadsheets, notes, scans, and files with names that tell you almost nothing. You want it organized, but doing it manually is tedious.</p>
             <div class="file-window box box--md">
               <div class="file-window-head"><span>Downloads</span><span>12 example files · before</span></div>
@@ -98,7 +98,7 @@
             <p class="muted small">This is a teaching example. The filenames and eventual outcome are illustrative; no files on your computer are accessed or changed by this page.</p>
           </article>
 
-<article data-track="atlas" class="slide" data-slide="2" data-kicker="UNDERSTAND · THE MODEL" data-title="What the model does, and what it cannot do alone" data-subtitle="The model can interpret the request and propose actions. It does not automatically have access to your computer.">
+<article data-key="model" class="slide" data-kicker="UNDERSTAND · THE MODEL" data-title="What the model does, and what it cannot do alone" data-subtitle="The model can interpret the request and propose actions. It does not automatically have access to your computer.">
             <p class="lead">A language model receives information and produces a response. That response might be an explanation, a classification, a plan, or a request to use a tool.</p>
             <div class="diagram" data-edges="request>model,model>response"><div class="diagram-row"><div class="diagram-box" data-node="request"><strong>Your request</strong><span>“Organize these files”</span></div><span class="arrow">→</span><div class="diagram-box emphasis" data-node="model"><strong>Model</strong><span>Interprets and proposes</span></div><span class="arrow">→</span><div class="diagram-box" data-node="response"><strong>Response</strong><span>Text or structured action request</span></div></div></div>
             <p>Think of the model as a capable adviser who can inspect information you provide and suggest what to do. It may be very good at recognizing that a document looks like an invoice. But a response containing the words “move this file” does not move anything by itself.</p>
@@ -111,7 +111,7 @@
             <p>If the model is only one part of the system, we need to identify the software that gives it access to files, decides which actions are allowed, and carries those actions out. That brings us to the agent system and the harness that runs its workflow.</p>
           </article>
 
-<article data-track="atlas" class="slide" data-slide="3" data-kicker="UNDERSTAND · THE HARNESS" data-title="The harness is the runtime machinery inside an agent" data-subtitle="The agent is the overall system; the harness manages its model interactions, tools, state, and execution.">
+<article data-key="harness" class="slide" data-kicker="UNDERSTAND · THE HARNESS" data-title="The harness is the runtime machinery inside an agent" data-subtitle="The agent is the overall system; the harness manages its model interactions, tools, state, and execution.">
             <p class="lead">The agent is the overall software system pursuing the task. The harness is the runtime machinery inside it: it prepares context, calls the model, interprets structured responses, checks permissions, invokes tools, records results, and decides whether to continue. The harness is one part of the agent system, not the model and not the agent itself. Two applications using the same model can behave very differently, because their harnesses assemble context, expose tools, enforce permissions, and run the loop differently.</p>
             <p>In the Build track, the program you write is the harness.</p>
             <div class="diagram" data-edges="you>agent,agent<>model,agent>tools,tools<>files">
@@ -130,7 +130,7 @@
             <p>Whether an application suggests or acts is a configuration, not a category: it depends on the tools the harness exposes and the permissions you grant.</p>
           </article>
 
-<article data-track="atlas" class="slide" data-slide="4" data-kicker="UNDERSTAND · TOOLS AND ACCESS" data-title="Tools are how the application interacts with the world" data-subtitle="A tool is a capability exposed through an interface. The harness decides when and how to call it.">
+<article data-key="tools" class="slide" data-kicker="UNDERSTAND · TOOLS AND ACCESS" data-title="Tools are how the application interacts with the world" data-subtitle="A tool is a capability exposed through an interface. The harness decides when and how to call it.">
             <p class="lead">For the folder task, the application needs capabilities such as listing files, reading selected content, creating folders, moving files, and checking the result. Those capabilities are exposed as tools.</p>
             <div class="three-col">
               <div class="mini-card box box--md"><span class="tag">READ</span><h3>List and inspect</h3><p>Find filenames, file types, sizes, and selected contents.</p></div>
@@ -145,7 +145,7 @@
             <div class="callout warning"><p><b>Common roadblock:</b> the application says it cannot access the folder. This may mean it was not granted permission, the wrong directory was selected, or the operating system blocked the operation. The answer is not to bypass the restriction; check the selected path and grant only the access needed.</p></div>
           </article>
 
-<article data-track="atlas" class="slide" data-slide="5" data-kicker="UNDERSTAND · INSPECTION" data-title="First inspect the folder; don't send everything blindly" data-subtitle="The application needs enough information to make useful decisions, but not every file needs to be read in full.">
+<article data-key="inspect" class="slide" data-kicker="UNDERSTAND · INSPECTION" data-title="First inspect the folder; don't send everything blindly" data-subtitle="The application needs enough information to make useful decisions, but not every file needs to be read in full.">
             <p class="lead">The first sensible operation is an inventory. The harness asks a filesystem tool for filenames, file types, sizes, and other basic metadata. That creates a map of what is present before anything changes.</p>
             <div class="diagram" data-edges="folder>inventory,inventory>next"><div class="diagram-row"><div class="diagram-box" data-node="folder"><strong>Folder</strong><span>12 files</span></div><span class="arrow">→</span><div class="diagram-box emphasis" data-node="inventory"><strong>Inventory</strong><span>Name · type · size · date</span></div><span class="arrow">→</span><div class="diagram-box" data-node="next"><strong>Next step</strong><span>Choose what needs inspection</span></div></div></div>
             <h2>Different files need different treatment</h2>
@@ -160,7 +160,7 @@
             <p class="muted small">As the example progresses: the folder has been inventoried, but no files have been moved, renamed, or deleted.</p>
           </article>
 
-<article data-track="atlas" class="slide" data-slide="6" data-kicker="UNDERSTAND · CLASSIFICATION" data-title="Classify what you can; keep uncertainty visible" data-subtitle="Use ordinary rules for obvious facts and models where interpretation is genuinely useful.">
+<article data-key="classify" class="slide" data-kicker="UNDERSTAND · CLASSIFICATION" data-title="Classify what you can; keep uncertainty visible" data-subtitle="Use ordinary rules for obvious facts and models where interpretation is genuinely useful.">
             <p class="lead">A file extension is often enough to identify a broad type. A model becomes useful when the application needs to infer meaning: is this PDF an invoice, a contract, a statement, or something else?</p>
             <div class="two-col">
               <div class="mini-card box box--md"><span class="tag">DETERMINISTIC CODE</span><h3>Use rules for known facts</h3><p>A <code class="inline-code box box--xs box--soft">.jpg</code> file is an image format. A file's size can be read directly. No language model is needed for those checks.</p></div>
@@ -175,7 +175,7 @@
             <div class="table-wrap"><table><thead><tr><th>Outcome</th><th>Count</th><th>Next step</th></tr></thead><tbody><tr><td>Likely category is clear</td><td>9</td><td>Prepare a proposed destination</td></tr><tr><td>Scan has unclear contents</td><td>1</td><td>Human review</td></tr><tr><td>Unknown file type</td><td>1</td><td>Leave untouched</td></tr><tr><td>Possible naming conflict</td><td>1</td><td>Check before moving</td></tr></tbody></table></div>
           </article>
 
-<article data-track="atlas" class="slide" data-slide="7" data-kicker="UNDERSTAND · PLANNING" data-title="Make a plan before doing the work" data-subtitle="A task graph shows which jobs exist, what depends on what, and which branches can proceed independently.">
+<article data-key="plan" class="slide" data-kicker="UNDERSTAND · PLANNING" data-title="Make a plan before doing the work" data-subtitle="A task graph shows which jobs exist, what depends on what, and which branches can proceed independently.">
             <p class="lead">Now the application knows what is in the folder and has tentative classifications. It should not immediately start moving files. First, it should work out the operations and their dependencies.</p>
             <div class="diagram cols-2" data-edges="inventory>classify,classify>prepare,classify>check,classify>review,prepare>reviewplan,check>reviewplan,review>reviewplan,reviewplan>execute">
               <div class="diagram-row"><div class="diagram-box emphasis" data-node="inventory"><strong>Inventory files</strong><span>Gather facts</span></div><span class="arrow" aria-hidden="true">↓</span><div class="diagram-box" data-node="classify"><strong>Classify files</strong><span>Choose likely categories</span></div></div>
@@ -200,7 +200,7 @@
             <p class="muted small">The graph is a plan, not permission. The next step is to validate it and decide what the user must approve.</p>
           </article>
 
-<article data-track="atlas" class="slide" data-slide="8" data-kicker="UNDERSTAND · REVIEW" data-title="A plan is not permission to act" data-subtitle="The harness must enforce the user's boundaries even when a model proposes something else.">
+<article data-key="review" class="slide" data-kicker="UNDERSTAND · REVIEW" data-title="A plan is not permission to act" data-subtitle="The harness must enforce the user's boundaries even when a model proposes something else.">
             <p class="lead">Before file operations begin, the harness can show a preview: which folders will be created, which files will move, which names will change, and which files will be left alone.</p>
             <div class="two-col">
               <div class="mini-card box box--md"><span class="tag">ALLOWED</span><h3>Within the request</h3><p>Create destination folders, move clearly classified files, and report proposed renames after validation.</p></div>
@@ -217,7 +217,7 @@
             <p>In our example, the plan contains nine likely moves and three files to leave untouched or review. No deletion is part of the plan.</p>
           </article>
 
-<article data-track="atlas" class="slide" data-slide="9" data-kicker="UNDERSTAND · EXECUTION AND VERIFICATION" data-title="Now the harness performs the approved work" data-subtitle="Tool calls change the real folder. Their results update the task state; verification checks what actually happened.">
+<article data-key="execute" class="slide" data-kicker="UNDERSTAND · EXECUTION AND VERIFICATION" data-title="Now the harness performs the approved work" data-subtitle="Tool calls change the real folder. Their results update the task state; verification checks what actually happened.">
             <p class="lead">Once the plan passes validation and any required approval is received, the harness starts invoking the filesystem tools. It does not simply trust the model's statement that the job is complete.</p>
             <div class="diagram cols-4" data-edges="propose>checks,checks>runs,runs>result,result>verify">
               <div class="diagram-row"><div class="diagram-box" data-node="propose"><strong>Model proposes</strong><span>Move file A to Invoices</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box emphasis" data-node="checks"><strong>Harness checks</strong><span>Path · permission · collision</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box" data-node="runs"><strong>Tool runs</strong><span>Operating system changes file</span></div></div>
@@ -238,7 +238,7 @@ repeat until done or blocked</div>
             <p>Verification means inspecting the resulting folder or checking tool results, not just asking the model whether it thinks the job succeeded.</p>
           </article>
 
-<article data-track="atlas" class="slide" data-slide="10" data-kicker="UNDERSTAND · ROADBLOCKS" data-title="The normal path has interruptions" data-subtitle="A useful system is not one where nothing goes wrong. It is one that notices, explains, and recovers safely.">
+<article data-key="obstacles" class="slide" data-kicker="UNDERSTAND · ROADBLOCKS" data-title="The normal path has interruptions" data-subtitle="A useful system is not one where nothing goes wrong. It is one that notices, explains, and recovers safely.">
             <p class="lead">Real workflows encounter mundane problems: access denied, a file is open in another application, a document is unreadable, a destination already exists, or the process stops halfway through.</p>
             <p>These are not side issues. They are part of the system's job. Open a roadblock in the right panel to see what it looks like, why it happens, and a common way to handle it.</p>
             <div class="three-col">
@@ -251,7 +251,7 @@ repeat until done or blocked</div>
             <p>If eight files were moved before the ninth operation failed, the application should report those eight completed operations and the one failure. It should inspect the current folder before retrying. It must not assume that restarting means starting from zero.</p>
           </article>
 
-<article data-track="atlas" class="slide" data-slide="11" data-kicker="UNDERSTAND · CONTEXT AND MEMORY" data-title="Context is what the model can see; memory helps retrieve what matters" data-subtitle="Do not treat the model's context as an unlimited storage bin.">
+<article data-key="context" class="slide" data-kicker="UNDERSTAND · CONTEXT AND MEMORY" data-title="Context is what the model can see; memory helps retrieve what matters" data-subtitle="Do not treat the model's context as an unlimited storage bin.">
             <p class="lead">The model can only use information included in the request it receives. The harness decides what information is relevant enough to include. That assembled information is the model's context.</p>
             <div class="two-col">
               <div class="mini-card box box--md"><span class="tag">CONTEXT</span><h3>What the model sees now</h3><p>The current request, selected filenames, relevant document excerpts, task rules, and recent tool results.</p></div>
@@ -276,10 +276,10 @@ repeat until done or blocked</div>
             <h2>Why context size and reuse matter</h2>
             <p>Sending irrelevant information costs tokens and can bury important details. Reusing stable prompt prefixes may also help inference caching when the provider supports it. The goal is not to preserve stale context for the sake of caching; it is to supply the right information with sensible reuse.</p>
             <div class="callout"><p><b>In our folder example:</b> the harness does not need to send every full document to the model. It can inspect metadata first, extract only relevant sections, and retrieve a saved naming preference when needed.</p></div>
-            <p><b>What changes:</b> everything on this slide changes what the model sees in one call and none of it changes the model file. <button class="concept-link button" type="button" data-go="31">Open slide 31</button></p>
+            <p><b>What changes:</b> everything on this slide changes what the model sees in one call and none of it changes the model file. <button class="concept-link button" type="button" data-go="{{num:what-model-is}}">Open {{slide:what-model-is}}</button></p>
           </article>
 
-<article data-track="atlas" class="slide" data-slide="12" data-kicker="UNDERSTAND · PROVIDERS AND ECONOMICS" data-title="The model, provider, harness, and bill are separate choices" data-subtitle="An application, a model, and the service that hosts the model are not the same product.">
+<article data-key="providers" class="slide" data-kicker="UNDERSTAND · PROVIDERS AND ECONOMICS" data-title="The model, provider, harness, and bill are separate choices" data-subtitle="An application, a model, and the service that hosts the model are not the same product.">
             <p class="lead">A harness sends an inference request to a model endpoint. That endpoint may be operated by the model vendor, a cloud platform, an aggregator, or a local service on your own machine.</p>
             <div class="diagram" data-edges="harness>gateway,gateway>model"><div class="diagram-row"><div class="diagram-box" data-node="harness"><strong>Your harness</strong><span>Application and tools</span></div><span class="arrow">→</span><div class="diagram-box emphasis" data-node="gateway"><strong>Provider / gateway</strong><span>Authentication · routing · billing</span></div><span class="arrow">→</span><div class="diagram-box" data-node="model"><strong>Model</strong><span>Inference response</span></div></div></div>
             <h2>Already paying for a provider?</h2>
@@ -295,7 +295,7 @@ repeat until done or blocked</div>
             <p>A flat subscription can be good value for heavy usage. Metered API pricing can be more flexible when usage is occasional or you want to choose cheaper models for routine work and stronger models only when needed. Compare total task cost, quality, latency, limits, and data handling, not just the price of one token.</p>
           </article>
 
-<article data-track="atlas" class="slide" data-slide="13" data-kicker="UNDERSTAND · ORCHESTRATION" data-title="Delegation is useful when work can be separated" data-subtitle="A swarm is not a crowd of unrelated chat windows. It is a coordinated set of bounded tasks.">
+<article data-key="delegation" class="slide" data-kicker="UNDERSTAND · ORCHESTRATION" data-title="Delegation is useful when work can be separated" data-subtitle="A swarm is not a crowd of unrelated chat windows. It is a coordinated set of bounded tasks.">
             <p class="lead">Some tasks are large enough to split. The main model or orchestrator keeps the overall objective and dependency graph. Workers receive specific tasks, limited context, appropriate tools, and clear completion conditions.</p>
             <div class="diagram" data-edges="coordinator>wa,coordinator>wb,coordinator>wc,wa>integrate,wb>integrate,wc>integrate">
               <div class="diagram-row solo"><div class="diagram-box emphasis" data-node="coordinator"><strong>Coordinator</strong><span>Owns the overall task and graph</span></div></div>
@@ -311,7 +311,7 @@ repeat until done or blocked</div>
             <div class="callout"><p><b>In the folder example:</b> there is no need to spawn a large swarm for twelve files. The point is to understand how the same task graph could be divided if the workload were large enough.</p></div>
           </article>
 
-<article data-track="atlas" class="slide" data-slide="14" data-kicker="UNDERSTAND · CHOOSE A STARTING POINT" data-title="Start with one tool and one real task" data-subtitle="You do not need to buy every subscription, install every harness, or build a swarm on day one.">
+<article data-key="starting-point" class="slide" data-kicker="UNDERSTAND · CHOOSE A STARTING POINT" data-title="Start with one tool and one real task" data-subtitle="You do not need to buy every subscription, install every harness, or build a swarm on day one.">
             <p class="lead">Harnesses are growing every day. Something at the frontier this year may be ordinary next year, and what ships today may be replaced before you finish reading. No single application is best at everything. The names below are examples of a kind of thing, not a ranking: read the left column, which is the part that stays true, and treat the middle column as a snapshot.</p>
             <div class="table-wrap"><table><thead><tr><th>What you want</th><th>Options worth investigating</th><th>Why start there</th></tr></thead><tbody>
               <tr><td>A packaged desktop experience</td><td>ChatGPT desktop and similar provider apps</td><td>Less setup; useful for learning the workflow before changing components.</td></tr>

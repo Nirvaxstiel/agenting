@@ -13,7 +13,7 @@ North star: **understand the machinery, understand your options, make your own c
 
 ## Current state (2026-12-17)
 
-- 41 slides, numbered 00 to 40, in four tracks. Slide numbers are absolute, not per track.
+- 41 slides, numbered 00 to 40, in four tracks. Slide order and numbers come from `src/content/slides.json`; numbers are absolute, not per track, and are never written by hand in source.
 - Build: `python tools/build.py` writes `dist/agenting.html` (about 530 KB, no dependencies). Images in `src/assets/` are base64-inlined by the build.
 - 22 commits on `master` before this documentation pass. `dist/` and `reference/` are ignored.
 
@@ -38,6 +38,7 @@ src/js/06-boot.js         starts the deck
 src/js/07-atlas-map.js    concept graph on slide 40
 src/js/08-code-map.js     clickable overview blocks on slide 15
 src/content/*.html        slide markup, one file per track
+src/content/slides.json   slide manifest: track and group order, slide keys; build derives numbers
 src/content/*.data.js     per-slide inspector data (state, related, roadblocks)
 src/content/tracks.js     DECK_TRACKS and DECK_NAV: labels, case bars, phase bars
 src/assets/interfaces/    six product screenshots (WebP, 720 px) embedded on slide 00
@@ -52,10 +53,9 @@ TODO.md                   local working list, untracked on purpose
   explicit correction from the owner.
 - Running example numbers are fixed: 12 files, 9 likely moves, 3 left for review. They appear
   in the case study, the build track and the map.
-- Every slide has `data-slide`, `data-track`, `data-kicker`, `data-title`, `data-subtitle`.
-- Lesson slides 16 to 23 carry a `.script-ref` link to the block on slide 15 that builds them (`#slide-15~blk-<name>`).
-- Links are `data-go="N"` (handled by one delegated listener in `01-deck.js`). `N` must be a
-  real slide. Slide 40 is the only index, generated from `DECK_NAV`.
+- Every slide source `<article>` has `data-key`; the build assigns `data-slide` (its index in manifest order) and `data-track` (the manifest track id). Source prose and data files use keys (`{{slide:key}}`, `{{num:key}}`, or a quoted `"{{num:key}}"` in JS); the build resolves them to numbers.
+- Lesson slides 16 to 23 carry a `.script-ref` link to the block on slide 15 that builds them (`#slide-15~blk-<name>`), written in source as `#slide-{{num:whole-program}}~blk-<name>`.
+- Links are `data-go="{{num:key}}"` in source, resolved to `data-go="N"` (handled by one delegated listener in `01-deck.js`). The key must exist in the manifest. Slide 40 is the only index, generated from `DECK_NAV`.
 - Script load order in `src/index.html` matters: content, then data, then modules, then boot.
 
 ## How to check a change

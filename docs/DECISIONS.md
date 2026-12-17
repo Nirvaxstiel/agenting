@@ -172,3 +172,22 @@ cut with the agency spectrum moved to slide 3.
 ## Typography
 
 **Atkinson Hyperlegible Next is the body face, inlined as a data URI (C2, 2026-12-17).** The owner chose Atkinson Hyperlegible Next for body copy. One latin-subset variable woff2 (weight axis 200 to 800, 33,996 bytes, SIL Open Font License 1.1, Braille Institute, via Google Fonts; upstream `https://github.com/googlefonts/atkinson-hyperlegible-next`) lives at `src/assets/fonts/atkinson-hyperlegible-next-latin.woff2`, with the upstream licence beside it in `src/assets/fonts/OFL.txt`; a comment at the top of `src/index.html` carries the notice into the built file. `tools/build.py` rewrites `url("assets/...woff2")` to a base64 `data:font/woff2` URI the same way it inlines images, so `@font-face` in `src/styles/01-tokens.css` declares family "Atkinson Hyperlegible Next", style normal, weight 200 800, `font-display: swap`, and the built page makes no font request. Cost: the single file grows from 459,800 to 506,115 characters (466,308 to 512,642 bytes; +46,315 characters, +46,334 bytes). Why Atkinson over IBM Plex Sans: it was drawn for legibility by the Braille Institute, with disambiguated I, l and 1 and O and 0, and one 34 KB variable file covers the whole 450 to 800 weight range the stylesheet uses, where Plex Sans is a larger general-purpose UI face not designed for low-vision reading. Weights 820 and 840 sit above the axis maximum and clamp to 800; rendering the same string at 800, 820 and 840 in the browser gives pixel-identical output, so the clamp is silent and no synthetic bold appears, and the weight values were left unchanged. `--mono` is unchanged (system stack: Consolas on Windows, SF Mono on macOS, keeping the slashed zero the owner asked for in code). Rejected: a web font for code (Consolas already has the slashed zero and costs no bytes); a CDN or separate font file (the page is sent as one file); keeping Inter (never shipped, so it fell back to the system UI face and varied by OS); IBM Plex Sans (heavier, not legibility-first); shipping the woff2 without the licence notice.
+
+## Structure (slide manifest)
+
+**One manifest defines slide order; numbers are derived (2026-12-17).** `src/content/slides.json`
+declares the four tracks in reading order, the groups inside each track, the slide keys in
+order inside each group, and the source html file per track. Each `<article>` carries
+`data-key` and no number; `tools/build.py` flattens the manifest, assigns `data-slide` (the
+zero-based index in manifest order) and `data-track` (the track id), and emits the articles in
+manifest order. Cross-references are written as keys and resolved by the build: `{{slide:key}}`
+becomes `slide 24`, `{{Slide:key}}` becomes `Slide 24`, `{{num:key}}` becomes `24` (inside a
+JS string, `"{{num:key}}"` becomes the bare number), and `{{pad:key}}` becomes a two-digit
+label. This covers prose, `data-go`, `#slide-N` anchors, `DECK_SLIDES` keys, `related` slide
+refs, `map.graph.js` `node.slide`, `tracks.js` phase `go` / `phaseForSlide` / `DECK_NAV`
+items. The runtime shape is unchanged and no JS logic moves. The build fails with a non-zero
+exit when a manifest key has no article, an article has no key, a key repeats, or a data file
+names an unknown key. Reason: adding or moving a slide used to mean editing 41 attributes,
+the phase bars, the inspector data, the graph, the map and prose references by hand. Rejected:
+resolving references at runtime (would change the data shape and require JS changes), or
+renumbering with a script that still leaves numeric literals in the source.

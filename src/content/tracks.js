@@ -7,44 +7,44 @@ window.DECK_TRACKS = {
     "phases": [
       {
         "label": "REQUEST",
-        "go": 1
+        "go": "{{num:request}}"
       },
       {
         "label": "INSPECT",
-        "go": 5
+        "go": "{{num:inspect}}"
       },
       {
         "label": "CLASSIFY",
-        "go": 6
+        "go": "{{num:classify}}"
       },
       {
         "label": "PLAN",
-        "go": 7
+        "go": "{{num:plan}}"
       },
       {
         "label": "REVIEW",
-        "go": 8
+        "go": "{{num:review}}"
       },
       {
         "label": "ACT",
-        "go": 9
+        "go": "{{num:execute}}"
       },
       {
         "label": "VERIFY",
-        "go": 9
+        "go": "{{num:execute}}"
       }
     ],
     "phaseForSlide": {
-      "0": 0,
-      "1": 0,
-      "2": 0,
-      "3": 0,
-      "4": 0,
-      "5": 1,
-      "6": 2,
-      "7": 3,
-      "8": 4,
-      "9": 6
+      "{{num:intro}}": 0,
+      "{{num:request}}": 0,
+      "{{num:model}}": 0,
+      "{{num:harness}}": 0,
+      "{{num:tools}}": 0,
+      "{{num:inspect}}": 1,
+      "{{num:classify}}": 2,
+      "{{num:plan}}": 3,
+      "{{num:review}}": 4,
+      "{{num:execute}}": 6
     }
   },
   "build": {
@@ -54,58 +54,58 @@ window.DECK_TRACKS = {
     "phases": [
       {
         "label": "OVERVIEW",
-        "go": 15
+        "go": "{{num:whole-program}}"
       },
       {
         "label": "PROGRAM",
-        "go": 16
+        "go": "{{num:hello}}"
       },
       {
         "label": "LOOP",
-        "go": 17
+        "go": "{{num:for-loop}}"
       },
       {
         "label": "CALL",
-        "go": 18
+        "go": "{{num:call}}"
       },
       {
         "label": "PARSE",
-        "go": 20
+        "go": "{{num:parsing}}"
       },
       {
         "label": "TOOL",
-        "go": 22
+        "go": "{{num:mock-tool}}"
       },
       {
         "label": "RESULT",
-        "go": 23
+        "go": "{{num:tool-result}}"
       },
       {
         "label": "CLOSE",
-        "go": 24
+        "go": "{{num:loop}}"
       },
       {
         "label": "BEYOND",
-        "go": 26
+        "go": "{{num:tool-basics}}"
       }
     ],
     "phaseForSlide": {
-      "16": 1,
-      "17": 2,
-      "18": 3,
-      "19": 3,
-      "20": 4,
-      "21": 4,
-      "22": 5,
-      "23": 6,
-      "24": 7,
-      "25": 7,
-      "26": 8,
-      "27": 8,
-      "28": 8,
-      "29": 8,
-      "30": 8,
-      "15": 0
+      "{{num:hello}}": 1,
+      "{{num:for-loop}}": 2,
+      "{{num:call}}": 3,
+      "{{num:text}}": 3,
+      "{{num:parsing}}": 4,
+      "{{num:tool-request}}": 4,
+      "{{num:mock-tool}}": 5,
+      "{{num:tool-result}}": 6,
+      "{{num:loop}}": 7,
+      "{{num:folder-loop}}": 7,
+      "{{num:tool-basics}}": 8,
+      "{{num:services}}": 8,
+      "{{num:data-edges}}": 8,
+      "{{num:safeguards}}": 8,
+      "{{num:protocol}}": 8,
+      "{{num:whole-program}}": 0
     }
   },
   "local": {
@@ -115,35 +115,35 @@ window.DECK_TRACKS = {
     "phases": [
       {
         "label": "WEIGHTS",
-        "go": 31
+        "go": "{{num:what-model-is}}"
       },
       {
         "label": "MATH",
-        "go": 33
+        "go": "{{num:matmul}}"
       },
       {
         "label": "SIZE",
-        "go": 34
+        "go": "{{num:quantization}}"
       },
       {
         "label": "MODALITY",
-        "go": 36
+        "go": "{{num:modalities}}"
       },
       {
         "label": "LOCAL",
-        "go": 39
+        "go": "{{num:run-local}}"
       }
     ],
     "phaseForSlide": {
-      "31": 0,
-      "32": 0,
-      "33": 1,
-      "34": 2,
-      "35": 2,
-      "36": 3,
-      "37": 3,
-      "38": 3,
-      "39": 4
+      "{{num:what-model-is}}": 0,
+      "{{num:weights}}": 0,
+      "{{num:matmul}}": 1,
+      "{{num:quantization}}": 2,
+      "{{num:size}}": 2,
+      "{{num:modalities}}": 3,
+      "{{num:generation}}": 3,
+      "{{num:audio}}": 3,
+      "{{num:run-local}}": 4
     }
   },
   "map": {
@@ -153,11 +153,11 @@ window.DECK_TRACKS = {
     "phases": [
       {
         "label": "MAP",
-        "go": 40
+        "go": "{{num:whole-map}}"
       }
     ],
     "phaseForSlide": {
-      "40": 0
+      "{{num:whole-map}}": 0
     }
   }
 };
@@ -172,12 +172,12 @@ window.DECK_NAV = [
         "name": "Start here",
         "items": [
           [
-            0,
+            "{{num:intro}}",
             "Your AI subscription can do more",
             "The problem we're solving"
           ],
           [
-            1,
+            "{{num:request}}",
             "A familiar task",
             "Organize a messy folder"
           ]
@@ -187,42 +187,42 @@ window.DECK_NAV = [
         "name": "Understand the moving parts",
         "items": [
           [
-            2,
+            "{{num:model}}",
             "What a model does",
             "And what it cannot do alone"
           ],
           [
-            3,
+            "{{num:harness}}",
             "The harness",
             "The application around the model"
           ],
           [
-            4,
+            "{{num:tools}}",
             "Tools and access",
             "How software reaches your files"
           ],
           [
-            5,
+            "{{num:inspect}}",
             "Inspect and understand",
             "Context and file contents"
           ],
           [
-            6,
+            "{{num:classify}}",
             "Classify and decide",
             "Rules, models, and uncertainty"
           ],
           [
-            7,
+            "{{num:plan}}",
             "Make a plan",
             "DAGs and task dependencies"
           ],
           [
-            8,
+            "{{num:review}}",
             "Review before action",
             "Permissions and guardrails"
           ],
           [
-            9,
+            "{{num:execute}}",
             "Execute and verify",
             "The loop in real life"
           ]
@@ -232,27 +232,27 @@ window.DECK_NAV = [
         "name": "Go further",
         "items": [
           [
-            10,
+            "{{num:obstacles}}",
             "When things go wrong",
             "Common roadblocks"
           ],
           [
-            11,
+            "{{num:context}}",
             "Context and memory",
             "What to keep and retrieve"
           ],
           [
-            12,
+            "{{num:providers}}",
             "Models, providers, money",
             "Subscriptions and API access"
           ],
           [
-            13,
+            "{{num:delegation}}",
             "Delegation and swarms",
             "When multiple workers help"
           ],
           [
-            14,
+            "{{num:starting-point}}",
             "Choose a starting point",
             "What to try next"
           ]
@@ -269,52 +269,52 @@ window.DECK_NAV = [
         "name": "From zero to a loop",
         "items": [
           [
-            15,
+            "{{num:whole-program}}",
             "The whole program",
             "Read the script before the pieces"
           ],
           [
-            16,
+            "{{num:hello}}",
             "Hello world",
             "What a program is"
           ],
           [
-            17,
+            "{{num:for-loop}}",
             "A for loop",
             "Repeating a block"
           ],
           [
-            18,
+            "{{num:call}}",
             "Call a model",
             "The request and the reply"
           ],
           [
-            19,
+            "{{num:text}}",
             "Text is not an action",
             "What the reply can and cannot do"
           ],
           [
-            20,
+            "{{num:parsing}}",
             "Structured output",
             "Text into fields"
           ],
           [
-            21,
+            "{{num:tool-request}}",
             "A tool request",
             "Allow-listing what the model can ask for"
           ],
           [
-            22,
+            "{{num:mock-tool}}",
             "Mock the tool",
             "Pretend first, then make it real"
           ],
           [
-            23,
+            "{{num:tool-result}}",
             "Return the result",
             "The model sees what happened"
           ],
           [
-            24,
+            "{{num:loop}}",
             "Complete the loop",
             "The harness in forty-one lines"
           ]
@@ -324,32 +324,32 @@ window.DECK_NAV = [
         "name": "Beyond the loop",
         "items": [
           [
-            25,
+            "{{num:folder-loop}}",
             "Back to the folder",
             "The case study mapped to functions"
           ],
           [
-            26,
+            "{{num:tool-basics}}",
             "What a tool is",
             "Command line and mouse"
           ],
           [
-            27,
+            "{{num:services}}",
             "External capabilities",
             "Connectors and credentials"
           ],
           [
-            28,
+            "{{num:data-edges}}",
             "What leaves your machine",
             "The double edge"
           ],
           [
-            29,
+            "{{num:safeguards}}",
             "Safeguards",
             "Six layers a beginner can set"
           ],
           [
-            30,
+            "{{num:protocol}}",
             "Why a protocol exists",
             "A published tool for a system you do not reach"
           ]
@@ -366,27 +366,27 @@ window.DECK_NAV = [
         "name": "What a model is made of",
         "items": [
           [
-            31,
+            "{{num:what-model-is}}",
             "What a model is",
             "Patterns, not facts"
           ],
           [
-            32,
+            "{{num:weights}}",
             "Weights",
             "A file full of numbers"
           ],
           [
-            33,
+            "{{num:matmul}}",
             "Matrix multiplication",
             "The one operation, repeated"
           ],
           [
-            34,
+            "{{num:quantization}}",
             "Quantization",
             "Fewer bits per weight"
           ],
           [
-            35,
+            "{{num:size}}",
             "Size and hardware",
             "What your machine can run"
           ]
@@ -396,22 +396,22 @@ window.DECK_NAV = [
         "name": "Modalities and trade-offs",
         "items": [
           [
-            36,
+            "{{num:modalities}}",
             "Language vs image models",
             "Different builds, different failures"
           ],
           [
-            37,
+            "{{num:generation}}",
             "Tokens vs diffusion",
             "Two ways to generate"
           ],
           [
-            38,
+            "{{num:audio}}",
             "Speech and voice",
             "Audio models"
           ],
           [
-            39,
+            "{{num:run-local}}",
             "Local vs rented",
             "What you gain and what you take on"
           ]
@@ -428,7 +428,7 @@ window.DECK_NAV = [
         "name": "Closing",
         "items": [
           [
-            40,
+            "{{num:whole-map}}",
             "You have reached the end",
             "The whole guide in one view"
           ]

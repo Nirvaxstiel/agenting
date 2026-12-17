@@ -5,7 +5,7 @@ window.DECK_GRAPH = {
    "id": "model",
    "label": "Model",
    "sub": "produces text",
-   "slide": 2,
+   "slide": "{{num:model}}",
    "x": 110,
    "y": 100,
    "note": "The part that produces text. On its own it cannot act."
@@ -14,7 +14,7 @@ window.DECK_GRAPH = {
    "id": "loop",
    "label": "The loop",
    "sub": "ask, decide, act",
-   "slide": 24,
+   "slide": "{{num:loop}}",
    "x": 380,
    "y": 100,
    "note": "Ask the model, read the reply, decide, act, report. Repeat until done."
@@ -23,7 +23,7 @@ window.DECK_GRAPH = {
    "id": "context",
    "label": "Context",
    "sub": "what the model sees",
-   "slide": 11,
+   "slide": "{{num:context}}",
    "x": 650,
    "y": 100,
    "note": "Everything placed in the message list for one call. The model has nothing else."
@@ -32,7 +32,7 @@ window.DECK_GRAPH = {
    "id": "memory",
    "label": "Memory",
    "sub": "what survives",
-   "slide": 11,
+   "slide": "{{num:context}}",
    "x": 920,
    "y": 100,
    "note": "What is kept outside the model between sessions, and retrieved when it matters."
@@ -41,7 +41,7 @@ window.DECK_GRAPH = {
    "id": "tools",
    "label": "Tools",
    "sub": "things it can call",
-   "slide": 4,
+   "slide": "{{num:tools}}",
    "x": 110,
    "y": 280,
    "note": "A name, an input and a result. A mock, a command, or a connector all look the same to the loop."
@@ -50,7 +50,7 @@ window.DECK_GRAPH = {
    "id": "harness",
    "label": "Harness",
    "sub": "runs the loop",
-   "slide": 3,
+   "slide": "{{num:harness}}",
    "x": 380,
    "y": 280,
    "note": "The program around the model: the loop, the tools, the permissions, the state."
@@ -59,7 +59,7 @@ window.DECK_GRAPH = {
    "id": "provider",
    "label": "Provider",
    "sub": "who runs the model",
-   "slide": 12,
+   "slide": "{{num:providers}}",
    "x": 650,
    "y": 280,
    "note": "Whoever answers the request. Rented inference, billed per token or by subscription."
@@ -68,7 +68,7 @@ window.DECK_GRAPH = {
    "id": "cost",
    "label": "Cost",
    "sub": "what it charges",
-   "slide": 12,
+   "slide": "{{num:providers}}",
    "x": 920,
    "y": 280,
    "note": "Metered or subscribed. Compare the cost of a finished task, not the price of a token."
@@ -77,7 +77,7 @@ window.DECK_GRAPH = {
    "id": "permissions",
    "label": "Permissions",
    "sub": "what is allowed",
-   "slide": 8,
+   "slide": "{{num:review}}",
    "x": 110,
    "y": 460,
    "note": "Checked before an action runs. A decision in code, not a request to the model."
@@ -86,7 +86,7 @@ window.DECK_GRAPH = {
    "id": "delegation",
    "label": "Delegation",
    "sub": "workers",
-   "slide": 13,
+   "slide": "{{num:delegation}}",
    "x": 380,
    "y": 460,
    "note": "Bounded tasks handed to workers with their own context and tools."
@@ -95,7 +95,7 @@ window.DECK_GRAPH = {
    "id": "local",
    "label": "Local model",
    "sub": "on your machine",
-   "slide": 39,
+   "slide": "{{num:run-local}}",
    "x": 650,
    "y": 460,
    "note": "The model on your own hardware. No per-token bill, and you take on the setup and the limits."
@@ -104,7 +104,7 @@ window.DECK_GRAPH = {
    "id": "data",
    "label": "Your data",
    "sub": "what leaves",
-   "slide": 28,
+   "slide": "{{num:data-edges}}",
    "x": 920,
    "y": 460,
    "note": "What leaves your machine when a request or a tool call goes out, and who keeps it."
