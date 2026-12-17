@@ -12,8 +12,8 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 /* One caption: the quiet second line under a head, in the rail, the inspector,
    the case bar footer, the concept graph and the interface strip. */
 .caption { color: var(--ink-4); font-size: var(--fs-sm); }
-/* .kicker is the slide head's eyebrow and the content sections' eyebrow; the
-   content copy needs the bottom margin, the slide head does not. */
+/* .kicker serves the slide head and the content sections alike; the content
+   copy needs the bottom margin, the slide head does not. */
 .slide-content .kicker { margin: 0 0 var(--s2); }
 .callout { margin: var(--s6) 0; padding: var(--s6) var(--s6); border: 1px solid var(--callout-line); border-left-color: var(--accent); border-radius: var(--r-md); background: var(--accent-soft); }
 .callout p:last-child { margin-bottom: 0; }

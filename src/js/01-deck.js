@@ -1,5 +1,6 @@
 /* Deck engine: slides, navigation rail, case bar, inspector panels.
-   Knows nothing about routing or search; those are separate modules. */
+   Navigation enters through the router (window.Route.goTo), and the deck
+   defers keyboard input to the palette while it is open. */
 (() => {
   const slides = [...document.querySelectorAll('.slide')];
   const total = slides.length;
@@ -7,7 +8,7 @@
   const data = () => window.DECK_SLIDES || {};
   const trackOf = (n) => (slides[n] && slides[n].dataset.track) || 'atlas';
   const trackConfig = (id) => (window.DECK_TRACKS || {})[id] || {};
-  /* Single home for track lookup; the palette delegates to this (F9). */
+  /* Single home for track lookup; the palette delegates to this. */
   const trackLabel = (n) => trackConfig(trackOf(n)).label || trackOf(n);
 
   const $ = (id) => document.getElementById(id);
@@ -25,7 +26,6 @@
     return String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
-  /* ── navigation rail (rendered from DECK_NAV) ─────────────────────── */
   function navItem(item, withDesc) {
     const [go, label, desc] = item;
     const b = document.createElement('button');
@@ -81,7 +81,6 @@
     });
   }
 
-  /* ── case bar ─────────────────────────────────────────────────────── */
   function renderCaseBar(n) {
     const cfg = trackConfig(trackOf(n));
     const info = data()[n] || {};
@@ -103,15 +102,14 @@
       const active = (cfg.phaseForSlide || {})[n];
       b.classList.toggle('active', active === i);
       b.classList.toggle('done', active !== undefined && active !== null && i < active);
-      /* The case bar is no longer a live region (F12); mark the current step
-         so assistive tech can still report progress through the phases. */
+      /* The case bar is not a live region; mark the current step so
+         assistive tech can still report progress through the phases. */
       if (active === i) b.setAttribute('aria-current', 'step');
       else b.removeAttribute('aria-current');
       el.phaseTrack.append(b);
     });
   }
 
-  /* ── inspector panels ─────────────────────────────────────────────── */
   function emptyNote(text) {
     const p = document.createElement('p');
     p.className = 'panel-empty';
@@ -138,7 +136,7 @@
   }
 
   /* Rendered by index so the router can deep-link one roadblock open
-     (#slide-N~rb-N-M) instead of synthesising a click on a card (F16). */
+     (#slide-N~rb-N-M) instead of synthesising a click on a card. */
   function openRoadblock(index) {
     const item = ((data()[current] || {}).roadblocks || [])[index];
     if (!item) return;
@@ -196,10 +194,9 @@
     document.querySelectorAll('.panel-view').forEach((panel) => panel.classList.toggle('active', panel.id === `panel-${name}`));
   }
 
-  /* ── navigation ───────────────────────────────────────────────────── */
   /* Render one slide. The router owns navigation, history and scrolling:
      every jump enters through Route.goTo, so this runs exactly once per
-     change and the memo is always captured before the DOM swap (F10/F11). */
+     change and the memo is always captured before the DOM swap. */
   function go(n) {
     const next = Math.max(0, Math.min(lastSlide, Number(n)));
     current = next;
@@ -238,7 +235,7 @@
   document.addEventListener('keydown', (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     /* The palette is a modal above the deck: its keys belong to it, not
-       to the slides underneath (F4). */
+       to the slides underneath. */
     if (window.Palette && window.Palette.isOpen()) return;
     const target = event.target;
     /* Widgets that own arrow keys (editable regions, the inspector
@@ -246,7 +243,7 @@
     if (target && (target.isContentEditable || (target.closest && target.closest('[role="tablist"]')))) return;
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
     /* At the first or last slide there is nowhere to go: re-rendering the
-       same slide would reset the inspector tab and scroll for nothing (F3). */
+       same slide would reset the inspector tab and scroll for nothing. */
     if (event.key === 'ArrowRight' && current < lastSlide) { event.preventDefault(); window.Route.goTo(current + 1, null); }
     if (event.key === 'ArrowLeft' && current > 0) { event.preventDefault(); window.Route.goTo(current - 1, null); }
   });

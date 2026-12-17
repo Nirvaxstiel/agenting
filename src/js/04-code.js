@@ -58,7 +58,7 @@
     return out;
   }
 
-  /* Only Python blocks are passed to the Python highlighter (F17). */
+  /* Only Python blocks are passed to the Python highlighter. */
   document.querySelectorAll('.code[data-lang="python"] .code-text').forEach((el) => {
     el.innerHTML = highlight(el.textContent);
   });

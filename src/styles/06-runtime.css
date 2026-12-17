@@ -1,13 +1,13 @@
-/* Build-track components: code with inlay hints, scripted output, terminal, loop demo. */
+/* Runtime components: code with inlay hints, scripted output, terminal, loop demo, toast and the closing concept graph. */
 .code { margin: var(--s6) 0; padding: var(--s4) var(--s5) var(--s4) var(--s5); overflow: hidden; }
 .code-line { display: block; padding: .06rem var(--s3) .06rem var(--s2); border-radius: var(--r-xs); font: var(--fs-md)/var(--leading-relaxed) var(--mono); }
 .code-line:hover { background: var(--code-hover); }
 .code-line.is-focus { background: var(--code-focus); box-shadow: inset 2px 0 0 var(--accent); }
 .code-text { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink-2); tab-size: 4; }
-.hint { display: inline-block; max-width: 100%; margin-left: var(--s7); color: var(--ink-5); font: italic var(--fs-sm)/var(--leading-normal) var(--sans); }
-.hint::before { content: "\2190  "; color: var(--hint-glyph); font-style: normal; }
-.hint b { color: var(--ink-4); font-style: normal; font-weight: var(--weight-bold); }
-.hint code { font-style: normal; }
+.code-note { display: inline-block; max-width: 100%; margin-left: var(--s7); color: var(--ink-5); font: italic var(--fs-sm)/var(--leading-normal) var(--sans); }
+.code-note::before { content: "\2190  "; color: var(--hint-glyph); font-style: normal; }
+.code-note b { color: var(--ink-4); font-style: normal; font-weight: var(--weight-bold); }
+.code-note code { font-style: normal; }
 .tok-kw { color: var(--tok-kw); }
 .tok-str { color: var(--tok-str); }
 .tok-num { color: var(--tok-num); }
@@ -23,7 +23,7 @@
 .terminal-body .prompt { color: var(--terminal-prompt); }
 .loop-demo { margin: var(--s6) 0; padding: var(--s6); }
 .loop-demo-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); margin-bottom: var(--s5); }
-.loop-demo-head strong, .atlas-head strong { font-size: var(--fs-md); }
+.loop-demo-head strong, .concept-head strong { font-size: var(--fs-md); }
 .loop-stages { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--s2); }
 .loop-stage { padding: var(--s3) var(--s3); text-align: left; }
 .loop-stage span { display: block; color: var(--ink-5); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
@@ -37,12 +37,12 @@
 .loop-note { margin: var(--s3) 0 0; color: var(--ink-3); font-size: var(--fs-sm); line-height: var(--leading-normal); }
 .loop-controls { display: flex; gap: var(--s2); margin-top: var(--s5); }
 @media (max-width: 900px) {
-  .hint { margin-left: 0; }
+  .code-note { margin-left: 0; }
   .loop-stages { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* Diagram variants: one source fanning out to parallel branches, and a labelled return path. */
-.diagram-branch { display: grid; grid-template-columns: minmax(120px, .85fr) auto minmax(0, 1.9fr); align-items: center; gap: var(--s3); }
+.diagram-branch-row { display: grid; grid-template-columns: minmax(120px, .85fr) auto minmax(0, 1.9fr); align-items: center; gap: var(--s3); }
 .branch-source { display: flex; justify-content: center; }
 .branch-source .diagram-box { width: 100%; max-width: none; }
 .branch-arrows { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.4rem; }
@@ -56,34 +56,34 @@
 .diagram-return .arrow { font-size: var(--fs-base); }
 .diagram-return b { color: var(--accent-dark); }
 @media (max-width: 760px) {
-  .diagram-branch { grid-template-columns: 1fr; }
+  .diagram-branch-row { grid-template-columns: 1fr; }
   .branch-arrows { flex-direction: row; gap: .6rem; }
 }
 
 /* Closing concept graph: nodes and edges in one SVG, selection highlights what it touches. */
-.atlas-panel { margin: var(--s6) 0; padding: var(--s5) var(--s6); }
-.atlas-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); margin-bottom: var(--s2); }
-.atlas-scroll { overflow-x: auto; }
-.atlas-scroll svg { display: block; width: 100%; min-width: 540px; height: auto; }
-.atlas-edge { stroke: var(--line); stroke-width: 1.6; }
-.atlas-edge.active { stroke: var(--accent); stroke-width: 2.4; }
-.atlas-node { cursor: pointer; outline: none; }
-.atlas-node rect { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.4; }
-.atlas-node:hover rect, .atlas-node:focus-visible rect { stroke: var(--accent); }
-.atlas-node.active rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.6; }
-.atlas-node.related rect { stroke: var(--accent); stroke-width: 1.9; }
-.atlas-node text { text-anchor: middle; font-family: var(--sans); pointer-events: none; }
-.atlas-node .n-title { font-size: var(--fs-lg); font-weight: var(--weight-bold); fill: var(--ink-1); }
-.atlas-node .n-sub { font-size: var(--fs-sm); fill: var(--ink-4); }
-.atlas-node.active .n-title { fill: var(--accent-dark); }
-svg.has-selection .atlas-node:not(.active):not(.related) { opacity: .38; }
-svg.has-selection .atlas-edge:not(.active) { opacity: .35; }
-.atlas-detail { display: flex; align-items: center; justify-content: space-between; gap: var(--s5); margin-top: var(--s4); padding: var(--s4) var(--s5); }
-.atlas-detail p { margin: 0; color: var(--ink-3); font-size: var(--fs-sm); line-height: var(--leading-normal); }
-.atlas-detail strong { display: block; margin-bottom: .15rem; color: var(--accent-dark); font-size: var(--fs-md); }
-.atlas-legend { display: flex; flex-wrap: wrap; gap: var(--s5); margin-top: var(--s3); color: var(--ink-4); font-size: var(--fs-xs); }
+.concept-panel { margin: var(--s6) 0; padding: var(--s5) var(--s6); }
+.concept-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); margin-bottom: var(--s2); }
+.concept-scroll { overflow-x: auto; }
+.concept-scroll svg { display: block; width: 100%; min-width: 540px; height: auto; }
+.concept-edge { stroke: var(--line); stroke-width: 1.6; }
+.concept-edge.active { stroke: var(--accent); stroke-width: 2.4; }
+.concept-node { cursor: pointer; outline: none; }
+.concept-node rect { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.4; }
+.concept-node:hover rect, .concept-node:focus-visible rect { stroke: var(--accent); }
+.concept-node.active rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.6; }
+.concept-node.related rect { stroke: var(--accent); stroke-width: 1.9; }
+.concept-node text { text-anchor: middle; font-family: var(--sans); pointer-events: none; }
+.concept-node .n-title { font-size: var(--fs-lg); font-weight: var(--weight-bold); fill: var(--ink-1); }
+.concept-node .n-sub { font-size: var(--fs-sm); fill: var(--ink-4); }
+.concept-node.active .n-title { fill: var(--accent-dark); }
+svg.has-selection .concept-node:not(.active):not(.related) { opacity: .38; }
+svg.has-selection .concept-edge:not(.active) { opacity: .35; }
+.concept-detail { display: flex; align-items: center; justify-content: space-between; gap: var(--s5); margin-top: var(--s4); padding: var(--s4) var(--s5); }
+.concept-detail p { margin: 0; color: var(--ink-3); font-size: var(--fs-sm); line-height: var(--leading-normal); }
+.concept-detail strong { display: block; margin-bottom: .15rem; color: var(--accent-dark); font-size: var(--fs-md); }
+.concept-legend { display: flex; flex-wrap: wrap; gap: var(--s5); margin-top: var(--s3); color: var(--ink-4); font-size: var(--fs-xs); }
 @media (max-width: 760px) {
-  .atlas-detail { flex-direction: column; align-items: flex-start; }
+  .concept-detail { flex-direction: column; align-items: flex-start; }
 }
 
 /* Overview blocks on slide 15: shaded lines that open the lesson which builds them. */

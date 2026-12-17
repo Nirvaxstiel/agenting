@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="styles/03-components.css">
   <link rel="stylesheet" href="styles/04-palette.css">
   <link rel="stylesheet" href="styles/05-tracks.css">
-  <link rel="stylesheet" href="styles/06-experiments.css">
+  <link rel="stylesheet" href="styles/06-runtime.css">
   <link rel="stylesheet" href="styles/07-responsive.css">
   <link rel="stylesheet" href="styles/08-scroll.css">
   <script src="js/09-theme.js"></script>
@@ -30,11 +30,11 @@
         </a>
         <div class="rail-actions">
           <div class="history-controls">
-            <button class="top-link icon" id="histBack" type="button" title="Back to where you were (Alt+←)" aria-label="Back through your trail">←</button>
-            <button class="top-link icon" id="histForward" type="button" title="Forward again (Alt+→)" aria-label="Forward through your trail">→</button>
+            <button class="tool-button icon" id="histBack" type="button" title="Back to where you were (Alt+←)" aria-label="Back through your trail">←</button>
+            <button class="tool-button icon" id="histForward" type="button" title="Forward again (Alt+→)" aria-label="Forward through your trail">→</button>
           </div>
-          <button class="top-link search-open" id="cmdkOpen" type="button" title="Search every slide, callout, table cell and roadblock (Ctrl K)" aria-keyshortcuts="Control+K Meta+K" aria-label="Search every slide, callout, table cell and roadblock (Ctrl K)"><span class="search-glyph" aria-hidden="true">⌕</span><span class="search-label">Search</span><kbd class="cmdk-key">Ctrl K</kbd></button>
-          <button class="top-link icon theme-toggle" id="themeToggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-glyph" aria-hidden="true">☀</span></button>
+          <button class="tool-button search-open" id="cmdkOpen" type="button" title="Search every slide, callout, table cell and roadblock (Ctrl K)" aria-keyshortcuts="Control+K Meta+K" aria-label="Search every slide, callout, table cell and roadblock (Ctrl K)"><span class="search-glyph" aria-hidden="true">⌕</span><span class="search-label">Search</span><kbd class="cmdk-key">Ctrl K</kbd></button>
+          <button class="tool-button icon theme-toggle" id="themeToggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-glyph" aria-hidden="true">☀</span></button>
         </div>
       </div>
       <div class="rail-groups" id="railGroups"></div>
@@ -45,11 +45,11 @@
         <span class="brand-mark box">AI</span><span>Your AI Subscription Can Do More</span>
       </a>
       <div class="history-controls">
-        <button class="top-link icon" id="mHistBack" type="button" title="Back to where you were (Alt+←)" aria-label="Back through your trail">←</button>
-        <button class="top-link icon" id="mHistForward" type="button" title="Forward again (Alt+→)" aria-label="Forward through your trail">→</button>
+        <button class="tool-button icon" id="mHistBack" type="button" title="Back to where you were (Alt+←)" aria-label="Back through your trail">←</button>
+        <button class="tool-button icon" id="mHistForward" type="button" title="Forward again (Alt+→)" aria-label="Forward through your trail">→</button>
       </div>
-      <button class="top-link search-open" id="mCmdkOpen" type="button" title="Search every slide, callout, table cell and roadblock (Ctrl K)" aria-keyshortcuts="Control+K Meta+K" aria-label="Search">Search</button>
-      <button class="top-link icon theme-toggle" id="mThemeToggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-glyph" aria-hidden="true">☀</span></button>
+      <button class="tool-button search-open" id="mCmdkOpen" type="button" title="Search every slide, callout, table cell and roadblock (Ctrl K)" aria-keyshortcuts="Control+K Meta+K" aria-label="Search">Search</button>
+      <button class="tool-button icon theme-toggle" id="mThemeToggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-glyph" aria-hidden="true">☀</span></button>
     </div>
 
     <details class="mobile-nav card" id="mobileNav">
@@ -132,7 +132,7 @@
   <script src="js/03-palette.js"></script>
   <script src="js/04-code.js"></script>
   <script src="js/05-loop-demo.js"></script>
-  <script src="js/07-atlas-map.js"></script>
+  <script src="js/07-concept-map.js"></script>
   <script src="js/08-code-map.js"></script>
   <script src="js/06-boot.js"></script>
 </body>

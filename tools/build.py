@@ -3,7 +3,7 @@
 
 Source layout:
   src/index.html       shell with <!--@include:path--> markers, <link> and <script src> tags
-  src/styles/*.css     tokens, shell, components, palette, responsive, tracks, experiments
+  src/styles/*.css     tokens, shell, components, palette, responsive, tracks, runtime
   src/js/*.js          engine, router, palette, boot
   src/content/*        per-track markup fragments and data objects
   src/assets/*         images and the woff2 body font, base64-inlined into data URIs

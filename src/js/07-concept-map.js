@@ -1,10 +1,10 @@
 /* Closing concept graph: renders the nodes and edges, highlights what a selection touches. */
 (() => {
-  const svg = document.getElementById('atlasMap');
+  const svg = document.getElementById('conceptMap');
   if (!svg) return;
   const graph = window.DECK_GRAPH;
-  const detail = document.getElementById('atlasDetail');
-  const reset = document.getElementById('atlasReset');
+  const detail = document.getElementById('conceptDetail');
+  const reset = document.getElementById('conceptReset');
   const NS = 'http://www.w3.org/2000/svg';
   const BOX_W = 170;
   const BOX_H = 70;
@@ -17,15 +17,15 @@
     return el;
   };
 
-  const edgeLayer = make('g', { class: 'atlas-edges' });
-  const nodeLayer = make('g', { class: 'atlas-nodes' });
+  const edgeLayer = make('g', { class: 'concept-edges' });
+  const nodeLayer = make('g', { class: 'concept-nodes' });
   svg.append(edgeLayer, nodeLayer);
 
   graph.edges.forEach(([a, b]) => {
     const from = byId[a];
     const to = byId[b];
     const line = make('line', {
-      class: 'atlas-edge',
+      class: 'concept-edge',
       x1: from.x, y1: from.y, x2: to.x, y2: to.y,
     });
     line.dataset.a = a;
@@ -34,7 +34,7 @@
   });
 
   graph.nodes.forEach((node) => {
-    const g = make('g', { class: 'atlas-node', tabindex: '0', role: 'button', 'aria-label': node.label + ': ' + node.sub });
+    const g = make('g', { class: 'concept-node', tabindex: '0', role: 'button', 'aria-label': node.label + ': ' + node.sub });
     g.dataset.id = node.id;
     g.append(make('rect', {
       x: node.x - BOX_W / 2, y: node.y - BOX_H / 2, width: BOX_W, height: BOX_H, rx: 12,
@@ -80,12 +80,12 @@
         if (b === id) neighbours.add(a);
       });
     }
-    svg.querySelectorAll('.atlas-node').forEach((g) => {
+    svg.querySelectorAll('.concept-node').forEach((g) => {
       g.classList.toggle('active', g.dataset.id === id);
       g.classList.toggle('related', neighbours.has(g.dataset.id));
       g.setAttribute('aria-pressed', String(g.dataset.id === id));
     });
-    svg.querySelectorAll('.atlas-edge').forEach((line) => {
+    svg.querySelectorAll('.concept-edge').forEach((line) => {
       line.classList.toggle('active', !!id && (line.dataset.a === id || line.dataset.b === id));
     });
     renderDetail(id);
@@ -97,12 +97,12 @@
   }
 
   nodeLayer.addEventListener('click', (event) => {
-    const g = event.target.closest('.atlas-node');
+    const g = event.target.closest('.concept-node');
     if (g) activate(g.dataset.id);
   });
   nodeLayer.addEventListener('keydown', (event) => {
     if (event.key !== 'Enter' && event.key !== ' ') return;
-    const g = event.target.closest('.atlas-node');
+    const g = event.target.closest('.concept-node');
     if (!g) return;
     event.preventDefault();
     activate(g.dataset.id);

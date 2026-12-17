@@ -9,12 +9,11 @@
   const KIND_LABEL = { h2: 'section', h3: 'heading', p: 'paragraph', li: 'list item', td: 'table cell', th: 'table header', criterion: 'criterion', 'diagram-box': 'diagram', branch: 'branch', 'file-row': 'file', pill: 'label', codebox: 'loop', 'code-line': 'code', 'loop-stage': 'loop step', 'n-title': 'concept', 'n-sub': 'concept note' };
   const KIND_WEIGHT = { slide: 150, roadblock: 95, concept: 110, h2: 80, h3: 70, p: 40, li: 35, td: 35, th: 35, criterion: 35, 'diagram-box': 35, branch: 35, 'file-row': 25, pill: 20, codebox: 40, 'code-line': 30, 'loop-stage': 40, 'n-title': 70, 'n-sub': 35 };
 
-  /* ── 1. index ─────────────────────────────────────────────────────── */
   const index = [];
   let indexBuilt = false;
   const addEntry = (entry) => { entry.lower = entry.text.toLowerCase(); index.push(entry); };
 
-  /* Built lazily on first open. 05-loop-demo and 07-atlas-map render after
+  /* Built lazily on first open. 05-loop-demo and 07-concept-map render after
      this file, so an index taken at parse time would miss their stage labels
      and graph node text. By first open every module has rendered. */
   function buildIndex() {
@@ -58,7 +57,6 @@
     });
   }
 
-  /* ── 2. search ────────────────────────────────────────────────────── */
   const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const tokenize = (query) => query.toLowerCase().split(/\s+/).map((t) => t.trim()).filter(Boolean);
 
@@ -132,7 +130,6 @@
     return (snippet.lead ? '… ' : '') + html + (snippet.tail ? ' …' : '');
   }
 
-  /* ── 3. palette UI ────────────────────────────────────────────────── */
   const palette = document.getElementById('cmdk');
   const input = document.getElementById('cmdkInput');
   const resultsEl = document.getElementById('cmdkResults');
@@ -321,7 +318,7 @@
 
   palette.hidden = true;
   input.setAttribute('aria-expanded', 'false');
-  /* open is the entry point; isOpen lets the deck know a modal is up (F4).
+  /* open is the entry point; isOpen lets the deck know a modal is up.
      close/toggle/refresh stay module-private. */
   window.Palette = { open, isOpen };
 })();

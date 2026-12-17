@@ -70,6 +70,6 @@
   });
 
   /* Leaving slide 15 via any route must drop the toast and preview shading,
-     otherwise they are still open when the reader comes back (F8). */
+     otherwise they are still open when the reader comes back. */
   window.addEventListener('hashchange', hide);
 })();

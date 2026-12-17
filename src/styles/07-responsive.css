@@ -9,7 +9,7 @@
       .rail-actions .search-open { gap: var(--s1); padding: var(--s2) var(--s2); }
       .rail-actions .search-open .cmdk-key { display: none; }
       .history-controls { gap: var(--s1); }
-      .top-link.icon { min-width: 26px; padding: var(--s2) var(--s2); }
+      .tool-button.icon { min-width: 26px; padding: var(--s2) var(--s2); }
       .deck-column { display: block; overflow: visible; }
       .deck-card { flex: none; overflow: hidden; }
       .inspector { grid-column: 2; max-height: none; }
