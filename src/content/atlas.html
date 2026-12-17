@@ -6,7 +6,7 @@
             <p>Each of these can do the same job. They differ in where you type the request, where the work runs, and what you review afterwards. None of them is more agentic than another: an agent is a program with a loop in it, not a particular kind of window.</p>
             <div class="iface-grid">
               <figure class="iface box box--md">
-                <pre class="iface-code">while True:
+                <pre class="iface-code" data-lang="python">while True:
     reply = ask_model(MESSAGES)
     decision = json.loads(reply)
     if decision["action"] == "done":

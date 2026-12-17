@@ -58,8 +58,13 @@
     return out;
   }
 
-  /* Only Python blocks are passed to the Python highlighter. */
-  document.querySelectorAll('.code[data-lang="python"] .code-text').forEach((el) => {
+  /* Python blocks: the code-line spans inside a .code[data-lang="python"] block,
+     any element carrying data-lang="python" itself (the intro script preview),
+     and the .iface-code preview. Other iface figures stay images, and the
+     pseudo-code .codebox lines are not Python so they are never selected.
+     Every slice goes through esc() before a span is opened, so the source text
+     can never inject markup. */
+  document.querySelectorAll('.code[data-lang="python"] .code-text, [data-lang="python"]:not(.code), .iface-code').forEach((el) => {
     el.innerHTML = highlight(el.textContent);
   });
 })();
