@@ -476,3 +476,138 @@ These strings are illustrative, written without em dashes, and kept short so the
 - Slide 30 subtitle: "Because a published tool already speaks to a system you do not reach directly."
 - Slide 25 product card: replace "a window you click through instead of a terminal" with "an interface you prefer (terminal, editor panel, desktop app or chat)".
 - Slide 14 bridge: "Next: slide 15 shows the same loop as a short script."
+
+## 8. Concept map: context, memory, skills, harness
+
+This section answers the review that commissioned the audit ("connect models, context, memory, skills, and the agent harness"). It is separate from Batches A to E: the correctness fixes still stand, and the concept work below assumes they have landed where they overlap. Review section references are to the original review dated 2026-12-17.
+
+### 8.1 Where each concept is taught today
+
+| Concept | Slides | Status | Note |
+|---|---|---|---|
+| Model inference and weights | 2, 31, 32, 33, 34 | Adequate | Slide 31 separates training from inference and says the file does not learn from your conversation; 32 and 33 explain weights and arithmetic; 34 shows a real weight change (quantization). |
+| Context and context window | 11, 19, 23, 24, 35 | Adequate, window thin | Slide 11 defines context and what it contains; 23 says the message list is what "context and context windows" mean; 24 and 35 mention growth limits. No explanation of a fixed window being filled, truncated or priced. |
+| System instructions, user prompts, conversation history | 15, 18, 20, 23 | Thin | Only `user` and `assistant` roles appear (23). Some APIs offer a `tool` role (23). There is no `system` role, no system prompt, and the guide's script puts its instruction in a `user` message. Slide 20 edits `messages[0]`, a user message. The distinction the review asks for is absent. |
+| Tool descriptions and tool results | 4, 21, 23, 27, 30 | Adequate | Slide 21 explains "tool calling" and the list of descriptions a provider receives; 27 and 30 show name, description, schema and result; 23 feeds results back as messages. |
+| Files and documents as context | 5, 11, 18, 28 | Adequate | 5 selects metadata and excerpts instead of sending everything; 11 names document excerpts; 18 and 28 trace what leaves the machine. |
+| Retrieval | 11 | Thin | One section: grep, AST search, full-text, semantic search, RAG as one pattern, not mandatory. Nothing on who decides when to retrieve, or on retrieved items being outdated or wrong. |
+| Memory and persistence | 11, 23, 31, 39 | Thin | 11 has context vs memory cards; 23 says "the list is the memory"; 31 says the model has no goal between requests. No history vs summary vs stored notes vs external store vs retrieval, no stale-memory caveat, no months-later example. |
+| Markdown | 20 (as "markdown fences") | Absent | Never explained as a format, never connected to instructions or skills. |
+| Tools and MCP | 4, 21, 22, 26, 27, 30 | Adequate | Tools as functions (21, 22, 26), connectors and credentials (27), protocol rationale and trust caveats (30). The 27/30 duplication is finding F11. |
+| Skills and plugins | None | Absent | A source search finds only the ordinary English word "skill" on slide 16 and no occurrence of plugin, SKILL.md, discovery or progressive disclosure. |
+| Agent harness responsibilities | 3, 9, 21, 23, 24, 25, 29 | Mostly adequate | See 8.5. Validation of arguments, retries and the infallibility caveat are thin. |
+| Subagents and orchestration | 13 | Adequate | Coordinator, bounded workers, limited context and tools. Not linked to memory or skills. |
+| Ground-up Python demo | 15 to 25 | Thin for this review | Objective, call, parse, allow-list, tool call, result and loop are present. System role, skills, memory retrieval, persistence and human approval in the script are absent; approval is only added on 25. |
+
+Ordering and duplication notes:
+- Context and memory arrive on slide 11, early enough; the explanation that weights stay fixed arrives on slide 31, twenty slides later. The fact is present, the connection is not.
+- "The list is the memory" (build.html:285) uses "memory" for conversation history, while slide 11 defines memory as information kept for later outside the immediate request. These are different mechanisms and the wording currently merges them.
+- The harness is spread across 3, 9, 24, 25 and 29. That is a strength; it needs cross-references, not another explanation.
+- The tool/protocol material is already doubled on 27 and 30; do not add skills as a third repetition.
+
+### 8.2 Context does not change the model's weights
+
+The guide states the underlying fact, but late and narrowly. `local.html` slide 31 says the numbers stay fixed, that inference passes a request through the procedure, and that "the file is not learning from your conversation; the numbers that answer you are the ones that were saved." Slide 34 then shows an actual weight change (quantization). What is missing is the explicit contrast: an instruction, a memory, a retrieved document or a skill changes what is supplied to the model in this call; it does not change the weights.
+
+Where it should land:
+1. Slide 11, after the context and memory cards, one sentence plus a forward link to slide 31. Suggested copy: "Everything on this slide changes what the model sees in one call. None of it changes the model file. That difference matters for memory, retrieval and skills."
+2. Slide 31, one back-reference. Suggested copy: "This is why a memory, a retrieved document or a set of instructions can change an answer without changing the model."
+3. Slide 34, one line contrasting the two: quantization changes the numbers in the file; context, memory and skills change only what is supplied.
+
+Do not put the full explanation on slide 11. The inference mechanics belong where they are, on 31 to 34; slide 11 only needs the claim and the link.
+
+### 8.3 Memory as a mechanism
+
+Slide 11 is not enough. It gives two cards (context and memory), one retrieval paragraph and a caching caution. It does not teach the mechanisms the review lists: keeping conversation history, summarising earlier turns, persisting notes or structured data, storing records in an external database, retrieving relevant items at the start of a new task, and combining these. It also does not say that the surrounding application chooses what to supply. The only concrete example is sending fewer documents.
+
+Slide 23 then says the message list is the memory, which is true only for one call sequence. A reader can leave with the impression that a chat history is persistent memory and that the model somehow retains it.
+
+Proposed change, no new slide:
+- Expand slide 11 with a subsection, "How an application remembers". Give the six mechanisms in plain language, state that the application or harness decides what history, notes or retrieved items enter the next request, and add the months-later Downloads-folder example: the decisions made in the earlier session must have been written somewhere and later retrieved into the message list; nothing in the model carries them.
+- Add a warning callout: persistence is not truth. A stored note can be stale, incomplete, irrelevant or wrong, and a summary can lose the detail that mattered. Memory retrieval is a guess about relevance.
+- On slide 23, change "The list is the memory" to "The list is the conversation history: the only memory the model has within this run." Add one sentence that persistent memory for later sessions is a separate mechanism, covered on slide 11.
+- Keep the distinction table in view: current context, conversation history, persistent memory, retrieval system, model weights. This can be a compact table on slide 11 or 23, not a new slide.
+
+### 8.4 Skills
+
+The guide has none of this today. Nothing covers a skill as reusable instructions plus optional scripts and references, SKILL.md, metadata, discovery by folder or filename or text search, progressive disclosure, or the point that a skill needs no new model, agent or tool.
+
+Smallest home: a subsection on slide 30, after the protocol argument, titled "A skill is instructions, not a new agent". Slide 30 already ends the Build track with "nothing in the loop changed" and compares reusable assets; a skill is the instruction-side counterpart to the tool-side connector. Slide 27 is the wrong home: its subject is network calls and credentials, which a skill does not need. Slide 29 is safeguards, and slide 14 is already overloaded.
+
+What the subsection should contain, in this order:
+1. Definition: a skill is a reusable package of instructions, procedures and optional supporting resources. It changes how an existing agent approaches a class of task.
+2. Form: usually Markdown because it is plain text that people and models both read; a SKILL.md with a name, a short description and the instructions; optional scripts and reference files beside it.
+3. Discovery: the agent's harness looks in a folder, follows a filename or folder convention such as `skills/<name>/SKILL.md`, or searches the text with a tool like grep. A brief inclusion, not a search tutorial.
+4. Loading: only the name and description are read first; the full instructions and files load when the task makes them relevant. That is progressive disclosure, and it exists to save context. Connect explicitly to slide 11: context is a limited supply.
+5. No new machinery: a skill adds no model, no agent and no tool. It is text supplied in context. If it includes a script, that script is a tool-like resource the harness still has to permit and run.
+6. Contrast: a skill provides reusable task knowledge; an agent is the system that pursues an objective. Skills do not replace agents, and the guide should not say they do. Name vendor variation in one sentence: some products call these plugins, commands or custom instructions; the mechanism is the same family of ideas.
+
+A suggested opening sentence: "A skill is not a smaller agent. It is a folder of instructions, and optional files, that an existing agent can find and load when a task calls for it." Add a warning linking to slide 29: instructions from a skill you did not write are still untrusted input, and a skill that ships scripts asks you to trust code.
+
+New slide option, stated plainly: inserting a dedicated skills slide after slide 30 makes it slide 31. That is 42 slides (00 to 41); the local track shifts from 31 to 39 to 32 to 40; the map shifts from 40 to 41; every `data-slide`, `DECK_SLIDES` key, `phaseForSlide` key, map-graph node and prose mention from 31 onward changes; every deep link to those slides breaks. The 15 to 23 lesson map and its `script-ref` anchors are unaffected because the insertion is after slide 23. The same is true of any insertion after 23. This audit does not recommend it: the subsection on 30 carries the argument and the guide already has a rule against adding complexity without a reason.
+
+### 8.5 Harness responsibilities
+
+Map the review's list against what exists:
+
+| Responsibility | Slides | Status |
+|---|---|---|
+| Preparing context | 3, 11, 24 (indirect) | Covered, but context is only "your instructions plus relevant project or folder information" (3); it does not name memory, skills or retrieved items yet |
+| Calling the model | 3, 18, 24 | Covered |
+| Parsing and interpreting output | 20, 24 | Covered |
+| Recognising proposed tool calls | 21, 24 | Covered |
+| Validating tool names | 21, 24 | Covered |
+| Validating arguments | 22 (warning only), 24 (table), 25 (table) | Thin: no argument or path check in the shown code (F8) |
+| Enforcing permissions and policies | 4, 8, 22, 29 | Covered |
+| Dispatching tools | 3, 24 | Covered |
+| Collecting tool results | 23, 24 | Covered |
+| Managing state and the loop | 3, 11, 24 | Covered |
+| Failures, retries and termination | 10, 24, 29 | Thin: cap and recovery are explained; retry is not in the demo and 24 crashes on unparseable output (F4, F8) |
+| Requesting human approval | 8, 25, 29 | Covered |
+| Control boundary, not an infallible guardian | 29 partially | Absent as a direct statement |
+
+What to add, without re-explaining the loop:
+- On slide 3, one sentence that the harness is the control boundary between a model's proposal and anything real happening. Suggested copy: "The harness is where a proposal becomes an action, or does not. That makes it the control boundary, not a guarantee of correctness."
+- On slide 29, one clause that these layers are code and settings made by people; a harness can have bugs, a policy can be incomplete, and a sandbox limits damage rather than proving safety.
+- The argument-validation gap is best fixed in code on slide 22 (F8) and cross-referenced from 24, not explained a fourth time.
+
+### 8.6 The ground-up demonstration
+
+The current demo builds print, a for loop, a model call, the text-only point, JSON parsing, the allow-list, the mock tool, result return and the loop (16 to 24). That order is deliberate and should not be reordered to the review's "call, loop, tools, skills, memory, validation" sequence.
+
+The review's ten-step picture is mostly visible by slide 25 except instructions and skills, persistent memory retrieval and persistence, and the argument checks. Do not add these to slide 15 or 24: that would invalidate the line references, the `blk-*` map and the fixed overview-first design, and it would bury the loop.
+
+Instead, on slide 25, add a short "What the next version would add" box, clearly labelled as not yet in the script:
+- Load a skill's instructions and a retrieved memory into the message list before the first request. The loop and tools do not change.
+- Save one note or decision after the loop ends, so the next session can retrieve it.
+- Add the argument and path checks to the tools, and a try/except around the parse.
+
+That gives the reader the full relationship picture at the point where the case study and the loop meet, without pretending it is already built. It also complements the F8 fix.
+
+### 8.7 Dependency-aware concept proposal
+
+Separate from Batches A to E. Order matters; each item depends on the one before where noted.
+
+| Order | Change | Slides / files | Why here | Depends on |
+|---|---|---|---|---|
+| 1 | "What is supplied" sentence, memory mechanisms subsection, stale-memory warning, weights cross-reference | Slide 11, atlas.data.js | Entry point for context; everything else links back to it | None |
+| 2 | Role table: system, user, assistant, tool; fix "list is the memory"; distinguish history from persistent memory | Slide 23, build.data.js | The loop lesson is where the message list becomes concrete | 1 |
+| 3 | Back-reference that context does not change weights; quantization contrast | Slides 31 and 34, local.data.js | The fixed-weights proof already lives here; add the link, not a new explanation | 1 |
+| 4 | Harness boundary sentence and fallibility clause | Slides 3 and 29, data | Completes the harness map without repeating slides 21 and 24 | None, but reads best after 2 |
+| 5 | Skills subsection: definition, markdown and SKILL.md, discovery, progressive disclosure, no new model, skill vs agent, trust warning | Slide 30, build.data.js; forward link from slide 11 | End of Build track, after tools and protocol, before the local track | 1 |
+| 6 | "What the next version would add" box, labelled not built | Slide 25, build.data.js | Connects skills and memory to the demo without touching the script | 1, 5 |
+| 7 | Optional cross-reference that workers receive limited context and tools | Slide 13, atlas.data.js | Ties orchestration to the same context idea | 1 |
+
+No new slide in this proposal. No track order change, no new track, no renumber, no new `data-go` targets except ordinary cross-links. If the owner later decides skills need their own slide, the only slot that does not disturb the 15 to 23 lesson map is after slide 30, with the full renumber of 31 to 40 described in 8.4; budget for that work explicitly rather than sliding it in.
+
+### 8.8 Where I disagree with the review, and what I would not add
+
+1. **The ten-step architecture is a role model, not a universal product diagram.** Hosted products hide context assembly, memory retrieval and even tool dispatch; some APIs let the model emit structured tool calls that the provider parses; some "memory" is retrieval over past chats; skills are a convention in some ecosystems, not a standard across all of them. Present the steps as responsibilities of the surrounding software, with one line that products combine them, hide them or name them differently. This matches slide 0's terminology contract and the review's own caution against one universal architecture.
+2. **Skip the filtration analogy.** Slide 33's worked arithmetic and slide 3's "model proposes, harness checks" already carry the mechanism. A filter metaphor invites the very reduction the review warns against: one matrix multiplication is not inference, and a filter suggests a passive mechanical process. If used at all, use it once with an explicit "this is only an analogy" and keep the actual arithmetic in front.
+3. **Do not add skills as a third repetition of the tools material or as an agent replacement story.** Slide 27/30 already duplicate protocol; skills should be a contrast, not a new category of magic. Say plainly that a skill is text supplied in context, that it does not replace tools or agents, and that it can contain scripts whose trust still has to be earned (slides 29 and 30).
+4. **Do not reorder the Build track or grow the slide 15 script.** The review's suggested order (call, loop, tools, skills, memory, validation) contradicts the owner-decided overview-first sequence and would break the line references and the lesson map. Add the extra mechanisms as "next version" notes on slide 25 and as concepts on slides 11 and 30.
+5. **Do not turn slide 11 into a survey of vendor memory features.** The reader needs mechanisms and the application's role, not which product has a memory toggle. One sentence on vendor variation is enough.
+6. **Do not claim that memory is uniform, automatic or shared across products.** The review itself says not to; the audit agrees and the slide copy should say "the application decides" in those words, because that is the misconception beginners bring.
+7. **Do not adopt a single skills file format as a standard.** Name `SKILL.md` as a common convention in some agent environments and keep the underlying definition broader: instructions, optional scripts and references, discovered from a place the agent can read.
+
+Items that already do their job and should not be expanded for this review: slide 2's model boundary (apart from F10), slide 4's tools, slide 5's inspection, slide 9's execution and verification, slide 13's delegation, slide 21's allow-list, and slides 31 to 34's inference and weight explanation. They need cross-references, not more paragraphs.
