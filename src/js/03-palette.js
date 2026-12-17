@@ -285,6 +285,12 @@
   if (forwardBtn) forwardBtn.addEventListener('click', () => history.forward());
   const openBtn = document.getElementById('cmdkOpen');
   if (openBtn) openBtn.addEventListener('click', open);
+  const mBackBtn = document.getElementById('mHistBack');
+  const mForwardBtn = document.getElementById('mHistForward');
+  if (mBackBtn) mBackBtn.addEventListener('click', () => history.back());
+  if (mForwardBtn) mForwardBtn.addEventListener('click', () => history.forward());
+  const mOpenBtn = document.getElementById('mCmdkOpen');
+  if (mOpenBtn) mOpenBtn.addEventListener('click', open);
 
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
   document.querySelectorAll('.cmdk-key').forEach((el) => { el.textContent = isMac ? '⌘K' : 'Ctrl K'; });

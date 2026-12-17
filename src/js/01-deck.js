@@ -12,7 +12,7 @@
     title: $('slideTitle'), subtitle: $('slideSubtitle'), kicker: $('slideKicker'), count: $('slideCount'),
     prev: $('prevBtn'), next: $('nextBtn'),
     caseTitle: $('caseTitle'), caseNote: $('caseNote'), caseStatus: $('caseStatus'), phaseTrack: $('phaseTrack'),
-    nav: $('desktopNav'), mobileList: $('mobileNavList'), mobileNav: $('mobileNav'), mobileSummary: $('mobileNavSummary'),
+    nav: $('desktopNav'), railGroups: $('railGroups'), mobileList: $('mobileNavList'), mobileNav: $('mobileNav'), mobileSummary: $('mobileNavSummary'),
     related: $('relatedList'), roadblocks: $('roadblockList'), roadblockDetail: $('roadblockDetail'), stateList: $('stateList'),
   };
 
@@ -46,7 +46,7 @@
   }
 
   function renderNav() {
-    el.nav.replaceChildren();
+    el.railGroups.replaceChildren();
     el.mobileList.replaceChildren();
     (window.DECK_NAV || []).forEach((track) => {
       const head = document.createElement('div');
@@ -56,7 +56,7 @@
       const span = document.createElement('span');
       span.textContent = track.note || '';
       head.append(strong, span);
-      el.nav.append(head);
+      el.railGroups.append(head);
       (track.groups || []).forEach((group) => {
         const details = document.createElement('details');
         details.className = 'nav-group';
@@ -70,7 +70,7 @@
         summary.append(glyph, document.createTextNode(group.name));
         details.append(summary);
         group.items.forEach((item) => details.append(navItem(item, true)));
-        el.nav.append(details);
+        el.railGroups.append(details);
         const mobileGroup = details.cloneNode(true);
         el.mobileList.append(mobileGroup);
       });
@@ -182,8 +182,19 @@
   }
 
   /* ── navigation ───────────────────────────────────────────────────── */
+  /* Scroll position of the active view, read before any content swap. */
+  function currentScrollTop() {
+    const column = document.querySelector('.deck-column');
+    if (column && !window.matchMedia('(max-width: 1120px)').matches) return column.scrollTop;
+    return window.scrollY;
+  }
+
   function go(n, updateRoute) {
     const next = Math.max(0, Math.min(total - 1, Number(n)));
+    if (updateRoute !== false && window.Route && window.Route.routeFor(next, null) !== location.hash) {
+      /* Capture position before the content swap so the router can memo it. */
+      window.__deckMemoHint = { hash: window.Route.routeFor(current, null), top: currentScrollTop() };
+    }
     current = next;
     slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
     const slide = slides[current];
@@ -205,7 +216,15 @@
     selectPanel('related');
     el.mobileSummary.textContent = `Your learning route · Slide ${String(current).padStart(2, '0')}: ${slide.dataset.title}`;
     if (el.mobileNav.open) el.mobileNav.open = false;
-    if (window.matchMedia('(max-width: 760px)').matches) window.scrollTo({ top: 0, behavior: 'smooth' });
+    /* The router scrolls when it owns the navigation; only reset position when the route stays put. */
+    if (updateRoute !== false) {
+      const routeChanges = !window.Route || window.Route.routeFor(current) !== location.hash;
+      if (!routeChanges) {
+        const deckColumn = document.querySelector('.deck-column');
+        if (window.matchMedia('(max-width: 1120px)').matches || !deckColumn) window.scrollTo({ top: 0, behavior: 'smooth' });
+        else deckColumn.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
     if (updateRoute !== false && window.__deckRoute) window.__deckRoute({ slide: current });
   }
 

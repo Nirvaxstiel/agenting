@@ -1,15 +1,23 @@
 /* Responsive overrides and reduced-motion. */
-@media (max-width: 1280px) { .top-meta-note { display: none; } }
-@media (max-width: 1120px) { .app-shell { grid-template-columns: 210px minmax(0,1fr); } .inspector { position: static; grid-column: 2; max-height: none; } .inspector-body { max-height: 330px; } }
+@media (max-width: 1120px) {
+      .app-shell { grid-template-columns: 210px minmax(0,1fr); height: auto; overflow: visible; }
+      .deck-column { overflow-y: visible; }
+      .inspector { grid-column: 2; max-height: none; }
+      .inspector-body { max-height: 330px; }
+    }
 @media (max-width: 760px) {
-      .topbar { padding: .5rem .75rem; } .top-meta .top-meta-note { display: none; }
-      .app-shell { display: block; padding: .65rem; }
+      .app-shell { display: block; height: auto; overflow: visible; padding: .65rem; }
       .side-nav { display: none; }
+      .mobile-controls { display: flex; align-items: center; gap: .5rem; margin-bottom: .65rem; padding: .5rem .65rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); }
+      .mobile-controls .brand { flex: 1; min-width: 0; overflow: hidden; font-size: .78rem; }
+      .mobile-controls .brand > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+      .mobile-controls .history-controls { flex: none; }
+      .mobile-controls .search-open { flex: none; }
       .mobile-nav { display: block; margin-bottom: .65rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); }
       .mobile-nav summary { padding: .7rem .85rem; color: var(--accent-dark); font-size: .78rem; font-weight: 760; cursor: pointer; }
       .mobile-nav .mobile-list { max-height: 48vh; overflow: auto; padding: 0 .55rem .65rem; }
       .mobile-nav .nav-item { display: grid; }
-      .casebar { top: 60px; margin-bottom: .65rem; }
+      .casebar { margin-bottom: .65rem; }
       .case-title span { display: none; }
       .phase-step span:last-child { font-size: .49rem; }
       .deck-card { min-height: 600px; }
@@ -30,5 +38,4 @@
       .cmdk-backdrop { padding: 5vh .6rem .6rem; }
       .cmdk { max-height: 86vh; }
       .cmdk-foot span:last-child { display: none; }
-      .top-link.search-open kbd { display: none; }
     }

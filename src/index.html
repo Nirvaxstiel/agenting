@@ -15,22 +15,33 @@
   <link rel="stylesheet" href="styles/07-responsive.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#slide-0" aria-label="Your AI Subscription Can Do More, start">
-      <span class="brand-mark">AI</span><span>Your AI Subscription Can Do More</span>
-    </a>
-    <div class="top-meta">
-      <span class="top-meta-note">One self-contained guide · three routes through it</span>
-      <div class="history-controls">
-        <button class="top-link icon" id="histBack" type="button" title="Back to where you were (Alt+←)" aria-label="Back through your trail">←</button>
-        <button class="top-link icon" id="histForward" type="button" title="Forward again (Alt+→)" aria-label="Forward through your trail">→</button>
-      </div>
-      <button class="top-link search-open" id="cmdkOpen" type="button" title="Search every slide, callout, table cell and roadblock">Search <kbd class="cmdk-key">Ctrl K</kbd></button>
-    </div>
-  </header>
-
   <div class="app-shell">
-    <nav class="side-nav" aria-label="Guide navigation" id="desktopNav"></nav>
+    <nav class="side-nav" aria-label="Guide navigation" id="desktopNav">
+      <div class="rail-head">
+        <a class="brand" href="#slide-0" aria-label="Your AI Subscription Can Do More, start">
+          <span class="brand-mark">AI</span><span>Your AI Subscription Can Do More</span>
+        </a>
+        <div class="rail-actions">
+          <div class="history-controls">
+            <button class="top-link icon" id="histBack" type="button" title="Back to where you were (Alt+←)" aria-label="Back through your trail">←</button>
+            <button class="top-link icon" id="histForward" type="button" title="Forward again (Alt+→)" aria-label="Forward through your trail">→</button>
+          </div>
+          <button class="top-link search-open" id="cmdkOpen" type="button" title="Search every slide, callout, table cell and roadblock">Search <kbd class="cmdk-key">Ctrl K</kbd></button>
+        </div>
+      </div>
+      <div class="rail-groups" id="railGroups"></div>
+    </nav>
+
+    <div class="mobile-controls" aria-label="Guide controls">
+      <a class="brand" href="#slide-0" aria-label="Your AI Subscription Can Do More, start">
+        <span class="brand-mark">AI</span><span>Your AI Subscription Can Do More</span>
+      </a>
+      <div class="history-controls">
+        <button class="top-link icon" id="mHistBack" type="button" title="Back to where you were (Alt+←)" aria-label="Back through your trail">←</button>
+        <button class="top-link icon" id="mHistForward" type="button" title="Forward again (Alt+→)" aria-label="Forward through your trail">→</button>
+      </div>
+      <button class="top-link search-open" id="mCmdkOpen" type="button" title="Search every slide, callout, table cell and roadblock" aria-label="Search">Search</button>
+    </div>
 
     <details class="mobile-nav" id="mobileNav">
       <summary id="mobileNavSummary">Your learning route · Slide 00</summary>
@@ -81,8 +92,6 @@
       </div>
     </aside>
   </div>
-
-  <p class="footer-note">An educational guide. Examples are illustrative; product capabilities, prices, terms and supported authentication methods can change. Verify current details with the provider before use.</p>
 
   <div class="cmdk-backdrop" id="cmdk" hidden>
     <div class="cmdk" role="dialog" aria-modal="true" aria-label="Search this guide">

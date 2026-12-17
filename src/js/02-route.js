@@ -5,6 +5,24 @@
 
   const routeFor = (slide, anchor) => `#slide-${slide}${anchor ? '~' + anchor : ''}`;
 
+  /* The centre column owns its scroll above 1120px; below that the page scrolls. */
+  function getScroller() {
+    const column = document.querySelector('.deck-column');
+    if (column && !window.matchMedia('(max-width: 1120px)').matches) return column;
+    return null;
+  }
+
+  function getScrollTop() {
+    const scroller = getScroller();
+    return scroller ? scroller.scrollTop : window.scrollY;
+  }
+
+  function setScrollTop(top, behavior) {
+    const scroller = getScroller();
+    if (scroller) scroller.scrollTo({ top, behavior });
+    else window.scrollTo({ top, behavior });
+  }
+
   function parseHash(hash) {
     const match = /^#slide-(\d+)(?:~(.+))?$/.exec(hash || '');
     if (!match) return { slide: 0, anchor: null };
@@ -13,12 +31,13 @@
 
   function flashTarget(el, smooth) {
     if (!el) return;
+    const scroller = getScroller();
+    const styled = scroller || document.documentElement;
     if (smooth === false) {
-      const root = document.documentElement;
-      const previous = root.style.scrollBehavior;
-      root.style.scrollBehavior = 'auto';
+      const previous = styled.style.scrollBehavior;
+      styled.style.scrollBehavior = 'auto';
       el.scrollIntoView({ block: 'center' });
-      root.style.scrollBehavior = previous;
+      styled.style.scrollBehavior = previous;
     } else {
       el.scrollIntoView({ block: 'center', behavior: 'smooth' });
     }
@@ -44,12 +63,18 @@
 
   function applyRoute(hash, smooth) {
     const { slide, anchor } = parseHash(hash);
-    if (appliedHash !== null && appliedHash !== hash) scrollMemo.set(appliedHash, window.scrollY);
+    if (appliedHash !== null && appliedHash !== hash) {
+      /* Prefer the position captured before the deck swapped content. */
+      const hint = window.__deckMemoHint;
+      const top = hint && hint.hash === appliedHash ? hint.top : getScrollTop();
+      scrollMemo.set(appliedHash, top);
+      window.__deckMemoHint = null;
+    }
     appliedHash = hash;
     window.Deck.go(slide, false);
     if (anchor) { applyAnchor(anchor, smooth); return; }
     const remembered = scrollMemo.get(hash);
-    window.scrollTo({ top: remembered === undefined ? 0 : remembered, behavior: 'auto' });
+    setScrollTop(remembered === undefined ? 0 : remembered, 'auto');
   }
 
   function goTo(slide, anchor) {
