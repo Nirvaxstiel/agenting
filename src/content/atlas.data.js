@@ -23,24 +23,6 @@ Object.assign(window.DECK_SLIDES, {
     "No actions executed"
    ]
   ],
-  "related": [
-   [
-    "Model",
-    "{{num:model}}"
-   ],
-   [
-    "Harness",
-    "{{num:harness}}"
-   ],
-   [
-    "Tools",
-    "{{num:tools}}"
-   ],
-   [
-    "Choose a starting point",
-    "{{num:starting-point}}"
-   ]
-  ],
   "roadblocks": [
    [
     "I do not know where to begin",
@@ -77,24 +59,6 @@ Object.assign(window.DECK_SLIDES, {
     "No actions executed"
    ]
   ],
-  "related": [
-   [
-    "Model",
-    "{{num:model}}"
-   ],
-   [
-    "Harness",
-    "{{num:harness}}"
-   ],
-   [
-    "Tools and access",
-    "{{num:tools}}"
-   ],
-   [
-    "Inspection in the running example",
-    "{{num:inspect}}"
-   ]
-  ],
   "roadblocks": [
    [
     "The request is too broad",
@@ -126,20 +90,6 @@ Object.assign(window.DECK_SLIDES, {
     "No actions executed"
    ]
   ],
-  "related": [
-   [
-    "Harness",
-    "{{num:harness}}"
-   ],
-   [
-    "Inference providers",
-    "{{num:providers}}"
-   ],
-   [
-    "Decision models",
-    "{{num:classify}}"
-   ]
-  ],
   "roadblocks": [
    [
     "The model says it did something, but nothing changed",
@@ -169,24 +119,6 @@ Object.assign(window.DECK_SLIDES, {
    [
     "Execution",
     "No actions executed"
-   ]
-  ],
-  "related": [
-   [
-    "Control loop",
-    "{{num:execute}}"
-   ],
-   [
-    "Tools",
-    "{{num:tools}}"
-   ],
-   [
-    "Context and memory",
-    "{{num:context}}"
-   ],
-   [
-    "Orchestration",
-    "{{num:delegation}}"
    ]
   ],
   "roadblocks": [
@@ -225,20 +157,6 @@ Object.assign(window.DECK_SLIDES, {
     "No actions executed"
    ]
   ],
-  "related": [
-   [
-    "Permissions and review",
-    "{{num:review}}"
-   ],
-   [
-    "Execution loop",
-    "{{num:execute}}"
-   ],
-   [
-    "Roadblocks",
-    "{{num:obstacles}}"
-   ]
-  ],
   "roadblocks": [
    [
     "The app cannot access the folder",
@@ -275,20 +193,6 @@ Object.assign(window.DECK_SLIDES, {
     "No actions executed"
    ]
   ],
-  "related": [
-   [
-    "Context",
-    "{{num:context}}"
-   ],
-   [
-    "Classification",
-    "{{num:classify}}"
-   ],
-   [
-    "Privacy and providers",
-    "{{num:providers}}"
-   ]
-  ],
   "roadblocks": [
    [
     "The document contains private information",
@@ -318,20 +222,6 @@ Object.assign(window.DECK_SLIDES, {
    [
     "Execution",
     "No actions executed"
-   ]
-  ],
-  "related": [
-   [
-    "Decision models",
-    "{{num:classify}}"
-   ],
-   [
-    "DAG planning",
-    "{{num:plan}}"
-   ],
-   [
-    "Validation",
-    "{{num:review}}"
    ]
   ],
   "roadblocks": [
@@ -370,20 +260,6 @@ Object.assign(window.DECK_SLIDES, {
     "No actions executed"
    ]
   ],
-  "related": [
-   [
-    "Decision models",
-    "{{num:classify}}"
-   ],
-   [
-    "Subagents",
-    "{{num:delegation}}"
-   ],
-   [
-    "Execution loop",
-    "{{num:execute}}"
-   ]
-  ],
   "roadblocks": [
    [
     "The plan has a missing dependency or a cycle",
@@ -413,20 +289,6 @@ Object.assign(window.DECK_SLIDES, {
    [
     "Execution",
     "Awaiting approval"
-   ]
-  ],
-  "related": [
-   [
-    "Permissions",
-    "{{num:tools}}"
-   ],
-   [
-    "Prompt injection",
-    "{{num:obstacles}}"
-   ],
-   [
-    "Verification",
-    "{{num:execute}}"
    ]
   ],
   "roadblocks": [
@@ -465,20 +327,6 @@ Object.assign(window.DECK_SLIDES, {
     "Result verified in illustration"
    ]
   ],
-  "related": [
-   [
-    "Harness",
-    "{{num:harness}}"
-   ],
-   [
-    "Tools",
-    "{{num:tools}}"
-   ],
-   [
-    "Failure recovery",
-    "{{num:obstacles}}"
-   ]
-  ],
   "roadblocks": [
    [
     "The process stops halfway",
@@ -515,20 +363,6 @@ Object.assign(window.DECK_SLIDES, {
     "No blind restart"
    ]
   ],
-  "related": [
-   [
-    "Permissions",
-    "{{num:review}}"
-   ],
-   [
-    "Context boundaries",
-    "{{num:context}}"
-   ],
-   [
-    "Execution state",
-    "{{num:execute}}"
-   ]
-  ],
   "roadblocks": [
    [
     "A retry might repeat a completed operation",
@@ -563,16 +397,6 @@ Object.assign(window.DECK_SLIDES, {
    [
     "Execution",
     "No new file operations"
-   ]
-  ],
-  "related": [
-   [
-    "Context window",
-    "{{num:context-grows}}"
-   ],
-   [
-    "Decision models",
-    "{{num:classify}}"
    ]
   ],
   "roadblocks": [
@@ -616,20 +440,6 @@ Object.assign(window.DECK_SLIDES, {
     "No new file operations"
    ]
   ],
-  "related": [
-   [
-    "Context and memory",
-    "{{num:context}}"
-   ],
-   [
-    "The growing list",
-    "{{num:context-grows}}"
-   ],
-   [
-    "Inference providers",
-    "{{num:providers}}"
-   ]
-  ],
   "roadblocks": [
    [
     "Two instruction sources disagree",
@@ -664,20 +474,6 @@ Object.assign(window.DECK_SLIDES, {
    [
     "Execution",
     "No new file operations"
-   ]
-  ],
-  "related": [
-   [
-    "Model versus harness",
-    "{{num:model}}"
-   ],
-   [
-    "Authentication",
-    "{{num:providers}}"
-   ],
-   [
-    "Choosing a harness",
-    "{{num:starting-point}}"
    ]
   ],
   "roadblocks": [
@@ -716,20 +512,6 @@ Object.assign(window.DECK_SLIDES, {
     "No swarm needed for {{word:files}} files"
    ]
   ],
-  "related": [
-   [
-    "DAG planning",
-    "{{num:plan}}"
-   ],
-   [
-    "Harness",
-    "{{num:harness}}"
-   ],
-   [
-    "Permissions",
-    "{{num:review}}"
-   ]
-  ],
   "roadblocks": [
    [
     "Workers duplicate effort or disagree",
@@ -764,20 +546,6 @@ Object.assign(window.DECK_SLIDES, {
    [
     "Execution",
     "No new file operations"
-   ]
-  ],
-  "related": [
-   [
-    "Inference providers",
-    "{{num:providers}}"
-   ],
-   [
-    "Subscription economics",
-    "{{num:subscription-economics}}"
-   ],
-   [
-    "Delegation",
-    "{{num:delegation}}"
    ]
   ],
   "roadblocks": [
@@ -816,20 +584,6 @@ Object.assign(window.DECK_SLIDES, {
     "No new file operations"
    ]
   ],
-  "related": [
-   [
-    "Inference providers",
-    "{{num:providers}}"
-   ],
-   [
-    "Model routing",
-    "{{num:model-routing}}"
-   ],
-   [
-    "Delegation",
-    "{{num:delegation}}"
-   ]
-  ],
   "roadblocks": [
    [
     "Another subscription did not add capacity for this task",
@@ -866,20 +620,6 @@ Object.assign(window.DECK_SLIDES, {
     "A passing command is not a configured system"
    ]
   ],
-  "related": [
-   [
-    "Choose a starting point",
-    "{{num:starting-point}}"
-   ],
-   [
-    "Tools and access",
-    "{{num:tools}}"
-   ],
-   [
-    "The whole program",
-    "{{num:whole-program}}"
-   ]
-  ],
   "roadblocks": [
    [
     "It worked on the first machine and fails on the second",
@@ -914,20 +654,6 @@ Object.assign(window.DECK_SLIDES, {
    [
     "Execution",
     "Add complexity only when needed"
-   ]
-  ],
-  "related": [
-   [
-    "Model versus harness",
-    "{{num:model}}"
-   ],
-   [
-    "Provider choices",
-    "{{num:providers}}"
-   ],
-   [
-    "Python on Windows",
-    "{{num:hello}}"
    ]
   ],
   "roadblocks": [

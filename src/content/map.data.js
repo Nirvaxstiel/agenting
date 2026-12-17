@@ -19,28 +19,6 @@ Object.assign(window.DECK_SLIDES, {
     "Six questions before adding the next component"
    ]
   ],
-  "related": [
-   [
-    "From instruction to script",
-    "{{num:instructions-to-software}}"
-   ],
-   [
-    "Where the text goes",
-    "{{num:where-text-goes}}"
-   ],
-   [
-    "Delegation and swarms",
-    "{{num:delegation}}"
-   ],
-   [
-    "Worktrees",
-    "{{num:worktrees}}"
-   ],
-   [
-    "Version control",
-    "{{num:version-control}}"
-   ]
-  ],
   "roadblocks": [
    [
     "The script runs but the agent never uses it",
@@ -71,20 +49,6 @@ Object.assign(window.DECK_SLIDES, {
    [
     "What happens next",
     "Your call"
-   ]
-  ],
-  "related": [
-   [
-    "The problem we're solving",
-    "{{num:intro}}"
-   ],
-   [
-    "Choosing a starting point",
-    "{{num:starting-point}}"
-   ],
-   [
-    "The whole program",
-    "{{num:whole-program}}"
    ]
   ],
   "roadblocks": [

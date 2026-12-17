@@ -17,6 +17,8 @@ Cross-references are written as keys in the source and resolved to numbers here:
   {{Slide:key}}   -> "Slide 24"   (prose, sentence start)
   {{num:key}}     -> "24"         (attributes; in JS a quoted "{{num:key}}" becomes 24)
   {{pad:key}}     -> "00"         (zero-padded two-digit label)
+  {{ref:key|text}} -> an inline keyword link to the slide, registered as a ref
+                     for the current article (DECK_REFS drives the Related panel)
 
 Counts live in src/content/counts.json, except derived ones: track:<id> and
 slides come from the manifest, script-lines, loop-lines and safeguard-layers are
@@ -30,6 +32,7 @@ counted from the markup. Prose spells them out with:
 Run:  python tools/build.py   ->   dist/agenting.html
 """
 from pathlib import Path
+from html import escape as escape_html
 import base64
 import json
 import re
@@ -50,6 +53,7 @@ TOKEN = re.compile(r"\{\{(num|slide|Slide|pad|word|Word):([A-Za-z0-9_:-]+)\}\}")
 JS_KEY = re.compile(r'"\{\{num:([A-Za-z0-9_-]+)\}\}"(\s*:)')
 JS_NUM = re.compile(r'"\{\{num:([A-Za-z0-9_-]+)\}\}"')
 ARTICLE = re.compile(r"<article\b([^>]*)>(.*?)</article>", re.S)
+REF = re.compile(r"\{\{ref:([A-Za-z0-9_-]+)\|([^{}]*)\}\}")
 
 
 class BuildError(Exception):
@@ -233,7 +237,16 @@ def resolve_text(text, indexes, counts, where):
     return TOKEN.sub(repl, text)
 
 
-def resolve_html(text, indexes, counts, where):
+def resolve_html(text, indexes, counts, where, refs=None):
+    def ref_repl(match):
+        key, label = match.group(1), match.group(2)
+        if key not in indexes:
+            raise BuildError(f"{where}: unknown slide key '{key}' in ref token")
+        n = indexes[key]
+        if refs is not None:
+            refs[key] = refs.get(key, 0) + 1
+        return f'<a class="kw ref" data-go="{n}" href="#slide-{n}">{escape_html(label, quote=False)}</a>'
+    text = REF.sub(ref_repl, text)
     return resolve_text(text, indexes, counts, where)
 
 
@@ -273,6 +286,7 @@ def main():
     counts = build_counts(base_counts, tracks, order, articles)
 
     slides_html = []
+    refs_by_slide = {}
     for i, (key, track_id, source) in enumerate(order):
         if key not in articles:
             raise BuildError(f"slides.json: manifest key '{key}' has no article in {source}")
@@ -281,11 +295,27 @@ def main():
         attrs = re.sub(r'\s+data-(?:slide|track)="[^"]*"', "", attrs)
         tag = f'{attrs} data-slide="{i}" data-track="{track_id}">'
         article = tag + body
-        slides_html.append(resolve_html(article, indexes, counts, source))
+        refs = {}
+        slides_html.append(resolve_html(article, indexes, counts, source, refs))
+        refs_by_slide[key] = refs
+
+    empty_refs = [key for key, _, _ in order if not refs_by_slide.get(key)]
+    if empty_refs:
+        raise BuildError("article has no ref tokens: " + ", ".join(empty_refs))
+
+    refs_js = ["window.DECK_REFS = {"]
+    for key, _, _ in order:
+        items = ", ".join(f'["{k}", {v}]' for k, v in refs_by_slide[key].items())
+        refs_js.append(f'  "{key}": [{items}],')
+    refs_js.append("};")
+    refs_block = "<script>\n" + "\n".join(refs_js) + "\n</script>"
 
     html = read("index.html")
     if "<!--@slides-->" not in html:
         raise BuildError("index.html: <!--@slides--> marker not found")
+    if "<!--@refs-->" not in html:
+        raise BuildError("index.html: <!--@refs--> marker not found")
+    html = html.replace("<!--@refs-->", refs_block)
     html = html.replace("<!--@slides-->", "\n".join(slides_html))
     html = resolve_html(html, indexes, counts, "index.html")
     html = INCLUDE.sub(lambda m: read(m.group(1)), html)
@@ -300,6 +330,8 @@ def main():
     leftover = TOKEN.findall(html)
     if leftover:
         raise BuildError(f"unresolved tokens in output: {leftover[:5]}")
+    if "{{ref:" in html:
+        raise BuildError("unresolved ref token in output")
     if "{{" in html and ("slide:" in html or "num:" in html or "word:" in html or "Word:" in html):
         raise BuildError("unresolved slide or count token in output")
 
@@ -307,6 +339,9 @@ def main():
     with open(OUT, "w", encoding="utf-8", newline="") as fh:
         fh.write(html)
     print(f"{OUT.name}: {len(html):,} bytes, {len(order)} slides -> {OUT}")
+    for key, _, _ in order:
+        refs = refs_by_slide[key]
+        print(f"refs: {key}: {len(refs)} distinct, {sum(refs.values())} mentions")
 
 
 if __name__ == "__main__":

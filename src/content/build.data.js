@@ -19,20 +19,6 @@ Object.assign(window.DECK_SLIDES, {
     "Anything else"
    ]
   ],
-  "related": [
-   [
-    "Tools and access",
-    "{{num:tools}}"
-   ],
-   [
-    "The harness",
-    "{{num:harness}}"
-   ],
-   [
-    "The problem we're solving",
-    "{{num:intro}}"
-   ]
-  ],
   "roadblocks": [
    [
     "The program does nothing when I double-click it",
@@ -63,20 +49,6 @@ Object.assign(window.DECK_SLIDES, {
    [
     "What it teaches",
     "Indentation is the block"
-   ]
-  ],
-  "related": [
-   [
-    "The harness",
-    "{{num:harness}}"
-   ],
-   [
-    "Complete the loop",
-    "{{num:loop}}"
-   ],
-   [
-    "Model versus harness",
-    "{{num:model}}"
    ]
   ],
   "roadblocks": [
@@ -111,20 +83,6 @@ Object.assign(window.DECK_SLIDES, {
     "A metered call to someone else's machine"
    ]
   ],
-  "related": [
-   [
-    "Providers and economics",
-    "{{num:providers}}"
-   ],
-   [
-    "Running it locally",
-    "{{num:run-local}}"
-   ],
-   [
-    "Context is what the model sees",
-    "{{num:context}}"
-   ]
-  ],
   "roadblocks": [
    [
     "401 or 403 from the endpoint",
@@ -157,20 +115,6 @@ Object.assign(window.DECK_SLIDES, {
     "Code that acts"
    ]
   ],
-  "related": [
-   [
-    "The harness",
-    "{{num:harness}}"
-   ],
-   [
-    "Tools and access",
-    "{{num:tools}}"
-   ],
-   [
-    "What the model does",
-    "{{num:model}}"
-   ]
-  ],
   "roadblocks": [
    [
     "The model says it moved the file",
@@ -196,20 +140,6 @@ Object.assign(window.DECK_SLIDES, {
    [
     "What is still needed",
     "Field validation"
-   ]
-  ],
-  "related": [
-   [
-    "Permissions and review",
-    "{{num:review}}"
-   ],
-   [
-    "Decision models",
-    "{{num:classify}}"
-   ],
-   [
-    "Tools and access",
-    "{{num:tools}}"
    ]
   ],
   "roadblocks": [
@@ -244,20 +174,6 @@ Object.assign(window.DECK_SLIDES, {
     "Argument checking"
    ]
   ],
-  "related": [
-   [
-    "Permissions and review",
-    "{{num:review}}"
-   ],
-   [
-    "Tools and access",
-    "{{num:tools}}"
-   ],
-   [
-    "The tool",
-    "{{num:mock-tool}}"
-   ]
-  ],
   "roadblocks": [
    [
     "The model asks for a tool that does not exist",
@@ -283,20 +199,6 @@ Object.assign(window.DECK_SLIDES, {
    [
     "What it will do",
     "The same, but real"
-   ]
-  ],
-  "related": [
-   [
-    "Tools and access",
-    "{{num:tools}}"
-   ],
-   [
-    "Permissions and review",
-    "{{num:review}}"
-   ],
-   [
-    "Complete the loop",
-    "{{num:loop}}"
    ]
   ],
   "roadblocks": [
@@ -335,20 +237,6 @@ Object.assign(window.DECK_SLIDES, {
     "Persistent memory between runs"
    ]
   ],
-  "related": [
-   [
-    "Context is what the model sees",
-    "{{num:context}}"
-   ],
-   [
-    "Failure recovery",
-    "{{num:obstacles}}"
-   ],
-   [
-    "Complete the loop",
-    "{{num:loop}}"
-   ]
-  ],
   "roadblocks": [
    [
     "The list grows until the request is rejected",
@@ -379,20 +267,6 @@ Object.assign(window.DECK_SLIDES, {
    [
     "What it is not",
     "A product"
-   ]
-  ],
-  "related": [
-   [
-    "The harness",
-    "{{num:harness}}"
-   ],
-   [
-    "Execution and verification",
-    "{{num:execute}}"
-   ],
-   [
-    "Guardrails",
-    "{{num:safeguards}}"
    ]
   ],
   "roadblocks": [
@@ -427,24 +301,6 @@ Object.assign(window.DECK_SLIDES, {
     "Skills, memory retrieval, logging, cost control"
    ]
   ],
-  "related": [
-   [
-    "A familiar task",
-    "{{num:request}}"
-   ],
-   [
-    "Execution and verification",
-    "{{num:execute}}"
-   ],
-   [
-    "Permissions and review",
-    "{{num:review}}"
-   ],
-   [
-    "Skills and protocols",
-    "{{num:protocol}}"
-   ]
-  ],
   "roadblocks": [
    [
     "The plan was executed before review",
@@ -470,20 +326,6 @@ Object.assign(window.DECK_SLIDES, {
    [
     "What it warns about",
     "Destructive commands"
-   ]
-  ],
-  "related": [
-   [
-    "Tools and access",
-    "{{num:tools}}"
-   ],
-   [
-    "Permissions and review",
-    "{{num:review}}"
-   ],
-   [
-    "Why MCP exists",
-    "{{num:protocol}}"
    ]
   ],
   "roadblocks": [
@@ -513,20 +355,6 @@ Object.assign(window.DECK_SLIDES, {
     "Arguments, and returns a result"
    ]
   ],
-  "related": [
-   [
-    "Providers and economics",
-    "{{num:providers}}"
-   ],
-   [
-    "What leaves your machine",
-    "{{num:data-edges}}"
-   ],
-   [
-    "Why MCP exists",
-    "{{num:protocol}}"
-   ]
-  ],
   "roadblocks": [
    [
     "The token works in one tool and not another",
@@ -554,20 +382,6 @@ Object.assign(window.DECK_SLIDES, {
     "Retention and logs"
    ]
   ],
-  "related": [
-   [
-    "Privacy and providers",
-    "{{num:providers}}"
-   ],
-   [
-    "Running it locally",
-    "{{num:run-local}}"
-   ],
-   [
-    "Guardrails",
-    "{{num:safeguards}}"
-   ]
-  ],
   "roadblocks": [
    [
     "A connector asks for access to everything",
@@ -593,20 +407,6 @@ Object.assign(window.DECK_SLIDES, {
    [
     "What they do not",
     "Every mistake"
-   ]
-  ],
-  "related": [
-   [
-    "Permissions and review",
-    "{{num:review}}"
-   ],
-   [
-    "Roadblocks",
-    "{{num:obstacles}}"
-   ],
-   [
-    "Why MCP exists",
-    "{{num:protocol}}"
    ]
   ],
   "roadblocks": [
@@ -645,24 +445,6 @@ Object.assign(window.DECK_SLIDES, {
     "Instructions and files, not a new agent"
    ]
   ],
-  "related": [
-   [
-    "Tools and access",
-    "{{num:tools}}"
-   ],
-   [
-    "Choosing a starting point",
-    "{{num:starting-point}}"
-   ],
-   [
-    "Connecting to services",
-    "{{num:services}}"
-   ],
-   [
-    "Context and memory",
-    "{{num:context}}"
-   ]
-  ],
   "roadblocks": [
    [
     "The tool server works but the harness ignores it",
@@ -693,20 +475,6 @@ Object.assign(window.DECK_SLIDES, {
    [
     "What happens next",
     "Each part is built on its own"
-   ]
-  ],
-  "related": [
-   [
-    "The harness",
-    "{{num:harness}}"
-   ],
-   [
-    "The loop, assembled",
-    "{{num:loop}}"
-   ],
-   [
-    "What a program is",
-    "{{num:hello}}"
    ]
   ],
   "roadblocks": [
@@ -745,24 +513,6 @@ Object.assign(window.DECK_SLIDES, {
     "The list grows with every turn"
    ]
   ],
-  "related": [
-   [
-    "The loop, assembled",
-    "{{num:loop}}"
-   ],
-   [
-    "Why a protocol exists",
-    "{{num:protocol}}"
-   ],
-   [
-    "Context and memory",
-    "{{num:context}}"
-   ],
-   [
-    "Return the tool result",
-    "{{num:tool-result}}"
-   ]
-  ],
   "roadblocks": [
    [
     "The agent ignores a rule I put in the project file",
@@ -797,24 +547,6 @@ Object.assign(window.DECK_SLIDES, {
    [
     "What real harnesses add",
     "A choice about what goes in"
-   ]
-  ],
-  "related": [
-   [
-    "The loop, assembled",
-    "{{num:loop}}"
-   ],
-   [
-    "Where the text goes",
-    "{{num:where-text-goes}}"
-   ],
-   [
-    "Context and memory",
-    "{{num:context}}"
-   ],
-   [
-    "What leaves your machine",
-    "{{num:data-edges}}"
    ]
   ],
   "roadblocks": [
@@ -853,24 +585,6 @@ Object.assign(window.DECK_SLIDES, {
     "Validation, error handling, permissions, tests"
    ]
   ],
-  "related": [
-   [
-    "Where the text goes",
-    "{{num:where-text-goes}}"
-   ],
-   [
-    "The harness",
-    "{{num:harness}}"
-   ],
-   [
-    "Guardrails",
-    "{{num:safeguards}}"
-   ],
-   [
-    "Why MCP exists",
-    "{{num:protocol}}"
-   ]
-  ],
   "roadblocks": [
    [
     "The agent ignores the script and repeats the steps by hand",
@@ -905,20 +619,6 @@ Object.assign(window.DECK_SLIDES, {
    [
     "What it makes true",
     "Observable, attributable, reversible"
-   ]
-  ],
-  "related": [
-   [
-    "Worktrees",
-    "{{num:worktrees}}"
-   ],
-   [
-    "Large files and LFS",
-    "{{num:version-control-storage}}"
-   ],
-   [
-    "Complete the loop",
-    "{{num:loop}}"
    ]
   ],
   "roadblocks": [
@@ -957,20 +657,6 @@ Object.assign(window.DECK_SLIDES, {
     "Diff and merge of binaries"
    ]
   ],
-  "related": [
-   [
-    "Version control",
-    "{{num:version-control}}"
-   ],
-   [
-    "Worktrees",
-    "{{num:worktrees}}"
-   ],
-   [
-    "Guardrails",
-    "{{num:safeguards}}"
-   ]
-  ],
   "roadblocks": [
    [
     "A checkout leaves a small text file where the image should be",
@@ -1005,20 +691,6 @@ Object.assign(window.DECK_SLIDES, {
    [
     "When it is overhead",
     "One agent, one small task"
-   ]
-  ],
-  "related": [
-   [
-    "Delegation and swarms",
-    "{{num:delegation}}"
-   ],
-   [
-    "Version control",
-    "{{num:version-control}}"
-   ],
-   [
-    "Large files and LFS",
-    "{{num:version-control-storage}}"
    ]
   ],
   "roadblocks": [

@@ -6,10 +6,28 @@
   const total = slides.length;
   const lastSlide = total - 1;
   const data = () => window.DECK_SLIDES || {};
+  const refsData = () => window.DECK_REFS || {};
   const trackOf = (n) => (slides[n] && slides[n].dataset.track) || 'atlas';
   const trackConfig = (id) => (window.DECK_TRACKS || {})[id] || {};
   /* Single home for track lookup; the palette delegates to this. */
   const trackLabel = (n) => trackConfig(trackOf(n)).label || trackOf(n);
+
+  /* Ref markers carry slide keys. These maps turn a key into the slide
+     number and its short nav label once, at boot. */
+  const numberByKey = {};
+  const navLabelBySlide = {};
+  slides.forEach((slide, i) => { numberByKey[slide.dataset.key] = i; });
+  (window.DECK_NAV || []).forEach((track) => {
+    (track.groups || []).forEach((group) => {
+      (group.items || []).forEach((item) => {
+        const entry = { n: Number(item[0]), label: item[1] };
+        navLabelBySlide[entry.n] = entry.label;
+      });
+    });
+  });
+  const slideKeyOf = (n) => (slides[n] && slides[n].dataset.key) || '';
+  const labelOfSlide = (n) => navLabelBySlide[n] || ((slides[n] || {}).dataset || {}).title || '';
+  const refsFor = (key) => refsData()[key] || [];
 
   const $ = (id) => document.getElementById(id);
   const el = {
@@ -131,15 +149,23 @@
   }
 
   function renderRelated(n) {
-    renderList(el.related, (data()[n] || {}).related || [], 'No linked ideas for this slide.', ([label, slide]) => {
+    const refs = refsFor(slideKeyOf(n));
+    renderList(el.related, refs, 'This slide names no other slide yet.', ([refKey, count]) => {
+      const slide = numberByKey[refKey];
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'panel-card box';
       const strong = document.createElement('strong');
-      strong.textContent = label;
+      strong.textContent = labelOfSlide(slide) || refKey;
       const span = document.createElement('span');
       span.textContent = `Open slide ${pad(slide)}`;
       b.append(strong, span);
+      if (count > 1) {
+        const mentions = document.createElement('span');
+        mentions.className = 'caption';
+        mentions.textContent = `${count} mentions`;
+        b.append(mentions);
+      }
       b.addEventListener('click', () => window.Route.goTo(slide, null));
       return b;
     });
@@ -262,6 +288,7 @@
 
   window.Deck = {
     slides, go, selectPanel, escapeHtml, trackLabel, openRoadblock, pad,
+    refsFor, labelOfSlide, numberForKey: (key) => numberByKey[key],
     current: () => current,
   };
 })();

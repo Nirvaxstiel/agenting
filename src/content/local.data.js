@@ -19,24 +19,6 @@ Object.assign(window.DECK_SLIDES, {
     "Supplies context and calls the model"
    ]
   ],
-  "related": [
-   [
-    "The model in the agent loop",
-    "{{num:model}}"
-   ],
-   [
-    "The harness",
-    "{{num:harness}}"
-   ],
-   [
-    "Weights",
-    "{{num:weights}}"
-   ],
-   [
-    "Context and memory",
-    "{{num:context}}"
-   ]
-  ],
   "roadblocks": [
    [
     "The model sounds as if it means it",
@@ -67,20 +49,6 @@ Object.assign(window.DECK_SLIDES, {
    [
     "Readable as text",
     "No: bytes, not sentences"
-   ]
-  ],
-  "related": [
-   [
-    "What a model is",
-    "{{num:what-model-is}}"
-   ],
-   [
-    "Matrix multiplication",
-    "{{num:matmul}}"
-   ],
-   [
-    "Quantization",
-    "{{num:quantization}}"
    ]
   ],
   "roadblocks": [
@@ -115,20 +83,6 @@ Object.assign(window.DECK_SLIDES, {
     "One score per vocabulary token"
    ]
   ],
-  "related": [
-   [
-    "Weights",
-    "{{num:weights}}"
-   ],
-   [
-    "Quantization",
-    "{{num:quantization}}"
-   ],
-   [
-    "Model size and hardware",
-    "{{num:size}}"
-   ]
-  ],
   "roadblocks": [
    [
     "The worked example feels too small to matter",
@@ -159,20 +113,6 @@ Object.assign(window.DECK_SLIDES, {
    [
     "Cost",
     "Rounding error, task-dependent"
-   ]
-  ],
-  "related": [
-   [
-    "Weights",
-    "{{num:weights}}"
-   ],
-   [
-    "Matrix multiplication",
-    "{{num:matmul}}"
-   ],
-   [
-    "Model size and hardware",
-    "{{num:size}}"
    ]
   ],
   "roadblocks": [
@@ -207,20 +147,6 @@ Object.assign(window.DECK_SLIDES, {
     "Fits without swapping, then fast enough"
    ]
   ],
-  "related": [
-   [
-    "Quantization",
-    "{{num:quantization}}"
-   ],
-   [
-    "Weights",
-    "{{num:weights}}"
-   ],
-   [
-    "Running it locally",
-    "{{num:run-local}}"
-   ]
-  ],
   "roadblocks": [
    [
     "The model fits, then slows down mid-session",
@@ -251,20 +177,6 @@ Object.assign(window.DECK_SLIDES, {
    [
     "In a combined product",
     "The harness routes to separate models"
-   ]
-  ],
-  "related": [
-   [
-    "Generation: tokens and steps",
-    "{{num:generation}}"
-   ],
-   [
-    "The model",
-    "{{num:model}}"
-   ],
-   [
-    "The harness",
-    "{{num:harness}}"
    ]
   ],
   "roadblocks": [
@@ -299,20 +211,6 @@ Object.assign(window.DECK_SLIDES, {
     "Only within one model and one unit"
    ]
   ],
-  "related": [
-   [
-    "Language and image models",
-    "{{num:modalities}}"
-   ],
-   [
-    "Model size and hardware",
-    "{{num:size}}"
-   ],
-   [
-    "Speech models",
-    "{{num:audio}}"
-   ]
-  ],
   "roadblocks": [
    [
     "Long answers feel much slower than short ones",
@@ -343,20 +241,6 @@ Object.assign(window.DECK_SLIDES, {
    [
     "Voice data",
     "A recording of a person"
-   ]
-  ],
-  "related": [
-   [
-    "Providers and economics",
-    "{{num:providers}}"
-   ],
-   [
-    "Running it locally",
-    "{{num:run-local}}"
-   ],
-   [
-    "Generation: tokens and steps",
-    "{{num:generation}}"
    ]
   ],
   "roadblocks": [
@@ -393,20 +277,6 @@ Object.assign(window.DECK_SLIDES, {
    [
     "Decision",
     "Open: depends on your tasks and constraints"
-   ]
-  ],
-  "related": [
-   [
-    "Providers and economics",
-    "{{num:providers}}"
-   ],
-   [
-    "Model size and hardware",
-    "{{num:size}}"
-   ],
-   [
-    "Quantization",
-    "{{num:quantization}}"
    ]
   ],
   "roadblocks": [

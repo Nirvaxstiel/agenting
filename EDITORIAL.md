@@ -80,8 +80,9 @@ every track uses it.
 ## 5. Authoring conventions
 
 Every slide is one `<article class="slide" data-slide data-kicker data-title data-subtitle>` inside
-the deck. Per-slide data (case state, related concepts, roadblocks) lives in the matching
-`*.data.js`. Available building blocks: `callout` (+ `warning` / `good`), `two-col`, `three-col`,
+the deck. Per-slide data (case state, roadblocks) lives in the matching
+`*.data.js`; the Related panel is derived instead from `{{ref:key|text}}` markers in the prose.
+Available building blocks: `callout` (+ `warning` / `good`), `two-col`, `three-col`,
 `mini-card` (+ `tag`), `steps`/`step-row`/`step-no`, `file-window`, `criteria`, `diagram`/
 `diagram-row`/`diagram-box` (+ `emphasis`)/`arrow`, `codebox`, `inline-code`, `pill-row`/`pill`,
 `table-wrap`, `plain-list`, `branch-grid`/`branch`, plus the track-A `codepair` and the
@@ -92,6 +93,6 @@ Rules of the house:
 - One idea per slide. The subtitle states the consequence, not the topic.
 - A `warning` callout is for a real limitation or a common mistake. Never for decoration.
 - Roadblocks are things that actually interrupt that step, with a cause and a response.
-- Related concepts point at slides that exist.
+- Related concepts point at slides that exist, through `{{ref:key|text}}` in the prose. Wrap the first salient mention per paragraph; the build fails if an article names no other slide.
 - Numbers get a source or a qualifier ("illustrative", "as of <date>").
 - Code is shown with its meaning beside it, never as a wall.

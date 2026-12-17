@@ -55,9 +55,10 @@
         addEntry({ slide: slideIndex, anchor: `rb-${slideIndex}-${itemIndex}`, kind: 'roadblock', weight: KINDS.roadblock.weight,
           text: `${item[0]}: ${item[1]} ${item[2]}` });
       });
-      (info.related || []).forEach((item) => {
-        const label = String(item[0]);
-        const target = Number(item[1]);
+      (window.Deck.refsFor(slides[slideIndex].dataset.key) || []).forEach((item) => {
+        const target = window.Deck.numberForKey(item[0]);
+        if (target === undefined) return;
+        const label = window.Deck.labelOfSlide(target) || item[0];
         const signature = `${label}→${target}`;
         if (seenConcepts.has(signature)) return;
         seenConcepts.add(signature);
