@@ -43,7 +43,7 @@ def main():
     except SystemExit:
         parent = None
     subject = git(["log", "-1", "--pretty=%h %s", "master"])
-    args = ["commit-tree", tree, "-m", f"deploy: {subject}"]
+    args = ["commit-tree", "-S", tree, "-m", f"deploy: {subject}"]
     if parent:
         args += ["-p", parent]
     commit = git(args)
