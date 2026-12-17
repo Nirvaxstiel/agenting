@@ -1,0 +1,22 @@
+/* Diagram edges: SVG layer drawn over HTML nodes by js/10-diagram-edges.js.
+   Edge colour comes from the ink token so both themes follow the palette. */
+.diagram { position: relative; }
+.diagram--edges .arrow { visibility: hidden; }
+.diagram-edge-layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; color: var(--ink-4); }
+.diagram-edge-layer path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.diagram-edge-layer polygon { fill: currentColor; stroke: none; }
+@keyframes diagram-edge-draw { to { stroke-dashoffset: 0; } }
+@keyframes diagram-edge-head { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .diagram--draw .diagram-edge-layer path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: diagram-edge-draw .5s ease-out forwards; }
+  .diagram--draw .diagram-edge-layer polygon { opacity: 0; animation: diagram-edge-head .01s linear .42s forwards; }
+}
+/* Keep the three branch columns while the room allows it; the SVG routes
+   adapt on their own and the stacked layout below switches to side lanes. */
+@media (max-width: 760px) {
+  .diagram--edges .branch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .diagram--edges { padding-left: 2.6rem; padding-right: 2.6rem; }
+  .diagram--edges .branch-grid { grid-template-columns: 1fr; }
+}

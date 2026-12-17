@@ -100,7 +100,7 @@
 
 <article data-track="atlas" class="slide" data-slide="2" data-kicker="UNDERSTAND · THE MODEL" data-title="What the model does, and what it cannot do alone" data-subtitle="The model can interpret the request and propose actions. It does not automatically have access to your computer.">
             <p class="lead">A language model receives information and produces a response. That response might be an explanation, a classification, a plan, or a request to use a tool.</p>
-            <div class="diagram"><div class="diagram-row"><div class="diagram-box"><strong>Your request</strong><span>“Organize these files”</span></div><span class="arrow">→</span><div class="diagram-box emphasis"><strong>Model</strong><span>Interprets and proposes</span></div><span class="arrow">→</span><div class="diagram-box"><strong>Response</strong><span>Text or structured action request</span></div></div></div>
+            <div class="diagram" data-edges="request>model,model>response"><div class="diagram-row"><div class="diagram-box" data-node="request"><strong>Your request</strong><span>“Organize these files”</span></div><span class="arrow">→</span><div class="diagram-box emphasis" data-node="model"><strong>Model</strong><span>Interprets and proposes</span></div><span class="arrow">→</span><div class="diagram-box" data-node="response"><strong>Response</strong><span>Text or structured action request</span></div></div></div>
             <p>Think of the model as a capable adviser who can inspect information you provide and suggest what to do. It may be very good at recognizing that a document looks like an invoice. But a response containing the words “move this file” does not move anything by itself.</p>
             <div class="two-col">
               <div class="mini-card"><span class="tag">THE MODEL CAN</span><h3>Interpret and propose</h3><p>Understand the request, reason about supplied information, classify a document, draft a plan, or request a tool action.</p></div>
@@ -114,10 +114,10 @@
 <article data-track="atlas" class="slide" data-slide="3" data-kicker="UNDERSTAND · THE HARNESS" data-title="The harness is the runtime machinery inside an agent" data-subtitle="The agent is the overall system; the harness manages its model interactions, tools, state, and execution.">
             <p class="lead">The agent is the overall software system pursuing the task. The harness is the runtime machinery inside it: it prepares context, calls the model, interprets structured responses, checks permissions, invokes tools, records results, and decides whether to continue. The harness is one part of the agent system, not the model and not the agent itself. Two applications using the same model can behave very differently, because their harnesses assemble context, expose tools, enforce permissions, and run the loop differently.</p>
             <p>In the Build track, the program you write is the harness.</p>
-            <div class="diagram">
-              <div class="diagram-row"><div class="diagram-box"><strong>You</strong><span>Request and constraints</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box emphasis"><strong>Agent system</strong><span>Uses a harness, model, and tools</span></div><span class="arrow" aria-hidden="true">↔</span><div class="diagram-box"><strong>Model</strong><span>Generates proposals</span></div></div>
+            <div class="diagram" data-edges="you>agent,agent<>model,agent>tools,tools<>files">
+              <div class="diagram-row"><div class="diagram-box" data-node="you"><strong>You</strong><span>Request and constraints</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box emphasis" data-node="agent"><strong>Agent system</strong><span>Uses a harness, model, and tools</span></div><span class="arrow" aria-hidden="true">↔</span><div class="diagram-box" data-node="model"><strong>Model</strong><span>Generates proposals</span></div></div>
               <div class="diagram-row diagram-link"><span class="arrow" aria-hidden="true">↓</span></div>
-              <div class="diagram-row from-2"><div class="diagram-box"><strong>Tools</strong><span>Read, create, move, verify</span></div><span class="arrow" aria-hidden="true">↔</span><div class="diagram-box"><strong>Your files</strong><span>The real environment</span></div></div>
+              <div class="diagram-row from-2"><div class="diagram-box" data-node="tools"><strong>Tools</strong><span>Read, create, move, verify</span></div><span class="arrow" aria-hidden="true">↔</span><div class="diagram-box" data-node="files"><strong>Your files</strong><span>The real environment</span></div></div>
             </div>
             <h2>One request becomes a controlled loop</h2>
             <div class="steps">
@@ -139,7 +139,7 @@
             </div>
             <h2>A tool is an interface, not magic</h2>
             <p>A filesystem tool might call an operating-system API. A browser tool might use browser automation. A calendar tool might call a web API. The model does not need to understand the operating system's internal implementation; it needs a clear description of the available capability.</p>
-            <div class="diagram"><div class="diagram-row"><div class="diagram-box emphasis"><strong>Harness</strong><span>Chooses a tool call</span></div><span class="arrow">→</span><div class="diagram-box"><strong>Tool interface</strong><span>Defined inputs and outputs</span></div><span class="arrow">→</span><div class="diagram-box"><strong>Operating system</strong><span>Performs the operation</span></div></div></div>
+            <div class="diagram" data-edges="harness>interface,interface>os"><div class="diagram-row"><div class="diagram-box emphasis" data-node="harness"><strong>Harness</strong><span>Chooses a tool call</span></div><span class="arrow">→</span><div class="diagram-box" data-node="interface"><strong>Tool interface</strong><span>Defined inputs and outputs</span></div><span class="arrow">→</span><div class="diagram-box" data-node="os"><strong>Operating system</strong><span>Performs the operation</span></div></div></div>
             <h2>Access is a separate question</h2>
             <p>Having a tool available does not mean it should have unrestricted access. The user may grant access to one folder, require confirmation before moving files, or prohibit deletion entirely.</p>
             <div class="callout warning"><p><b>Common roadblock:</b> the application says it cannot access the folder. This may mean it was not granted permission, the wrong directory was selected, or the operating system blocked the operation. The answer is not to bypass the restriction; check the selected path and grant only the access needed.</p></div>
@@ -147,7 +147,7 @@
 
 <article data-track="atlas" class="slide" data-slide="5" data-kicker="UNDERSTAND · INSPECTION" data-title="First inspect the folder; don't send everything blindly" data-subtitle="The application needs enough information to make useful decisions, but not every file needs to be read in full.">
             <p class="lead">The first sensible operation is an inventory. The harness asks a filesystem tool for filenames, file types, sizes, and other basic metadata. That creates a map of what is present before anything changes.</p>
-            <div class="diagram"><div class="diagram-row"><div class="diagram-box"><strong>Folder</strong><span>12 files</span></div><span class="arrow">→</span><div class="diagram-box emphasis"><strong>Inventory</strong><span>Name · type · size · date</span></div><span class="arrow">→</span><div class="diagram-box"><strong>Next step</strong><span>Choose what needs inspection</span></div></div></div>
+            <div class="diagram" data-edges="folder>inventory,inventory>next"><div class="diagram-row"><div class="diagram-box" data-node="folder"><strong>Folder</strong><span>12 files</span></div><span class="arrow">→</span><div class="diagram-box emphasis" data-node="inventory"><strong>Inventory</strong><span>Name · type · size · date</span></div><span class="arrow">→</span><div class="diagram-box" data-node="next"><strong>Next step</strong><span>Choose what needs inspection</span></div></div></div>
             <h2>Different files need different treatment</h2>
             <div class="table-wrap"><table><thead><tr><th>File</th><th>What we can learn cheaply</th><th>Possible next step</th></tr></thead><tbody>
               <tr><td><code class="inline-code">IMG_2024_0821.jpg</code></td><td>Image type, dimensions, date</td><td>Use metadata or inspect image if needed</td></tr>
@@ -177,18 +177,18 @@
 
 <article data-track="atlas" class="slide" data-slide="7" data-kicker="UNDERSTAND · PLANNING" data-title="Make a plan before doing the work" data-subtitle="A task graph shows which jobs exist, what depends on what, and which branches can proceed independently.">
             <p class="lead">Now the application knows what is in the folder and has tentative classifications. It should not immediately start moving files. First, it should work out the operations and their dependencies.</p>
-            <div class="diagram cols-2">
-              <div class="diagram-row"><div class="diagram-box emphasis"><strong>Inventory files</strong><span>Gather facts</span></div><span class="arrow" aria-hidden="true">↓</span><div class="diagram-box"><strong>Classify files</strong><span>Choose likely categories</span></div></div>
+            <div class="diagram cols-2" data-edges="inventory>classify,classify>prepare,classify>check,classify>review,prepare>reviewplan,check>reviewplan,review>reviewplan,reviewplan>execute">
+              <div class="diagram-row"><div class="diagram-box emphasis" data-node="inventory"><strong>Inventory files</strong><span>Gather facts</span></div><span class="arrow" aria-hidden="true">↓</span><div class="diagram-box" data-node="classify"><strong>Classify files</strong><span>Choose likely categories</span></div></div>
               <div class="diagram-row diagram-fan"><span class="arrow" aria-hidden="true">↙</span><span class="arrow" aria-hidden="true">↓</span><span class="arrow" aria-hidden="true">↘</span></div>
               <div class="branch-grid">
-                <div class="branch"><strong>Prepare folders</strong><span>Invoices · Images · Documents</span></div>
-                <div class="branch"><strong>Check destinations</strong><span>Names · duplicates · conflicts</span></div>
-                <div class="branch"><strong>Review uncertain files</strong><span>Do not guess or overwrite</span></div>
+                <div class="branch" data-node="prepare"><strong>Prepare folders</strong><span>Invoices · Images · Documents</span></div>
+                <div class="branch" data-node="check"><strong>Check destinations</strong><span>Names · duplicates · conflicts</span></div>
+                <div class="branch" data-node="review"><strong>Review uncertain files</strong><span>Do not guess or overwrite</span></div>
               </div>
               <div class="diagram-row diagram-link"><span class="arrow" aria-hidden="true">↓</span></div>
-              <div class="diagram-row solo"><div class="diagram-box emphasis"><strong>Review the plan</strong><span>Before changes are made</span></div></div>
+              <div class="diagram-row solo"><div class="diagram-box emphasis" data-node="reviewplan"><strong>Review the plan</strong><span>Before changes are made</span></div></div>
               <div class="diagram-row diagram-link"><span class="arrow" aria-hidden="true">↓</span></div>
-              <div class="diagram-row solo"><div class="diagram-box"><strong>Execute and verify</strong><span>Approved operations only</span></div></div>
+              <div class="diagram-row solo"><div class="diagram-box" data-node="execute"><strong>Execute and verify</strong><span>Approved operations only</span></div></div>
             </div>
             <h2>This dependency map is a DAG</h2>
             <p>A directed acyclic graph (DAG) is a way to represent tasks and their prerequisites. An arrow means one task depends on another. Independent branches can be considered or executed separately. A cycle would mean the plan depends on itself, so the harness should reject or repair that graph before execution.</p>
@@ -219,10 +219,10 @@
 
 <article data-track="atlas" class="slide" data-slide="9" data-kicker="UNDERSTAND · EXECUTION AND VERIFICATION" data-title="Now the harness performs the approved work" data-subtitle="Tool calls change the real folder. Their results update the task state; verification checks what actually happened.">
             <p class="lead">Once the plan passes validation and any required approval is received, the harness starts invoking the filesystem tools. It does not simply trust the model's statement that the job is complete.</p>
-            <div class="diagram cols-4">
-              <div class="diagram-row"><div class="diagram-box"><strong>Model proposes</strong><span>Move file A to Invoices</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box emphasis"><strong>Harness checks</strong><span>Path · permission · collision</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box"><strong>Tool runs</strong><span>Operating system changes file</span></div></div>
+            <div class="diagram cols-4" data-edges="propose>checks,checks>runs,runs>result,result>verify">
+              <div class="diagram-row"><div class="diagram-box" data-node="propose"><strong>Model proposes</strong><span>Move file A to Invoices</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box emphasis" data-node="checks"><strong>Harness checks</strong><span>Path · permission · collision</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box" data-node="runs"><strong>Tool runs</strong><span>Operating system changes file</span></div></div>
               <div class="diagram-row diagram-link"><span class="arrow at-3" aria-hidden="true">↓</span></div>
-              <div class="diagram-row from-3"><div class="diagram-box"><strong>Tool result</strong><span>Success or error</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box emphasis"><strong>Verify state</strong><span>Check actual destination</span></div></div>
+              <div class="diagram-row from-3"><div class="diagram-box" data-node="result"><strong>Tool result</strong><span>Success or error</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box emphasis" data-node="verify"><strong>Verify state</strong><span>Check actual destination</span></div></div>
             </div>
             <h2>The execution loop</h2>
             <div class="codebox">prepare context
@@ -281,7 +281,7 @@ repeat until done or blocked</div>
 
 <article data-track="atlas" class="slide" data-slide="12" data-kicker="UNDERSTAND · PROVIDERS AND ECONOMICS" data-title="The model, provider, harness, and bill are separate choices" data-subtitle="An application, a model, and the service that hosts the model are not the same product.">
             <p class="lead">A harness sends an inference request to a model endpoint. That endpoint may be operated by the model vendor, a cloud platform, an aggregator, or a local service on your own machine.</p>
-            <div class="diagram"><div class="diagram-row"><div class="diagram-box"><strong>Your harness</strong><span>Application and tools</span></div><span class="arrow">→</span><div class="diagram-box emphasis"><strong>Provider / gateway</strong><span>Authentication · routing · billing</span></div><span class="arrow">→</span><div class="diagram-box"><strong>Model</strong><span>Inference response</span></div></div></div>
+            <div class="diagram" data-edges="harness>gateway,gateway>model"><div class="diagram-row"><div class="diagram-box" data-node="harness"><strong>Your harness</strong><span>Application and tools</span></div><span class="arrow">→</span><div class="diagram-box emphasis" data-node="gateway"><strong>Provider / gateway</strong><span>Authentication · routing · billing</span></div><span class="arrow">→</span><div class="diagram-box" data-node="model"><strong>Model</strong><span>Inference response</span></div></div></div>
             <h2>Already paying for a provider?</h2>
             <p>You may be able to use an existing subscription or identity with another client, but the provider has to support that connection. Common arrangements include:</p>
             <div class="steps">
@@ -297,12 +297,12 @@ repeat until done or blocked</div>
 
 <article data-track="atlas" class="slide" data-slide="13" data-kicker="UNDERSTAND · ORCHESTRATION" data-title="Delegation is useful when work can be separated" data-subtitle="A swarm is not a crowd of unrelated chat windows. It is a coordinated set of bounded tasks.">
             <p class="lead">Some tasks are large enough to split. The main model or orchestrator keeps the overall objective and dependency graph. Workers receive specific tasks, limited context, appropriate tools, and clear completion conditions.</p>
-            <div class="diagram">
-              <div class="diagram-row solo"><div class="diagram-box emphasis"><strong>Coordinator</strong><span>Owns the overall task and graph</span></div></div>
+            <div class="diagram" data-edges="coordinator>wa,coordinator>wb,coordinator>wc,wa>integrate,wb>integrate,wc>integrate">
+              <div class="diagram-row solo"><div class="diagram-box emphasis" data-node="coordinator"><strong>Coordinator</strong><span>Owns the overall task and graph</span></div></div>
               <div class="diagram-row diagram-fan"><span class="arrow" aria-hidden="true">↙</span><span class="arrow" aria-hidden="true">↓</span><span class="arrow" aria-hidden="true">↘</span></div>
-              <div class="branch-grid"><div class="branch"><strong>Worker A</strong><span>Inspect document files</span></div><div class="branch"><strong>Worker B</strong><span>Inspect image files</span></div><div class="branch"><strong>Worker C</strong><span>Check naming conflicts</span></div></div>
+              <div class="branch-grid"><div class="branch" data-node="wa"><strong>Worker A</strong><span>Inspect document files</span></div><div class="branch" data-node="wb"><strong>Worker B</strong><span>Inspect image files</span></div><div class="branch" data-node="wc"><strong>Check naming conflicts</strong></div></div>
               <div class="diagram-row diagram-link"><span class="arrow" aria-hidden="true">↓</span></div>
-              <div class="diagram-row solo"><div class="diagram-box"><strong>Coordinator integrates</strong><span>Checks results and dependencies</span></div></div>
+              <div class="diagram-row solo"><div class="diagram-box" data-node="integrate"><strong>Coordinator integrates</strong><span>Checks results and dependencies</span></div></div>
             </div>
             <h2>Delegate tasks, not artificial personalities</h2>
             <p>A useful worker needs an objective, bounded scope, relevant input, tools, permissions, an output format, and a completion condition. Calling a worker “the senior engineer” or “the analyst” does not, by itself, give it useful capabilities.</p>
