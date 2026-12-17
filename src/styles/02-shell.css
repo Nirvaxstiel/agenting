@@ -47,11 +47,14 @@
 .folder-glyph { display: inline-block; width: .8rem; color: var(--accent); font-size: var(--fs-sm); transition: transform var(--dur-fast) var(--ease); }
 .nav-group:not([open]) .folder-glyph { transform: rotate(-90deg); }
 .nav-group .nav-item { margin-left: .1rem; }
-.nav-item { position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: 27px minmax(0,1fr); align-items: start; gap: var(--s3); width: 100%; padding: var(--s3) var(--s3); border-radius: var(--r-sm); }
+.nav-item { position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: 27px minmax(0,1fr); align-items: start; gap: var(--s3); width: 100%; padding: var(--s3) var(--s3) var(--s3) var(--s5); border-radius: var(--r-sm); }
 .nav-item > * { position: relative; z-index: 1; }
-.nav-item[aria-current="step"] { background: var(--select); color: var(--accent-dark); box-shadow: var(--shadow-hard); }
+/* The active item is contained by its own rounded box: an inset ring instead of
+   an outer offset shadow, and a left rule set in from the radius with room to
+   the label. */
+.nav-item[aria-current="step"] { background: var(--select); color: var(--accent-dark); box-shadow: inset 0 0 0 1px var(--select-line); }
 /* NieR-style left rule on the active item: a short geometric bar, not a slab. */
-.nav-item[aria-current="step"]::before { content: ""; position: absolute; left: 4px; top: var(--s3); bottom: var(--s3); width: 3px; border-radius: var(--r-pill); background: var(--accent-dark); }
+.nav-item[aria-current="step"]::before { content: ""; position: absolute; left: var(--s2); top: var(--s3); bottom: var(--s3); width: 3px; border-radius: var(--r-pill); background: var(--accent-dark); }
 .nav-num { padding-top: .07rem; color: var(--ink-5); font: var(--weight-bold) var(--fs-xs) var(--mono); }
 .nav-item[aria-current="step"] .nav-num { color: var(--accent-dark); }
 .nav-label { font-size: var(--fs-md); font-weight: var(--weight-semibold); line-height: var(--leading-tight); }
