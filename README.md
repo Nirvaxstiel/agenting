@@ -1,11 +1,11 @@
-# Agenting, in plain terms
+# Your AI Subscription Can Do More
 
 An interactive field guide to AI agents, written for someone starting from zero.
-Three tracks in one page.
+Three routes in one page, plus a map at the end.
 
-- **The case study** (slides 00 to 14). One folder, twelve files, followed from request to verified result.
-- **Build an agent** (slides 15 to 30). From `print` to a working harness loop, in Python. Slide 15 shows the whole script first; its shaded blocks preview and open the lesson that builds each part.
-- **Local models** (slides 31 to 39). What the weights are, what quantization costs, and what running it yourself means.
+- **Understand** (slides 00 to 14). One folder, twelve files, followed from request to verified result.
+- **Build** (slides 15 to 30). From `print` to a working harness loop, in Python. Slide 15 shows the whole script first; its shaded blocks preview and open the lesson that builds each part.
+- **Run locally** (slides 31 to 39). What the weights are, what quantization costs, and what running it yourself means.
 - **The whole map** (slide 40). A concept graph of how the pieces connect, every slide as a clickable index, and the closing choice.
 
 ## Layout

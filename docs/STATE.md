@@ -5,7 +5,7 @@ then `EDITORIAL.md`. `docs/DECISIONS.md` records what was decided and what was r
 
 ## What this is
 
-"Agenting, in plain terms" is an interactive field guide to AI agents for someone starting
+"Your AI Subscription Can Do More" is an interactive field guide to AI agents for someone starting
 from zero. One self-contained HTML page, four tracks, 41 slides. The point is not to sell a
 workflow; it is that the reader understands the machinery, the options, and the trade-offs.
 
@@ -19,9 +19,9 @@ North star: **understand the machinery, understand your options, make your own c
 
 | Track | Slides | What it covers |
 |---|---|---|
-| The case study | 00 to 14 | One Downloads folder, twelve files, from request to verified result |
-| Build an agent | 15 to 30 | The whole script first, then `print` to a working loop in Python |
-| Local models | 31 to 39 | What weights are, quantization, memory, local inference trade-offs |
+| Understand | 00 to 14 | One Downloads folder, twelve files, from request to verified result |
+| Build | 15 to 30 | The whole script first, then `print` to a working loop in Python |
+| Run locally | 31 to 39 | What weights are, quantization, memory, local inference trade-offs |
 | The whole map | 40 | Concept graph, clickable index of every slide, closing choice |
 
 ## Source layout
@@ -53,6 +53,7 @@ TODO.md                   local working list, untracked on purpose
 - Running example numbers are fixed: 12 files, 9 likely moves, 3 left for review. They appear
   in the case study, the build track and the map.
 - Every slide has `data-slide`, `data-track`, `data-kicker`, `data-title`, `data-subtitle`.
+- Lesson slides 16 to 23 carry a `.script-ref` link to the block on slide 15 that builds them (`#slide-15~blk-<name>`).
 - Links are `data-go="N"` (handled by one delegated listener in `01-deck.js`). `N` must be a
   real slide. Slide 40 is the only index, generated from `DECK_NAV`.
 - Script load order in `src/index.html` matters: content, then data, then modules, then boot.

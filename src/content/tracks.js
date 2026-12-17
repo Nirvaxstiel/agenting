@@ -1,8 +1,8 @@
 /* Track configuration and navigation rail data. Slide numbers are absolute across all tracks. */
 window.DECK_TRACKS = {
   "atlas": {
-    "label": "The case study",
-    "caseTitle": "Running example",
+    "label": "Understand",
+    "caseTitle": "The running example",
     "caseNote": "Organize 12 example files in Downloads · keep this task in view as concepts appear",
     "phases": [
       {
@@ -48,8 +48,8 @@ window.DECK_TRACKS = {
     }
   },
   "build": {
-    "label": "Build an agent",
-    "caseTitle": "Build track",
+    "label": "Build",
+    "caseTitle": "Build",
     "caseNote": "Fifteen steps from print to a loop that calls a model, a tool, and itself",
     "phases": [
       {
@@ -110,8 +110,8 @@ window.DECK_TRACKS = {
     "status": {}
   },
   "local": {
-    "label": "Local models",
-    "caseTitle": "Local models",
+    "label": "Run locally",
+    "caseTitle": "Run locally",
     "caseNote": "What the weights are, what quantization costs, and what running it yourself means",
     "phases": [
       {
@@ -167,7 +167,7 @@ window.DECK_TRACKS = {
 window.DECK_NAV = [
   {
     "track": "atlas",
-    "label": "The case study",
+    "label": "Understand",
     "note": "One folder, twelve files, followed from request to verified result.",
     "groups": [
       {
@@ -175,7 +175,7 @@ window.DECK_NAV = [
         "items": [
           [
             0,
-            "Why this guide exists",
+            "Your AI subscription can do more",
             "The problem we're solving"
           ],
           [
@@ -264,7 +264,7 @@ window.DECK_NAV = [
   },
   {
     "track": "build",
-    "label": "Build an agent",
+    "label": "Build",
     "note": "From a print statement to a working loop, in fifteen steps.",
     "groups": [
       {
@@ -361,7 +361,7 @@ window.DECK_NAV = [
   },
   {
     "track": "local",
-    "label": "Local models",
+    "label": "Run locally",
     "note": "What a model is made of, and what changes when it runs on your machine.",
     "groups": [
       {

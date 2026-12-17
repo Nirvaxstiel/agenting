@@ -1,14 +1,14 @@
-<article class="slide" data-slide="15" data-track="build" data-kicker="BUILD AN AGENT · THE WHOLE PROGRAM" data-title="The whole program, before the pieces" data-subtitle="Thirty-five lines that call a model, run a tool and loop. Read it once for the shape; every slide after this explains one part of it.">
+<article class="slide" data-slide="15" data-track="build" data-kicker="BUILD · THE WHOLE PROGRAM" data-title="The whole program, before the pieces" data-subtitle="Thirty-five lines that call a model, run a tool and loop. Read it once for the shape; every slide after this explains one part of it.">
   <p class="lead">This is the finished script. You are not expected to understand every line yet. Read it for the shape: two functions at the top, a list of tools, and a loop at the bottom that asks, decides, acts and reports.</p>
   <div class="code" data-lang="python">
-    <div class="code-line" data-block="setup" data-go="18" data-label="Setup: imports, the key, the model name, the conversation" tabindex="0" role="button" aria-label="Setup: imports, the key, the model name, the conversation. Opens slide 18."><span class="code-text">import json, os, urllib.request</span><span class="hint">Bring in three standard-library modules: json, os and urllib.request.</span></div>
+    <div class="code-line" id="blk-setup" data-block="setup" data-go="18" data-label="Setup: imports, the key, the model name, the conversation" tabindex="0" role="button" aria-label="Setup: imports, the key, the model name, the conversation. Opens slide 18."><span class="code-text">import json, os, urllib.request</span><span class="hint">Bring in three standard-library modules: json, os and urllib.request.</span></div>
     <div class="code-line" data-block="setup" data-go="18" data-label="Setup: imports, the key, the model name, the conversation"><span class="code-text"> </span></div>
     <div class="code-line" data-block="setup" data-go="18" data-label="Setup: imports, the key, the model name, the conversation"><span class="code-text">API_KEY = os.environ[&quot;API_KEY&quot;]</span><span class="hint">The secret stays in the environment, not in the file.</span></div>
     <div class="code-line" data-block="setup" data-go="18" data-label="Setup: imports, the key, the model name, the conversation"><span class="code-text">MODEL = &quot;some-model-name&quot;</span><span class="hint">Which model to ask. A setting, not logic.</span></div>
     <div class="code-line" data-block="setup" data-go="18" data-label="Setup: imports, the key, the model name, the conversation"><span class="code-text">MESSAGES = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Organise the files. Reply with JSON only.&quot;}]</span><span class="hint">The conversation. This list is the only memory the model has.</span></div>
     <div class="code-line"><span class="code-text"> </span></div>
     <div class="code-line"><span class="code-text"> </span></div>
-    <div class="code-line" data-block="ask" data-go="18" data-label="ask_model: one request and the reply" tabindex="0" role="button" aria-label="ask_model: one request and the reply. Opens slide 18."><span class="code-text">def ask_model(messages):</span><span class="hint">A function: everything indented under it belongs to it.</span></div>
+    <div class="code-line" id="blk-ask" data-block="ask" data-go="18" data-label="ask_model: one request and the reply" tabindex="0" role="button" aria-label="ask_model: one request and the reply. Opens slide 18."><span class="code-text">def ask_model(messages):</span><span class="hint">A function: everything indented under it belongs to it.</span></div>
     <div class="code-line" data-block="ask" data-go="18" data-label="ask_model: one request and the reply"><span class="code-text">    payload = {&quot;model&quot;: MODEL, &quot;messages&quot;: messages}</span><span class="hint">The request body.</span></div>
     <div class="code-line" data-block="ask" data-go="18" data-label="ask_model: one request and the reply"><span class="code-text">    request = urllib.request.Request(</span><span class="hint">The call: an address, a body, a header.</span></div>
     <div class="code-line" data-block="ask" data-go="18" data-label="ask_model: one request and the reply"><span class="code-text">        &quot;https://example-provider.invalid/v1/chat/completions&quot;,</span></div>
@@ -20,7 +20,7 @@
     <div class="code-line" data-block="ask" data-go="18" data-label="ask_model: one request and the reply"><span class="code-text">    return data[&quot;choices&quot;][0][&quot;message&quot;][&quot;content&quot;]</span><span class="hint">The answer is text, nothing more.</span></div>
     <div class="code-line"><span class="code-text"> </span></div>
     <div class="code-line"><span class="code-text"> </span></div>
-    <div class="code-line" data-block="tools" data-go="21" data-label="Tools and the allow-list" tabindex="0" role="button" aria-label="Tools and the allow-list. Opens slide 21."><span class="code-text">def list_folder(folder):</span><span class="hint">A tool you wrote.</span></div>
+    <div class="code-line" id="blk-tools" data-block="tools" data-go="21" data-label="Tools and the allow-list" tabindex="0" role="button" aria-label="Tools and the allow-list. Opens slide 21."><span class="code-text">def list_folder(folder):</span><span class="hint">A tool you wrote.</span></div>
     <div class="code-line" data-block="tools" data-go="21" data-label="Tools and the allow-list"><span class="code-text">    return {&quot;files&quot;: [&quot;invoice_042.pdf&quot;, &quot;IMG_0821.jpg&quot;]}</span></div>
     <div class="code-line" data-block="tools" data-go="21" data-label="Tools and the allow-list"><span class="code-text"> </span></div>
     <div class="code-line" data-block="tools" data-go="21" data-label="Tools and the allow-list"><span class="code-text"> </span></div>
@@ -30,15 +30,15 @@
     <div class="code-line" data-block="tools" data-go="21" data-label="Tools and the allow-list"><span class="code-text"> </span></div>
     <div class="code-line" data-block="tools" data-go="21" data-label="Tools and the allow-list"><span class="code-text">TOOLS = {&quot;list&quot;: list_folder, &quot;move&quot;: move_file}</span><span class="hint">The allow-list. Only these two names can be called.</span></div>
     <div class="code-line"><span class="code-text"> </span></div>
-    <div class="code-line" data-block="loop" data-go="24" data-label="The loop, its stop condition and the parse" tabindex="0" role="button" aria-label="The loop, its stop condition and the parse. Opens slide 24."><span class="code-text">for turn in range(10):</span><span class="hint">The loop. Ten turns at most, then it stops.</span></div>
+    <div class="code-line" id="blk-loop" data-block="loop" data-go="24" data-label="The loop, its stop condition and the parse" tabindex="0" role="button" aria-label="The loop, its stop condition and the parse. Opens slide 24."><span class="code-text">for turn in range(10):</span><span class="hint">The loop. Ten turns at most, then it stops.</span></div>
     <div class="code-line" data-block="loop" data-go="24" data-label="The loop, its stop condition and the parse"><span class="code-text">    reply = ask_model(MESSAGES)</span><span class="hint">Ask.</span></div>
     <div class="code-line" data-block="loop" data-go="24" data-label="The loop, its stop condition and the parse"><span class="code-text">    decision = json.loads(reply)</span><span class="hint">Read the reply as fields.</span></div>
     <div class="code-line" data-block="loop" data-go="24" data-label="The loop, its stop condition and the parse"><span class="code-text">    if decision[&quot;action&quot;] == &quot;done&quot;:</span><span class="hint">The stopping condition.</span></div>
     <div class="code-line" data-block="loop" data-go="24" data-label="The loop, its stop condition and the parse"><span class="code-text">        break</span></div>
-    <div class="code-line" data-block="check" data-go="21" data-label="The allow-list check" tabindex="0" role="button" aria-label="The allow-list check. Opens slide 21."><span class="code-text">    if decision[&quot;action&quot;] not in TOOLS:</span><span class="hint">Refuse anything that is not a tool you wrote.</span></div>
+    <div class="code-line" id="blk-check" data-block="check" data-go="21" data-label="The allow-list check" tabindex="0" role="button" aria-label="The allow-list check. Opens slide 21."><span class="code-text">    if decision[&quot;action&quot;] not in TOOLS:</span><span class="hint">Refuse anything that is not a tool you wrote.</span></div>
     <div class="code-line" data-block="check" data-go="21" data-label="The allow-list check"><span class="code-text">        MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;unknown action&quot;})</span></div>
     <div class="code-line" data-block="check" data-go="21" data-label="The allow-list check"><span class="code-text">        continue</span></div>
-    <div class="code-line" data-block="call" data-go="23" data-label="Call the tool and feed the result back" tabindex="0" role="button" aria-label="Call the tool and feed the result back. Opens slide 23."><span class="code-text">    fields = {k: v for k, v in decision.items() if k != &quot;action&quot;}</span><span class="hint">Everything except the action name.</span></div>
+    <div class="code-line" id="blk-call" data-block="call" data-go="23" data-label="Call the tool and feed the result back" tabindex="0" role="button" aria-label="Call the tool and feed the result back. Opens slide 23."><span class="code-text">    fields = {k: v for k, v in decision.items() if k != &quot;action&quot;}</span><span class="hint">Everything except the action name.</span></div>
     <div class="code-line" data-block="call" data-go="23" data-label="Call the tool and feed the result back"><span class="code-text">    result = TOOLS[decision[&quot;action&quot;]](**fields)</span><span class="hint">Call the tool by name with those fields.</span></div>
     <div class="code-line" data-block="call" data-go="23" data-label="Call the tool and feed the result back"><span class="code-text">    MESSAGES.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: reply})</span><span class="hint">Keep the model reply so the history reads in order.</span></div>
     <div class="code-line" data-block="call" data-go="23" data-label="Call the tool and feed the result back"><span class="code-text">    MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: json.dumps(result)})</span><span class="hint">The result goes back in. The next turn starts here.</span></div>
@@ -60,7 +60,8 @@
   </div>
 </article>
 
-<article class="slide" data-slide="16" data-track="build" data-kicker="BUILD AN AGENT · HELLO WORLD" data-title="Hello world: what a program actually is" data-subtitle="Before an agent there is a program. Before a program there is one line of text a computer is asked to run.">
+<article class="slide" data-slide="16" data-track="build" data-kicker="BUILD · HELLO WORLD" data-title="Hello world: what a program actually is" data-subtitle="Before an agent there is a program. Before a program there is one line of text a computer is asked to run.">
+  <p class="script-ref"><a href="#slide-15~blk-setup">Lines 1 to 5 of the whole script</a></p>
   <p class="lead">You do not need to know how to program to follow this track. You need to be able to read one line at a time and predict what it does. That is the whole skill, and it is enough to understand everything that follows.</p>
   <p>A program is a text file containing instructions. Something reads those instructions and carries them out, in order, one after another. In Python that reader is called the interpreter. There is no intelligence in the file, and nothing in it happens until it is run.</p>
   <div class="code" data-lang="python">
@@ -88,7 +89,8 @@ Looking at Downloads</pre></div>
   <p class="muted small">To run a file yourself you need Python installed. The last slide of the case study covers where to get software on Windows; the same advice applies here.</p>
 </article>
 
-<article class="slide" data-slide="17" data-track="build" data-kicker="BUILD AN AGENT · LOOPS" data-title="A for loop: doing the same thing to every item" data-subtitle="A loop is the only trick an agent loop is built from. Everything after this is a loop with more parts.">
+<article class="slide" data-slide="17" data-track="build" data-kicker="BUILD · LOOPS" data-title="A for loop: doing the same thing to every item" data-subtitle="A loop is the only trick an agent loop is built from. Everything after this is a loop with more parts.">
+  <p class="script-ref"><a href="#slide-15~blk-loop">Lines 30 to 34 of the whole script</a></p>
   <p class="lead">You have twelve files in a folder. You could write twelve print statements. A loop says it once and lets the computer walk the list.</p>
   <div class="code" data-lang="python">
     <div class="code-line"><span class="code-text">files = ["invoice_042.pdf", "IMG_0821.jpg", "notes.txt"]</span><span class="hint">A list of three names, in order.</span></div>
@@ -113,7 +115,8 @@ done</pre></div>
   <div class="callout good"><p><b>The habit to build:</b> when you read code, look at the indentation first. The shape of the block tells you what repeats, what happens once, and what is nested inside something else.</p></div>
 </article>
 
-<article class="slide" data-slide="18" data-track="build" data-kicker="BUILD AN AGENT · THE CALL" data-title="Replace printing text with calling a model" data-subtitle="A model endpoint is a program you send text to and get text back from. The call is a request with a body.">
+<article class="slide" data-slide="18" data-track="build" data-kicker="BUILD · THE CALL" data-title="Replace printing text with calling a model" data-subtitle="A model endpoint is a program you send text to and get text back from. The call is a request with a body.">
+  <p class="script-ref"><a href="#slide-15~blk-ask">Lines 8 to 17 of the whole script</a></p>
   <p class="lead">Until now the program produced text itself. Now it sends text somewhere and displays what comes back. That is the whole difference between a script and an AI script.</p>
   <p>An <b>endpoint</b> is a URL that accepts a request and returns a reply. The request is a POST with three parts: an address, a set of headers, and a body. The body is JSON, which is just text arranged as named fields. The reply is also JSON.</p>
   <div class="code" data-lang="python">
@@ -154,7 +157,8 @@ done</pre></div>
   </div>
 </article>
 
-<article class="slide" data-slide="19" data-track="build" data-kicker="BUILD AN AGENT · TEXT IS THE OUTPUT" data-title="The model returns text, not actions" data-subtitle="The reply is a string. It is not a file move, a folder, or a permission. Nothing has happened yet.">
+<article class="slide" data-slide="19" data-track="build" data-kicker="BUILD · TEXT IS THE OUTPUT" data-title="The model returns text, not actions" data-subtitle="The reply is a string. It is not a file move, a folder, or a permission. Nothing has happened yet.">
+  <p class="script-ref"><a href="#slide-15~blk-ask">Lines 8 to 17 of the whole script</a></p>
   <p class="lead">This is the slide that prevents most beginner disappointment. The model said something that sounds like it did work. It did not. It produced characters.</p>
   <div class="diagram"><div class="diagram-row"><div class="diagram-box"><strong>Your program</strong><span>sends a request</span></div><span class="arrow">→</span><div class="diagram-box emphasis"><strong>Provider</strong><span>runs the model</span></div><span class="arrow">→</span><div class="diagram-box"><strong>Your program</strong><span>receives text</span></div></div></div>
   <div class="code" data-lang="python">
@@ -177,7 +181,8 @@ done</pre></div>
   <div class="callout warning"><p><b>A confident sentence is not evidence.</b> "I have moved the file" is a sentence like any other. The only evidence is checking the folder. This is why the case study has a verification step that is separate from the model.</p></div>
 </article>
 
-<article class="slide" data-slide="20" data-track="build" data-kicker="BUILD AN AGENT · PARSING" data-title="Turn text into structured data" data-subtitle="Free text is hard to act on. A JSON object with agreed field names is easy, and you can ask the model to produce one.">
+<article class="slide" data-slide="20" data-track="build" data-kicker="BUILD · PARSING" data-title="Turn text into structured data" data-subtitle="Free text is hard to act on. A JSON object with agreed field names is easy, and you can ask the model to produce one.">
+  <p class="script-ref"><a href="#slide-15~blk-loop">Lines 30 to 34 of the whole script</a></p>
   <p class="lead">You do not want a paragraph. You want a decision your program can branch on: which action, which file, which destination. That means fields with names.</p>
   <div class="code" data-lang="python">
     <div class="code-line"><span class="code-text">messages[0]["content"] = (
@@ -205,7 +210,8 @@ None</pre></div>
   <div class="callout good"><p><b>The pattern:</b> a small fixed set of fields, values you can validate, and a failure path. Those three things are what make a model's output usable by ordinary code. Many APIs now offer a "structured output" option that constrains the reply to a schema for you. It is convenient; the idea is the one you just read.</p></div>
 </article>
 
-<article class="slide" data-slide="21" data-track="build" data-kicker="BUILD AN AGENT · TOOL REQUESTS" data-title="Interpret that object as a tool request" data-subtitle="Once the reply has fields, your program can look up what the model asked for and decide whether to do it.">
+<article class="slide" data-slide="21" data-track="build" data-kicker="BUILD · TOOL REQUESTS" data-title="Interpret that object as a tool request" data-subtitle="Once the reply has fields, your program can look up what the model asked for and decide whether to do it.">
+  <p class="script-ref"><a href="#slide-15~blk-tools">Lines 20 to 28 of the whole script</a></p>
   <p class="lead">A tool request is not a special kind of message. It is a data structure your program chooses to honour, and the choice happens in ordinary code.</p>
   <div class="code" data-lang="python">
     <div class="code-line"><span class="code-text">def list_folder(folder):
@@ -232,7 +238,8 @@ else:
   <div class="callout warning"><p><b>When the model asks for something you never defined</b>, such as a tool name that is not in the dictionary or a field you did not describe, refuse it and record that it happened. Do not "helpfully" guess what it meant. An invented action is the clearest sign that the model is filling a gap, and filling it for it is how surprises get in.</p></div>
 </article>
 
-<article class="slide" data-slide="22" data-track="build" data-kicker="BUILD AN AGENT · THE TOOL" data-title="Mock the tool before you make it real" data-subtitle="A tool is a function with a name, an input and an output. Pretend to do the work first, so failures are free.">
+<article class="slide" data-slide="22" data-track="build" data-kicker="BUILD · THE TOOL" data-title="Mock the tool before you make it real" data-subtitle="A tool is a function with a name, an input and an output. Pretend to do the work first, so failures are free.">
+  <p class="script-ref"><a href="#slide-15~blk-tools">Lines 20 to 28 of the whole script</a></p>
   <p class="lead">Before a tool touches your files, it should return a result that looks like one. That lets you finish the loop, watch it work, and see exactly what the model asked for before anything can go wrong.</p>
   <div class="code" data-lang="python">
     <div class="code-line"><span class="code-text">def move_file(name, destination):</span><span class="hint"><b>def</b> defines a function: a named block of code you can call later. <b>name</b> and <b>destination</b> are its inputs.</span></div>
@@ -261,7 +268,8 @@ else:
   <div class="callout good"><p><b>Same interface, different body.</b> That is what makes a tool replaceable: a mock, a real one, a command-line wrapper, or a published connector all look the same to the loop. This is the practical meaning of the case study's "tools are interchangeable".</p></div>
 </article>
 
-<article class="slide" data-slide="23" data-track="build" data-kicker="BUILD AN AGENT · THE RESULT" data-title="Return the tool result to the model" data-subtitle="The loop is not finished until the model sees what happened. Otherwise it cannot correct itself.">
+<article class="slide" data-slide="23" data-track="build" data-kicker="BUILD · THE RESULT" data-title="Return the tool result to the model" data-subtitle="The loop is not finished until the model sees what happened. Otherwise it cannot correct itself.">
+  <p class="script-ref"><a href="#slide-15~blk-call">Lines 38 to 41 of the whole script</a></p>
   <p class="lead">After a tool runs, the program puts the result into the conversation and asks again. That single step is what turns a one-shot question into a loop that can recover from its own mistakes.</p>
   <div class="code" data-lang="python">
     <div class="code-line"><span class="code-text">messages.append({"role": "assistant", "content": raw})</span><span class="hint">Keep the model's own reply, so the history reads in order.</span></div>
@@ -284,7 +292,7 @@ else:
   <div class="callout good"><p><b>Why feeding results back is worth the extra request:</b> the model can see that a move failed because the destination existed, and choose a different name. Without the result it would repeat the same request forever, and you would be the one noticing.</p></div>
 </article>
 
-<article class="slide" data-slide="24" data-track="build" data-kicker="BUILD AN AGENT · THE LOOP" data-title="Complete the loop" data-subtitle="One function, five steps, repeated until a stopping condition is met. This is the harness.">
+<article class="slide" data-slide="24" data-track="build" data-kicker="BUILD · THE LOOP" data-title="Complete the loop" data-subtitle="One function, five steps, repeated until a stopping condition is met. This is the harness.">
   <p class="lead">Here is the script from slide 15 again, now that every part of it has been built. The loop at the bottom is the piece you assembled. The functions above it are the ones it uses.</p>
   <p>The last twelve lines are the loop, marked on the script you read at the start.</p>
   <div class="code" data-lang="python">
@@ -324,7 +332,7 @@ else:
   <div class="callout good"><p><b>You have now written an agent harness.</b> Everything else in this guide (permissions, memory, subagents, cheaper models, local models) is about making this loop safe, affordable and useful. None of it is a different idea.</p></div>
 </article>
 
-<article class="slide" data-slide="25" data-track="build" data-kicker="BUILD AN AGENT · BACK TO THE FOLDER" data-title="The same loop, with twelve real files" data-subtitle="The case study drew these steps as boxes. Here is which line of your loop does each one.">
+<article class="slide" data-slide="25" data-track="build" data-kicker="BUILD · BACK TO THE FOLDER" data-title="The same loop, with twelve real files" data-subtitle="The case study drew these steps as boxes. Here is which line of your loop does each one.">
   <p class="lead">The first half of the guide described an application that inspects a folder, classifies the files, plans, asks for review, then acts and verifies. You now have every part of that. Here is the mapping.</p>
   <div class="table-wrap"><table><thead><tr><th>Case study phase</th><th>What it is in your loop</th><th>What it has to be careful about</th></tr></thead><tbody>
     <tr><td>Inspect</td><td>A <code class="inline-code">list_folder</code> tool that returns names, types and sizes</td><td>Reads metadata first. Cheap, and nothing leaves the machine.</td></tr>
@@ -348,7 +356,7 @@ else:
   </div>
 </article>
 
-<article class="slide" data-slide="26" data-track="build" data-kicker="BUILD AN AGENT · TOOLS AND THE COMMAND LINE" data-title="What a tool really is" data-subtitle="A command-line program is the same operation you click through in a window. For a model, text is the one thing it can work with directly.">
+<article class="slide" data-slide="26" data-track="build" data-kicker="BUILD · TOOLS AND THE COMMAND LINE" data-title="What a tool really is" data-subtitle="A command-line program is the same operation you click through in a window. For a model, text is the one thing it can work with directly.">
   <p class="lead">Before another API, meet the four commands that do what a file manager does. They are the plainest example of a tool: a named program, with arguments, that prints a result.</p>
   <div class="terminal"><div class="terminal-head"><span>Command prompt</span><span>the Downloads folder</span></div><pre class="terminal-body"><span class="prompt">C:\Users\you\Downloads&gt; dir</span>
 invoice_042.pdf   IMG_0821.jpg   notes.txt   budget.xlsx
@@ -375,7 +383,7 @@ invoice_042.pdf</pre></div>
   <div class="callout good"><p><b>The practical point:</b> you can learn the loop in an afternoon and the fundamentals do not expire when a product changes its interface. That is a cheaper thing to own than fluency in one vendor's buttons.</p></div>
 </article>
 
-<article class="slide" data-slide="27" data-track="build" data-kicker="BUILD AN AGENT · CONNECTING TO SERVICES" data-title="External capabilities: the same call, with credentials" data-subtitle="MCP, connectors, integrations: the name of the protocol changes. A tool call goes out with credentials attached, and a result comes back.">
+<article class="slide" data-slide="27" data-track="build" data-kicker="BUILD · CONNECTING TO SERVICES" data-title="External capabilities: the same call, with credentials" data-subtitle="MCP, connectors, integrations: the name of the protocol changes. A tool call goes out with credentials attached, and a result comes back.">
   <p class="lead">The tools you write yourself stop at what you can write. When a service has something you need, such as your mail, your calendar or a document store, someone exposes a tool for it, and your loop calls that instead.</p>
   <div class="diagram">
     <div class="diagram-row"><div class="diagram-box"><strong>Your loop</strong><span>tool name + arguments</span></div><span class="arrow">→</span><div class="diagram-box emphasis"><strong>Connector</strong><span>holds the credentials</span></div><span class="arrow">→</span><div class="diagram-box"><strong>External service</strong><span>does the work</span></div></div>
@@ -399,7 +407,7 @@ invoice_042.pdf</pre></div>
   <div class="callout"><p><b>The shape is unchanged.</b> A mock tool, a command-line tool, a real filesystem tool and a published connector are all functions with a name, an input and a result. The loop from slide 24 does not know which one it called.</p></div>
 </article>
 
-<article class="slide" data-slide="28" data-track="build" data-kicker="BUILD AN AGENT · WHAT LEAVES YOUR MACHINE" data-title="The double edge: what leaves your machine" data-subtitle="Connecting a tool to an external service is also a decision about where your data goes.">
+<article class="slide" data-slide="28" data-track="build" data-kicker="BUILD · WHAT LEAVES YOUR MACHINE" data-title="The double edge: what leaves your machine" data-subtitle="Connecting a tool to an external service is also a decision about where your data goes.">
   <p class="lead">The moment a tool call crosses a network boundary, two separate things happen: your prompt goes to the inference provider, and the tool arguments go to the service. Connecting everything is convenient. It is also a description of what you are now sending.</p>
   <div class="table-wrap"><table><thead><tr><th>What is sent</th><th>To whom</th><th>When</th></tr></thead><tbody>
     <tr><td>The prompt and every message in the list</td><td>The inference provider</td><td>Every call. This includes tool results from earlier turns.</td></tr>
@@ -417,7 +425,7 @@ invoice_042.pdf</pre></div>
   <p class="muted small">The case study's provider slide covers how subscriptions and API keys differ. Slide 39 of the local models track covers the other end: what changes when the model runs on your own machine.</p>
 </article>
 
-<article class="slide" data-slide="29" data-track="build" data-kicker="BUILD AN AGENT · SAFEGUARDS" data-title="Guardrails a beginner can actually set" data-subtitle="Layered defences: a limit in your loop, a check in your tool, redaction on the way out, a scope on the credential, and a human at the door.">
+<article class="slide" data-slide="29" data-track="build" data-kicker="BUILD · SAFEGUARDS" data-title="Guardrails a beginner can actually set" data-subtitle="Layered defences: a limit in your loop, a check in your tool, redaction on the way out, a scope on the credential, and a human at the door.">
   <p class="lead">None of this is exotic. Each item is a few lines or a setting, and each one removes a whole class of surprise.</p>
   <div class="steps">
     <div class="step-row"><span class="step-no">1</span><div><h3>Cap the loop</h3><p>Count the iterations and stop at ten. A model that never says "done" then costs you ten calls, not a weekend.</p></div></div>
@@ -443,7 +451,7 @@ invoice_042.pdf</pre></div>
   </div>
 </article>
 
-<article class="slide" data-slide="30" data-track="build" data-kicker="BUILD AN AGENT · WHY MCP EXISTS" data-title="Why a protocol exists at all" data-subtitle="Because they have something you do not: a working interface to a system you only ever see through a web page.">
+<article class="slide" data-slide="30" data-track="build" data-kicker="BUILD · WHY MCP EXISTS" data-title="Why a protocol exists at all" data-subtitle="Because they have something you do not: a working interface to a system you only ever see through a web page.">
   <p class="lead">You could write a tool for your cloud storage. You would first have to learn its authentication, its endpoints, its pagination, its error codes and its rate limits, and then keep it working when any of that changes. Someone who has already done that can publish the tool instead.</p>
   <div class="diagram diagram-branch">
     <div class="branch-source"><div class="diagram-box emphasis"><strong>Your harness</strong><span>one loop, one tool list</span></div></div>

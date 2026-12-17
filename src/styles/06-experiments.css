@@ -101,3 +101,8 @@ svg.has-selection .atlas-edge:not(.active) { opacity: .35; }
 @media (max-width: 760px) {
   .code-toast { display: none; }
 }
+
+/* Lesson-side pointer back to the block on slide 15 that this slide builds. */
+.script-ref { margin: 0 0 .85rem; }
+.script-ref a { display: inline-block; padding: .3rem .6rem; border: 1px solid var(--line); border-radius: 7px; background: #fff; color: var(--accent-dark); font-size: .72rem; font-weight: 700; text-decoration: none; }
+.script-ref a:hover { border-color: var(--accent); background: #f6fbfb; }

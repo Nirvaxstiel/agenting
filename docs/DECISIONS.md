@@ -70,11 +70,11 @@ the lead now says the field moves fast, the names are a snapshot, and the left c
 part that stays true. Rejected: moving volatile content into a separate section (invites the
 drift it claims to prevent) and dating the table (owner preferred the statement).
 
+**Lesson slides point back at the script.** Slides 16 to 23 each open with a small link to the block of slide 15 that builds them (`#slide-15~blk-setup`, `blk-ask`, `blk-tools`, `blk-loop`, `blk-check`, `blk-call`). Same mechanism as the deep links: the block flashes when you arrive. No new slides.
+
 **Interface strip on slide 00 (review 3).** Seven cards above the agent definition: our own script, then six official screenshots (Codex CLI in a terminal, VS Code with Copilot, Codex in the ChatGPT desktop app, Claude in Slack, GitHub Copilot app on desktop and phone, a Copilot session started from a GitHub issue). Images are WebP at 720 px, base64-inlined from `src/assets/interfaces/`. Every caption is dated "screenshots as of December 2026" and links the source page. Rejected: a new numbered slide (global renumber), the owner's original links (Cursor rebranded to Grok Build 2026-11-30; ChatGPT agent mode removed), and Anthropic's stylised Claude Code terminal image (not a real screenshot). Also: slide 02's AI assistance card now names autocomplete and editor suggestions, slide 25 no longer lists "a desktop interface" as what a product adds, and slide 26's subtitle no longer calls the command line "the natural interface".
 
-**Rail and case-bar names are frozen until a name is chosen.** Current: "The case study",
-"Build an agent", "Local models". Candidate: Understand, Build, Run locally. Recorded in
-`TODO.md`; do not half-rename.
+**Rail, case bars, kickers and the brand renamed (2026-12-17).** Understand, Build, Run locally, plus the map. Kickers now carry the same track word (UNDERSTAND, BUILD, RUN LOCALLY). The page title, brand mark and the first slide's title are "Your AI subscription can do more". Reason: the old names described format and topic, not what the reader gets. The remote repository is already named `agenting`; the local folder keeps its old name to avoid breaking paths in docs and notes.
 
 ## Reviews
 
