@@ -123,7 +123,6 @@
 .state-item { padding: var(--s4) var(--s5); }
 .state-item span { display: block; color: var(--ink-4); font-size: var(--fs-xs); }
 .state-item strong { display: block; margin-top: .14rem; color: var(--ink-2); font-size: var(--fs-md); }
-.mobile-inspector-toggle { display: none; }
 .history-controls { display: flex; gap: var(--s1); }
 .tool-button.icon { min-width: 28px; padding: var(--s2) var(--s2); font: var(--weight-bold) var(--fs-md)/1 var(--mono); }
 .tool-button:disabled { opacity: .4; cursor: not-allowed; }
