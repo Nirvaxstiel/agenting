@@ -1,51 +1,27 @@
 # Publishing
 
-One branch, two hosts. `pages` holds a single file, `index.html`, which is the built
-`dist/agenting.html`. Nothing else is on that branch, so both hosts serve the guide at their
-site root.
+GitHub Pages is built by a workflow: `.github/workflows/pages.yml` runs on every push to
+`master`, builds `dist/agenting.html`, copies it to `index.html` inside the artifact, and
+deploys it. There is no `pages` branch and no deploy script to remember.
 
-Why `pages` and not `gh-pages`: GitHub Pages can be pointed at any branch, and Codeberg Pages
-reads a branch named `pages`. One branch, one deploy, both hosts.
+Site: `https://nirvaxstiel.github.io/agenting/`
 
-## Deploy
-
-```
-python tools/publish.py
-```
-
-That builds the guide, writes the result to `index.html` on the `pages` branch as a new
-commit, and pushes the branch to every push URL of `origin`. Use `--no-push` to do the local
-half only.
-
-## One-time setup, GitHub
+## One-time setup
 
 1. Repository, Settings, Pages.
-2. Source: **Deploy from a branch**.
-3. Branch: **pages**, folder **/ (root)**. Save.
-4. Site: `https://nirvaxstiel.github.io/agenting/`
+2. Source: **GitHub Actions**.
 
-## One-time setup, Codeberg
-
-The repository has to be public.
-
-1. Repository, Settings, Webhooks, **Add webhook**.
-2. Type: **git-pages**.
-3. Site URL: `https://nirvaxstiel.codeberg.page/agenting/`
-4. Branch filter: **pages**.
-5. Add webhook. The next push to `pages` is served.
-6. Site: `https://nirvaxstiel.codeberg.page/agenting/`
-7. Codeberg takes its default branch from the first branch pushed. If that was `pages`, set Settings, General, Default branch to `master` so the source is what people see first.
-
-## Why not GitHub Actions
-
-Codeberg runs `.github/workflows` when `.forgejo/workflows` is absent, but GitHub Actions are
-not compatible: the runner labels and the deploy actions do not exist there. One workflow
-cannot publish to both hosts. A branch needs no CI at all, which is why it is used here.
-
-`.nojekyll` is insurance. The built HTML contains no `{{` or `{%` sequences, so GitHub's
-Jekyll step would pass it through unchanged; the empty file removes that dependency.
+The workflow calls `actions/configure-pages` with `enablement: true`, so the first run can turn
+Pages on by itself. If it cannot, the setting above is the fallback.
 
 ## Remotes
 
 `origin` fetches from GitHub and pushes to both hosts, so a normal `git push origin master`
 updates both. Check with `git remote -v`: one fetch line, two push lines.
+
+## Codeberg
+
+Codeberg Pages reads a branch named `pages` or a Forgejo Action, not a GitHub workflow. With
+the branch gone, the Codeberg mirror is source only and the guide is served from GitHub. To
+bring the Codeberg page back later, add `.forgejo/workflows/pages.yml` using the git-pages
+action and point the repository webhook at it.
