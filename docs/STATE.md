@@ -7,23 +7,23 @@ then `EDITORIAL.md`. `docs/DECISIONS.md` records what was decided and what was r
 
 "Your AI Subscription Can Do More" is an interactive field guide to AI agents for someone starting
 from zero. One self-contained HTML page, four tracks, and a slide count read from the manifest
-(43 at the time of writing). The point is not to sell a
+(52 at the time of writing). The point is not to sell a
 workflow; it is that the reader understands the machinery, the options, and the trade-offs.
 
 North star: **understand the machinery, understand your options, make your own choice.**
 
 ## Current state (2026-12-17)
 
-- 43 slides today, numbered 00 to 42, in four tracks. The count comes from `src/content/slides.json` and is never typed in prose; slide order and numbers also come from the manifest. Numbers are absolute, not per track, and are never written by hand in source.
-- Build: `python tools/build.py` writes `dist/agenting.html` (about 530 KB, no dependencies). Images in `src/assets/` are base64-inlined by the build.
+- 52 slides today, numbered 00 to 51, in four tracks. The count comes from `src/content/slides.json` and is never typed in prose; slide order and numbers also come from the manifest. Numbers are absolute, not per track, and are never written by hand in source.
+- Build: `python tools/build.py` writes `dist/agenting.html` (about 610 KB, no dependencies). Images in `src/assets/` are base64-inlined by the build.
 - 22 commits on `master` before this documentation pass. `dist/` and `reference/` are ignored.
 
 | Track | Slides | What it covers |
 |---|---|---|
-| Understand | 00 to 14 | One Downloads folder, twelve files, from request to verified result |
-| Build | 15 to 32 | The whole script first, then `print` to a working loop in Python, then where the text inputs go and how the list grows |
-| Run locally | 33 to 41 | What weights are, quantization, memory, local inference trade-offs |
-| The whole map | 42 | Concept graph, clickable index of every slide, closing choice |
+| Understand | 00 to 18 | One Downloads folder, twelve files, from request to verified result; capabilities and their cost, routing and economics, the cost of convenience |
+| Build | 19 to 40 | The whole script first, then `print` to a working loop in Python, where the text inputs go, instructions that become a script, version control and worktrees |
+| Run locally | 41 to 49 | What weights are, quantization, memory, local inference trade-offs |
+| The whole map | 50 to 51 | Capstone: one task through the eight moves; then the concept graph, clickable index of every slide, closing choice |
 
 ## Source layout
 
@@ -56,7 +56,7 @@ TODO.md                   local working list, untracked on purpose
 - Running example numbers live once in `src/content/counts.json` (currently 12 files, 9 likely moves, 3 left for review, 9 messages). Prose and data strings use `{{word:name}}` / `{{Word:name}}` / `{{num:name}}` so the number is spelled out or printed from that file. Slide counts use `{{word:track:<id>}}` and `{{word:slides}}` from the manifest; script line counts are counted from the code blocks by the build.
 - Every slide source `<article>` has `data-key`; the build assigns `data-slide` (its index in manifest order) and `data-track` (the manifest track id). Source prose and data files use keys (`{{slide:key}}`, `{{num:key}}`, or a quoted `"{{num:key}}"` in JS); the build resolves them to numbers.
 - Lesson slides 16 to 23 carry a `.script-ref` link to the block on slide 15 that builds them (`#slide-15~blk-<name>`), written in source as `#slide-{{num:whole-program}}~blk-<name>`.
-- Links are `data-go="{{num:key}}"` in source, resolved to `data-go="N"` (handled by one delegated listener in `01-deck.js`). The key must exist in the manifest. Slide 42 is the only index, generated from `DECK_NAV`.
+- Links are `data-go="{{num:key}}"` in source, resolved to `data-go="N"` (handled by one delegated listener in `01-deck.js`). The key must exist in the manifest. The index on the closing map slide (slide 51 today) is hand-kept in `map.html`: buttons grouped under headings that must match the manifest group names and order. It is not generated from `DECK_NAV`; the rail navigation is. `tracks.js` (`DECK_NAV`, `phaseForSlide`) and `map.data.js` are keyed by manifest keys, and the build fails on an unknown key.
 - Script load order in `src/index.html` matters: content, then data, then modules, then boot.
 
 ## How to check a change
