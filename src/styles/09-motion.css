@@ -59,7 +59,7 @@ a[href^="http"]:active, .iface figcaption a[href^="http"]:active {
   background-repeat: no-repeat; background-position: left center; background-size: 0% 100%;
   transition: color var(--dur-fast) var(--ease), background-size var(--dur-mid) var(--ease);
 }
-.slide-content .kw.ref:hover { background-size: 100% 100%; color: var(--accent-dark); }
+.slide-content .kw.ref:hover { background-size: 100% 100%; color: var(--accent-dark); text-decoration-thickness: 3px; }
 .slide-content .kw.ref:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* The active nav indicator slides into place. */
