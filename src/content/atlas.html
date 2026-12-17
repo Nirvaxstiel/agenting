@@ -6,7 +6,7 @@
             <p>Each of these can do the same job. They differ in where you type the request, where the work runs, and what you review afterwards. None of them is more agentic than another: an agent is a program with a loop in it, not a particular kind of window.</p>
             <div class="iface-grid">
               <figure class="iface box box--md">
-                <pre class="iface-code">while True:
+                <pre class="iface-code" data-lang="python">while True:
     reply = ask_model(MESSAGES)
     decision = json.loads(reply)
     if decision["action"] == "done":
@@ -32,7 +32,7 @@
               </figure>
               <figure class="iface box box--md">
                 <img src="assets/interfaces/cloud-copilot-app.webp" alt="A desktop session and a phone showing the same agent session, with the phone saying it is connected to the session." loading="lazy">
-                <figcaption><b>A cloud session: GitHub Copilot app</b><span>The same session (one task the agent is working on) open on a desktop and a phone: the work is not tied to the window in front of you.</span><a href="https://github.com/features/copilot" target="_blank" rel="noopener">Source: GitHub</a></figcaption>
+                <figcaption><b>A cloud session: GitHub Copilot app</b><span>The same <span class="kw">session</span> (one task the agent is working on) open on a desktop and a phone: the work is not tied to the window in front of you.</span><a href="https://github.com/features/copilot" target="_blank" rel="noopener">Source: GitHub</a></figcaption>
               </figure>
               <figure class="iface box box--md">
                 <img src="assets/interfaces/platform-github-issue.webp" alt="A GitHub issue page with a New session menu open, offering to start an agent session from the issue." loading="lazy">
@@ -99,7 +99,7 @@
           </article>
 
 <article data-key="model" class="slide" data-kicker="UNDERSTAND · THE MODEL" data-title="What the model does, and what it cannot do alone" data-subtitle="The model can interpret the request and propose actions. It does not automatically have access to your computer.">
-            <p class="lead">A language model receives information and produces a response. That response might be an explanation, a classification, a plan, or a request to use a tool.</p>
+            <p class="lead">A language <span class="kw">model</span> receives information and produces a response. That response might be an explanation, a classification, a plan, or a request to use a tool.</p>
             <div class="diagram" data-edges="request>model,model>response"><div class="diagram-row"><div class="diagram-box" data-node="request"><strong>Your request</strong><span>“Organize these files”</span></div><span class="arrow">→</span><div class="diagram-box emphasis" data-node="model"><strong>Model</strong><span>Interprets and proposes</span></div><span class="arrow">→</span><div class="diagram-box" data-node="response"><strong>Response</strong><span>Text or structured action request</span></div></div></div>
             <p>Think of the model as a capable adviser who can inspect information you provide and suggest what to do. It may be very good at recognizing that a document looks like an invoice. But a response containing the words “move this file” does not move anything by itself.</p>
             <div class="two-col">
@@ -110,7 +110,7 @@
           </article>
 
 <article data-key="harness" class="slide" data-kicker="UNDERSTAND · THE HARNESS" data-title="The harness is the runtime machinery inside an agent" data-subtitle="The agent is the overall system; the harness manages its model interactions, tools, state, and execution.">
-            <p class="lead">The agent is the overall software system pursuing the task. The harness is the runtime machinery inside it: it prepares context (the information the model receives for one call), calls the model, interprets structured responses, checks permissions, invokes tools, records results, and decides whether to continue. The harness is one part of the agent system, not the model and not the agent itself. Two applications using the same model can behave very differently, because their harnesses assemble context, expose tools, enforce permissions, and run the loop differently.</p>
+            <p class="lead">The agent is the overall software system pursuing the task. The <span class="kw">harness</span> is the runtime machinery inside it: it prepares context (the information the model receives for one call), calls the model, interprets structured responses, checks permissions, invokes tools, records results, and decides whether to continue. The harness is one part of the agent system, not the model and not the agent itself. Two applications using the same model can behave very differently, because their harnesses assemble context, expose tools, enforce permissions, and run the loop differently.</p>
             <p>In the Build section, the program you write is the harness.</p>
             <div class="diagram" data-edges="you>agent,agent<>model,agent>tools,tools<>files">
               <div class="diagram-row"><div class="diagram-box" data-node="you"><strong>You</strong><span>Request and constraints</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box emphasis" data-node="agent"><strong>Agent system</strong><span>Uses a harness, model, and tools</span></div><span class="arrow" aria-hidden="true">↔</span><div class="diagram-box" data-node="model"><strong>Model</strong><span>Generates proposals</span></div></div>
@@ -129,7 +129,7 @@
           </article>
 
 <article data-key="tools" class="slide" data-kicker="UNDERSTAND · TOOLS AND ACCESS" data-title="Tools are how the application interacts with the world" data-subtitle="A tool is a capability exposed through an interface. The harness decides when and how to call it.">
-            <p class="lead">For the folder task, the application needs capabilities such as listing files, reading selected content, creating folders, moving files, and checking the result. Those capabilities are exposed as tools.</p>
+            <p class="lead">For the folder task, the application needs capabilities such as listing files, reading selected content, creating folders, moving files, and checking the result. Those capabilities are exposed as <span class="kw">tools</span>.</p>
             <div class="three-col">
               <div class="mini-card box box--md"><span class="tag">READ</span><h3>List and inspect</h3><p>Find filenames, file types, sizes, and selected contents.</p></div>
               <div class="mini-card box box--md"><span class="tag">PREPARE</span><h3>Create folders</h3><p>Make destinations such as Invoices, Images, and Receipts.</p></div>
@@ -250,7 +250,7 @@ repeat until done or blocked</div>
           </article>
 
 <article data-key="context" class="slide" data-kicker="UNDERSTAND · CONTEXT AND MEMORY" data-title="Context is what the model can see; memory helps retrieve what matters" data-subtitle="The model's context is not an unlimited storage bin.">
-            <p class="lead">The model can only use information included in the request it receives. The harness decides what information is relevant enough to include. That assembled information is the model's context.</p>
+            <p class="lead">The model can only use information included in the request it receives. The harness decides what information is relevant enough to include. That assembled information is the model's <span class="kw">context</span>.</p>
             <div class="two-col">
               <div class="mini-card box box--md"><span class="tag">CONTEXT</span><h3>What the model sees now</h3><p>The current request, selected filenames, relevant document excerpts, task rules, and recent tool results.</p></div>
               <div class="mini-card box box--md"><span class="tag">MEMORY</span><h3>Information kept for later</h3><p>Preferences, project facts, prior decisions, or records that a memory system can retrieve when useful.</p></div>
@@ -278,7 +278,7 @@ repeat until done or blocked</div>
           </article>
 
 <article data-key="capabilities" class="slide" data-kicker="UNDERSTAND · CAPABILITIES" data-title="Every capability you add changes the context" data-subtitle="A capability can make the agent more useful and make its next decision harder.">
-            <p class="lead">A harness can be extended with custom instructions, skills, tools and MCP servers, persistent memory, retrieved documents, plugins and integrations, subagents, and workflows. Each one adds a capability. Each also adds text, rules and decisions for the harness to manage.</p>
+            <p class="lead">A harness can be extended with custom instructions, <span class="kw">skills</span>, tools and MCP servers, persistent memory, retrieved documents, plugins and integrations, subagents, and workflows. Each one adds a capability. Each also adds text, rules and decisions for the harness to manage.</p>
             <h2>What a capability adds</h2>
             <div class="three-col">
               <div class="mini-card box box--md"><span class="tag">INSTRUCTIONS</span><h3>Custom instructions and skills</h3><p>Standing rules and procedures the agent may load for a task.</p></div>
@@ -329,7 +329,7 @@ repeat until done or blocked</div>
             </div>
             <h2>Delegate tasks, not artificial personalities</h2>
             <p>A useful worker needs an objective, bounded scope, relevant input, tools, permissions, an output format, and a completion condition. Calling a worker “the senior engineer” or “the analyst” does not, by itself, give it useful capabilities.</p>
-            <h2>A subagent is an instance, not a separate product</h2>
+            <h2>A <span class="kw">subagent</span> is an instance, not a separate product</h2>
             <p>A subagent is a delegated agent instance that runs within one orchestration architecture. It can use the same model as the coordinator or a different one, the same provider or another, the same execution environment or its own. Separate products are not required to delegate: a harness that can start a worker can do it. Native subagents, started by the same harness, usually share tool semantics, execution state and context conventions with the coordinator, which reduces integration work. A different runtime adds a boundary; add it when a concrete requirement calls for it.</p>
             <h2>Delegation is an engineering problem</h2>
             <ul class="plain-list">
@@ -344,7 +344,7 @@ repeat until done or blocked</div>
           </article>
 
 <article data-key="model-routing" class="slide" data-kicker="UNDERSTAND · MODEL ROUTING" data-title="Send each task to the model it needs" data-subtitle="Different steps require different strengths. Routing chooses which model answers each one.">
-            <p class="lead">Not every step needs the same model. Sorting files needs a small, fast model, or none at all. Drafting a plan and reviewing the result may need the strongest model you can reach. Choosing a model for each role is called routing.</p>
+            <p class="lead">Not every step needs the same model. Sorting files needs a small, fast model, or none at all. Drafting a plan and reviewing the result may need the strongest model you can reach. Choosing a model for each role is called <span class="kw">routing</span>.</p>
             <h2>Route by the role of the task</h2>
             <div class="three-col">
               <div class="mini-card box box--md"><span class="tag">DECIDE</span><h3>Bounded choices</h3><p>A classifier or narrow model for a label, branch or ranking.</p></div>

@@ -65,14 +65,22 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .diagram-box.emphasis { border: 1px solid var(--accent); background: var(--select); }
 .arrow { color: var(--ink-5); font-size: var(--fs-lg); font-weight: var(--weight-bold); }
 .codebox { overflow-x: auto; margin: var(--s5) 0; padding: var(--s6) var(--s6); color: var(--ink-2); font: var(--fs-md)/var(--leading-relaxed) var(--mono); white-space: pre; }
-.inline-code { padding: .08rem var(--s1); color: var(--ink-2); font: var(--fs-md) var(--mono); }
+.inline-code { padding: .08rem var(--s1); color: var(--accent-dark); font: var(--fs-md) var(--mono); }
+/* Inline code reads as a keyword chip: accent ink on the warm tint, overriding
+   the .box--soft fill that the markup also carries. Measured light 7.28:1, dark
+   12.51:1. */
+.slide-content .inline-code { background: var(--chip-bg); }
+/* Editorial keyword span (.kw): accent ink with a 2px amber marker underline,
+   no fill. Works inside h1/h2/h3, list items, table cells and callout paragraphs.
+   Accent-dark holds >= 7.1:1 light and >= 9.4:1 dark on every text ground. */
+.slide-content .kw { color: var(--accent-dark); font-weight: var(--weight-semibold); text-decoration: underline; text-decoration-color: var(--marker); text-decoration-thickness: 2px; text-underline-offset: .2em; }
 .pill-row { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s4) 0; }
 .pill { display: inline-flex; align-items: center; gap: var(--s1); padding: var(--s1) var(--s3); color: var(--ink-3); font-size: var(--fs-xs); font-weight: var(--weight-semibold); }
 .pill.active { border-color: var(--select-line); background: var(--select); color: var(--accent-dark); }
 .table-wrap { overflow-x: auto; margin: var(--s6) 0; border: 1px solid var(--line); border-radius: var(--r-md); }
 table { width: 100%; border-collapse: collapse; font-size: var(--fs-base); }
 th, td { padding: var(--s4) var(--s5); border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-th { background: var(--surface-soft); color: var(--ink-3); font-size: var(--fs-xs); letter-spacing: var(--tracking-wide); text-shadow: var(--shadow-label); text-transform: uppercase; }
+th { background: var(--surface-soft); color: var(--marker-ink); font-size: var(--fs-xs); letter-spacing: var(--tracking-wide); text-shadow: var(--shadow-label); text-transform: uppercase; }
 tr:last-child td { border-bottom: 0; }
 td { color: var(--ink-3); }
 .concept-links { display: flex; flex-wrap: wrap; gap: var(--s3); margin: var(--s5) 0; }

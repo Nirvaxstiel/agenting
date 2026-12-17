@@ -1,14 +1,14 @@
 <article data-key="combined-demo" class="slide" data-kicker="THE WHOLE MAP · CAPSTONE" data-title="One task, eight moves" data-subtitle="Each move removes a cost the one before it exposed. Skip any that does not pay for itself.">
-  <p class="lead">A task that comes back every week is where to start. Done once in full sentences, its predictable parts can become a script and one independent part can go to a worker. Skip any move whose cost is not repaid.</p>
+  <p class="lead">A task that comes back every week is where to start. Done once in full sentences, its predictable parts can become a <span class="kw">script</span> and one independent part can go to a worker. Skip any move whose cost is not repaid.</p>
   <div class="steps">
     <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Ask in full sentences</h3><p>Long instructions get the task done once. Right for a first run; wasteful when the same paragraph is retyped every week.</p></div></div>
     <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Find the deterministic steps</h3><p>Watch one run and mark what follows fixed rules: rename, move, check for a collision. Skip it when every case needs judgement.</p></div></div>
     <div class="step-row box box--md"><span class="step-no">3</span><div><h3>Write the script</h3><p>The fixed steps become code that runs the same way every time ({{slide:instructions-to-software}}). Not worth it while the task happens once.</p></div></div>
     <div class="step-row box box--md"><span class="step-no">4</span><div><h3>Teach the agent when to use it</h3><p>A short skill says when the script applies and how to check it. Without one it sits unused ({{slide:where-text-goes}}).</p></div></div>
     <div class="step-row box box--md"><span class="step-no">5</span><div><h3>Delegate the independent part</h3><p>A coordinator hands a separable piece to a subagent with its own context, tools and model ({{slide:model-routing}}). Overhead when pieces depend on each other ({{slide:delegation}}).</p></div></div>
-    <div class="step-row box box--md"><span class="step-no">6</span><div><h3>Give the worker a worktree</h3><p>A second folder on its own branch keeps two workers off the same files ({{slide:worktrees}}). Overhead for one worker and a small change.</p></div></div>
+    <div class="step-row box box--md"><span class="step-no">6</span><div><h3>Give the worker a <span class="kw">worktree</span></h3><p>A second folder on its own branch keeps two workers off the same files ({{slide:worktrees}}). Overhead for one worker and a small change.</p></div></div>
     <div class="step-row box box--md"><span class="step-no">7</span><div><h3>Review, then integrate</h3><p>The coordinator checks each diff against its criteria, merges the branches and reruns the checks. Without it, parallel work is unreviewed change.</p></div></div>
-    <div class="step-row box box--md"><span class="step-no">8</span><div><h3>Keep the history</h3><p>A commit before and after each run shows what changed and gives a state to return to ({{slide:version-control}}). Wasteful for a throwaway copy.</p></div></div>
+    <div class="step-row box box--md"><span class="step-no">8</span><div><h3>Keep the history</h3><p>A <span class="kw">commit</span> before and after each run shows what changed and gives a state to return to ({{slide:version-control}}). Wasteful for a throwaway copy.</p></div></div>
   </div>
   <h2>Questions before the next move</h2>
   <ul class="plain-list">
