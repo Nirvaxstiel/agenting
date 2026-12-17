@@ -18,6 +18,20 @@
      copy, step 4 passes 4.5:1 for muted text, step 5 is faint and decorative only
      (>= 3:1). Colours keep their distinct roles: accent, warning, good, terminal,
      code surfaces and syntax hues. */
+
+/* Body face: Atkinson Hyperlegible Next, latin subset, variable weight 200..800,
+   SIL Open Font License 1.1 (licence text in src/assets/fonts/OFL.txt). The url is
+   relative in the source; tools/build.py replaces it with a base64 data URI so the
+   built single file makes no font request. --mono stays a system stack with a
+   slashed zero in code. */
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("assets/fonts/atkinson-hyperlegible-next-latin.woff2") format("woff2");
+}
+
 :root {
       color-scheme: light;
       /* surfaces */
@@ -49,7 +63,7 @@
       --backdrop: rgba(22,34,43,.34);
       /* syntax hues */
       --tok-kw: #7b3fa0; --tok-str: #1c7a56; --tok-num: #a3562a; --tok-call: #1c5f7a;
-      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --sans: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
