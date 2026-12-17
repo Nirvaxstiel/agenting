@@ -17,7 +17,10 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .slide-content .kicker { margin: 0 0 var(--s2); }
 .callout { margin: var(--s6) 0; padding: var(--s6) var(--s6); border: 1px solid var(--select-line); border-left-color: var(--accent); border-radius: var(--r-md); background: var(--select); }
 .callout p:last-child { margin-bottom: 0; }
-.warning { border-color: var(--warning-border); border-left-color: var(--warning-line); background: var(--warning-soft); }
+.warning { position: relative; border-color: var(--warning-border); border-left-color: var(--marker); background: var(--warning-soft); }
+/* Amber status marker at the top-right corner of a warning block, inside the
+   padding so it never touches the text. */
+.callout.warning::after { content: ""; position: absolute; top: var(--s3); right: var(--s3); width: 7px; height: 7px; background: var(--marker); }
 .good { border-color: var(--select-line); border-left-color: var(--good-line); background: var(--select); }
 /* The 3px accent bar is the only heavier edge, declared once for callouts and
    roadblock cards; each keeps its own bar colour. */
@@ -26,9 +29,9 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .three-col { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--s5); margin: var(--s6) 0; }
 .mini-card { min-width: 0; padding: var(--s6) var(--s6); }
 .mini-card p:last-child { margin-bottom: 0; }
-.mini-card .tag { display: inline-block; margin-bottom: var(--s3); color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); }
+.mini-card .tag { display: inline-block; margin-bottom: var(--s3); color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wider); text-shadow: var(--shadow-label); text-transform: uppercase; }
 .steps { display: grid; gap: var(--s3); margin: var(--s6) 0; }
-.step-row { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: var(--s5); align-items: start; padding: var(--s5) var(--s5); }
+.step-row { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: var(--s5); align-items: start; padding: var(--s5) var(--s5); border-left: 3px solid var(--ornament); }
 .step-no { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-sm); background: var(--select); color: var(--accent-dark); font: var(--weight-heavy) var(--fs-xs) var(--mono); }
 .step-row p { margin: .15rem 0 0; font-size: var(--fs-base); }
 .file-window { overflow: hidden; }
@@ -69,7 +72,7 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .table-wrap { overflow-x: auto; margin: var(--s6) 0; border: 1px solid var(--line); border-radius: var(--r-md); }
 table { width: 100%; border-collapse: collapse; font-size: var(--fs-base); }
 th, td { padding: var(--s4) var(--s5); border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-th { background: var(--surface-soft); color: var(--ink-3); font-size: var(--fs-xs); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
+th { background: var(--surface-soft); color: var(--ink-3); font-size: var(--fs-xs); letter-spacing: var(--tracking-wide); text-shadow: var(--shadow-label); text-transform: uppercase; }
 tr:last-child td { border-bottom: 0; }
 td { color: var(--ink-3); }
 .concept-links { display: flex; flex-wrap: wrap; gap: var(--s3); margin: var(--s5) 0; }
