@@ -56,6 +56,8 @@ ARTICLE = re.compile(r"<article\b([^>]*)>(.*?)</article>", re.S)
 REF = re.compile(r"\{\{ref:([A-Za-z0-9_-]+)\|([^{}]*)\}\}")
 GUIDES = CONTENT / "install.data.js"
 GUIDE_OBJECT = re.compile(r"window\.DECK_GUIDES\s*=\s*(\{.*\})\s*;\s*$", re.S)
+SWITCHES = CONTENT / "switch.data.js"
+SWITCH_OBJECT = re.compile(r"window\.DECK_SWITCHES\s*=\s*(\{.*\})\s*;\s*$", re.S)
 # A shell command that stayed in prose instead of a step's commands list. The
 # installer words, not the bare verbs, so a sentence can still say "install".
 COMMANDISH = re.compile(
@@ -224,6 +226,55 @@ def load_guides():
     return data
 
 
+def load_switches():
+    """Load the per-harness switch table and keep commands out of its prose.
+
+    Same contract as the install guides: a shell command belongs in a commands
+    list keyed by the side that runs it, and every switch names the page its
+    text came from.
+    """
+    if not SWITCHES.exists():
+        return None
+    source = SWITCHES.read_text(encoding="utf-8")
+    match = SWITCH_OBJECT.search(source)
+    if not match:
+        raise BuildError("switch.data.js: expected window.DECK_SWITCHES = { ... };")
+    try:
+        data = json.loads(match.group(1))
+    except json.JSONDecodeError as exc:
+        raise BuildError(f"switch.data.js is not valid JSON: {exc}")
+    for hid, harness in data.items():
+        switches = harness.get("switches")
+        if not isinstance(switches, list) or not switches:
+            raise BuildError(f"switch.data.js: harness '{hid}' has no switches")
+        for index, item in enumerate(switches, 1):
+            where = f"switch.data.js: harness '{hid}' switch {index}"
+            if not isinstance(item.get("name"), str) or not item["name"].strip():
+                raise BuildError(f"{where}: missing name")
+            if not any(isinstance(item.get(side), str) and item[side].strip() for side in ("ui", "cli")):
+                raise BuildError(f"{where}: needs ui, cli or both")
+            for field in ("name", "question", "ui", "cli"):
+                leaked = COMMANDISH.search(item.get(field) or "")
+                if leaked:
+                    raise BuildError(
+                        f"{where}: '{leaked.group(0)}' is a shell command in {field}; move it to commands"
+                    )
+            for side, lines in (item.get("commands") or {}).items():
+                if side not in ("ui", "cli"):
+                    raise BuildError(f"{where}: commands key '{side}' must be ui or cli")
+                for pair in lines:
+                    if not (
+                        isinstance(pair, list)
+                        and len(pair) == 2
+                        and all(isinstance(value, str) for value in pair)
+                        and pair[1].strip()
+                    ):
+                        raise BuildError(f"{where}: each {side} command must be [when, command]")
+            if not str(item.get("source", "")).startswith("http"):
+                raise BuildError(f"{where}: a source URL is required")
+    return data
+
+
 def count_markup(articles, key, pattern, label):
     if key not in articles:
         raise BuildError(f"derived count '{label}': slide key '{key}' not found")
@@ -344,6 +395,7 @@ def main():
 
     counts = build_counts(base_counts, tracks, order, articles)
     load_guides()
+    load_switches()
 
     slides_html = []
     refs_by_slide = {}

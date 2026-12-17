@@ -151,11 +151,13 @@
 
 <article data-key="first-run-settings" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Set the switches before you follow along" data-subtitle="A few settings decide what the agent may change and how much you can see while it works.">
             <p class="lead">The app now answers and changes files. Before following the rest of the guide, find four settings. Defaults differ by version and installation, so locate each one by what it does. As of December 2026, the labels may read differently; if they do, look for the same behavior.</p>
+            <div data-switches-mount>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Approvals before writes</h3><p>Keep the app asking before it creates, moves, or deletes a file. Automatic approval is reasonable only for a folder you can lose, such as the copy. Notice when the prompt stops appearing.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Allow and deny lists</h3><p>A short list of tools or commands the app may run, and ones it must refuse. Deny deletion for now. Lists are a boundary, not a guarantee; {{ref:safeguards|safeguards}} gives the layers and their limits.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">3</span><div><h3>The model picker</h3><p>Shows which model answers and lets you change it. A different model may have different limits and a different data policy, as {{ref:providers|provider choice}} sets out.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">4</span><div><h3>Reasoning and tool steps</h3><p>Turn on reasoning blocks and visible tool calls. Reasoning is the model's intermediate text; tool steps show what was read or run. Both expose part of the {{ref:context|context}} the harness assembled, though not all of it. When the app later starts {{ref:delegation|subagents}}, each one keeps its own conversation; the same visibility habit applies.</p></div></div>
+            </div>
             </div>
             <div class="callout good"><p><b>Expected result:</b> a write asks for approval, the deny list blocks something when you test it, the picker shows your connected model, and the app shows reasoning or tool steps.</p></div>
             <p>The rest of the guide runs on the same folder. Keep the copy open and follow along with it; when a slide describes a task or a change, try it there.</p>
