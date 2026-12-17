@@ -107,12 +107,6 @@
               <div class="mini-card"><span class="tag">THE MODEL DOES NOT AUTOMATICALLY</span><h3>Control your computer</h3><p>Read your Downloads folder, create directories, move files, or enforce local permissions unless an application provides those capabilities.</p></div>
             </div>
             <div class="callout warning"><p><b>Important distinction:</b> a model can describe an action without having performed it. Always distinguish a proposed action, an attempted action, and a verified result.</p></div>
-            <h2>Three examples that are easy to confuse</h2>
-            <div class="three-col">
-              <div class="mini-card"><span class="tag">AUTOMATION</span><h3>A fixed script</h3><p>Moves every JPG into Images because a predefined rule says so. It does not need a model.</p></div>
-              <div class="mini-card"><span class="tag">AI ASSISTANCE</span><h3>A suggestion, not an action</h3><p>A chatbot that suggests where files should go, or the completion an editor offers as you type. Neither has tools to change the folder.</p></div>
-              <div class="mini-card"><span class="tag">AI AGENT</span><h3>A task-running application</h3><p>Inspects files, chooses suitable actions, uses tools, checks results, and adapts when something goes wrong.</p></div>
-            </div>
             <h2>Why that matters</h2>
             <p>If the model is only one part of the system, we need to identify the software that gives it access to files, decides which actions are allowed, and carries those actions out. That brings us to the agent system and the harness that runs its workflow.</p>
           </article>
@@ -131,6 +125,7 @@
             <div class="callout good"><p><b>A useful mental model:</b> the model proposes; the harness checks and runs permitted operations; tools interact with the outside world. Together, these parts make up the agent.</p></div>
             <p>The harness is the control boundary between a model's proposal and anything real happening, and it is not an infallible guardian: it reduces risk, it cannot guarantee correctness.</p>
             <p>The harness is not synonymous with the agent, and it is not the model. It is one major part of the agent system. This is why two applications using the same model can behave very differently. They may assemble context differently, expose different tools, enforce different permissions, and manage the execution loop differently.</p>
+            <p>Where a product sits on that line is a configuration, not a category. A chat that only suggests becomes an actor once its harness exposes file tools and you grant access; take the tools away and it is back to suggestions. What separates a suggestion from an action is whether a tool is called, and whether it was permitted.</p>
           </article>
 
 <article data-track="atlas" class="slide" data-slide="4" data-kicker="UNDERSTAND · TOOLS AND ACCESS" data-title="Tools are how the application interacts with the world" data-subtitle="A tool is a capability exposed through an interface. The harness decides when and how to call it.">
