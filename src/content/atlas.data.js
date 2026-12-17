@@ -593,6 +593,56 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
+ "{{num:capabilities}}": {
+  "state": [
+   [
+    "Current phase",
+    "CAPABILITY COST EXPLAINED"
+   ],
+   [
+    "Inventory",
+    "Only what a step needs is loaded"
+   ],
+   [
+    "Classification",
+    "Available is not the same as loaded"
+   ],
+   [
+    "Plan",
+    "Each addition must earn its place"
+   ],
+   [
+    "Execution",
+    "No new file operations"
+   ]
+  ],
+  "related": [
+   [
+    "Context and memory",
+    "{{num:context}}"
+   ],
+   [
+    "The growing list",
+    "{{num:context-grows}}"
+   ],
+   [
+    "Inference providers",
+    "{{num:providers}}"
+   ]
+  ],
+  "roadblocks": [
+   [
+    "Two instruction sources disagree",
+    "A project file, a skill and a standing rule can each say something different about the same step.",
+    "Decide which source has authority, remove the duplicate, and keep the surviving rule short enough to read."
+   ],
+   [
+    "The agent ignores a rule that used to work",
+    "A newly added capability changed the context or the order of instructions, so the old rule lost its place.",
+    "Remove the newest addition and test again. Then add it back in the smallest form that loads only when needed."
+   ]
+  ]
+ },
  "{{num:providers}}": {
   "state": [
    [
@@ -690,6 +740,156 @@ Object.assign(window.DECK_SLIDES, {
     "The swarm burns more than expected",
     "More workers can mean more inference calls, repeated context, and coordination overhead.",
     "Set task budgets and concurrency limits. Add workers only when parallelism improves total completion cost or time."
+   ]
+  ]
+ },
+ "{{num:model-routing}}": {
+  "state": [
+   [
+    "Current phase",
+    "ROUTING EXPLAINED"
+   ],
+   [
+    "Inventory",
+    "Each step can use a different model"
+   ],
+   [
+    "Classification",
+    "The task role chooses the tier"
+   ],
+   [
+    "Plan",
+    "A fallback route is defined"
+   ],
+   [
+    "Execution",
+    "No new file operations"
+   ]
+  ],
+  "related": [
+   [
+    "Inference providers",
+    "{{num:providers}}"
+   ],
+   [
+    "Subscription economics",
+    "{{num:subscription-economics}}"
+   ],
+   [
+    "Delegation",
+    "{{num:delegation}}"
+   ]
+  ],
+  "roadblocks": [
+   [
+    "The fallback model behaves differently",
+    "A second model or provider can read the same instructions differently and return another shape of answer.",
+    "Test the fallback on the same tasks as the primary, and keep output formats strict enough for both."
+   ],
+   [
+    "The cheap route costs more in retries",
+    "A weaker model may fail a step several times, and each retry sends the context again.",
+    "Compare the cost of a completed task, not the price of one call. Move the step up a tier when retries exceed the saving."
+   ]
+  ]
+ },
+ "{{num:subscription-economics}}": {
+  "state": [
+   [
+    "Current phase",
+    "ECONOMICS EXPLAINED"
+   ],
+   [
+    "Inventory",
+    "Count products separately from workers"
+   ],
+   [
+    "Classification",
+    "Five arrangements compared"
+   ],
+   [
+    "Plan",
+    "Costs include coordination"
+   ],
+   [
+    "Execution",
+    "No new file operations"
+   ]
+  ],
+  "related": [
+   [
+    "Inference providers",
+    "{{num:providers}}"
+   ],
+   [
+    "Model routing",
+    "{{num:model-routing}}"
+   ],
+   [
+    "Delegation",
+    "{{num:delegation}}"
+   ]
+  ],
+  "roadblocks": [
+   [
+    "Another subscription did not add capacity for this task",
+    "A second product brings its own agent, its own context and its own login. It does not add workers to the system you already run.",
+    "Ask whether the new product coordinates with the first or only sits beside it. Add a worker inside one architecture before adding a bill."
+   ],
+   [
+    "The bill grew faster than the work",
+    "Parallel workers repeat context, retries repeat calls, and switching models repeats setup.",
+    "Track cost per completed task. Limit concurrency and worker count, and reserve the strongest model for planning and review."
+   ]
+  ]
+ },
+ "{{num:convenience-cost}}": {
+  "state": [
+   [
+    "Current phase",
+    "POSTURES EXPLAINED"
+   ],
+   [
+    "Inventory",
+    "The agent can run the whole task"
+   ],
+   [
+    "Classification",
+    "Delegate, understand or automate"
+   ],
+   [
+    "Plan",
+    "Pay for intelligence only where it is needed"
+   ],
+   [
+    "Execution",
+    "A passing command is not a configured system"
+   ]
+  ],
+  "related": [
+   [
+    "Choose a starting point",
+    "{{num:starting-point}}"
+   ],
+   [
+    "Tools and access",
+    "{{num:tools}}"
+   ],
+   [
+    "The whole program",
+    "{{num:whole-program}}"
+   ]
+  ],
+  "roadblocks": [
+   [
+    "It worked on the first machine and fails on the second",
+    "Operating system, version and dependency differences change what a command does.",
+    "Record the required version and dependencies, and run the step again on the second machine before relying on it."
+   ],
+   [
+    "A command from a web page looks useful",
+    "Copied commands and scripts can delete data, request credentials, or install something you did not choose.",
+    "Read what the command does before running it. Prefer commands you can explain, and try them on a copy first."
    ]
   ]
  },

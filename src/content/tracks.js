@@ -44,7 +44,11 @@ window.DECK_TRACKS = {
       "{{num:classify}}": 2,
       "{{num:plan}}": 3,
       "{{num:review}}": 4,
-      "{{num:execute}}": 6
+      "{{num:execute}}": 6,
+      "{{num:capabilities}}": 6,
+      "{{num:model-routing}}": 6,
+      "{{num:subscription-economics}}": 6,
+      "{{num:convenience-cost}}": 6
     }
   },
   "build": {
@@ -248,6 +252,11 @@ window.DECK_NAV = [
             "What to keep and retrieve"
           ],
           [
+            "{{num:capabilities}}",
+            "Every capability has a cost",
+            "What gets added, and what it costs"
+          ],
+          [
             "{{num:providers}}",
             "Models, providers, money",
             "Subscriptions and API access"
@@ -256,6 +265,31 @@ window.DECK_NAV = [
             "{{num:delegation}}",
             "Delegation and swarms",
             "When multiple workers help"
+          ]
+        ]
+      },
+      {
+        "name": "Routing and economics",
+        "items": [
+          [
+            "{{num:model-routing}}",
+            "Choosing a model per task",
+            "Routing, fallback, trade-offs"
+          ],
+          [
+            "{{num:subscription-economics}}",
+            "Paying for agents",
+            "Five arrangements and their real costs"
+          ]
+        ]
+      },
+      {
+        "name": "Choose a starting point",
+        "items": [
+          [
+            "{{num:convenience-cost}}",
+            "Convenience and understanding",
+            "Delegate, understand, automate"
           ],
           [
             "{{num:starting-point}}",
