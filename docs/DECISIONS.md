@@ -70,6 +70,8 @@ the lead now says the field moves fast, the names are a snapshot, and the left c
 part that stays true. Rejected: moving volatile content into a separate section (invites the
 drift it claims to prevent) and dating the table (owner preferred the statement).
 
+**Interface strip on slide 00 (review 3).** Seven cards above the agent definition: our own script, then six official screenshots (Codex CLI in a terminal, VS Code with Copilot, Codex in the ChatGPT desktop app, Claude in Slack, GitHub Copilot app on desktop and phone, a Copilot session started from a GitHub issue). Images are WebP at 720 px, base64-inlined from `src/assets/interfaces/`. Every caption is dated "screenshots as of December 2026" and links the source page. Rejected: a new numbered slide (global renumber), the owner's original links (Cursor rebranded to Grok Build 2026-11-30; ChatGPT agent mode removed), and Anthropic's stylised Claude Code terminal image (not a real screenshot). Also: slide 02's AI assistance card now names autocomplete and editor suggestions, slide 25 no longer lists "a desktop interface" as what a product adds, and slide 26's subtitle no longer calls the command line "the natural interface".
+
 **Rail and case-bar names are frozen until a name is chosen.** Current: "The case study",
 "Build an agent", "Local models". Candidate: Understand, Build, Run locally. Recorded in
 `TODO.md`; do not half-rename.

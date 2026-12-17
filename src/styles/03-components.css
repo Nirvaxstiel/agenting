@@ -53,3 +53,18 @@ td { color: #4f5c64; }
 .branch strong { display: block; margin-bottom: .2rem; font-size: .78rem; }
 .branch span { color: var(--muted); font-size: .68rem; }
 .branch button { margin-top: .55rem; padding: .32rem .48rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-soft); color: var(--accent-dark); font-size: .65rem; font-weight: 730; cursor: pointer; }
+
+/* Interface strip on slide 00: real screenshots of the same loop in different windows. */
+.iface-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin: .8rem 0 .6rem; align-items: start; }
+.iface { margin: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+.iface img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); background: var(--surface-soft); }
+.iface-code { margin: 0; padding: .6rem .7rem; border-bottom: 1px solid var(--line); background: #fbfcfc; color: #2f3d45; font: .68rem/1.55 var(--mono); white-space: pre-wrap; }
+.iface figcaption { padding: .5rem .65rem .6rem; }
+.iface figcaption b { display: block; margin-bottom: .15rem; font-size: .76rem; }
+.iface figcaption span { display: block; color: #56646d; font-size: .7rem; line-height: 1.45; }
+.iface figcaption a, .iface figcaption .concept-link { display: inline-block; margin-top: .35rem; }
+.iface figcaption a { color: var(--accent-dark); font-size: .66rem; }
+.iface-note { color: var(--muted); font-size: .72rem; }
+@media (max-width: 760px) {
+  .iface-grid { grid-template-columns: 1fr; }
+}

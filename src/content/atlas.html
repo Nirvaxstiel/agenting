@@ -1,6 +1,44 @@
 <article data-track="atlas" class="slide active" data-slide="0" data-kicker="ORIENTATION · START HERE" data-title="Why this guide exists" data-subtitle="AI agents are everywhere. Understanding what you're actually using is still harder than it should be.">
             <p class="lead">You want to try AI agents, but the entry point is confusing. People talk about models, harnesses, tools, memory, MCP, ACP, agents, subagents, gateways, subscriptions, API keys, and swarms as though everyone already knows how those pieces fit together.</p>
             <div class="callout"><h3>The problem this guide is trying to solve</h3><p>You may already be paying for an AI service. You may have seen someone use the same model or product to do impressive work, while your own results are inconsistent. You may not know whether you need a different model, a different application, better instructions, more access, or simply a clearer way to approach the task.</p><p>This guide starts by separating those moving parts. It explains what each one does, why it exists, and how the pieces work together.</p></div>
+            <h2>Seven places an agent can show up</h2>
+            <p>Each of these can do the same job. They differ in where the prompt box sits, where the work runs, and what you review afterwards. None of them is more agentic than another: an agent is a program with a loop in it, not a particular kind of window.</p>
+            <div class="iface-grid">
+              <figure class="iface">
+                <pre class="iface-code">while True:
+    reply = ask_model(MESSAGES)
+    decision = json.loads(reply)
+    if decision["action"] == "done":
+        break
+    result = TOOLS[decision["action"]](**fields)</pre>
+                <figcaption><b>A script you run</b><span>A file, a loop and a model call. No window at all. This is the shape the build track assembles.</span><button class="concept-link" type="button" data-go="15">Open slide 15</button></figcaption>
+              </figure>
+              <figure class="iface">
+                <img src="assets/interfaces/terminal-codex-cli.webp" alt="A terminal window running Codex CLI: a prompt, an inline diff of a Python file, a test run and a passing result." loading="lazy">
+                <figcaption><b>A terminal: Codex CLI</b><span>Prompt, diff and command output in one text stream. The work happens on your machine.</span><a href="https://github.com/openai/codex" target="_blank" rel="noopener">Source: openai/codex</a></figcaption>
+              </figure>
+              <figure class="iface">
+                <img src="assets/interfaces/editor-vscode-copilot.webp" alt="A VS Code window with a web app open in the integrated browser and a chat panel on the right showing an agent session with completed steps and one changed file." loading="lazy">
+                <figcaption><b>An editor panel: VS Code with Copilot</b><span>The agent sits in a panel beside your editor, and its changes arrive as a diff.</span><a href="https://code.visualstudio.com/docs/agents/quickstart" target="_blank" rel="noopener">Source: Microsoft docs</a></figcaption>
+              </figure>
+              <figure class="iface">
+                <img src="assets/interfaces/desktop-codex-app.webp" alt="A desktop application window with a sidebar of threads and a conversation pane showing a request and an agent reply." loading="lazy">
+                <figcaption><b>A desktop app: Codex in the ChatGPT desktop app</b><span>A sidebar of threads and a conversation pane. The same loop with a window around it.</span><a href="https://openai.com/codex/" target="_blank" rel="noopener">Source: OpenAI</a></figcaption>
+              </figure>
+              <figure class="iface">
+                <img src="assets/interfaces/chat-claude-slack.webp" alt="A Slack thread where a user mentions an assistant and it replies with a checklist of steps it ran and a link to open the session." loading="lazy">
+                <figcaption><b>A chat app: Claude in Slack</b><span>The prompt is a mention in a team thread. The reply is a checklist of what it did.</span><a href="https://claude.com/product/tag" target="_blank" rel="noopener">Source: Anthropic</a></figcaption>
+              </figure>
+              <figure class="iface">
+                <img src="assets/interfaces/cloud-copilot-app.webp" alt="A desktop session and a phone showing the same agent session, with the phone saying it is connected to the session." loading="lazy">
+                <figcaption><b>A cloud session: GitHub Copilot app</b><span>The same session open on a desktop and a phone: the work is not tied to the window in front of you.</span><a href="https://github.com/features/copilot" target="_blank" rel="noopener">Source: GitHub</a></figcaption>
+              </figure>
+              <figure class="iface">
+                <img src="assets/interfaces/platform-github-issue.webp" alt="A GitHub issue page with a New session menu open, offering to start an agent session from the issue." loading="lazy">
+                <figcaption><b>A platform: a GitHub issue</b><span>New session started from an issue on the repository host. The session runs against the repository, not a folder on your laptop.</span><a href="https://github.com/features/copilot" target="_blank" rel="noopener">Source: GitHub</a></figcaption>
+              </figure>
+            </div>
+            <p class="iface-note">Screenshots as of December 2026; interfaces change. What do all seven have in common? The definition below is the answer.</p>
             <div class="callout good" id="agent-definition">
               <h3>First, what do we mean by “agent”?</h3>
               <p><b>For this guide, an AI agent is a software system given an objective that uses a model to help choose what to do, uses tools to act on its environment, observes the results, and decides what to do next.</b> It continues until the task is complete, blocked, stopped, or handed back to a person.</p>
@@ -71,7 +109,7 @@
             <h2>Three examples that are easy to confuse</h2>
             <div class="three-col">
               <div class="mini-card"><span class="tag">AUTOMATION</span><h3>A fixed script</h3><p>Moves every JPG into Images because a predefined rule says so. It does not need a model.</p></div>
-              <div class="mini-card"><span class="tag">AI ASSISTANCE</span><h3>A chatbot suggestion</h3><p>Suggests where files should go, but does not have tools to change the folder.</p></div>
+              <div class="mini-card"><span class="tag">AI ASSISTANCE</span><h3>A suggestion, not an action</h3><p>A chatbot that suggests where files should go, or the completion an editor offers as you type. Neither has tools to change the folder.</p></div>
               <div class="mini-card"><span class="tag">AI AGENT</span><h3>A task-running application</h3><p>Inspects files, chooses suitable actions, uses tools, checks results, and adapts when something goes wrong.</p></div>
             </div>
             <h2>Why that matters</h2>

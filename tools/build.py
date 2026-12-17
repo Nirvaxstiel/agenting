@@ -10,6 +10,7 @@ Source layout:
 Run:  python tools/build.py   ->   dist/agenting.html
 """
 from pathlib import Path
+import base64
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -18,6 +19,15 @@ OUT = ROOT / "dist" / "agenting.html"
 INCLUDE = re.compile(r"<!--@include:([^>]+?)-->")
 LINK = re.compile(r'<link rel="stylesheet" href="([^"]+)">')
 SCRIPT = re.compile(r'<script src="([^"]+)"></script>')
+IMAGE = re.compile(r'(<img\b[^>]*?\ssrc=")(assets/[^"]+)(")')
+
+
+def inline_image(match):
+    path = SRC / match.group(2)
+    if not path.exists():
+        return match.group(0)
+    encoded = base64.b64encode(path.read_bytes()).decode("ascii")
+    return match.group(1) + "data:image/webp;base64," + encoded + match.group(3)
 
 
 def read(rel):
@@ -30,6 +40,7 @@ def main():
     html = INCLUDE.sub(lambda m: read(m.group(1)), html)
     html = LINK.sub(lambda m: "<style>\n" + read(m.group(1)) + "\n</style>", html)
     html = SCRIPT.sub(lambda m: "<script>\n" + read(m.group(1)) + "\n</script>", html)
+    html = IMAGE.sub(inline_image, html)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(html, encoding="utf-8")
     print(f"{OUT.name}: {len(html):,} bytes -> {OUT}")

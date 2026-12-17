@@ -14,7 +14,7 @@ North star: **understand the machinery, understand your options, make your own c
 ## Current state (2026-12-17)
 
 - 41 slides, numbered 00 to 40, in four tracks. Slide numbers are absolute, not per track.
-- Build: `python tools/build.py` writes `dist/agenting.html` (about 270 KB, no dependencies).
+- Build: `python tools/build.py` writes `dist/agenting.html` (about 440 KB, no dependencies). Images in `src/assets/` are base64-inlined by the build.
 - Six commits on `master`. `dist/` and `reference/` are ignored.
 
 | Track | Slides | What it covers |
@@ -40,6 +40,7 @@ src/js/08-code-map.js     clickable overview blocks on slide 15
 src/content/*.html        slide markup, one file per track
 src/content/*.data.js     per-slide inspector data (state, related, roadblocks)
 src/content/tracks.js     DECK_TRACKS and DECK_NAV: labels, case bars, phase bars
+src/assets/interfaces/    six product screenshots (WebP, 720 px) embedded on slide 00
 tools/build.py            inliner, stdlib only
 EDITORIAL.md              the editorial contract every slide has to pass
 TODO.md                   local working list, untracked on purpose
