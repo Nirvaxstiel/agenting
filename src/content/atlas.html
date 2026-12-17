@@ -400,6 +400,46 @@ repeat until done or blocked</div>
             <div class="callout"><p><b>In the folder example:</b> {{word:files}} files do not need a swarm. The same {{ref:plan|task graph}} divides the same way if the workload grows.</p></div>
           </article>
 
+<article data-key="model-capability" class="slide" data-kicker="UNDERSTAND · MODEL CAPABILITY" data-title="Judge a model by the cost of a finished task" data-subtitle="A headline score is a starting point. Your own task decides whether a model is good enough.">
+            <p class="lead">Every provider advertises a strongest model. The useful question is narrower: what does one finished task cost, at the quality your work needs?</p>
+            <h2>The window you can really use</h2>
+            <p>An advertised {{ref:context|context window}} is a ceiling, not a guarantee. Accuracy falls as the input grows, even on simple tasks, and further when the input carries irrelevant material. Treat the usable window as smaller than the headline and split long work.</p>
+            <h2>Where the comparison numbers come from</h2>
+            <div class="table-wrap"><table><thead><tr><th>Source</th><th>What it measures</th><th>What to remember</th></tr></thead><tbody>
+              <tr><td><a href="https://artificialanalysis.ai/" target="_blank" rel="noopener">Artificial Analysis</a></td><td>A composite intelligence index, cost per task and time per task. Cost per task includes reasoning tokens.</td><td>Compare scores only within one index version.</td></tr>
+              <tr><td>Arena (formerly LMArena)</td><td>Pairwise votes on anonymous answers, with style control.</td><td>It measures preference, not correctness.</td></tr>
+              <tr><td><a href="https://openrouter.ai/models" target="_blank" rel="noopener">OpenRouter</a></td><td>Prices per model and per provider, throughput, context and supported parameters, plus free variants.</td><td>A catalog with live prices, not an evaluation.</td></tr>
+            </tbody></table></div>
+            <h2>Scores are guides, not verdicts</h2>
+            <p>An index is a small set of tests chosen by someone else, run at settings that may not match yours. The {{ref:reasoning-effort|effort}} setting alone can move a score a long way. A benchmark can rule a model out. Only your own task can rule one in.</p>
+            <h2>The method: cost per completed task</h2>
+            <p>Count what a finished task costs, not what one call costs. A cheap model that needs three tries, or a strong review step, can cost more than a mid-priced one that works first time. Too expensive is no good, and not good enough is no good either.</p>
+            <ul class="plain-list">
+              <li><b>Start in the middle.</b> Pick a mid-priced model, not the cheapest or the top.</li>
+              <li><b>Run your own task.</b> Use a few real examples and record pass or fail and the spend.</li>
+              <li><b>Move up while it fails, down while it passes.</b> Stop at the cheapest model that clears your bar.</li>
+              <li><b>Write your bar down once.</b> If you want a number, label it illustrative, for example nine of ten runs passing (illustrative).</li>
+            </ul>
+            <p>That number is what {{ref:model-routing|routing}} compares between models, and what {{ref:subscription-economics|a subscription}} has to beat.</p>
+          </article>
+
+<article data-key="reasoning-effort" class="slide" data-kicker="UNDERSTAND · REASONING EFFORT" data-title="The effort dial changes what an answer costs" data-subtitle="More thinking helps until it does not. The right level is the lowest one that passes your task.">
+            <p class="lead">Before a model answers, it can work through the problem privately. The reasoning effort setting decides how much of that work it does, and every token of it is on the bill.</p>
+            <h2>The names differ by provider and app</h2>
+            <p>The common ladder is none, minimal, low, medium and high, with extra tiers at the top sold as maximum or ultra. Some providers accept a token budget instead of a name. Each model supports a subset, so read the provider's list for the model you chose. A gateway can normalize the names for you.</p>
+            <h2>What it does</h2>
+            <p>The model produces hidden reasoning first, then the visible answer. Those reasoning tokens are billed as output tokens, they add latency, and they count against the output limit. Some apps show a summary of the thinking, some show nothing; the bill is the same either way.</p>
+            <h2>Raise it or drop it</h2>
+            <div class="two-col">
+              <div class="mini-card box box--md"><span class="tag">RAISE</span><h3>Work that needs planning</h3><p>Multi-step planning, ambiguous debugging, subtle review, and any step where a wrong answer is expensive.</p></div>
+              <div class="mini-card box box--md"><span class="tag">DROP</span><h3>Work with a known answer</h3><p>Classification, extraction, short rewrites and simple edits. Extra thinking there buys nothing.</p></div>
+            </div>
+            <h2>The trap: overthinking</h2>
+            <p>More thinking is not steadily better. Models that review their own reasoning without outside feedback can make it worse, not better. Published studies show accuracy rising and then falling as thinking tokens grow, and more effort past a point that stops helping or turns a correct answer into a wrong one. The model can second-guess a right answer or reinforce its own wrong assumption.</p>
+            <h2>The method</h2>
+            <p>Start at the default or a middle level. Run your own task. Keep the lowest level that passes your bar. Lower it first when cost or latency is too high, and raise the output limit or lower the effort when an answer is cut off. Compare models at the same level: {{ref:model-capability|capability}} numbers mean little without it. The level is one more input to {{ref:model-routing|routing}}, and one more line in {{ref:subscription-economics|the bill}}.</p>
+          </article>
+
 <article data-key="model-routing" class="slide" data-kicker="UNDERSTAND · MODEL ROUTING" data-title="Send each task to the model it needs" data-subtitle="Different steps require different strengths. Routing chooses which model answers each one.">
             <p class="lead">Not every step needs the same {{ref:model|model}}. Sorting files needs a small, fast model, or none at all. Drafting a plan and reviewing the result may need the strongest model you can reach. Choosing a model for each role is called <span class="kw">routing</span>.</p>
             <h2>Route by the role of the task</h2>
@@ -413,7 +453,7 @@ repeat until done or blocked</div>
             <p>Fallback defines a second route: another model or {{ref:providers|provider}}, used when the first is unavailable, rate limited or over budget. Provider diversity holds more than one provider, so an outage or an exhausted allowance does not stop the work. Each adds behavior to test, because a fallback can read the same instructions differently.</p>
             <h2>What a route trades away</h2>
             <div class="table-wrap"><table><thead><tr><th>Attribute</th><th>What changes with the route</th><th>What to check</th></tr></thead><tbody>
-              <tr><td>Quality</td><td>A stronger model interprets and recovers better</td><td>Weaker models fail quietly on open-ended steps</td></tr>
+              <tr><td>{{ref:model-capability|Quality}}</td><td>A stronger model interprets and recovers better</td><td>Weaker models fail quietly on open-ended steps</td></tr>
               <tr><td>Latency</td><td>Small models answer faster</td><td>Extra retries can erase the gain</td></tr>
               <tr><td>{{ref:subscription-economics|Billing}}</td><td>Flat allowances and metered calls differ</td><td>Compare cost per completed task</td></tr>
               <tr><td>Data policy</td><td>Providers differ in retention and input use</td><td>Read the terms for each provider you add</td></tr>
@@ -441,7 +481,7 @@ repeat until done or blocked</div>
               <li><b>Integration and model switching:</b> moving a result between products, or {{ref:model-routing|changing models}}, loses some {{ref:context|context}} and needs checking.</li>
             </ul>
             <div class="callout good"><p><b>The distinction to keep:</b> more subscriptions do not automatically mean more intelligence, more coordination or better results. Learn to distinguish the number of products you pay for from the number of workers your system can coordinate.</p></div>
-            <p>No plan names and no prices appear here; plans, limits and terms change, and they differ by region. Compare what each arrangement lets a completed task cost, not the monthly headline. <button class="concept-link button" type="button" data-go="{{num:providers}}">Open {{slide:providers}}</button> for the conceptual choices underneath.</p>
+            <p>Compare what each arrangement lets a completed task cost, not the monthly headline. Measure a {{ref:model-capability|cost per task}} on your own work, and lower {{ref:reasoning-effort|reasoning effort}} before paying for a bigger plan. <button class="concept-link button" type="button" data-go="{{num:providers}}">Open {{slide:providers}}</button> for the conceptual choices underneath.</p>
           </article>
 
 <article data-key="convenience-cost" class="slide" data-kicker="UNDERSTAND · CONVENIENCE AND UNDERSTANDING" data-title="Convenience is real, and so is its cost" data-subtitle="An agent can run the whole task without you understanding any of it. Decide when that is what you want.">

@@ -50,7 +50,9 @@ window.DECK_TRACKS = {
       "{{num:review}}": 4,
       "{{num:execute}}": 6,
       "{{num:capabilities}}": 6,
+      "{{num:model-capability}}": 6,
       "{{num:model-routing}}": 6,
+      "{{num:reasoning-effort}}": 6,
       "{{num:subscription-economics}}": 6,
       "{{num:convenience-cost}}": 6
     }
@@ -301,9 +303,19 @@ window.DECK_NAV = [
         "name": "Routing and economics",
         "items": [
           [
+            "{{num:model-capability}}",
+            "Judging what a model can do",
+            "Context, benchmarks, cost per task"
+          ],
+          [
             "{{num:model-routing}}",
             "Choosing a model per task",
             "Routing, fallback, trade-offs"
+          ],
+          [
+            "{{num:reasoning-effort}}",
+            "The reasoning effort dial",
+            "What more thinking costs, and when it hurts"
           ],
           [
             "{{num:subscription-economics}}",
