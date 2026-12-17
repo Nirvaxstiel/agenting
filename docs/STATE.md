@@ -14,7 +14,7 @@ North star: **understand the machinery, understand your options, make your own c
 ## Current state (2026-12-17)
 
 - 41 slides, numbered 00 to 40, in four tracks. Slide numbers are absolute, not per track.
-- Build: `python tools/build.py` writes `dist/agenting.html` (about 440 KB, no dependencies). Images in `src/assets/` are base64-inlined by the build.
+- Build: `python tools/build.py` writes `dist/agenting.html` (about 530 KB, no dependencies). Images in `src/assets/` are base64-inlined by the build.
 - 22 commits on `master` before this documentation pass. `dist/` and `reference/` are ignored.
 
 | Track | Slides | What it covers |
