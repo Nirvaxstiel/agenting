@@ -6,22 +6,24 @@
       .rail-head .brand { gap: .5rem; font-size: .78rem; }
       .rail-head kbd { padding: .08rem .2rem; font-size: .5rem; }
       .rail-actions { gap: .35rem; }
-      .rail-actions .search-open { gap: .3rem; padding: .42rem .5rem; font-size: .72rem; }
+      .rail-actions .search-open { gap: .3rem; padding: .42rem .4rem; font-size: .72rem; }
+      .rail-actions .search-open .cmdk-key { display: none; }
       .history-controls { gap: .2rem; }
       .top-link.icon { min-width: 26px; padding: .4rem .35rem; }
-      .deck-column { overflow-y: visible; }
+      .deck-column { display: block; overflow: visible; }
+      .deck-card { flex: none; overflow: hidden; }
       .inspector { grid-column: 2; max-height: none; }
       .inspector-body { max-height: 330px; }
     }
 @media (max-width: 760px) {
       .app-shell { display: block; height: auto; overflow: visible; padding: .65rem; }
       .side-nav { display: none; }
-      .mobile-controls { display: flex; align-items: center; gap: .5rem; margin-bottom: .65rem; padding: .5rem .65rem; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); box-shadow: var(--shadow-card); }
+      .mobile-controls { display: flex; align-items: center; gap: .5rem; margin-bottom: .65rem; padding: .5rem .65rem; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-card); }
       .mobile-controls .brand { flex: 1; min-width: 0; overflow: hidden; font-size: .78rem; }
       .mobile-controls .brand > span:last-child { overflow: hidden; text-overflow: ellipsis; }
       .mobile-controls .history-controls { flex: none; }
       .mobile-controls .search-open { flex: none; }
-      .mobile-nav { display: block; margin-bottom: .65rem; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); box-shadow: var(--shadow-card); }
+      .mobile-nav { display: block; margin-bottom: .65rem; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-card); overflow: hidden; }
       .mobile-nav summary { padding: .7rem .85rem; color: var(--accent-dark); font-size: .78rem; font-weight: 760; cursor: pointer; }
       .mobile-nav .mobile-list { max-height: 48vh; overflow: auto; padding: 0 .55rem .65rem; }
       .mobile-nav .nav-item { display: grid; }

@@ -5,10 +5,10 @@
 
   const routeFor = (slide, anchor) => `#slide-${slide}${anchor ? '~' + anchor : ''}`;
 
-  /* The centre column owns its scroll above 1120px; below that the page scrolls. */
+  /* The deck card owns the centre scroll above 1120px; below that the page scrolls. */
   function getScroller() {
-    const column = document.querySelector('.deck-column');
-    if (column && !window.matchMedia('(max-width: 1120px)').matches) return column;
+    const card = document.querySelector('.deck-card');
+    if (card && !window.matchMedia('(max-width: 1120px)').matches) return card;
     return null;
   }
 

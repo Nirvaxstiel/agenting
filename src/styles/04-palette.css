@@ -10,8 +10,7 @@
 .cmdk-meta { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .5rem .9rem; border-bottom: 1px solid var(--line); background: var(--surface-soft); color: var(--ink-4); font-size: .65rem; }
 .cmdk-meta #cmdkCount { flex: none; color: var(--accent-dark); font: 750 .63rem var(--mono); }
 .cmdk-results { flex: 1; overflow: auto; padding: .45rem; overscroll-behavior: contain; }
-.cmdk-results::-webkit-scrollbar { width: 9px; }
-.cmdk-results::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: var(--r-pill); background: var(--line-strong); background-clip: padding-box; }
+
 .cmdk-hit { display: block; width: 100%; margin: .18rem 0; padding: .58rem .66rem; border: 1px solid transparent; border-radius: var(--r-sm); background: transparent; text-align: left; cursor: pointer; }
 .cmdk-hit:hover { background: var(--surface-soft); }
 .cmdk-hit[aria-selected="true"] { border-color: var(--accent-line); background: var(--accent-soft); }
