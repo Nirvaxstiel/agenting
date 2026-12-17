@@ -30,7 +30,13 @@ def git(args, data=None, quiet=False):
 def main():
     subprocess.run([sys.executable, str(ROOT / "tools" / "build.py")], check=True)
     blob = git(["hash-object", "-w", "--stdin"], data=BUILT.read_bytes())
-    tree = git(["mktree"], data=f"100644 blob {blob}\tindex.html\n".encode("utf-8"))
+    tree = git(
+        ["mktree"],
+        data=(
+            f"100644 blob {blob}\tindex.html\n"
+            f"100644 blob {git(['hash-object', '-w', '--stdin'], data=b'')}\t.nojekyll\n"
+        ).encode("utf-8"),
+    )
 
     try:
         parent = git(["rev-parse", "--verify", f"refs/heads/{BRANCH}"], quiet=True)
