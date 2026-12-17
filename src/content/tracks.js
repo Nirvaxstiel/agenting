@@ -50,7 +50,7 @@ window.DECK_TRACKS = {
   "build": {
     "label": "Build",
     "caseTitle": "Build",
-    "caseNote": "Sixteen slides, from print to a loop that calls a model, a tool, and itself",
+    "caseNote": "Eighteen slides, from print to a loop that calls a model, a tool, and itself",
     "phases": [
       {
         "label": "OVERVIEW",
@@ -105,6 +105,8 @@ window.DECK_TRACKS = {
       "{{num:data-edges}}": 8,
       "{{num:safeguards}}": 8,
       "{{num:protocol}}": 8,
+      "{{num:where-text-goes}}": 8,
+      "{{num:context-grows}}": 8,
       "{{num:whole-program}}": 0
     }
   },
@@ -263,7 +265,7 @@ window.DECK_NAV = [
   {
     "track": "build",
     "label": "Build",
-    "note": "From a print statement to a working loop, across sixteen slides.",
+    "note": "From a print statement to a working loop, across eighteen slides.",
     "groups": [
       {
         "name": "From zero to a loop",
@@ -352,6 +354,16 @@ window.DECK_NAV = [
             "{{num:protocol}}",
             "Why a protocol exists",
             "A published tool for a system you do not reach"
+          ],
+          [
+            "{{num:where-text-goes}}",
+            "Where the text goes",
+            "Instructions, project files, skills and memory in one list"
+          ],
+          [
+            "{{num:context-grows}}",
+            "The context keeps growing",
+            "Every turn sends the whole list again"
           ]
         ]
       }

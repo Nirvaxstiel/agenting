@@ -721,5 +721,113 @@ Object.assign(window.DECK_SLIDES, {
     "Nothing on this page runs. Slide 22 explains why the tools pretend first."
    ]
   ]
+ },
+ "{{num:where-text-goes}}": {
+  "state": [
+   [
+    "Current step",
+    "WHERE THE TEXT GOES"
+   ],
+   [
+    "What the model receives",
+    "One list of text"
+   ],
+   [
+    "What lands in it",
+    "Instructions, project files, skills, memory notes, retrieved documents"
+   ],
+   [
+    "What a skill adds",
+    "Instructions only: no model, no agent, no tool"
+   ],
+   [
+    "What happens next",
+    "The list grows with every turn"
+   ]
+  ],
+  "related": [
+   [
+    "The loop, assembled",
+    "{{num:loop}}"
+   ],
+   [
+    "Why a protocol exists",
+    "{{num:protocol}}"
+   ],
+   [
+    "Context and memory",
+    "{{num:context}}"
+   ],
+   [
+    "Return the tool result",
+    "{{num:tool-result}}"
+   ]
+  ],
+  "roadblocks": [
+   [
+    "The agent ignores a rule I put in the project file",
+    "Products do not read the same filenames, or read them from the same place.",
+    "Check the product's documentation for which file it loads and from which folder, and put the rule where it says."
+   ],
+   [
+    "A skill looks like a new capability",
+    "A skill is text. It has no model, no agent and no tool of its own.",
+    "Look for the tool the skill tells the agent to call. The tool is what does the work."
+   ]
+  ]
+ },
+ "{{num:context-grows}}": {
+  "state": [
+   [
+    "Current step",
+    "THE GROWING LIST"
+   ],
+   [
+    "Turn 0",
+    "One message sent"
+   ],
+   [
+    "Turn 4",
+    "Nine messages sent"
+   ],
+   [
+    "What grows",
+    "Every reply and every tool result"
+   ],
+   [
+    "What real harnesses add",
+    "A choice about what goes in"
+   ]
+  ],
+  "related": [
+   [
+    "The loop, assembled",
+    "{{num:loop}}"
+   ],
+   [
+    "Where the text goes",
+    "{{num:where-text-goes}}"
+   ],
+   [
+    "Context and memory",
+    "{{num:context}}"
+   ],
+   [
+    "What leaves your machine",
+    "{{num:data-edges}}"
+   ]
+  ],
+  "roadblocks": [
+   [
+    "The request gets too large or too expensive",
+    "The whole list is sent again on every turn, and a long tool result stays in it for the rest of the run.",
+    "Cap the loop, keep tool results short, and in a product that supports it, compact or summarise old turns."
+   ],
+   [
+    "The agent forgets a rule from the start of a long run",
+    "Many models answer less reliably from the middle of a long list, and eventually the list no longer fits the context window.",
+    "Keep the rules you rely on near the top, keep the list short where you can, and start a fresh run for a fresh task."
+   ]
+  ]
  }
 });

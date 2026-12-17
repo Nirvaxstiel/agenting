@@ -191,3 +191,24 @@ names an unknown key. Reason: adding or moving a slide used to mean editing 41 a
 the phase bars, the inspector data, the graph, the map and prose references by hand. Rejected:
 resolving references at runtime (would change the data shape and require JS changes), or
 renumbering with a script that still leaves numeric literals in the source.
+
+## Context inputs (build track)
+
+**Two slides at the end of the Build track: where text inputs go, and how the context grows
+(2026-12-17).** The owner asked for the skill material on the protocol slide to be placed
+inside the program: prompts, a project file such as `CLAUDE.md` or `AGENTS.md`, a `SKILL.md`
+skill, an agent or subagent definition, a memory note and retrieved documents all arrive as
+text in the message list before `ask_model(MESSAGES)`. Slide `where-text-goes` shows the bare
+script with each input appended, and a table of where each one lands (system message, an early
+user turn, the system message of a subagent's own list). Slide `context-grows` shows the list
+lengthening from 1 message at turn 0 to 9 at turn 4, then names what real harnesses add on top
+(retrieval, loading a skill when needed, summarising or compacting old turns, dropping what no
+longer matters) as the place where products differ, and states that this guide teaches the bare
+loop so those choices stay visible. Numbering came from the manifest: the two keys are added to
+the end of the Build track's `Beyond the loop` group in `src/content/slides.json`, so Build is
+15 to 32, Run locally 33 to 41 and the map 42, and every `{{slide:...}}` reference resolves
+itself. Rejected: a new JS mechanism for context assembly (the existing message list is the
+point), folding the material into the protocol slide (it would carry two ideas), and showing a
+compaction loop (it is a product choice, not the bare loop). Also updated: `tracks.js` nav
+items and `phaseForSlide` entries for both keys, the "sixteen slides" counts on the nav note,
+the Build case bar and the map index (now eighteen), and the two concept links on the map.

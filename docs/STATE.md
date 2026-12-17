@@ -6,23 +6,23 @@ then `EDITORIAL.md`. `docs/DECISIONS.md` records what was decided and what was r
 ## What this is
 
 "Your AI Subscription Can Do More" is an interactive field guide to AI agents for someone starting
-from zero. One self-contained HTML page, four tracks, 41 slides. The point is not to sell a
+from zero. One self-contained HTML page, four tracks, 43 slides. The point is not to sell a
 workflow; it is that the reader understands the machinery, the options, and the trade-offs.
 
 North star: **understand the machinery, understand your options, make your own choice.**
 
 ## Current state (2026-12-17)
 
-- 41 slides, numbered 00 to 40, in four tracks. Slide order and numbers come from `src/content/slides.json`; numbers are absolute, not per track, and are never written by hand in source.
+- 43 slides, numbered 00 to 42, in four tracks. Slide order and numbers come from `src/content/slides.json`; numbers are absolute, not per track, and are never written by hand in source.
 - Build: `python tools/build.py` writes `dist/agenting.html` (about 530 KB, no dependencies). Images in `src/assets/` are base64-inlined by the build.
 - 22 commits on `master` before this documentation pass. `dist/` and `reference/` are ignored.
 
 | Track | Slides | What it covers |
 |---|---|---|
 | Understand | 00 to 14 | One Downloads folder, twelve files, from request to verified result |
-| Build | 15 to 30 | The whole script first, then `print` to a working loop in Python |
-| Run locally | 31 to 39 | What weights are, quantization, memory, local inference trade-offs |
-| The whole map | 40 | Concept graph, clickable index of every slide, closing choice |
+| Build | 15 to 32 | The whole script first, then `print` to a working loop in Python, then where the text inputs go and how the list grows |
+| Run locally | 33 to 41 | What weights are, quantization, memory, local inference trade-offs |
+| The whole map | 42 | Concept graph, clickable index of every slide, closing choice |
 
 ## Source layout
 
@@ -55,7 +55,7 @@ TODO.md                   local working list, untracked on purpose
   in the case study, the build track and the map.
 - Every slide source `<article>` has `data-key`; the build assigns `data-slide` (its index in manifest order) and `data-track` (the manifest track id). Source prose and data files use keys (`{{slide:key}}`, `{{num:key}}`, or a quoted `"{{num:key}}"` in JS); the build resolves them to numbers.
 - Lesson slides 16 to 23 carry a `.script-ref` link to the block on slide 15 that builds them (`#slide-15~blk-<name>`), written in source as `#slide-{{num:whole-program}}~blk-<name>`.
-- Links are `data-go="{{num:key}}"` in source, resolved to `data-go="N"` (handled by one delegated listener in `01-deck.js`). The key must exist in the manifest. Slide 40 is the only index, generated from `DECK_NAV`.
+- Links are `data-go="{{num:key}}"` in source, resolved to `data-go="N"` (handled by one delegated listener in `01-deck.js`). The key must exist in the manifest. Slide 42 is the only index, generated from `DECK_NAV`.
 - Script load order in `src/index.html` matters: content, then data, then modules, then boot.
 
 ## How to check a change

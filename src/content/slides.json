@@ -16,7 +16,7 @@
       "source": "build.html",
       "groups": [
         { "name": "From zero to a loop", "slides": ["whole-program", "hello", "for-loop", "call", "text", "parsing", "tool-request", "mock-tool", "tool-result", "loop"] },
-        { "name": "Beyond the loop", "slides": ["folder-loop", "tool-basics", "services", "data-edges", "safeguards", "protocol"] }
+        { "name": "Beyond the loop", "slides": ["folder-loop", "tool-basics", "services", "data-edges", "safeguards", "protocol", "where-text-goes", "context-grows"] }
       ]
     },
     {

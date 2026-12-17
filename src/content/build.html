@@ -510,3 +510,45 @@ invoice_042.pdf</pre></div>
   <div class="callout warning"><p><b>A skill is text supplied in context.</b> Instructions you did not write are still untrusted input, and a skill that ships scripts asks you to trust code. A script is still a resource the harness has to permit and run, so the layers on {{slide:safeguards}} apply.</p></div>
   <p>From here the guide continues with what a model is made of (the local models track) and with the case study's sections on context, memory, providers and delegation.</p>
 </article>
+
+<article data-key="where-text-goes" class="slide" data-kicker="BUILD · WHERE THE TEXT GOES" data-title="Where the text you give the agent actually goes" data-subtitle="Your instructions, a project file, a skill, an agent definition, a memory note and a fetched document all arrive as text in one list.">
+  <p class="lead">Everything an agent knows about a task arrives in one place: the message list that goes to <code class="inline-code box box--xs box--soft">ask_model(MESSAGES)</code>. A harness has many kinds of input, and they travel on one channel. Each kind is text put into the list before the call.</p>
+  <div class="code" data-lang="python">
+    <div class="code-line"><span class="code-text">MESSAGES = [{&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You organise files. Reply with JSON only.&quot;}]</span><span class="code-note">Your instructions. Some APIs carry a separate system role; the script on {{slide:whole-program}} puts the same text in the first user message.</span></div>
+    <div class="code-line"><span class="code-text">MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: open(&quot;CLAUDE.md&quot;).read()})</span><span class="code-note">A project file: read from disk, added as text.</span></div>
+    <div class="code-line"><span class="code-text">MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: open(&quot;skills/tidy/SKILL.md&quot;).read()})</span><span class="code-note">A skill: a Markdown file, added when the harness decides it is relevant.</span></div>
+    <div class="code-line"><span class="code-text">MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: open(&quot;memory/tidy-notes.md&quot;).read()})</span><span class="code-note">A memory note: stored text, retrieved and pasted in.</span></div>
+    <div class="code-line"><span class="code-text">MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Organise the files in Downloads.&quot;})</span><span class="code-note">Your request. The list is now ready to send.</span></div>
+    <div class="code-line"><span class="code-text">reply = ask_model(MESSAGES)</span><span class="code-note">The same function from {{slide:loop}}. No new code path.</span></div>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>Kind of input</th><th>Where it lands</th><th>Who writes it</th></tr></thead><tbody>
+    <tr><td>Instructions you write</td><td>A system message, or the first user turn in this script</td><td>You</td></tr>
+    <tr><td><code class="inline-code box box--xs box--soft">CLAUDE.md</code> or <code class="inline-code box box--xs box--soft">AGENTS.md</code></td><td>A system message, or an early user turn</td><td>The project, or you</td></tr>
+    <tr><td>A <code class="inline-code box box--xs box--soft">SKILL.md</code> skill</td><td>A user turn, added when the skill is loaded</td><td>Whoever wrote the skill</td></tr>
+    <tr><td>An agent or subagent definition</td><td>The system message of that agent's own list</td><td>The harness, or you</td></tr>
+    <tr><td>A memory note</td><td>A user turn, retrieved at the start of a task</td><td>A previous run, or you</td></tr>
+    <tr><td>Retrieved documents</td><td>A user turn, from the search or retrieval step</td><td>Your program</td></tr>
+  </tbody></table></div>
+  <p>Products name and arrange these differently. The list keeps the same shape. A skill is not a smaller model, a new agent or a new tool. It is a file whose text the harness copies into this list. <button class="concept-link button" type="button" data-go="{{num:protocol}}">Open {{slide:protocol}} for what a skill is</button></p>
+  <div class="callout warning"><p><b>Instructions you did not write are still input text.</b> A file from a project, a skill installed from a repository, a search result and a tool listing all sit in the same list as your own words. The roles label who wrote a message; they do not make its text trusted. {{Slide:tool-result}} made the same point about tool results.</p></div>
+  <div class="callout good"><p><b>The whole list goes to the model on every call.</b> The model keeps nothing between calls. Whatever the harness put in the list is what the model receives, all of it, each time.</p></div>
+</article>
+
+<article data-key="context-grows" class="slide" data-kicker="BUILD · THE GROWING LIST" data-title="The context keeps growing" data-subtitle="Every turn sends the whole list again, so each request is longer than the last.">
+  <p class="lead">The loop from {{slide:loop}} adds to the list on every turn: the model's reply, then the tool result. Nothing is removed. The next call carries the whole history with it.</p>
+  <div class="code" data-lang="python">
+    <div class="code-line"><span class="code-text">for turn in range(10):</span><span class="code-note">The same loop. One print has been added.</span></div>
+    <div class="code-line"><span class="code-text">    print(turn, len(MESSAGES), &quot;messages&quot;)</span><span class="code-note">Count what is about to be sent.</span></div>
+    <div class="code-line"><span class="code-text">    reply = ask_model(MESSAGES)</span><span class="code-note">The whole list goes out again.</span></div>
+    <div class="code-line"><span class="code-text">    MESSAGES.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: reply})</span><span class="code-note">One more message.</span></div>
+    <div class="code-line"><span class="code-text">    MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: json.dumps(result)})</span><span class="code-note">Two more. The list never shrinks.</span></div>
+  </div>
+  <div class="runbox box box--md box--sunken"><div class="runbox-head"><span>What each request contains</span><span>scripted</span></div><pre class="runbox-body">turn 0   1 message    the request
+turn 1   3 messages   + reply, + result
+turn 2   5 messages   + reply, + result
+turn 3   7 messages   + reply, + result
+turn 4   9 messages   the reply says done; the loop stops</pre></div>
+  <p>Turn 4 sends nine messages where turn 0 sent one. With a project file, a skill and a few long tool results in the list, the growth is steeper, and every message is paid for again on every call. <button class="concept-link button" type="button" data-go="{{num:context}}">Open {{slide:context}} for what runs out</button></p>
+  <div class="callout"><h3>What real harnesses add on top</h3><p>Modern agents do not simply append until the list is full. They choose what goes in: retrieve the memory note or document that matches this request, load a skill only when the task needs it, summarise or compact old turns, drop what no longer matters. The loop is the same. What changed is the decision about what to put in the list, and a real harness makes that decision every turn.</p><p>This guide does not teach those choices. They are what the products differ on: how much they load by default, how they decide what to keep, and whether you can see any of it.</p></div>
+  <div class="callout good"><p><b>Why build the bare loop first.</b> Once you can see that the list is just text, every trick above is visible for what it is: text added, text left out or text shortened, before the call, by a program someone could read. Nothing about it is hidden. What a product does differently is a choice you can now inspect.</p></div>
+</article>
