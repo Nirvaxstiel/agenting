@@ -348,7 +348,7 @@ window.DECK_NAV = [
           [
             29,
             "Safeguards",
-            "Five layers a beginner can set"
+            "Six layers a beginner can set"
           ],
           [
             30,

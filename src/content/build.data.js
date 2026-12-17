@@ -302,13 +302,13 @@ Object.assign(window.DECK_SLIDES, {
   "roadblocks": [
    [
     "The real tool overwrote a file",
-    "No existence check before the move.",
-    "Check the destination first and return an error result instead of overwriting."
+    "A version of the tool without the existence check.",
+    "Keep the target.exists() check from the real move_file before shutil.move, and return an error result instead of overwriting."
    ],
    [
     "The tool moved a file outside the folder",
-    "The destination was not validated.",
-    "Resolve the path and confirm it stays inside the folder the user chose."
+    "The destination was not checked against the base folder.",
+    "Resolve the path and confirm it stays inside the base folder, as the real move_file on slide 22 does with BASE and target.parents."
    ]
   ]
  },
@@ -576,7 +576,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "What exists",
-    "Five layers, each a few lines"
+    "Six layers, each a few lines"
    ],
    [
     "What they stop",

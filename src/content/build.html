@@ -44,13 +44,15 @@
     <div class="code-line" data-block="call" data-go="23" data-label="Call the tool and feed the result back"><span class="code-text">    MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: json.dumps(result)})</span><span class="hint">The result goes back in. The next turn starts here.</span></div>
   </div>
   <p>Nothing in it is hidden. Each line is an ordinary Python instruction: bring in some modules, define three functions, build a dictionary, then repeat a block until the model says it is finished.</p>
-  <h2>The five parts, and where each one is explained</h2>
+  <h2>The parts of the script, and where each one is explained</h2>
   <div class="table-wrap"><table><thead><tr><th>Part of the script</th><th>What it is</th><th>Where it is built</th></tr></thead><tbody>
+    <tr><td><code class="inline-code">Setup (lines 1 to 5)</code></td><td>The imports, the key read from the environment, the model name and the starting message list.</td><td>Slide 18</td></tr>
     <tr><td><code class="inline-code">def ask_model(messages)</code></td><td>One request to the model, and reading the reply out of it.</td><td>Slide 18</td></tr>
-    <tr><td><code class="inline-code">def list_folder</code>, <code class="inline-code">def move_file</code></td><td>Tools: functions with a name, an input and a result.</td><td>Slides 22 and 23</td></tr>
+    <tr><td><code class="inline-code">def list_folder</code></td><td>A tool: a function with a name, an input and a result.</td><td>Slides 21 and 22</td></tr>
+    <tr><td><code class="inline-code">def move_file</code></td><td>The second tool, with the checks that go before a write.</td><td>Slide 22</td></tr>
     <tr><td><code class="inline-code">TOOLS = { ... }</code></td><td>The allow-list of actions the model is permitted to ask for.</td><td>Slide 21</td></tr>
     <tr><td><code class="inline-code">for turn in range(10)</code></td><td>The loop, with a limit on how many times it can run.</td><td>Slides 17 and 24</td></tr>
-    <tr><td><code class="inline-code">MESSAGES</code></td><td>The conversation. This is everything the model can remember.</td><td>Slide 23</td></tr>
+    <tr><td><code class="inline-code">MESSAGES</code></td><td>The conversation. This is everything the model can remember.</td><td>Slides 18 and 23</td></tr>
   </tbody></table></div>
   <div class="callout"><h3>How this track works</h3><p>Slide 16 begins with <code class="inline-code">print("Hello")</code> and builds upward from there. Each slide takes one part of the script above and shows it alone, in a few lines you can read in one sitting. At slide 24 the whole script comes back, with every line explained and a step-through of one complete run.</p></div>
   <div class="callout good"><p><b>If the shape already looks familiar,</b> that is the intended effect. It is a program with a loop in it, and the loop happens to ask a language model what to do next. The rest of this guide is detail on the parts that make it safe and useful.</p></div>
@@ -61,7 +63,7 @@
 </article>
 
 <article class="slide" data-slide="16" data-track="build" data-kicker="BUILD · HELLO WORLD" data-title="Hello world: what a program actually is" data-subtitle="Before an agent there is a program. Before a program there is one line of text a computer is asked to run.">
-  <p class="script-ref"><a href="#slide-15~blk-setup">Lines 1 to 5 of the whole script</a></p>
+  <p class="script-ref"><a href="#slide-15">The whole script, slide 15</a></p>
   <p class="lead">You do not need to know how to program to follow this track. You need to be able to read one line at a time and predict what it does. That is the whole skill, and it is enough to understand everything that follows.</p>
   <p>A program is a text file containing instructions. Something reads those instructions and carries them out, in order, one after another. In Python that reader is called the interpreter. There is no intelligence in the file, and nothing in it happens until it is run.</p>
   <div class="code" data-lang="python">
@@ -116,7 +118,7 @@ done</pre></div>
 </article>
 
 <article class="slide" data-slide="18" data-track="build" data-kicker="BUILD · THE CALL" data-title="Replace printing text with calling a model" data-subtitle="A model endpoint is a program you send text to and get text back from. The call is a request with a body.">
-  <p class="script-ref"><a href="#slide-15~blk-ask">Lines 8 to 17 of the whole script</a></p>
+  <p class="script-ref"><a href="#slide-15~blk-ask">Lines 8 to 17</a> and <a href="#slide-15~blk-setup">lines 1 to 5</a> of the whole script</p>
   <p class="lead">Until now the program produced text itself. Now it sends text somewhere and displays what comes back. That is the whole difference between a script and an AI script.</p>
   <p>An <b>endpoint</b> is a URL that accepts a request and returns a reply. The request is a POST with three parts: an address, a set of headers, and a body. The body is JSON, which is just text arranged as named fields. The reply is also JSON.</p>
   <div class="code" data-lang="python">
@@ -145,6 +147,7 @@ done</pre></div>
                    "content": "1. invoices\n2. photographs\n3. spreadsheets" } }
   ]
 }</pre></div>
+  <div class="callout"><h3>Where these come from</h3><p>Lines 1 to 5 of the whole script are the setup. <code class="inline-code">import os</code> brings in the module that reads the environment. <code class="inline-code">API_KEY = os.environ["API_KEY"]</code> takes the secret from an environment variable, so the key is never written in a file you share. <code class="inline-code">MODEL = "some-model-name"</code> names the model once, at the top. <code class="inline-code">MESSAGES</code> is the starting conversation: one user message holding your instruction. The request above reads the model name and the key from there.</p></div>
   <div class="callout"><h3>The shape is the same everywhere</h3><p>Every provider's chat API is this: a POST, a body with the model and the messages, an auth header, and a JSON reply. Field names and nesting differ. The shape does not. Once you have read one, you can read the others by looking for the same parts.</p></div>
   <div class="callout warning"><p><b>The address and key above are placeholders.</b> Nothing on this page sends a request anywhere, and the replies shown are scripted so the lesson works without an account. When you do run it, the key goes in an environment variable, not in the file you share.</p></div>
   <h2>What you are actually renting</h2>
@@ -211,7 +214,7 @@ None</pre></div>
 </article>
 
 <article class="slide" data-slide="21" data-track="build" data-kicker="BUILD · TOOL REQUESTS" data-title="Interpret that object as a tool request" data-subtitle="Once the reply has fields, your program can look up what the model asked for and decide whether to do it.">
-  <p class="script-ref"><a href="#slide-15~blk-tools">Lines 20 to 28 of the whole script</a></p>
+  <p class="script-ref"><a href="#slide-15~blk-tools">Lines 20 to 28</a> and <a href="#slide-15~blk-check">lines 35 to 37</a> of the whole script</p>
   <p class="lead">A tool request is not a special kind of message. It is a data structure your program chooses to honour, and the choice happens in ordinary code.</p>
   <div class="code" data-lang="python">
     <div class="code-line"><span class="code-text">def list_folder(folder=None):
@@ -254,17 +257,23 @@ else:
     <div class="mini-card"><span class="tag">IT IS VISIBLE</span><h3>You see the request</h3><p>The printed result shows exactly what the model asked for, which is the thing you most need to inspect.</p></div>
     <div class="mini-card"><span class="tag">IT IS THE SAME SHAPE</span><h3>Swap the body later</h3><p>The loop calls a name and reads a result. It does not care whether the body is real.</p></div>
   </div>
-  <p>When you are ready, the real version has the same name, the same inputs and the same kind of result. Only the body changes:</p>
+  <p>When you are ready, the real version has the same name, the same inputs and the same kind of result. Only the body changes. The lines marked New are the ones you add, and the loop on slide 15 stays as it is:</p>
   <div class="code" data-lang="python">
     <div class="code-line"><span class="code-text">import pathlib, shutil</span><span class="hint">Two standard-library modules for paths and for moving files.</span></div>
-    <div class="code-line"><span class="code-text">def move_file(file, to):
-    target = pathlib.Path(to) / file
-    if target.exists():
-        return {"ok": False, "error": "destination exists"}
-    shutil.move(file, target)
-    return {"ok": True, "moved": file, "to": to}</span><span class="hint">Check first, then act. The result shape is unchanged, so the loop cannot tell the difference.</span></div>
+    <div class="code-line"><span class="code-text">BASE = pathlib.Path("Downloads")</span><span class="hint"><b>New:</b> the folder the user chose. Every move has to stay inside it.</span></div>
+    <div class="code-line"><span class="code-text">LISTED = {"invoice_042.pdf", "IMG_0821.jpg"}</span><span class="hint"><b>New:</b> the names the listing returned. A move may only name one of them.</span></div>
+    <div class="code-line"><span class="code-text">def move_file(file, to):</span><span class="hint">Same name, same inputs as the mock.</span></div>
+    <div class="code-line"><span class="code-text">    target = (BASE / to / file).resolve()</span><span class="hint"><b>New:</b> turn the destination into one full path before checking it.</span></div>
+    <div class="code-line"><span class="code-text">    if file not in LISTED:</span><span class="hint"><b>New:</b> refuse a filename that was never listed.</span></div>
+    <div class="code-line"><span class="code-text">        return {"ok": False, "error": "not a listed file"}</span></div>
+    <div class="code-line"><span class="code-text">    if BASE.resolve() not in target.parents:</span><span class="hint"><b>New:</b> refuse a destination that resolves outside the base folder.</span></div>
+    <div class="code-line"><span class="code-text">        return {"ok": False, "error": "outside the base folder"}</span></div>
+    <div class="code-line"><span class="code-text">    if target.exists():</span><span class="hint">Refuse to overwrite.</span></div>
+    <div class="code-line"><span class="code-text">        return {"ok": False, "error": "destination exists"}</span></div>
+    <div class="code-line"><span class="code-text">    shutil.move(BASE / file, target)</span><span class="hint">Check first, then act.</span></div>
+    <div class="code-line"><span class="code-text">    return {"ok": True, "moved": file, "to": to}</span><span class="hint">The result shape is unchanged, so the loop cannot tell the difference.</span></div>
   </div>
-  <div class="callout warning"><p><b>The real version is where the rules live.</b> Refuse if the destination already exists. Refuse if the destination is outside the folder the user chose. Never delete. These checks belong in the tool, not in the prompt: a prompt is a request to the model, and the tool is where the answer is enforced.</p></div>
+  <div class="callout warning"><p><b>The real version is where the rules live.</b> Refuse a filename that was not listed. Refuse if the destination resolves outside the folder the user chose. Refuse if the destination already exists. Never delete. These checks belong in the tool, not in the prompt: a prompt is a request to the model, and the tool is where the answer is enforced.</p></div>
   <div class="callout good"><p><b>Same interface, different body.</b> That is what makes a tool replaceable: a mock, a real one, a command-line wrapper, or a published connector all look the same to the loop. This is the practical meaning of the case study's "tools are interchangeable".</p></div>
 </article>
 
@@ -332,16 +341,17 @@ else:
   <div class="callout good"><p><b>You have now written an agent harness.</b> Everything else in this guide (permissions, memory, subagents, cheaper models, local models) is about making this loop safe, affordable and useful. None of it is a different idea.</p></div>
 </article>
 
-<article class="slide" data-slide="25" data-track="build" data-kicker="BUILD · BACK TO THE FOLDER" data-title="The same loop, with twelve real files" data-subtitle="The case study drew these steps as boxes. Here is which line of your loop does each one.">
-  <p class="lead">The first half of the guide described an application that inspects a folder, classifies the files, plans, asks for review, then acts and verifies. You now have every part of that. Here is the mapping.</p>
+<article class="slide" data-slide="25" data-track="build" data-kicker="BUILD · BACK TO THE FOLDER" data-title="The same loop, with the folder's twelve files" data-subtitle="The case study drew these steps as boxes. Here is what does each one in your loop, and what you would add.">
+  <p class="lead">The first half of the guide described an application that inspects a folder, classifies the files, plans, asks for review, then acts and verifies. The loop from slide 24 covers Inspect, Act and Verify. The other three phases are small additions you make around it. Here is the mapping.</p>
   <div class="table-wrap"><table><thead><tr><th>Case study phase</th><th>What it is in your loop</th><th>What it has to be careful about</th></tr></thead><tbody>
-    <tr><td>Inspect</td><td>A <code class="inline-code">list_folder</code> tool that returns names, types and sizes</td><td>Reads metadata first. Cheap, and nothing leaves the machine.</td></tr>
+    <tr><td>Inspect</td><td>A <code class="inline-code">list_folder</code> tool that returns names, types and sizes. In the walkthrough it is a two-file mock; a real one lists the folder's twelve files.</td><td>Reads metadata first. Cheap, and nothing leaves the machine.</td></tr>
     <tr><td>Classify</td><td>The model's reply, constrained to a small set of labels</td><td>It can be confidently wrong. Keep a <code class="inline-code">review</code> label instead of forcing a guess.</td></tr>
     <tr><td>Plan</td><td>A reply containing a list of actions</td><td>Validate the whole list before running any of it.</td></tr>
-    <tr><td>Review</td><td>Print the plan and read one line from the keyboard</td><td>This is a function call, not a prompt. It cannot be talked out of asking.</td></tr>
-    <tr><td>Act</td><td><code class="inline-code">move_file</code> with a destination check</td><td>Refuse to overwrite. Never delete.</td></tr>
+    <tr><td>Review</td><td>Print the plan, then read one line from the keyboard. This is the call you would add.</td><td>It is a function call, not a prompt. The answer comes from the person at the keyboard, not from the model.</td></tr>
+    <tr><td>Act</td><td><code class="inline-code">move_file</code> with the checks from slide 22: name listed, inside the base folder, destination free</td><td>Refuse an unlisted name or a path outside the folder. Refuse to overwrite. Never delete.</td></tr>
     <tr><td>Verify</td><td>Call <code class="inline-code">list_folder</code> again afterwards</td><td>Do not accept the model's claim that it worked.</td></tr>
   </tbody></table></div>
+  <p>These two calls are not in the loop on slide 15 yet. They are the ones you would add:</p>
   <div class="code" data-lang="python">
     <div class="code-line"><span class="code-text">for step in plan["actions"]:
     print("will", step["action"], step["file"], "->", step["to"])</span><span class="hint">Show the plan before anything happens. This is the preview the case study describes.</span></div>
@@ -349,10 +359,10 @@ else:
     print("nothing changed")
     raise SystemExit</span><span class="hint"><b>input</b> reads a line from the keyboard. The human gate is one ordinary function call.</span></div>
   </div>
-  <div class="callout"><h3>Everything the case study drew as a box is a line you can point at</h3><p>That is the test of whether you understood a diagram: can you say which function runs, and what it returns? If a box has no line of code behind it, it is a promise, not an implementation.</p></div>
+  <div class="callout"><h3>Every box has a function behind it, or a function you would add</h3><p>That is the test of whether you understood a diagram: can you say which function runs, and what it returns? If a box has no line of code behind it, it is a promise, not an implementation.</p></div>
   <div class="two-col">
-    <div class="mini-card"><span class="tag">WHAT YOU NOW HAVE</span><h3>The same core as a product</h3><p>A loop, a list of tools, a conversation history, a stop condition, and a place for a human to say no.</p></div>
-    <div class="mini-card"><span class="tag">WHAT A PRODUCT ADDS</span><h3>Not a different idea</h3><p>Retries, logging, cost accounting, permissions, memory, a window you click through instead of a terminal, and someone else maintaining all of it.</p></div>
+    <div class="mini-card"><span class="tag">WHAT YOU NOW HAVE</span><h3>The same core as a product</h3><p>A loop, a list of tools with checks, a conversation history, a stop condition. The human gate is one call away, the one shown above.</p></div>
+    <div class="mini-card"><span class="tag">WHAT A PRODUCT ADDS</span><h3>Not a different idea</h3><p>Retries, logging, cost accounting, permissions, memory, an interface you prefer (terminal, editor panel, desktop app or chat), and someone else maintaining all of it.</p></div>
   </div>
 </article>
 
@@ -425,20 +435,22 @@ invoice_042.pdf</pre></div>
   <p class="muted small">The case study's provider slide covers how subscriptions and API keys differ. Slide 39 of the local models track covers the other end: what changes when the model runs on your own machine.</p>
 </article>
 
-<article class="slide" data-slide="29" data-track="build" data-kicker="BUILD · SAFEGUARDS" data-title="Guardrails a beginner can actually set" data-subtitle="Layered defences: a limit in your loop, a check in your tool, redaction on the way out, a scope on the credential, and a human at the door.">
+<article class="slide" data-slide="29" data-track="build" data-kicker="BUILD · SAFEGUARDS" data-title="Guardrails a beginner can actually set" data-subtitle="Six layers: a cap in your loop, an allow-list of tools, an argument and path check in the tool, redaction on the way out, a scope on the credential, and a human at the door.">
   <p class="lead">None of this is exotic. Each item is a few lines or a setting, and each one removes a whole class of surprise.</p>
   <div class="steps">
     <div class="step-row"><span class="step-no">1</span><div><h3>Cap the loop</h3><p>Count the iterations and stop at ten. A model that never says "done" then costs you ten calls, not a weekend.</p></div></div>
     <div class="step-row"><span class="step-no">2</span><div><h3>Allow-list the tools</h3><p>Unknown action: refuse, print it, record it. The dictionary from slide 21 is the list.</p></div></div>
-    <div class="step-row"><span class="step-no">3</span><div><h3>Check before you write</h3><p>Does the destination already exist? Is it inside the folder the user chose? Is the filename one that was actually listed?</p></div></div>
+    <div class="step-row"><span class="step-no">3</span><div><h3>Check the arguments and the path</h3><p>Is the filename one that was actually listed? Is the destination inside the folder the user chose? Does the destination already exist? These are the three checks from slide 22.</p></div></div>
     <div class="step-row"><span class="step-no">4</span><div><h3>Redact before you send</h3><p>Patterns for email addresses, card numbers, long digit strings. Replace them with a placeholder, and accept that a pattern will miss things.</p></div></div>
     <div class="step-row"><span class="step-no">5</span><div><h3>Scope the credential</h3><p>Read-only if read-only is enough. One folder rather than an account. A separate key for the agent rather than your personal one.</p></div></div>
+    <div class="step-row"><span class="step-no">6</span><div><h3>Put a human at the door</h3><p>Print the plan and read one line from the keyboard before anything irreversible. One <code class="inline-code">input</code> call, as on slide 25. The answer comes from the person, not from the model.</p></div></div>
   </div>
   <div class="table-wrap"><table><thead><tr><th>Layer</th><th>What it stops</th><th>What it does not stop</th></tr></thead><tbody>
     <tr><td>Loop cap</td><td>Runaway cost and endless retries</td><td>A wrong action taken once</td></tr>
     <tr><td>Allow-list</td><td>An invented tool name</td><td>A permitted tool called with bad arguments</td></tr>
-    <tr><td>Path check</td><td>Writes outside the folder you chose</td><td>A bad decision inside the folder</td></tr>
+    <tr><td>Argument and path check</td><td>A filename that was never listed, and writes outside the folder you chose</td><td>A bad decision inside the folder</td></tr>
     <tr><td>Redaction</td><td>Obvious personal data in the text you send</td><td>Context that reveals more than the pattern expects</td></tr>
+    <tr><td>Credential scope</td><td>A key or token that can reach more than the task needs</td><td>A credential that was scoped well and shared badly</td></tr>
     <tr><td>Human gate</td><td>Anything irreversible you chose to flag</td><td>You approving something you did not read</td></tr>
   </tbody></table></div>
   <div class="callout"><h3>Intermediaries add a layer, and are one too</h3><p>Some providers and routing services let you define request-level rules: block certain patterns, strip personal data, restrict which upstream provider handles a request, cap spend. These are worth using. They are not a substitute for the layers above, and any intermediary is another party in the data path, so it is worth knowing what it logs.</p></div>
