@@ -320,15 +320,19 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "What exists",
-    "A message list with tool results"
+    "A message list with roles and tool results"
    ],
    [
     "What the model sees",
-    "The whole conversation"
+    "The whole conversation history for this run"
    ],
    [
     "What it can do now",
     "Correct itself on the next turn"
+   ],
+   [
+    "What it is not",
+    "Persistent memory between runs"
    ]
   ],
   "related": [
@@ -420,7 +424,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "What is missing",
-    "Permissions, logging, cost control"
+    "Skills, memory retrieval, logging, cost control"
    ]
   ],
   "related": [
@@ -435,6 +439,10 @@ Object.assign(window.DECK_SLIDES, {
    [
     "Permissions and review",
     8
+   ],
+   [
+    "Skills and protocols",
+    30
    ]
   ],
   "roadblocks": [
@@ -606,6 +614,11 @@ Object.assign(window.DECK_SLIDES, {
     "Redaction removed too much and the task failed",
     "The pattern matched ordinary content.",
     "Log what was redacted (not the value), and narrow the pattern."
+   ],
+   [
+    "A layer passed but the action was still wrong",
+    "A check can have a bug, a policy can have a gap, and a pattern can miss.",
+    "Treat each layer as risk reduction, not proof of correctness. Use independent checks and read the results."
    ]
   ]
  },
@@ -626,6 +639,10 @@ Object.assign(window.DECK_SLIDES, {
    [
     "What it does not buy",
     "Trust in the publisher"
+   ],
+   [
+    "What a skill is",
+    "Instructions and files, not a new agent"
    ]
   ],
   "related": [
@@ -640,6 +657,10 @@ Object.assign(window.DECK_SLIDES, {
    [
     "Connecting to services",
     27
+   ],
+   [
+    "Context and memory",
+    11
    ]
   ],
   "roadblocks": [
@@ -647,6 +668,11 @@ Object.assign(window.DECK_SLIDES, {
     "The tool server works but the harness ignores it",
     "The tool list was not passed, or names collide.",
     "Check the tools the harness advertises before the call; rename on collision."
+   ],
+   [
+    "The agent ignores the skill",
+    "Only the name and description were loaded, or the folder is outside the paths the harness scans.",
+    "Check where the harness looks and whether the description matches the task."
    ]
   ]
  },

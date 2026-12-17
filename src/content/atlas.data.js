@@ -194,6 +194,11 @@ Object.assign(window.DECK_SLIDES, {
     "Different apps behave differently with the same model",
     "Harnesses assemble context, expose tools, enforce permissions, and manage the loop differently.",
     "Compare those responsibilities rather than assuming the model name tells you everything."
+   ],
+   [
+    "The harness let a bad action through",
+    "The harness is code and settings written by people. A check can have a bug, a policy can have a gap, and a path can be read differently than expected.",
+    "Treat the harness as a control boundary that reduces risk, not proof of correctness. Keep independent checks and read the results."
    ]
   ]
  },
@@ -553,7 +558,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "Classification",
-    "Memory is retrieved as needed"
+    "Memory is a set of mechanisms"
    ],
    [
     "Plan",
@@ -588,6 +593,11 @@ Object.assign(window.DECK_SLIDES, {
     "Search does not find the right thing",
     "Exact text search cannot always find information expressed in different words.",
     "Use the simplest retrieval method that matches the problem: filename search, full-text search, AST search, structured indexes, or semantic retrieval."
+   ],
+   [
+    "A remembered fact is out of date",
+    "Persistence is not truth: a stored note, summary or retrieved item can be stale, incomplete or wrong.",
+    "Record when the note was written, check it against a primary source, and let the person correct or remove it."
    ]
   ]
  },

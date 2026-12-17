@@ -31,6 +31,10 @@ Object.assign(window.DECK_SLIDES, {
    [
     "Weights",
     32
+   ],
+   [
+    "Context and memory",
+    11
    ]
   ],
   "roadblocks": [
