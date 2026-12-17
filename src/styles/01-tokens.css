@@ -5,13 +5,22 @@
      items nested inside a card) < --r-md 12px (cards, panels, callouts) < --r-lg 16px
      (shell cards: rail, deck, inspector; and the palette) < --r-pill (fully round).
      Every border-radius in the set is one of these five.
-   - Shadow: exactly two tiers. --shadow-card sits on surfaces resting on the page
-     background (rail, deck card, inspector, casebar, mobile nav and controls).
-     --shadow-pop sits on overlays (command palette, toast). In-card elements
-     (panel-card, state-item, callout, diagram, codebox, branches, pills) carry no
-     elevation shadow; the inset accent bars on focused code lines are focus
-     indicators, not shadows, and the active loop stage draws its ring with an
-     outline.
+   - Elevation: one hard-offset ladder, NieR:Automata style, no soft drop shadows
+     on resting surfaces. Tier 1: --shadow-hard (3px 3px 0) on every card resting
+     on the page (rail, deck card, inspector, casebar, mobile nav and controls)
+     and on the resting nav controls. Tier 2: --shadow-nested (2px 2px 0 at the
+     softer --hard-ink-soft alpha) on blocks nested inside a card (mini-card,
+     step row, criterion, panel card, state item, callout, table, diagram,
+     branch, interface figure, palette row). Tier 3: the press/down steps of the
+     hard shadow (--shadow-hard-press 2px, --shadow-hard-down 1px) on buttons.
+     True overlays (command palette, code toast) keep the soft ladder: --shadow-card
+     (the ambient layer) under --shadow-pop, where an offset would read wrong.
+     The inset accent bars on focused code lines are focus indicators, not shadows.
+   - Rules: one geometric bar pattern (--rule-bars, 50px period: a 10px bar then
+     two 4px sub-bars) under the slide head and as the section divider under h2;
+     short registration ticks (--reg-mark) at the four corners of every card; a
+     dashed 40px grid (--grid-line) on the page behind the scanline. Amber
+     --marker / --marker-ink mark the current phase and warnings.
    - Border: 1px --line for separators, hairlines and cards; 1px --line-strong for
      interactive controls. The 3px accent bar on callouts and the 3px warning bar on
      roadblock cards are the only heavier edges, declared once in 03-components.css.
@@ -54,14 +63,24 @@
     callout, focused code line), --t-select-hover is the quieter hover wipe and
     --t-select-line is the single matching border. */
   --t-nav-tint: #f0e9d9; --t-select: #dfeae2; --t-select-hover: #edf3ea; --t-select-line: #a6c1b6;
-  /* NieR-inspired structure: warm ink hard offset shadow, a low-alpha scanline
-    page texture and a geometric rule ornament under the slide head */
+  /* NieR-inspired structure: one warm-ink hard-offset elevation ladder, a
+    low-alpha scanline and dashed grid on the page, a geometric bar rule under
+    the slide head and h2, registration ticks at card corners and amber status
+    markers. --t-hard-ink-soft carries the quieter nested tier. */
   --t-hard-ink: rgba(77,69,58,.55);
+  --t-hard-ink-soft: rgba(77,69,58,.30);
   --t-shadow-hard: 3px 3px 0 var(--t-hard-ink);
   --t-shadow-hard-press: 2px 2px 0 var(--t-hard-ink);
   --t-shadow-hard-down: 1px 1px 0 var(--t-hard-ink);
+  --t-shadow-nested: 2px 2px 0 var(--t-hard-ink-soft);
+  --t-shadow-label: 1px 1px 0 rgba(77,69,58,.24);
   --t-texture-line: rgba(77,69,58,.045);
+  --t-grid-line: rgba(77,69,58,.085);
+  --t-reg-mark: rgba(77,69,58,.42);
   --t-ornament: #b3a888;
+  --t-rule-bars: repeating-linear-gradient(90deg, var(--t-ornament) 0 10px, transparent 10px 22px, var(--t-ornament) 22px 26px, transparent 26px 28px, var(--t-ornament) 28px 32px, transparent 32px 50px);
+  --t-marker: #a2711e; --t-marker-ink: #8a5c10;
+  --t-on-accent-muted: #c7dfd6;
   /* lines: warm hairlines, eased to match the lifted paper; --line for hairlines and
      cards, --line-strong for interactive controls */
   --t-line: #e0d8c5; --t-line-strong: #bfb59b;
@@ -92,9 +111,12 @@
   --ink-inverse: var(--t-ink-inverse); --hint-glyph: var(--t-hint-glyph);
   --nav-tint: var(--t-nav-tint);
   --select: var(--t-select); --select-hover: var(--t-select-hover); --select-line: var(--t-select-line);
-  --hard-ink: var(--t-hard-ink);
+  --hard-ink: var(--t-hard-ink); --hard-ink-soft: var(--t-hard-ink-soft);
   --shadow-hard: var(--t-shadow-hard); --shadow-hard-press: var(--t-shadow-hard-press); --shadow-hard-down: var(--t-shadow-hard-down);
-  --texture-line: var(--t-texture-line); --ornament: var(--t-ornament);
+  --shadow-nested: var(--t-shadow-nested); --shadow-label: var(--t-shadow-label);
+  --texture-line: var(--t-texture-line); --grid-line: var(--t-grid-line); --reg-mark: var(--t-reg-mark);
+  --ornament: var(--t-ornament); --rule-bars: var(--t-rule-bars);
+  --marker: var(--t-marker); --marker-ink: var(--t-marker-ink); --on-accent-muted: var(--t-on-accent-muted);
   --line: var(--t-line); --line-strong: var(--t-line-strong);
   --warning-border: var(--t-warning-border);
   --warning-line: var(--t-warning-line); --good-line: var(--t-good-line);
@@ -178,11 +200,19 @@
     --t-ink-inverse: #04150e; --t-hint-glyph: #3f5666;
     --t-nav-tint: #141f2c; --t-select: #083e30; --t-select-hover: #16312a; --t-select-line: #145a48;
     --t-hard-ink: rgba(0,255,159,.30);
+    --t-hard-ink-soft: rgba(0,255,159,.18);
     --t-shadow-hard: 3px 3px 0 var(--t-hard-ink);
     --t-shadow-hard-press: 2px 2px 0 var(--t-hard-ink);
     --t-shadow-hard-down: 1px 1px 0 var(--t-hard-ink);
+    --t-shadow-nested: 2px 2px 0 var(--t-hard-ink-soft);
+    --t-shadow-label: 1px 1px 0 rgba(0,255,159,.20);
     --t-texture-line: rgba(179,229,252,.03);
+    --t-grid-line: rgba(179,229,252,.06);
+    --t-reg-mark: rgba(0,255,159,.36);
     --t-ornament: #0f6b52;
+    --t-rule-bars: repeating-linear-gradient(90deg, var(--t-ornament) 0 10px, transparent 10px 22px, var(--t-ornament) 22px 26px, transparent 26px 28px, var(--t-ornament) 28px 32px, transparent 32px 50px);
+    --t-marker: #ffa726; --t-marker-ink: #ffb74d;
+    --t-on-accent-muted: #0b2a1e;
     --t-line: #1a2332; --t-line-strong: #2b3b52;
     --t-warning-border: #5a4116;
     --t-warning-line: #ffa726; --t-good-line: #00ff9f;
@@ -209,11 +239,19 @@
   --t-ink-inverse: #04150e; --t-hint-glyph: #3f5666;
   --t-nav-tint: #141f2c; --t-select: #083e30; --t-select-hover: #16312a; --t-select-line: #145a48;
   --t-hard-ink: rgba(0,255,159,.30);
+  --t-hard-ink-soft: rgba(0,255,159,.18);
   --t-shadow-hard: 3px 3px 0 var(--t-hard-ink);
   --t-shadow-hard-press: 2px 2px 0 var(--t-hard-ink);
   --t-shadow-hard-down: 1px 1px 0 var(--t-hard-ink);
+  --t-shadow-nested: 2px 2px 0 var(--t-hard-ink-soft);
+  --t-shadow-label: 1px 1px 0 rgba(0,255,159,.20);
   --t-texture-line: rgba(179,229,252,.03);
+  --t-grid-line: rgba(179,229,252,.06);
+  --t-reg-mark: rgba(0,255,159,.36);
   --t-ornament: #0f6b52;
+  --t-rule-bars: repeating-linear-gradient(90deg, var(--t-ornament) 0 10px, transparent 10px 22px, var(--t-ornament) 22px 26px, transparent 26px 28px, var(--t-ornament) 28px 32px, transparent 32px 50px);
+  --t-marker: #ffa726; --t-marker-ink: #ffb74d;
+  --t-on-accent-muted: #0b2a1e;
   --t-line: #1a2332; --t-line-strong: #2b3b52;
   --t-warning-border: #5a4116;
   --t-warning-line: #ffa726; --t-good-line: #00ff9f;
@@ -234,7 +272,7 @@
 :root[data-theme="light"] { color-scheme: light; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background-color: var(--bg); background-image: repeating-linear-gradient(0deg, var(--texture-line) 0 1px, transparent 1px 4px); color: var(--ink-1); font-family: var(--sans); font-size: var(--fs-base); line-height: var(--leading-normal); text-rendering: optimizeLegibility; }
+body { margin: 0; background-color: var(--bg); background-image: repeating-linear-gradient(0deg, var(--texture-line) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, transparent 0 10px, var(--bg) 10px 20px), repeating-linear-gradient(0deg, transparent 0 10px, var(--bg) 10px 20px), repeating-linear-gradient(0deg, var(--grid-line) 0 1px, transparent 1px 40px), repeating-linear-gradient(90deg, var(--grid-line) 0 1px, transparent 1px 40px); color: var(--ink-1); font-family: var(--sans); font-size: var(--fs-base); line-height: var(--leading-normal); text-rendering: optimizeLegibility; }
 button, a { font: inherit; }
 a { color: var(--accent-dark); text-underline-offset: .18em; }
 button { color: inherit; }

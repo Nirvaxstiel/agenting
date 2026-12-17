@@ -4,12 +4,21 @@
 .brand-mark { display: grid; place-items: center; width: 29px; height: 29px; color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); }
 .tool-button { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: var(--s2) var(--s4); border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); font-size: var(--fs-md); line-height: 1; color: var(--ink-1); text-decoration: none; font-weight: var(--weight-semibold); cursor: pointer; }
 .app-shell { display: grid; grid-template-columns: 236px minmax(0,1fr) 286px; gap: var(--s6); width: min(1580px, 100%); height: 100dvh; margin: 0 auto; padding: var(--s6); overflow: hidden; }
-/* One card primitive for the shell surfaces: border, radius, shadow and fill.
+/* One card primitive for the shell surfaces: border, radius, hard-offset
+   elevation, fill and the four registration ticks. Every card resting on the
+   page shares the top rung of the elevation ladder (--shadow-hard); the
+   overlays that read wrong with an offset (palette, toast) keep --shadow-pop.
    The three panes add --scroll (overflow and overscroll containment); the case
-   bar adds --bar for the tighter radius and translucent fill. */
-.card { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-card); }
+   bar adds --bar for the tighter radius and translucent fill. The ticks are
+   background layers so they sit behind the card content and stay pinned to the
+   corners when the card scrolls. */
+.card { position: relative; border: 1px solid var(--line); border-radius: var(--r-lg); background-color: var(--surface); box-shadow: var(--shadow-hard);
+  background-image: linear-gradient(var(--reg-mark), var(--reg-mark)), linear-gradient(var(--reg-mark), var(--reg-mark)), linear-gradient(var(--reg-mark), var(--reg-mark)), linear-gradient(var(--reg-mark), var(--reg-mark)), linear-gradient(var(--reg-mark), var(--reg-mark)), linear-gradient(var(--reg-mark), var(--reg-mark)), linear-gradient(var(--reg-mark), var(--reg-mark)), linear-gradient(var(--reg-mark), var(--reg-mark));
+  background-repeat: no-repeat;
+  background-size: 10px 1px, 1px 10px, 10px 1px, 1px 10px, 10px 1px, 1px 10px, 10px 1px, 1px 10px;
+  background-position: left 7px top 7px, left 7px top 7px, right 7px top 7px, right 7px top 7px, left 7px bottom 7px, left 7px bottom 7px, right 7px bottom 7px, right 7px bottom 7px; }
 .card--scroll { overflow: auto; overscroll-behavior: contain; }
-.card--bar { border-radius: var(--r-md); background: var(--glass-surface); }
+.card--bar { border-radius: var(--r-md); background-color: var(--glass-surface); }
 /* One box primitive: the in-card bordered surface trio (hairline border, radius,
    fill) declared once. Modifiers step the radius and the fill; in-card shapes
    consume these instead of re-typing the trio. */
@@ -20,6 +29,11 @@
 .box--soft { background: var(--surface-soft); }
 .box--sunken { background: var(--surface-sunken); }
 .box--code { background: var(--code-bg); }
+/* Nested elevation: blocks inside a card sit one rung down the ladder
+   (--shadow-nested, 2px at the softer ink alpha), so a card never shares the
+   casebar's exact drop. One list, one declaration. Palette rows take the same
+   nested step; the overlay itself keeps the soft --shadow-pop. */
+.card .box--md, .card .criterion, .inspector .panel-card, .inspector .state-item, .slide-content .callout, .slide-content .table-wrap, .slide-content .diagram, .slide-content .branch, .slide-content .concept-panel, .cmdk-hit { box-shadow: var(--shadow-nested); }
 /* One button primitive: the interactive control shell, declared once. --ghost
    drops the border and fill for tabs and palette rows. */
 .button { border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); cursor: pointer; }
@@ -42,7 +56,7 @@
 .nav-head strong, .inspector-head strong { display: block; font-size: var(--fs-md); }
 .nav-group { margin-top: var(--s3); padding: var(--s1) .15rem var(--s2); border-radius: var(--r-md); }
 .nav-group[open] { background: var(--nav-tint); }
-.nav-group-label { display: flex; align-items: center; gap: var(--s2); margin: 0; padding: var(--s3) var(--s3); color: var(--ink-4); font-size: var(--fs-xs); font-weight: var(--weight-heavy); letter-spacing: var(--tracking-wider); text-transform: uppercase; list-style: none; }
+.nav-group-label { display: flex; align-items: center; gap: var(--s2); margin: 0; padding: var(--s3) var(--s3); color: var(--ink-4); font-size: var(--fs-xs); font-weight: var(--weight-heavy); letter-spacing: var(--tracking-wider); text-transform: uppercase; text-shadow: var(--shadow-label); list-style: none; }
 .nav-group-label::-webkit-details-marker { display: none; }
 .folder-glyph { display: inline-block; width: .8rem; color: var(--accent); font-size: var(--fs-sm); transition: transform var(--dur-fast) var(--ease); }
 .nav-group:not([open]) .folder-glyph { transform: rotate(-90deg); }
@@ -51,52 +65,72 @@
 .nav-item > * { position: relative; z-index: 1; }
 /* The active item is contained by its own rounded box: an inset ring instead of
    an outer offset shadow, and a left rule set in from the radius with room to
-   the label. */
-.nav-item[aria-current="step"] { background: var(--select); color: var(--accent-dark); box-shadow: inset 0 0 0 1px var(--select-line); }
+   the label. Reverse video: the selected item inverts to the accent slab with
+   the inverse ink (light: dark teal on paper, 8.6:1; dark: neon green on the
+   blue-black ground, 14.8:1) and a muted inverse for the number and
+   description (light 6.3:1, dark 12.1:1). Only the active nav item inverts. */
+.nav-item[aria-current="step"] { background: var(--accent-dark); color: var(--ink-inverse); box-shadow: inset 0 0 0 1px var(--accent-dark); }
 /* NieR-style left rule on the active item: a short geometric bar, not a slab. */
-.nav-item[aria-current="step"]::before { content: ""; position: absolute; left: var(--s2); top: var(--s3); bottom: var(--s3); width: 3px; border-radius: var(--r-pill); background: var(--accent-dark); }
+.nav-item[aria-current="step"]::before { content: ""; position: absolute; left: var(--s2); top: var(--s3); bottom: var(--s3); width: 3px; border-radius: var(--r-pill); background: var(--ink-inverse); }
 .nav-num { padding-top: .07rem; color: var(--ink-5); font: var(--weight-bold) var(--fs-xs) var(--mono); }
-.nav-item[aria-current="step"] .nav-num { color: var(--accent-dark); }
+.nav-item[aria-current="step"] .nav-num { color: var(--on-accent-muted); }
 .nav-label { font-size: var(--fs-md); font-weight: var(--weight-semibold); line-height: var(--leading-tight); }
 .nav-desc { display: block; margin-top: .12rem; color: var(--ink-4); font-size: var(--fs-sm); font-weight: var(--weight-regular); }
-.nav-item[aria-current="step"] .nav-desc { color: var(--accent-muted); }
+.nav-item[aria-current="step"] .nav-desc { color: var(--on-accent-muted); }
 .mobile-nav { display: none; }
 .mobile-controls { display: none; }
 /* One scroll model: the column is a plain frame, the case bar sits pinned in
    it, and the deck card is the only scroll container of the centre pane, so
    its overlay thumb is drawn inside the card's own rounded border. */
 .deck-column { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
-.casebar { flex: none; margin-bottom: var(--s5); padding: var(--s5) var(--s5) var(--s4); box-shadow: var(--shadow-hard); }
+.casebar { flex: none; margin-bottom: var(--s5); padding: var(--s5) var(--s5) var(--s4); }
 .casebar-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s5); }
 .case-title { display: flex; align-items: center; gap: var(--s3); min-width: 0; }
 .case-title strong { font-size: var(--fs-md); white-space: nowrap; }
 .case-title span { overflow: hidden; color: var(--ink-4); font-size: var(--fs-sm); text-overflow: ellipsis; white-space: nowrap; }
-.case-status { flex: none; color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wider); text-transform: uppercase; }
+.case-status { flex: none; color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wider); text-shadow: var(--shadow-label); text-transform: uppercase; }
 .phase-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: var(--s1); margin-top: var(--s4); }
 .phase-step { display: grid; gap: var(--s1); padding: 0; }
 .phase-line { height: 4px; border-radius: var(--r-pill); background: var(--line); }
 .phase-step.active .phase-line, .phase-step.done .phase-line { background: var(--accent); }
-.phase-step span:last-child { color: var(--ink-5); font-size: var(--fs-xs); font-weight: var(--weight-bold); }
-.phase-step.active span:last-child { color: var(--accent-dark); }
+/* Amber status marker on the current phase: the bar and its label take the
+   amber marker pair, and a small square sits before the label. Done phases
+   stay in the accent family. */
+.phase-step.active .phase-line { background: var(--marker); }
+.phase-step span:last-child { color: var(--ink-5); font-size: var(--fs-xs); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wider); text-shadow: var(--shadow-label); text-transform: uppercase; }
+.phase-step.active span:last-child { color: var(--marker-ink); }
+.phase-step.active span:last-child::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: .3rem; background: var(--marker); vertical-align: .04em; }
 .deck-card { flex: 1 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; overflow-anchor: none; }
-.slide-head { position: relative; padding: clamp(1.25rem,3vw,2.25rem) clamp(1.25rem,3.4vw,2.6rem) var(--s6); border-bottom: 1px solid var(--line); background: var(--surface); }
-/* Geometric rule ornament under the head: a repeating long-bar plus square motif. */
-.slide-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 4px; background: repeating-linear-gradient(90deg, var(--ornament) 0 18px, transparent 18px 22px, var(--ornament) 22px 26px, transparent 26px 30px); }
+/* Double rule under the head: the 50px geometric bar band (--rule-bars: a 10px
+   bar then two 4px sub-bars) above a hairline, both pinned to the bottom edge.
+   The head stays transparent so the card's own surface and corner ticks show. */
+.slide-head { position: relative; padding: clamp(1.25rem,3vw,2.25rem) clamp(1.25rem,3.4vw,2.6rem) calc(var(--s6) + 3px); background: transparent; }
+.slide-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 7px; background-image: var(--rule-bars), linear-gradient(var(--line-strong), var(--line-strong)); background-repeat: repeat-x, no-repeat; background-size: 100% 4px, 100% 1px; background-position: left top, left bottom; }
 .slide-meta { display: flex; align-items: center; justify-content: space-between; gap: var(--s5); margin-bottom: var(--s5); }
-.kicker { color: var(--accent); font-size: var(--fs-xs); font-weight: var(--weight-heavy); letter-spacing: var(--tracking-wider); text-transform: uppercase; }
+.kicker { color: var(--accent); font-size: var(--fs-xs); font-weight: var(--weight-heavy); letter-spacing: var(--tracking-wider); text-shadow: var(--shadow-label); text-transform: uppercase; }
 .slide-count, .loop-demo-head span { color: var(--ink-4); font: var(--weight-bold) var(--fs-xs) var(--mono); }
-.slide-count { letter-spacing: var(--tracking-wider); text-transform: uppercase; }
+.slide-count { letter-spacing: var(--tracking-wider); text-shadow: var(--shadow-label); text-transform: uppercase; }
+/* Sentence case stays; the title gets a short underline rule instead of the
+   pen's uppercase display face. */
 .slide-head h1 { max-width: 850px; margin: 0; font-size: var(--fs-display); line-height: 1.08; letter-spacing: var(--tracking-display); }
+.slide-head h1::after { content: ""; display: block; width: 4.5rem; height: 3px; margin-top: var(--s5); border-radius: var(--r-pill); background: var(--accent); }
 .slide-subtitle { max-width: 830px; margin: var(--s5) 0 0; color: var(--ink-3); font-size: var(--fs-base); }
 .slide-content { min-height: 390px; padding: clamp(1.25rem,3vw,2.6rem); }
 .slide { display: none; animation: arrive .18s ease-out; }
 .slide.active { display: block; }
 @keyframes arrive { from { opacity: .45; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 .slide-content h2 { margin: var(--s8) 0 var(--s3); font-size: var(--fs-xl); letter-spacing: var(--tracking-tight); }
+/* Section divider: the same 50px geometric bars, one bar-and-a-half wide, as a
+   short rule under each h2 instead of a full-width line. */
+.slide-content h2::after { content: ""; display: block; width: 200px; max-width: 100%; height: 4px; margin-top: var(--s3); background-image: var(--rule-bars); }
 .slide-content h2:first-child { margin-top: 0; }
 .slide-content h3 { margin: 0 0 var(--s2); font-size: var(--fs-lg); }
 .slide-content p { color: var(--ink-3); font-size: var(--fs-base); }
-.nav-controls { display: flex; justify-content: space-between; align-items: center; gap: var(--s5); padding: var(--s5) var(--s6); border-top: 1px solid var(--line); background: var(--surface-sunken); }
+.nav-controls { display: flex; justify-content: space-between; align-items: center; gap: var(--s5); padding: var(--s5) var(--s6); border-top: 1px solid var(--line); background-color: var(--surface-sunken);
+  background-image: linear-gradient(var(--reg-mark), var(--reg-mark)), linear-gradient(var(--reg-mark), var(--reg-mark)), linear-gradient(var(--reg-mark), var(--reg-mark)), linear-gradient(var(--reg-mark), var(--reg-mark));
+  background-repeat: no-repeat;
+  background-size: 10px 1px, 1px 10px, 10px 1px, 1px 10px;
+  background-position: left 6px bottom 6px, left 6px bottom 6px, right 6px bottom 6px, right 6px bottom 6px; }
 .control-buttons { display: flex; flex: none; gap: var(--s3); }
 .control { min-height: 38px; padding: var(--s3) var(--s5); color: var(--ink-1); font-size: var(--fs-md); font-weight: var(--weight-bold); white-space: nowrap; box-shadow: var(--shadow-hard); }
 .control.primary { border-color: var(--accent-dark); background: var(--accent-dark); color: var(--ink-inverse); }
@@ -121,7 +155,8 @@
 .panel-card strong { display: block; margin-bottom: .16rem; color: var(--ink-2); font-size: var(--fs-md); }
 .panel-card span { display: block; color: var(--ink-4); font-size: var(--fs-sm); line-height: var(--leading-normal); }
 .roadblock-card { border-left-color: var(--warning-line); }
-.detail-box { margin-top: var(--s4); padding: var(--s5); border: 1px solid var(--warning-border); border-radius: var(--r-sm); background: var(--warning-soft); }
+.detail-box { position: relative; margin-top: var(--s4); padding: var(--s5); border: 1px solid var(--warning-border); border-radius: var(--r-sm); background: var(--warning-soft); box-shadow: var(--shadow-nested); }
+.detail-box::after { content: ""; position: absolute; top: 6px; right: 6px; width: 7px; height: 7px; background: var(--marker); }
 .detail-box h4 { margin: 0 0 var(--s1); font-size: var(--fs-md); }
 .detail-box p { margin: var(--s1) 0; color: var(--warning-ink); font-size: var(--fs-sm); }
 .detail-box b { color: var(--warning-ink-deep); }
