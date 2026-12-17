@@ -445,6 +445,7 @@ invoice_042.pdf</pre></div>
 
 <article class="slide" data-slide="29" data-track="build" data-kicker="BUILD · SAFEGUARDS" data-title="Guardrails a beginner can actually set" data-subtitle="Six layers: a cap in your loop, an allow-list of tools, an argument and path check in the tool, redaction on the way out, a scope on the credential, and a human at the door.">
   <p class="lead">None of this is exotic. Each item is a few lines or a setting, and each one removes a whole class of surprise.</p>
+  <p>These layers are code and settings written by people. The harness also decides what happens when a step fails: retry it or stop the run. It is a control boundary, not an infallible guardian: it reduces risk, it cannot guarantee correctness.</p>
   <div class="steps">
     <div class="step-row"><span class="step-no">1</span><div><h3>Cap the loop</h3><p>Count the iterations and stop at ten. A model that never says "done" then costs you ten calls, not a weekend.</p></div></div>
     <div class="step-row"><span class="step-no">2</span><div><h3>Allow-list the tools</h3><p>Unknown action: refuse, print it, record it. The dictionary from slide 21 is the list.</p></div></div>

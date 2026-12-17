@@ -610,6 +610,11 @@ Object.assign(window.DECK_SLIDES, {
     "Redaction removed too much and the task failed",
     "The pattern matched ordinary content.",
     "Log what was redacted (not the value), and narrow the pattern."
+   ],
+   [
+    "A layer passed but the action was still wrong",
+    "A check can have a bug, a policy can have a gap, and a pattern can miss.",
+    "Treat each layer as risk reduction, not proof of correctness. Use independent checks and read the results."
    ]
   ]
  },

@@ -194,6 +194,11 @@ Object.assign(window.DECK_SLIDES, {
     "Different apps behave differently with the same model",
     "Harnesses assemble context, expose tools, enforce permissions, and manage the loop differently.",
     "Compare those responsibilities rather than assuming the model name tells you everything."
+   ],
+   [
+    "The harness let a bad action through",
+    "The harness is code and settings written by people. A check can have a bug, a policy can have a gap, and a path can be read differently than expected.",
+    "Treat the harness as a control boundary that reduces risk, not proof of correctness. Keep independent checks and read the results."
    ]
   ]
  },

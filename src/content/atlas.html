@@ -125,10 +125,11 @@
             <div class="steps">
               <div class="step-row"><span class="step-no">1</span><div><h3>Prepare the request</h3><p>The harness combines your instructions with the relevant project or folder information.</p></div></div>
               <div class="step-row"><span class="step-no">2</span><div><h3>Ask the model</h3><p>The model returns a response, perhaps requesting a specific tool operation.</p></div></div>
-              <div class="step-row"><span class="step-no">3</span><div><h3>Check the proposal</h3><p>The harness checks whether the tool exists, whether the request is valid, and whether it is permitted.</p></div></div>
-              <div class="step-row"><span class="step-no">4</span><div><h3>Run and observe</h3><p>The harness invokes the tool, receives its result, updates the task state, and decides what happens next.</p></div></div>
+              <div class="step-row"><span class="step-no">3</span><div><h3>Check the proposal</h3><p>The harness checks whether the tool exists, whether its arguments and paths are valid, and whether it is permitted.</p></div></div>
+              <div class="step-row"><span class="step-no">4</span><div><h3>Run and observe</h3><p>The harness invokes the tool, receives its result, retries or stops when a step fails, updates the task state, and decides what happens next.</p></div></div>
             </div>
             <div class="callout good"><p><b>A useful mental model:</b> the model proposes; the harness checks and runs permitted operations; tools interact with the outside world. Together, these parts make up the agent.</p></div>
+            <p>The harness is the control boundary between a model's proposal and anything real happening, and it is not an infallible guardian: it reduces risk, it cannot guarantee correctness.</p>
             <p>The harness is not synonymous with the agent, and it is not the model. It is one major part of the agent system. This is why two applications using the same model can behave very differently. They may assemble context differently, expose different tools, enforce different permissions, and manage the execution loop differently.</p>
           </article>
 
