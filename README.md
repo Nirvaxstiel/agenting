@@ -6,6 +6,7 @@ Three tracks in one page.
 - **The case study** (slides 00 to 14). One folder, twelve files, followed from request to verified result.
 - **Build an agent** (slides 15 to 30). From `print` to a working harness loop, in Python.
 - **Local models** (slides 31 to 39). What the weights are, what quantization costs, and what running it yourself means.
+- **The whole map** (slide 40). Every slide in one view, with the closing choice.
 
 ## Layout
 
@@ -13,7 +14,7 @@ Three tracks in one page.
 src/index.html        shell: topbar, deck frame, inspector, palette markup
 src/styles/           tokens, shell, components, palette, tracks, experiments, responsive
 src/js/               engine, router, palette, loop demo, boot
-src/content/          per-track markup (atlas, build, local) and their data objects
+src/content/          per-track markup (atlas, build, local, map) and their data objects
 tools/build.py        inlines everything into dist/agenting.html
 EDITORIAL.md          the rules every slide has to pass
 ```

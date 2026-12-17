@@ -147,6 +147,20 @@ window.DECK_TRACKS = {
       "39": 4
     },
     "status": {}
+  },
+  "map": {
+    "label": "The whole map",
+    "caseTitle": "Finished",
+    "caseNote": "Every track and every slide in one view, with links back to each one",
+    "phases": [
+      {
+        "label": "MAP",
+        "go": 40
+      }
+    ],
+    "phaseForSlide": {
+      "40": 0
+    }
   }
 };
 
@@ -402,6 +416,23 @@ window.DECK_NAV = [
             39,
             "Local vs rented",
             "What you gain and what you take on"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "track": "map",
+    "label": "The whole map",
+    "note": "The end of the journey, and every slide in one place.",
+    "groups": [
+      {
+        "name": "Closing",
+        "items": [
+          [
+            40,
+            "You have reached the end",
+            "The whole guide in one view"
           ]
         ]
       }
