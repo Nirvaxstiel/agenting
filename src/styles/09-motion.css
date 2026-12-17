@@ -47,6 +47,25 @@ a[href^="http"]:active, .iface figcaption a[href^="http"]:active {
   transform: translate(1px,1px); box-shadow: var(--shadow-hard-down);
 }
 
+/* A keyword link (.kw.ref) joins the same interaction model as the other
+   controls: the left-fill wipe in --hover, a 1px lift on the nested shadow,
+   a 1px press, the shared focus ring. A plain .kw span stays static because
+   it is not a control. */
+.slide-content .kw.ref {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: inline-block; padding: .08em .28em; margin: -.08em -.28em;
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.slide-content .kw.ref::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--hover); transform: scaleX(0); transform-origin: left center;
+  transition: transform var(--dur-mid) var(--ease); pointer-events: none;
+}
+.slide-content .kw.ref:hover::after { transform: scaleX(1); }
+.slide-content .kw.ref:hover { transform: translate(-1px,-1px); box-shadow: var(--shadow-nested); color: var(--accent-dark); }
+.slide-content .kw.ref:active { transform: translate(1px,1px); box-shadow: var(--shadow-hard-down); }
+.slide-content .kw.ref:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
 /* The active nav indicator slides into place. */
 .nav-item[aria-current="step"]::before { animation: nav-indicator var(--dur-mid) var(--ease) both; }
 @keyframes nav-indicator {
