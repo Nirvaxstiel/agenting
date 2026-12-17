@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="An interactive field guide to AI agents: what the pieces are, how to build the loop from scratch, and what local models actually are.">
-  <meta name="theme-color" content="#f4f5f6">
+  <meta name="theme-color" content="">
   <title>Your AI Subscription Can Do More · Interactive field guide</title>
   <link rel="stylesheet" href="styles/01-tokens.css">
   <link rel="stylesheet" href="styles/02-shell.css">
@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="styles/05-tracks.css">
   <link rel="stylesheet" href="styles/06-experiments.css">
   <link rel="stylesheet" href="styles/07-responsive.css">
+  <script src="js/09-theme.js"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -27,6 +28,7 @@
             <button class="top-link icon" id="histForward" type="button" title="Forward again (Alt+→)" aria-label="Forward through your trail">→</button>
           </div>
           <button class="top-link search-open" id="cmdkOpen" type="button" title="Search every slide, callout, table cell and roadblock">Search <kbd class="cmdk-key">Ctrl K</kbd></button>
+          <button class="top-link icon theme-toggle" id="themeToggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-glyph" aria-hidden="true">☀</span></button>
         </div>
       </div>
       <div class="rail-groups" id="railGroups"></div>
@@ -41,6 +43,7 @@
         <button class="top-link icon" id="mHistForward" type="button" title="Forward again (Alt+→)" aria-label="Forward through your trail">→</button>
       </div>
       <button class="top-link search-open" id="mCmdkOpen" type="button" title="Search every slide, callout, table cell and roadblock" aria-label="Search">Search</button>
+      <button class="top-link icon theme-toggle" id="mThemeToggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-glyph" aria-hidden="true">☀</span></button>
     </div>
 
     <details class="mobile-nav" id="mobileNav">

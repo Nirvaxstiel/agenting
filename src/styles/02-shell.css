@@ -95,3 +95,6 @@
 .top-link.icon { min-width: 28px; padding: .42rem .4rem; font: 700 .8rem var(--mono); text-align: center; }
 .top-link.search-open { display: inline-flex; align-items: center; gap: .45rem; }
 .top-link:disabled { opacity: .4; cursor: not-allowed; }
+.theme-toggle { flex: none; }
+.theme-toggle .theme-glyph { display: block; line-height: 1; }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

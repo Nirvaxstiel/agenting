@@ -52,6 +52,85 @@
       --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
+
+/* Theme layers. The :root block above is the light theme and never changes.
+   The dark palette is written once as private --d-* values, then mapped onto the
+   semantic tokens in two contexts:
+   1. @media (prefers-color-scheme: dark) with :not([data-theme="light"]) so the
+      reader's system preference applies until they choose;
+   2. :root[data-theme="dark"] for an explicit choice (or a resolved system
+      default), which wins over the media query.
+   An explicit [data-theme="light"] keeps the base light values because the
+   media rule excludes it. Dark surfaces are a neutral ramp rather than inverted
+   white: ink is light, teal accent becomes light for links, the primary button
+   flips to dark ink on light teal, the terminal stays green-black while code
+   blocks stay neutral, and the amber mark becomes a deep amber chip. */
+:root {
+  --d-bg: #0f1419; --d-surface: #171d23; --d-surface-soft: #1c232a; --d-surface-sunken: #131920;
+  --d-ink-1: #e6edf1; --d-ink-2: #cdd8de; --d-ink-3: #a9b7c0; --d-ink-4: #8d9ca6; --d-ink-5: #6f7f8a;
+  --d-ink-inverse: #0f1419; --d-hint-glyph: #4d5b65;
+  --d-line: #2a343d; --d-line-strong: #3d4a55;
+  --d-accent-line: #2e5a60; --d-callout-line: #2a4f54; --d-warning-border: #5a4a30; --d-good-border: #35543d;
+  --d-warning-line: #b99658; --d-good-line: #7ea888;
+  --d-shadow-card: 0 10px 30px rgba(0,0,0,.42);
+  --d-shadow-pop: 0 26px 64px rgba(0,0,0,.66);
+  --d-accent: #58c0c9; --d-accent-dark: #93d7dd; --d-accent-soft: #16333a; --d-accent-muted: #86b3b8;
+  --d-warning-soft: #2a2419; --d-warning-ink: #d6c9ad; --d-warning-ink-deep: #e8dbbc;
+  --d-good-soft: #17271d;
+  --d-code-bg: #141b21; --d-code-hover: #1a262d; --d-code-focus: #173039; --d-code-preview: #172b33;
+  --d-link-hover: #1a2a30; --d-runbox-head: #1a2229;
+  --d-terminal-bg: #07181b; --d-terminal-head: #0d2327; --d-terminal-line: #1f4449;
+  --d-terminal-ink: #dbe7ec; --d-terminal-head-ink: #9db0ba; --d-terminal-prompt: #7fd3ca;
+  --d-mark-bg: #6b4e12; --d-mark-ink: #ffe7a8;
+  --d-glass-surface: rgba(23,29,35,.94); --d-toast-bg: rgba(20,26,32,.97);
+  --d-backdrop: rgba(4,8,11,.62);
+  --d-tok-kw: #c79afe; --d-tok-str: #7dd9a8; --d-tok-num: #f0a878; --d-tok-call: #86c9ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: var(--d-bg); --surface: var(--d-surface); --surface-soft: var(--d-surface-soft); --surface-sunken: var(--d-surface-sunken);
+    --ink-1: var(--d-ink-1); --ink-2: var(--d-ink-2); --ink-3: var(--d-ink-3); --ink-4: var(--d-ink-4); --ink-5: var(--d-ink-5);
+    --ink-inverse: var(--d-ink-inverse); --hint-glyph: var(--d-hint-glyph);
+    --line: var(--d-line); --line-strong: var(--d-line-strong);
+    --accent-line: var(--d-accent-line); --callout-line: var(--d-callout-line);
+    --warning-border: var(--d-warning-border); --good-border: var(--d-good-border);
+    --warning-line: var(--d-warning-line); --good-line: var(--d-good-line);
+    --shadow-card: var(--d-shadow-card); --shadow-pop: var(--d-shadow-pop);
+    --accent: var(--d-accent); --accent-dark: var(--d-accent-dark); --accent-soft: var(--d-accent-soft); --accent-muted: var(--d-accent-muted);
+    --warning-soft: var(--d-warning-soft); --warning-ink: var(--d-warning-ink); --warning-ink-deep: var(--d-warning-ink-deep);
+    --good-soft: var(--d-good-soft);
+    --code-bg: var(--d-code-bg); --code-hover: var(--d-code-hover); --code-focus: var(--d-code-focus); --code-preview: var(--d-code-preview);
+    --link-hover: var(--d-link-hover); --runbox-head: var(--d-runbox-head);
+    --terminal-bg: var(--d-terminal-bg); --terminal-head: var(--d-terminal-head); --terminal-line: var(--d-terminal-line);
+    --terminal-ink: var(--d-terminal-ink); --terminal-head-ink: var(--d-terminal-head-ink); --terminal-prompt: var(--d-terminal-prompt);
+    --mark-bg: var(--d-mark-bg); --mark-ink: var(--d-mark-ink);
+    --glass-surface: var(--d-glass-surface); --toast-bg: var(--d-toast-bg); --backdrop: var(--d-backdrop);
+    --tok-kw: var(--d-tok-kw); --tok-str: var(--d-tok-str); --tok-num: var(--d-tok-num); --tok-call: var(--d-tok-call);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--d-bg); --surface: var(--d-surface); --surface-soft: var(--d-surface-soft); --surface-sunken: var(--d-surface-sunken);
+  --ink-1: var(--d-ink-1); --ink-2: var(--d-ink-2); --ink-3: var(--d-ink-3); --ink-4: var(--d-ink-4); --ink-5: var(--d-ink-5);
+  --ink-inverse: var(--d-ink-inverse); --hint-glyph: var(--d-hint-glyph);
+  --line: var(--d-line); --line-strong: var(--d-line-strong);
+  --accent-line: var(--d-accent-line); --callout-line: var(--d-callout-line);
+  --warning-border: var(--d-warning-border); --good-border: var(--d-good-border);
+  --warning-line: var(--d-warning-line); --good-line: var(--d-good-line);
+  --shadow-card: var(--d-shadow-card); --shadow-pop: var(--d-shadow-pop);
+  --accent: var(--d-accent); --accent-dark: var(--d-accent-dark); --accent-soft: var(--d-accent-soft); --accent-muted: var(--d-accent-muted);
+  --warning-soft: var(--d-warning-soft); --warning-ink: var(--d-warning-ink); --warning-ink-deep: var(--d-warning-ink-deep);
+  --good-soft: var(--d-good-soft);
+  --code-bg: var(--d-code-bg); --code-hover: var(--d-code-hover); --code-focus: var(--d-code-focus); --code-preview: var(--d-code-preview);
+  --link-hover: var(--d-link-hover); --runbox-head: var(--d-runbox-head);
+  --terminal-bg: var(--d-terminal-bg); --terminal-head: var(--d-terminal-head); --terminal-line: var(--d-terminal-line);
+  --terminal-ink: var(--d-terminal-ink); --terminal-head-ink: var(--d-terminal-head-ink); --terminal-prompt: var(--d-terminal-prompt);
+  --mark-bg: var(--d-mark-bg); --mark-ink: var(--d-mark-ink);
+  --glass-surface: var(--d-glass-surface); --toast-bg: var(--d-toast-bg); --backdrop: var(--d-backdrop);
+  --tok-kw: var(--d-tok-kw); --tok-str: var(--d-tok-str); --tok-num: var(--d-tok-num); --tok-call: var(--d-tok-call);
+}
+:root[data-theme="light"] { color-scheme: light; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--ink-1); font-family: var(--sans); line-height: 1.58; text-rendering: optimizeLegibility; }

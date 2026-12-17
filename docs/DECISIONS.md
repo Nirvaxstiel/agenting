@@ -124,3 +124,27 @@ Also in this pass: the rail header fits the 210px rail. The brand clamps to two 
 history buttons and Search sit on one row and the Ctrl K kbd stays inline, so
 `scrollWidth - clientWidth` is 0 at 1440, 1120, 900 and 760px. Rejected: hiding the Search
 word or the kbd at narrow rails.
+
+**Dark theme follows the system and remembers a choice (B4, 2026-12-17).** The guide now
+has a dark theme with a toggle in the rail header (`#themeToggle`, plus `#mThemeToggle` in
+the mobile controls because the rail is hidden at 760px and below). Tokens are layered:
+the `:root` block is the unchanged light theme; the dark values are written once as
+private `--d-*` tokens and mapped onto the semantic tokens both by
+`@media (prefers-color-scheme: dark) :root:not([data-theme="light"])` (the system default
+until the reader chooses) and by `:root[data-theme="dark"]` (an explicit choice, which
+wins over the media query). `color-scheme` is set per theme so native scrollbars and form
+controls follow. Dark is a neutral ramp (`#0f1419` page, `#171d23` surface), not inverted
+white: the teal accent lightens to `#58c0c9` and links to `#93d7dd`, the primary button
+flips to dark ink on light teal, the terminal stays green-black next to neutral code
+blocks, the amber mark becomes a deep amber chip, and card/pop shadows get heavier.
+`src/js/09-theme.js` runs in `<head>` after the stylesheets so a stored choice (key
+`agenting-theme`) and the `<meta name="theme-color">` background are set before first
+paint; with no stored choice it removes `data-theme` and lets the CSS media query follow
+the system, updating the meta and `aria-pressed` on the `prefers-color-scheme` change
+event. Clicking the toggle stores an explicit `light` or `dark`. The theme-color meta has
+no literal colour in `index.html`; the module fills it from the active `--bg` token.
+Measured dark contrast: body ink 15.65:1, paragraph ink 8.27:1, muted text 6.02:1, code
+text 11.98:1, accent 7.92:1, accent link 10.52:1, terminal text 14.41:1, mark 6.33:1.
+The rail does not overflow at 1440, 1120, 900 or 760px. Rejected: storing a resolved
+system value as an explicit choice (would stop following the OS changes), keeping a raw
+hex in the theme-color meta, writing the dark values three times.
