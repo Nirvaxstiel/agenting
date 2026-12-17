@@ -64,12 +64,13 @@
 .nav-group .nav-item { margin-left: .1rem; }
 .nav-item { position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: 27px minmax(0,1fr); align-items: start; gap: var(--s3); width: 100%; padding: var(--s3) var(--s3) var(--s3) var(--s5); border-radius: var(--r-sm); }
 .nav-item > * { position: relative; z-index: 1; }
-/* The active item is contained by its own rounded box: an inset ring instead of
-   an outer offset shadow, and a left rule set in from the radius with room to
-   the label. Reverse video: the selected item inverts to the accent slab with
-   the inverse ink (light: dark teal on paper, 8.6:1; dark: neon green on the
+/* The active item is a square reverse-video slab in its own box: an inset ring
+   instead of an outer offset shadow, and a left rule set in from the edge with
+   room to the label. Reverse video: the selected item inverts to the accent slab
+   with the inverse ink (light: dark teal on paper, 8.6:1; dark: neon green on the
    blue-black ground, 14.8:1) and a muted inverse for the number and
-   description (light 6.3:1, dark 12.1:1). Only the active nav item inverts. */
+   description (light 6.3:1, dark 12.1:1). Only the active nav item inverts; the
+   hover wipe is a neutral tint on the ::after layer, never this green. */
 .nav-item[aria-current="step"] { background: var(--accent-dark); color: var(--ink-inverse); box-shadow: inset 0 0 0 1px var(--accent-dark); }
 /* NieR-style left rule on the active item: a short geometric bar, not a slab. */
 .nav-item[aria-current="step"]::before { content: ""; position: absolute; left: var(--s2); top: var(--s3); bottom: var(--s3); width: 3px; border-radius: var(--r-pill); background: var(--ink-inverse); }

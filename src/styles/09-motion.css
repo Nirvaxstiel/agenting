@@ -6,12 +6,14 @@
 /* One interaction model, declared once for every clickable element:
    - rest: the component's own shell (a bordered .button, a ghost row, a
      transparent nav line) supplies the surface and border;
-   - hover: the same left-fill wipe in --select-hover, the same 1px press
-     offset and 2px shadow, border --select-line, text --accent-dark;
+   - hover: the same left-fill wipe in --hover (a neutral tan in light, a
+     blue-grey in dark, never the select green), the same 1px press offset and
+     2px shadow, border --line-strong, text --accent-dark;
    - press: the same 2px offset and 1px shadow;
    - focus: the same 2px accent ring at 2px offset.
    Selected items (aria-current / aria-selected) keep a static --select surface
-   and skip the hover wipe, so hovering a neighbour never stacks two fills.
+   (or the reverse-video nav slab) and skip the hover wipe, so hovering a
+   neighbour never stacks two fills or reads as a second selection.
    The wipe sits on ::after; the active nav rule stays on ::before. */
 .nav-item, .row, .button, .tool-button, .panel-card, .iface figcaption a, .brand {
   position: relative; overflow: hidden; isolation: isolate;
@@ -19,12 +21,12 @@
 }
 .nav-item::after, .row::after, .button::after, .tool-button::after, .panel-card::after, .iface figcaption a::after, .brand::after {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
-  background: var(--select-hover); transform: scaleX(0); transform-origin: left center;
+  background: var(--hover); transform: scaleX(0); transform-origin: left center;
   transition: transform var(--dur-mid) var(--ease); pointer-events: none;
 }
 :is(.nav-item, .row, .button, .tool-button, .panel-card, .iface figcaption a, .brand):hover:where(:not([aria-current="step"]):not([aria-selected="true"]):not(:disabled))::after { transform: scaleX(1); }
 :is(.nav-item, .row, .button, .tool-button, .panel-card, .iface figcaption a, .brand):hover:where(:not([aria-current="step"]):not([aria-selected="true"]):not(:disabled)) {
-  transform: translate(1px,1px); box-shadow: var(--shadow-hard-press); border-color: var(--select-line); color: var(--accent-dark);
+  transform: translate(1px,1px); box-shadow: var(--shadow-hard-press); border-color: var(--line-strong); color: var(--accent-dark);
 }
 .control.primary::after { background: var(--accent); }
 .control.primary:hover { border-color: var(--accent-dark); color: var(--ink-inverse); }
