@@ -1,6 +1,6 @@
 <article data-track="atlas" class="slide active" data-slide="0" data-kicker="UNDERSTAND · START HERE" data-title="Your AI subscription can do more" data-subtitle="AI agents are everywhere. Understanding what you're actually using is still harder than it should be.">
             <p class="lead">You want to try AI agents, but the entry point is confusing. People talk about models, harnesses, tools, memory, MCP, ACP, agents, subagents, gateways, subscriptions, API keys, and swarms as though everyone already knows how those pieces fit together.</p>
-            <div class="callout"><h3>The problem this guide is trying to solve</h3><p>You may already be paying for an AI service. You may have seen someone use the same model or product to do impressive work, while your own results are inconsistent. You may not know whether you need a different model, a different application, better instructions, more access, or simply a clearer way to approach the task.</p><p>This guide starts by separating those moving parts. It explains what each one does, why it exists, and how the pieces work together.</p></div>
+            <div class="callout"><h3>Why the entry point is confusing</h3><p>You may already be paying for an AI service. You may have seen someone use the same model or product to do impressive work, while your own results are inconsistent. You may not know whether you need a different model, a different application, better instructions, more access, or simply a clearer way to approach the task.</p><p>This guide starts by separating those moving parts. It explains what each one does, why it exists, and how the pieces work together.</p></div>
             <h2>Seven places an agent can show up</h2>
             <p>Each of these can do the same job. They differ in where the prompt box sits, where the work runs, and what you review afterwards. None of them is more agentic than another: an agent is a program with a loop in it, not a particular kind of window.</p>
             <div class="iface-grid">
@@ -27,7 +27,7 @@
               </figure>
               <figure class="iface">
                 <img src="assets/interfaces/chat-claude-slack.webp" alt="A Slack thread where a user mentions an assistant and it replies with a checklist of steps it ran and a link to open the session." loading="lazy">
-                <figcaption><b>A chat app: Claude in Slack</b><span>The prompt is a mention in a team thread. The reply is a checklist of what it did.</span><a href="https://claude.com/product/tag" target="_blank" rel="noopener">Source: Anthropic</a></figcaption>
+                <figcaption><b>A chat app: Claude in Slack</b><span>Claude is an agent you connect to a Slack workspace. It reads the channels you allow, answers when someone mentions it in a thread, and posts a checklist of what it did.</span><a href="https://claude.com/product/tag" target="_blank" rel="noopener">Source: Anthropic</a></figcaption>
               </figure>
               <figure class="iface">
                 <img src="assets/interfaces/cloud-copilot-app.webp" alt="A desktop session and a phone showing the same agent session, with the phone saying it is connected to the session." loading="lazy">
@@ -51,7 +51,7 @@
               <div class="mini-card"><span class="tag">AGENT</span><h3>Pursues the objective</h3><p>The overall software system that combines a model, tools, rules, and feedback to get a job done.</p></div>
               <div class="mini-card"><span class="tag">HARNESS</span><h3>Runs the machinery</h3><p>The runtime around the model: context, tool dispatch, permissions, state, retries, and the execution loop.</p></div>
             </div>
-            <p><b>Our terminology contract:</b> these are the working definitions used throughout this guide. Other projects may use the words differently. When a term is disputed, we will describe the actual responsibility instead of arguing over the label.</p>
+            <p><b>How this guide uses these words:</b> these are the working definitions used throughout the guide. Other projects may use the words differently. When a term is disputed, this guide describes the actual responsibility instead of arguing over the label.</p>
             <h2>What you should get out of it</h2>
             <div class="criteria">
               <div class="criterion"><b>01</b><span>Understand what an AI model does, and what it does not do.</span></div>
@@ -59,15 +59,15 @@
               <div class="criterion"><b>03</b><span>Recognize where context, memory, permissions, and orchestration fit.</span></div>
               <div class="criterion"><b>04</b><span>Make a sensible choice about what to install, subscribe to, or connect.</span></div>
             </div>
-            <p>The opening slides are deliberately a little denser: they establish the map so later details have somewhere to attach. You do not need to memorize every term. Each concept is linked to the others, and the running example will show why the pieces become necessary.</p>
+            <p>The opening slides are a little denser: they establish the map so later details have somewhere to attach. You do not need to memorize every term. Each concept is linked to the others, and the running example will show why the pieces become necessary.</p>
             <div class="two-col">
               <div class="mini-card"><span class="tag">A NOTE ON EXPERIENCE</span><h3>You do not need to be a developer</h3><p>We will use ordinary computer tasks first. Technical terms will appear only when they help explain something.</p></div>
               <div class="mini-card"><span class="tag">A NOTE ON NAVIGATION</span><h3>Follow the route or explore</h3><p>Use the topic folders to jump around. The right panel shows related ideas and common roadblocks. The example stays visible as you move.</p></div>
             </div>
-            <div class="callout good"><p><b>Our guiding question:</b> What has to exist between a request from a person and a useful change in the world?</p></div>
+            <div class="callout good"><p><b>The question this guide answers:</b> what has to exist between a request from a person and a useful change in the world?</p></div>
           </article>
 
-<article data-track="atlas" class="slide" data-slide="1" data-kicker="UNDERSTAND · THE REQUEST" data-title="A familiar task: organize a messy folder" data-subtitle="Start with a job most people understand. Then introduce software concepts only when the job needs them.">
+<article data-track="atlas" class="slide" data-slide="1" data-kicker="UNDERSTAND · THE REQUEST" data-title="A familiar task: organize a messy folder" data-subtitle="A folder you already want sorted, with no software terms until the task needs one.">
             <p class="lead">Your Downloads folder has become a dumping ground. There are invoices, photographs, receipts, spreadsheets, notes, scans, and files with names that tell you almost nothing. You want it organized, but doing it manually is tedious.</p>
             <div class="file-window">
               <div class="file-window-head"><span>Downloads</span><span>12 example files · before</span></div>
@@ -126,7 +126,7 @@
               <div class="step-row"><span class="step-no">3</span><div><h3>Check the proposal</h3><p>The harness checks whether the tool exists, whether its arguments and paths are valid, and whether it is permitted. This check is the control boundary between a proposal and anything real happening. It is not an infallible guardian: a check can contain a bug and a policy can miss a case, so it reduces risk and cannot guarantee correctness.</p></div></div>
               <div class="step-row"><span class="step-no">4</span><div><h3>Run and observe</h3><p>The harness invokes the tool, receives its result, retries or stops when a step fails, updates the task state, and decides what happens next.</p></div></div>
             </div>
-            <div class="callout good"><p><b>The division of labour:</b> the model proposes; the harness decides what is allowed and runs it; tools are what touch the outside world. Without the harness, a proposal changes nothing. Without the model, the harness has nothing to decide. Without tools, nothing outside the application changes.</p></div>
+            <div class="callout good"><p><b>The division of labor:</b> the model proposes; the harness decides what is allowed and runs it; tools are what touch the outside world. Without the harness, a proposal changes nothing. Without the model, the harness has nothing to decide. Without tools, nothing outside the application changes.</p></div>
             <p>Whether an application suggests or acts is a configuration, not a category: it depends on the tools the harness exposes and the permissions you grant.</p>
           </article>
 
@@ -269,7 +269,7 @@ repeat until done or blocked</div>
             </ul>
             <p>The surrounding application decides what gets supplied. It chooses which history, notes or retrieved items enter the next request, and the model sees only that selection. Products differ in what they offer and what they call it.</p>
             <div class="callout warning"><p><b>Persistence is not truth.</b> A stored note can be stale, incomplete, irrelevant or wrong. A summary can lose the detail that mattered. Retrieval is a guess about relevance, so the model receives what was kept and retrieved, not a record of what happened.</p></div>
-            <div class="callout"><p><b>Months later:</b> an agent that organised a project months ago only remembers what was persisted and retrieved. Those decisions are in the request only if something wrote them down and something fetched them back. Nothing in the model carries them.</p></div>
+            <div class="callout"><p><b>Months later:</b> an agent that organized a project months ago only remembers what was persisted and retrieved. Those decisions are in the request only if something wrote them down and something fetched them back. Nothing in the model carries them.</p></div>
             <h2>Retrieval should match the problem</h2>
             <p>Sometimes a filename search or <code class="inline-code">grep</code> is enough. For code, AST-aware search can find structural matches. Full-text search, databases, or semantic retrieval may help when the information is harder to locate.</p>
             <p>RAG (retrieval-augmented generation) is one useful pattern: retrieve relevant information and supply it to the model. It is not a mandatory layer for every application.</p>
@@ -328,6 +328,5 @@ repeat until done or blocked</div>
               <div class="step-row"><span class="step-no">3</span><div><h3>Check the result yourself</h3><p>Compare proposed actions with actual changes. Learn where it was reliable and where it needed supervision.</p></div></div>
               <div class="step-row"><span class="step-no">4</span><div><h3>Change one thing at a time</h3><p>Only then try a different harness, model, memory provider, or orchestration feature.</p></div></div>
             </div>
-            <div class="callout good"><p><b>The point of this guide:</b> show you how the parts work, so you can make your own decisions. Start small, understand the boundaries, and add complexity when a real limitation gives you a reason.</p></div>
-            <p>Next: slide 15 shows the same loop as a short script.</p>
+            <div class="callout good"><p><b>Start small.</b> Understand the boundaries, and add complexity only when a real limitation gives you a reason. You now have enough to judge each option on the terms that matter to you.</p></div>
           </article>

@@ -90,7 +90,7 @@ Looking at Downloads</pre></div>
   </div>
   <h2>Before you type it: Python on Windows</h2>
   <p>To run the lines above yourself, install Python from python.org. Download the official Windows installer, run it, and tick the box that adds Python to your PATH on the first screen. Then open a terminal and check the version with <code class="inline-code">python --version</code>.</p>
-  <p class="muted small">If the command is not recognised, run the installer again and choose the PATH option. Package managers such as WinGet, Scoop or Chocolatey can also install Python; python.org is the source the Python project documents. Any command you find in a tutorial is still worth reading before you run it.</p>
+  <p class="muted small">If the command is not recognized, run the installer again and choose the PATH option. Package managers such as WinGet, Scoop or Chocolatey can also install Python; python.org is the source the Python project documents. Any command you find in a tutorial is still worth reading before you run it.</p>
 </article>
 
 <article class="slide" data-slide="17" data-track="build" data-kicker="BUILD · LOOPS" data-title="A for loop: doing the same thing to every item" data-subtitle="A loop is the only trick an agent loop is built from. Everything after this is a loop with more parts.">
@@ -178,7 +178,7 @@ done</pre></div>
     <tr><td><code class="inline-code">{"action":"move","file":"invoice_042.pdf","to":"Invoices"}</code></td><td>Fields with names.</td><td>Parse it, check the action is allowed, then call something. That is the next two slides.</td></tr>
     <tr><td>“I have moved invoice_042.pdf to Invoices.”</td><td>A claim in the past tense.</td><td>Verification. The model may be describing an action it has no ability to perform.</td></tr>
   </tbody></table></div>
-  <div class="callout"><h3>The division of labour to keep</h3><p><b>The model proposes. Your program decides. Your program acts.</b> Every later improvement in this guide is a change to the middle and last parts, not to the first.</p></div>
+  <div class="callout"><h3>The division of labour</h3><p><b>The model proposes. Your program decides. Your program acts.</b> Every later improvement in this guide is a change to the middle and last parts, not to the first.</p></div>
   <div class="two-col">
     <div class="mini-card"><span class="tag">WHAT THE TEXT CAN BE</span><h3>Anything expressible</h3><p>A sentence, a list, a JSON object written as characters, a plan, an apology, a confident wrong answer.</p></div>
     <div class="mini-card"><span class="tag">WHAT THE TEXT CANNOT BE</span><h3>An action that already happened</h3><p>A model without tools cannot change your files, and a model with tools changes them only when your code calls the tool.</p></div>
@@ -191,7 +191,7 @@ done</pre></div>
   <p class="lead">You do not want a paragraph. You want a decision your program can branch on: which action, which file, which destination. That means fields with names.</p>
   <div class="code" data-lang="python">
     <div class="code-line"><span class="code-text">MESSAGES[0]["content"] = (
-    "You organise files. Reply with JSON only: "
+    "You organize files. Reply with JSON only: "
     '{"action": "move", "file": "...", "to": "..."}'
 )</span><span class="hint">The instruction now includes the shape you want back. Field names, in advance.</span></div>
     <div class="code-line"><span class="code-text">raw = data["choices"][0]["message"]["content"]</span><span class="hint">Still a string. It might be exactly the JSON you asked for.</span></div>

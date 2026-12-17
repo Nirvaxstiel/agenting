@@ -3,7 +3,7 @@ window.DECK_TRACKS = {
   "atlas": {
     "label": "Understand",
     "caseTitle": "The running example",
-    "caseNote": "Organize 12 example files in Downloads · keep this task in view as concepts appear",
+    "caseNote": "Organize 12 example files in Downloads · follow this folder from request to verified result",
     "phases": [
       {
         "label": "REQUEST",
@@ -422,7 +422,7 @@ window.DECK_NAV = [
   {
     "track": "map",
     "label": "The whole map",
-    "note": "The end of the journey, and every slide in one place.",
+    "note": "Every slide in one place, and the route that leads through them.",
     "groups": [
       {
         "name": "Closing",
