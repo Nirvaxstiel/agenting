@@ -40,10 +40,10 @@ This file is the gate every content node passes before it ships.
 **Teaching pattern for any term:** explain the idea in familiar language → give it its proper
 name → say what it actually does → place it in the bigger picture → say why the reader might care.
 
-**Punctuation.** Em-dashes are rationed, not banned. Use one when nothing else carries the
-break: a colon, a semicolon, a pair of parentheses, a comma or a full stop will usually do the
-job and reads less like a machine. Two in a paragraph is already too many. Never use one to
-join two sentences that could stand alone.
+**Punctuation.** Em dashes are not used in this guide. The build gate checks for the character
+and requires zero, so a colon, a semicolon, a pair of parentheses, a comma or a full stop has
+to do the work instead. This applies to every content file in `src/`; outside `src/`, keep the
+same habit.
 
 **Vocabulary discipline:** *model*, *agent*, *harness*, *tool*, *provider*, *memory* and
 *automation* are never swapped for one another. The terminology contract lives in slide 00 and

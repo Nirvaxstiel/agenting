@@ -15,7 +15,7 @@ North star: **understand the machinery, understand your options, make your own c
 
 - 41 slides, numbered 00 to 40, in four tracks. Slide numbers are absolute, not per track.
 - Build: `python tools/build.py` writes `dist/agenting.html` (about 440 KB, no dependencies). Images in `src/assets/` are base64-inlined by the build.
-- Six commits on `master`. `dist/` and `reference/` are ignored.
+- 22 commits on `master` before this documentation pass. `dist/` and `reference/` are ignored.
 
 | Track | Slides | What it covers |
 |---|---|---|
@@ -67,13 +67,14 @@ TODO.md                   local working list, untracked on purpose
 
 ## Known open work
 
-- `TODO.md` (untracked): rename the rail groups, rebrand the repo to `agenting`, page title
-  "Your AI Subscription Can Do More", extend the overview blocks to the lesson side.
-- Third external review, "make agents recognisable before defining them": product
-  screenshots before the formal definition. Proposal not yet agreed; see DECISIONS.md.
+- Batches A to E of the curriculum audit (`docs/research/curriculum-audit.md`) are applied.
+  Batch F, the proposed context, memory and skills material, is still a proposal awaiting the
+  owner's decision.
 - Nothing is committed without the owner saying so.
 
 ## Reviews so far
 
-Two external reviews have been processed. Both are in the session history and summarised in
-`docs/DECISIONS.md`: what was accepted, what was challenged, and why.
+Three external reviews have been processed. All three are summarised in `docs/DECISIONS.md`:
+what was accepted, what was challenged, and why. Review 3 was implemented as the interface
+strip on slide 00; the placement audit is kept in `docs/research/placement-audit.md` as a
+superseded historical record.

@@ -274,7 +274,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "What exists",
-    "A function with a name and a result"
+    "A function with two inputs and a result"
    ],
    [
     "What it does now",
@@ -370,7 +370,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "What is missing",
-    "Limits, validation, logging"
+    "Validation, argument and path checks, logging, context limits, a human gate"
    ],
    [
     "What it is not",
@@ -457,7 +457,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "What it teaches",
-    "Text is the model's only interface"
+    "Text is the one thing a model can work with directly"
    ],
    [
     "What it warns about",
