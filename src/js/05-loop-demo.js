@@ -34,12 +34,21 @@
 
   let at = -1;
 
+  /* The payload is always a heading over a pre; both states build it the same way. */
+  function payloadNodes(title, body) {
+    const h = document.createElement('h4');
+    h.textContent = title;
+    const pre = document.createElement('pre');
+    pre.textContent = body;
+    return [h, pre];
+  }
+
   function renderStages() {
     stagesEl.replaceChildren();
     STAGES.forEach(([label, desc], i) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'loop-stage';
+      b.className = 'loop-stage button';
       const s = document.createElement('span');
       s.textContent = label;
       const t = document.createElement('strong');
@@ -67,21 +76,13 @@
     payloadEl.replaceChildren();
     if (!frame) {
       turnEl.textContent = 'turn 0 - idle';
-      const h = document.createElement('h4');
-      h.textContent = 'Ready';
-      const pre = document.createElement('pre');
-      pre.textContent = 'Press Step to send the first request.';
-      payloadEl.append(h, pre);
+      payloadEl.append(...payloadNodes('Ready', 'Press Step to send the first request.'));
       stepBtn.textContent = 'Step ->';
       stepBtn.disabled = false;
       return;
     }
     turnEl.textContent = `turn ${frame.turn} - stage ${frame.stage + 1} of ${STAGES.length}`;
-    const h = document.createElement('h4');
-    h.textContent = frame.title;
-    const pre = document.createElement('pre');
-    pre.textContent = frame.body;
-    payloadEl.append(h, pre);
+    payloadEl.append(...payloadNodes(frame.title, frame.body));
     if (frame.note) {
       const p = document.createElement('p');
       p.className = 'loop-note';

@@ -5,16 +5,24 @@
   const trackLabel = (n) => window.Deck.trackLabel(n);
 
   const BLOCK_SELECTOR = 'h2, h3, p, li, td, th, .criterion, .diagram-box, .branch, .file-row, .pill, .codebox, .code-line, .loop-stage, .n-title, .n-sub';
-  const KIND_CLASSES = ['code-line', 'criterion', 'diagram-box', 'branch', 'file-row', 'pill', 'codebox', 'loop-stage', 'n-title', 'n-sub'];
-  const KIND_LABEL = { h2: 'section', h3: 'heading', p: 'paragraph', li: 'list item', td: 'table cell', th: 'table header', criterion: 'criterion', 'diagram-box': 'diagram', branch: 'branch', 'file-row': 'file', pill: 'label', codebox: 'loop', 'code-line': 'code', 'loop-stage': 'loop step', 'n-title': 'concept', 'n-sub': 'concept note' };
-  const KIND_WEIGHT = { slide: 150, roadblock: 95, concept: 110, h2: 80, h3: 70, p: 40, li: 35, td: 35, th: 35, criterion: 35, 'diagram-box': 35, branch: 35, 'file-row': 25, pill: 20, codebox: 40, 'code-line': 30, 'loop-stage': 40, 'n-title': 70, 'n-sub': 35 };
+  /* One table per searchable kind: label and match weight. slide, roadblock
+     and concept are added directly; the rest are block classes in each slide. */
+  const KINDS = {
+    slide: { weight: 150 }, roadblock: { weight: 95 }, concept: { label: 'concept', weight: 110 },
+    h2: { label: 'section', weight: 80 }, h3: { label: 'heading', weight: 70 }, p: { label: 'paragraph', weight: 40 },
+    li: { label: 'list item', weight: 35 }, td: { label: 'table cell', weight: 35 }, th: { label: 'table header', weight: 35 },
+    criterion: { label: 'criterion', weight: 35 }, 'diagram-box': { label: 'diagram', weight: 35 }, branch: { label: 'branch', weight: 35 },
+    'file-row': { label: 'file', weight: 25 }, pill: { label: 'label', weight: 20 }, codebox: { label: 'loop', weight: 40 },
+    'code-line': { label: 'code', weight: 30 }, 'loop-stage': { label: 'loop step', weight: 40 },
+    'n-title': { label: 'concept', weight: 70 }, 'n-sub': { label: 'concept note', weight: 35 },
+  };
+  const BLOCK_KINDS = Object.keys(KINDS).filter((kind) => !['slide', 'roadblock', 'concept'].includes(kind));
 
-  /* ── 1. index ─────────────────────────────────────────────────────── */
   const index = [];
   let indexBuilt = false;
   const addEntry = (entry) => { entry.lower = entry.text.toLowerCase(); index.push(entry); };
 
-  /* Built lazily on first open. 05-loop-demo and 07-atlas-map render after
+  /* Built lazily on first open. 05-loop-demo and 07-concept-map render after
      this file, so an index taken at parse time would miss their stage labels
      and graph node text. By first open every module has rendered. */
   function buildIndex() {
@@ -22,7 +30,7 @@
     indexBuilt = true;
 
     slides.forEach((slide, slideIndex) => {
-      addEntry({ slide: slideIndex, anchor: null, kind: 'slide', weight: KIND_WEIGHT.slide,
+      addEntry({ slide: slideIndex, anchor: null, kind: 'slide', weight: KINDS.slide.weight,
         text: `${slide.dataset.title}: ${slide.dataset.subtitle}` });
       let blockNo = 0;
       slide.querySelectorAll(BLOCK_SELECTOR).forEach((el) => {
@@ -33,8 +41,9 @@
         el.id = id;
         blockNo += 1;
         const tag = el.tagName.toLowerCase();
-        const cls = KIND_CLASSES.find((c) => el.classList.contains(c)) || tag;
-        addEntry({ slide: slideIndex, anchor: id, kind: KIND_LABEL[cls] || cls, weight: KIND_WEIGHT[cls] || 30, text });
+        const cls = BLOCK_KINDS.find((c) => el.classList.contains(c)) || tag;
+        const meta = KINDS[cls];
+        addEntry({ slide: slideIndex, anchor: id, kind: meta ? meta.label : cls, weight: meta ? meta.weight : 30, text });
       });
     });
 
@@ -43,7 +52,7 @@
       const slideIndex = Number(key);
       const info = slideData()[key] || {};
       (info.roadblocks || []).forEach((item, itemIndex) => {
-        addEntry({ slide: slideIndex, anchor: `rb-${slideIndex}-${itemIndex}`, kind: 'roadblock', weight: KIND_WEIGHT.roadblock,
+        addEntry({ slide: slideIndex, anchor: `rb-${slideIndex}-${itemIndex}`, kind: 'roadblock', weight: KINDS.roadblock.weight,
           text: `${item[0]}: ${item[1]} ${item[2]}` });
       });
       (info.related || []).forEach((item) => {
@@ -52,13 +61,12 @@
         const signature = `${label}→${target}`;
         if (seenConcepts.has(signature)) return;
         seenConcepts.add(signature);
-        addEntry({ slide: target, anchor: null, kind: 'concept', weight: KIND_WEIGHT.concept, title: label,
+        addEntry({ slide: target, anchor: null, kind: 'concept', weight: KINDS.concept.weight, title: label,
           text: `${label}: ${slides[target].dataset.title}` });
       });
     });
   }
 
-  /* ── 2. search ────────────────────────────────────────────────────── */
   const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const tokenize = (query) => query.toLowerCase().split(/\s+/).map((t) => t.trim()).filter(Boolean);
 
@@ -126,13 +134,22 @@
   }
 
   function highlightSnippet(snippet, tokens) {
-    let html = window.Deck.escapeHtml(snippet.text);
+    /* Match the tokens against the raw text, then escape only the output:
+       matching escaped text would let a query like "lt" split an entity. */
     const pattern = [...tokens].sort((a, b) => b.length - a.length).map(escapeRegex).join('|');
-    if (pattern) html = html.replace(new RegExp('(' + pattern + ')', 'gi'), '<mark>$1</mark>');
+    const re = pattern ? new RegExp('(' + pattern + ')', 'gi') : null;
+    let html = '';
+    let at = 0;
+    let match;
+    while (re && (match = re.exec(snippet.text)) !== null) {
+      html += window.Deck.escapeHtml(snippet.text.slice(at, match.index));
+      html += '<mark>' + window.Deck.escapeHtml(match[0]) + '</mark>';
+      at = match.index + match[0].length;
+    }
+    html += window.Deck.escapeHtml(snippet.text.slice(at));
     return (snippet.lead ? '… ' : '') + html + (snippet.tail ? ' …' : '');
   }
 
-  /* ── 3. palette UI ────────────────────────────────────────────────── */
   const palette = document.getElementById('cmdk');
   const input = document.getElementById('cmdkInput');
   const resultsEl = document.getElementById('cmdkResults');
@@ -204,7 +221,7 @@
       const entry = result.entry;
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = 'cmdk-hit';
+      button.className = 'cmdk-hit button button--ghost';
       button.setAttribute('role', 'option');
       button.id = `cmdk-opt-${i}`;
       button.setAttribute('aria-selected', String(i === selected));
@@ -212,7 +229,7 @@
       const top = document.createElement('span');
       top.className = 'cmdk-hit-top';
       const num = document.createElement('span');
-      num.className = 'cmdk-num';
+      num.className = 'cmdk-num box box--xs';
       num.textContent = String(entry.slide).padStart(2, '0');
       const track = document.createElement('span');
       track.className = 'cmdk-track';
@@ -303,25 +320,23 @@
     if (event.altKey && event.key === 'ArrowRight') { event.preventDefault(); history.forward(); }
   });
 
-  const backBtn = document.getElementById('histBack');
-  const forwardBtn = document.getElementById('histForward');
-  if (backBtn) backBtn.addEventListener('click', () => history.back());
-  if (forwardBtn) forwardBtn.addEventListener('click', () => history.forward());
-  const openBtn = document.getElementById('cmdkOpen');
-  if (openBtn) openBtn.addEventListener('click', open);
-  const mBackBtn = document.getElementById('mHistBack');
-  const mForwardBtn = document.getElementById('mHistForward');
-  if (mBackBtn) mBackBtn.addEventListener('click', () => history.back());
-  if (mForwardBtn) mForwardBtn.addEventListener('click', () => history.forward());
-  const mOpenBtn = document.getElementById('mCmdkOpen');
-  if (mOpenBtn) mOpenBtn.addEventListener('click', open);
+  /* Desktop and mobile markup duplicate the rail controls; one listener serves both. */
+  document.addEventListener('click', (event) => {
+    const historyButton = event.target.closest('[data-history]');
+    if (historyButton) {
+      if (historyButton.dataset.history === 'back') history.back();
+      else history.forward();
+      return;
+    }
+    if (event.target.closest('[data-search-open]')) open();
+  });
 
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
   document.querySelectorAll('.cmdk-key').forEach((el) => { el.textContent = isMac ? '⌘K' : 'Ctrl K'; });
 
   palette.hidden = true;
   input.setAttribute('aria-expanded', 'false');
-  /* open is the entry point; isOpen lets the deck know a modal is up (F4).
+  /* open is the entry point; isOpen lets the deck know a modal is up.
      close/toggle/refresh stay module-private. */
   window.Palette = { open, isOpen };
 })();

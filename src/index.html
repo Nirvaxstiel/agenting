@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="styles/03-components.css">
   <link rel="stylesheet" href="styles/04-palette.css">
   <link rel="stylesheet" href="styles/05-tracks.css">
-  <link rel="stylesheet" href="styles/06-experiments.css">
+  <link rel="stylesheet" href="styles/06-runtime.css">
   <link rel="stylesheet" href="styles/07-responsive.css">
   <link rel="stylesheet" href="styles/08-scroll.css">
   <script src="js/09-theme.js"></script>
@@ -26,15 +26,15 @@
     <nav class="side-nav card card--scroll" data-scroller aria-label="Guide navigation" id="desktopNav">
       <div class="rail-head">
         <a class="brand" href="#slide-0" aria-label="Your AI Subscription Can Do More, start">
-          <span class="brand-mark">AI</span><span>Your AI Subscription Can Do More</span>
+          <span class="brand-mark box">AI</span><span>Your AI Subscription Can Do More</span>
         </a>
         <div class="rail-actions">
           <div class="history-controls">
-            <button class="top-link icon" id="histBack" type="button" title="Back to where you were (Alt+←)" aria-label="Back through your trail">←</button>
-            <button class="top-link icon" id="histForward" type="button" title="Forward again (Alt+→)" aria-label="Forward through your trail">→</button>
+            <button class="tool-button icon" id="histBack" type="button" data-history="back" title="Back to where you were (Alt+←)" aria-label="Back through your trail">←</button>
+            <button class="tool-button icon" id="histForward" type="button" data-history="forward" title="Forward again (Alt+→)" aria-label="Forward through your trail">→</button>
           </div>
-          <button class="top-link search-open" id="cmdkOpen" type="button" title="Search every slide, callout, table cell and roadblock (Ctrl K)" aria-keyshortcuts="Control+K Meta+K" aria-label="Search every slide, callout, table cell and roadblock (Ctrl K)"><span class="search-glyph" aria-hidden="true">⌕</span><span class="search-label">Search</span><kbd class="cmdk-key">Ctrl K</kbd></button>
-          <button class="top-link icon theme-toggle" id="themeToggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-glyph" aria-hidden="true">☀</span></button>
+          <button class="tool-button search-open" id="cmdkOpen" type="button" data-search-open title="Search every slide, callout, table cell and roadblock (Ctrl K)" aria-keyshortcuts="Control+K Meta+K" aria-label="Search every slide, callout, table cell and roadblock (Ctrl K)"><span class="search-glyph" aria-hidden="true">⌕</span><span class="search-label">Search</span><kbd class="cmdk-key">Ctrl K</kbd></button>
+          <button class="tool-button icon theme-toggle" id="themeToggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-glyph" aria-hidden="true">☀</span></button>
         </div>
       </div>
       <div class="rail-groups" id="railGroups"></div>
@@ -42,18 +42,18 @@
 
     <div class="mobile-controls card" aria-label="Guide controls">
       <a class="brand" href="#slide-0" aria-label="Your AI Subscription Can Do More, start">
-        <span class="brand-mark">AI</span><span>Your AI Subscription Can Do More</span>
+        <span class="brand-mark box">AI</span><span>Your AI Subscription Can Do More</span>
       </a>
       <div class="history-controls">
-        <button class="top-link icon" id="mHistBack" type="button" title="Back to where you were (Alt+←)" aria-label="Back through your trail">←</button>
-        <button class="top-link icon" id="mHistForward" type="button" title="Forward again (Alt+→)" aria-label="Forward through your trail">→</button>
+        <button class="tool-button icon" id="mHistBack" type="button" data-history="back" title="Back to where you were (Alt+←)" aria-label="Back through your trail">←</button>
+        <button class="tool-button icon" id="mHistForward" type="button" data-history="forward" title="Forward again (Alt+→)" aria-label="Forward through your trail">→</button>
       </div>
-      <button class="top-link search-open" id="mCmdkOpen" type="button" title="Search every slide, callout, table cell and roadblock (Ctrl K)" aria-keyshortcuts="Control+K Meta+K" aria-label="Search">Search</button>
-      <button class="top-link icon theme-toggle" id="mThemeToggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-glyph" aria-hidden="true">☀</span></button>
+      <button class="tool-button search-open" id="mCmdkOpen" type="button" data-search-open title="Search every slide, callout, table cell and roadblock (Ctrl K)" aria-keyshortcuts="Control+K Meta+K" aria-label="Search">Search</button>
+      <button class="tool-button icon theme-toggle" id="mThemeToggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-glyph" aria-hidden="true">☀</span></button>
     </div>
 
     <details class="mobile-nav card" id="mobileNav">
-      <summary id="mobileNavSummary">Your learning route · Slide 00</summary>
+      <summary id="mobileNavSummary" class="row">Your learning route · Slide 00</summary>
       <div class="mobile-list" id="mobileNavList"></div>
     </details>
 
@@ -81,18 +81,18 @@
         </div>
 
         <footer class="nav-controls">
-          <span class="hint">Use ← and → to move between slides. Open a folder in the left rail to jump to a topic. <kbd class="cmdk-key">Ctrl K</kbd> searches every track.</span>
-          <div class="control-buttons"><button class="control" id="prevBtn" type="button">← Previous</button><button class="control primary" id="nextBtn" type="button">Next →</button></div>
+          <span class="hint caption">Use ← and → to move between slides. Open a folder in the left rail to jump to a topic. <kbd class="cmdk-key">Ctrl K</kbd> searches every track.</span>
+          <div class="control-buttons"><button class="control button" id="prevBtn" type="button">← Previous</button><button class="control primary button" id="nextBtn" type="button">Next →</button></div>
         </footer>
       </section>
     </main>
 
     <aside class="inspector card" aria-label="Contextual information">
-      <div class="inspector-head"><strong>Explore this point</strong><span>Related ideas, roadblocks, and the current state.</span></div>
+      <div class="inspector-head"><strong>Explore this point</strong><span class="caption">Related ideas, roadblocks, and the current state.</span></div>
       <div class="inspector-tabs" role="tablist" aria-label="Inspector panels">
-        <button class="inspector-tab" role="tab" id="tab-related" aria-controls="panel-related" data-panel="related" aria-selected="true">Related</button>
-        <button class="inspector-tab" role="tab" id="tab-roadblocks" aria-controls="panel-roadblocks" data-panel="roadblocks" aria-selected="false">Roadblocks</button>
-        <button class="inspector-tab" role="tab" id="tab-state" aria-controls="panel-state" data-panel="state" aria-selected="false">State</button>
+        <button class="inspector-tab button button--ghost" role="tab" id="tab-related" aria-controls="panel-related" data-panel="related" aria-selected="true">Related</button>
+        <button class="inspector-tab button button--ghost" role="tab" id="tab-roadblocks" aria-controls="panel-roadblocks" data-panel="roadblocks" aria-selected="false">Roadblocks</button>
+        <button class="inspector-tab button button--ghost" role="tab" id="tab-state" aria-controls="panel-state" data-panel="state" aria-selected="false">State</button>
       </div>
       <div class="inspector-body" data-scroller>
         <section class="panel-view active" id="panel-related" role="tabpanel" aria-labelledby="tab-related"><p class="panel-intro">These ideas connect to the current slide. Select one to jump to its explanation.</p><div id="relatedList"></div></section>
@@ -103,7 +103,7 @@
   </div>
 
   <div class="cmdk-backdrop" id="cmdk" hidden>
-    <div class="cmdk" role="dialog" aria-modal="true" aria-label="Search this guide">
+    <div class="cmdk card" role="dialog" aria-modal="true" aria-label="Search this guide">
       <div class="cmdk-head">
         <span class="cmdk-icon" aria-hidden="true">⌕</span>
         <input id="cmdkInput" type="text" role="combobox" aria-expanded="false" aria-controls="cmdkResults" aria-autocomplete="list" placeholder="Search concepts, examples, roadblocks…" autocomplete="off" spellcheck="false">
@@ -132,7 +132,7 @@
   <script src="js/03-palette.js"></script>
   <script src="js/04-code.js"></script>
   <script src="js/05-loop-demo.js"></script>
-  <script src="js/07-atlas-map.js"></script>
+  <script src="js/07-concept-map.js"></script>
   <script src="js/08-code-map.js"></script>
   <script src="js/06-boot.js"></script>
 </body>

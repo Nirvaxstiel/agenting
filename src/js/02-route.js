@@ -53,7 +53,7 @@
       const match = /^rb-(\d+)-(\d+)$/.exec(anchor);
       if (!match) return;
       /* The slide number in rb-N-M must be the slide we landed on; a stale
-         or hand-edited link must not open another slide's roadblock (F16). */
+         or hand-edited link must not open another slide's roadblock. */
       if (Number(match[1]) !== window.Deck.current()) return;
       window.Deck.selectPanel('roadblocks');
       window.Deck.openRoadblock(Number(match[2]));
@@ -67,7 +67,7 @@
     const { slide, anchor } = parseHash(hash);
     if (appliedHash !== null && appliedHash !== hash) {
       /* Deck.go has not run yet, so this is still the outgoing slide's
-         layout: the memo records where the reader actually was (F11). */
+         layout: the memo records where the reader actually was. */
       scrollMemo.set(appliedHash, getScrollTop());
     }
     appliedHash = hash;
@@ -86,7 +86,7 @@
   window.addEventListener('hashchange', () => applyRoute(location.hash, true));
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
-  /* goTo and boot are the public surface; routeFor/parseHash/applyRoute are
-     module-private, and the old __deckRoute bridge is gone with F10. */
+  /* goTo and boot are the public surface; routeFor/parseHash/applyRoute stay
+     module-private. */
   window.Route = { goTo, boot: () => applyRoute(location.hash, false) };
 })();

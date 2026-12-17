@@ -1,5 +1,6 @@
 /* Deck engine: slides, navigation rail, case bar, inspector panels.
-   Knows nothing about routing or search; those are separate modules. */
+   Navigation enters through the router (window.Route.goTo), and the deck
+   defers keyboard input to the palette while it is open. */
 (() => {
   const slides = [...document.querySelectorAll('.slide')];
   const total = slides.length;
@@ -7,7 +8,7 @@
   const data = () => window.DECK_SLIDES || {};
   const trackOf = (n) => (slides[n] && slides[n].dataset.track) || 'atlas';
   const trackConfig = (id) => (window.DECK_TRACKS || {})[id] || {};
-  /* Single home for track lookup; the palette delegates to this (F9). */
+  /* Single home for track lookup; the palette delegates to this. */
   const trackLabel = (n) => trackConfig(trackOf(n)).label || trackOf(n);
 
   const $ = (id) => document.getElementById(id);
@@ -25,12 +26,11 @@
     return String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
-  /* ── navigation rail (rendered from DECK_NAV) ─────────────────────── */
   function navItem(item, withDesc) {
     const [go, label, desc] = item;
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'nav-item';
+    b.className = 'nav-item row';
     b.dataset.go = String(go);
     const num = document.createElement('span');
     num.className = 'nav-num';
@@ -48,39 +48,39 @@
     return b;
   }
 
+  /* Render into both targets: the mobile list gets the same markup, not a clone. */
   function renderNav() {
-    el.railGroups.replaceChildren();
-    el.mobileList.replaceChildren();
-    (window.DECK_NAV || []).forEach((track) => {
-      const head = document.createElement('div');
-      head.className = 'nav-head nav-track';
-      const strong = document.createElement('strong');
-      strong.textContent = track.label;
-      const span = document.createElement('span');
-      span.textContent = track.note || '';
-      head.append(strong, span);
-      el.railGroups.append(head);
-      (track.groups || []).forEach((group) => {
-        const details = document.createElement('details');
-        details.className = 'nav-group';
-        details.open = true;
-        const summary = document.createElement('summary');
-        summary.className = 'nav-group-label';
-        const glyph = document.createElement('span');
-        glyph.className = 'folder-glyph';
-        glyph.setAttribute('aria-hidden', 'true');
-        glyph.textContent = '▾';
-        summary.append(glyph, document.createTextNode(group.name));
-        details.append(summary);
-        group.items.forEach((item) => details.append(navItem(item, true)));
-        el.railGroups.append(details);
-        const mobileGroup = details.cloneNode(true);
-        el.mobileList.append(mobileGroup);
+    [el.railGroups, el.mobileList].forEach((target) => {
+      target.replaceChildren();
+      (window.DECK_NAV || []).forEach((track) => {
+        const head = document.createElement('div');
+        head.className = 'nav-head nav-track';
+        const strong = document.createElement('strong');
+        strong.textContent = track.label;
+        const span = document.createElement('span');
+        span.className = 'caption';
+        span.textContent = track.note || '';
+        head.append(strong, span);
+        target.append(head);
+        (track.groups || []).forEach((group) => {
+          const details = document.createElement('details');
+          details.className = 'nav-group';
+          details.open = true;
+          const summary = document.createElement('summary');
+          summary.className = 'nav-group-label row';
+          const glyph = document.createElement('span');
+          glyph.className = 'folder-glyph';
+          glyph.setAttribute('aria-hidden', 'true');
+          glyph.textContent = '▾';
+          summary.append(glyph, document.createTextNode(group.name));
+          details.append(summary);
+          group.items.forEach((item) => details.append(navItem(item, true)));
+          target.append(details);
+        });
       });
     });
   }
 
-  /* ── case bar ─────────────────────────────────────────────────────── */
   function renderCaseBar(n) {
     const cfg = trackConfig(trackOf(n));
     const info = data()[n] || {};
@@ -92,7 +92,7 @@
     (cfg.phases || []).forEach((phase, i) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'phase-step';
+      b.className = 'phase-step row';
       b.dataset.go = String(phase.go);
       const line = document.createElement('span');
       line.className = 'phase-line';
@@ -102,15 +102,14 @@
       const active = (cfg.phaseForSlide || {})[n];
       b.classList.toggle('active', active === i);
       b.classList.toggle('done', active !== undefined && active !== null && i < active);
-      /* The case bar is no longer a live region (F12); mark the current step
-         so assistive tech can still report progress through the phases. */
+      /* The case bar is not a live region; mark the current step so
+         assistive tech can still report progress through the phases. */
       if (active === i) b.setAttribute('aria-current', 'step');
       else b.removeAttribute('aria-current');
       el.phaseTrack.append(b);
     });
   }
 
-  /* ── inspector panels ─────────────────────────────────────────────── */
   function emptyNote(text) {
     const p = document.createElement('p');
     p.className = 'panel-empty';
@@ -118,26 +117,30 @@
     return p;
   }
 
+  /* One renderer for the three inspector lists: clear, empty note or items. */
+  function renderList(container, items, emptyText, build) {
+    container.replaceChildren();
+    if (!items.length) { container.append(emptyNote(emptyText)); return; }
+    items.forEach((item, i) => container.append(build(item, i)));
+  }
+
   function renderRelated(n) {
-    el.related.replaceChildren();
-    const items = (data()[n] || {}).related || [];
-    if (!items.length) { el.related.append(emptyNote('No linked ideas for this slide.')); return; }
-    items.forEach(([label, slide]) => {
+    renderList(el.related, (data()[n] || {}).related || [], 'No linked ideas for this slide.', ([label, slide]) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'panel-card';
+      b.className = 'panel-card box';
       const strong = document.createElement('strong');
       strong.textContent = label;
       const span = document.createElement('span');
       span.textContent = `Open slide ${String(slide).padStart(2, '0')}`;
       b.append(strong, span);
       b.addEventListener('click', () => window.Route.goTo(slide, null));
-      el.related.append(b);
+      return b;
     });
   }
 
   /* Rendered by index so the router can deep-link one roadblock open
-     (#slide-N~rb-N-M) instead of synthesising a click on a card (F16). */
+     (#slide-N~rb-N-M) instead of synthesising a click on a card. */
   function openRoadblock(index) {
     const item = ((data()[current] || {}).roadblocks || [])[index];
     if (!item) return;
@@ -156,37 +159,31 @@
   }
 
   function renderRoadblocks(n) {
-    el.roadblocks.replaceChildren();
     el.roadblockDetail.replaceChildren();
-    const items = (data()[n] || {}).roadblocks || [];
-    if (!items.length) { el.roadblocks.append(emptyNote('No roadblocks recorded for this slide.')); return; }
-    items.forEach((item, i) => {
+    renderList(el.roadblocks, (data()[n] || {}).roadblocks || [], 'No roadblocks recorded for this slide.', (item, i) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'panel-card roadblock-card';
+      b.className = 'panel-card box roadblock-card';
       const strong = document.createElement('strong');
       strong.textContent = item[0];
       const span = document.createElement('span');
       span.textContent = 'Open to see cause and common response';
       b.append(strong, span);
       b.addEventListener('click', () => openRoadblock(i));
-      el.roadblocks.append(b);
+      return b;
     });
   }
 
   function renderState(n) {
-    el.stateList.replaceChildren();
-    const items = (data()[n] || {}).state || [];
-    if (!items.length) { el.stateList.append(emptyNote('Nothing recorded yet for this slide.')); return; }
-    items.forEach(([label, value]) => {
+    renderList(el.stateList, (data()[n] || {}).state || [], 'Nothing recorded yet for this slide.', ([label, value]) => {
       const item = document.createElement('div');
-      item.className = 'state-item';
+      item.className = 'state-item box box--soft';
       const span = document.createElement('span');
       span.textContent = label;
       const strong = document.createElement('strong');
       strong.textContent = value;
       item.append(span, strong);
-      el.stateList.append(item);
+      return item;
     });
   }
 
@@ -195,10 +192,9 @@
     document.querySelectorAll('.panel-view').forEach((panel) => panel.classList.toggle('active', panel.id === `panel-${name}`));
   }
 
-  /* ── navigation ───────────────────────────────────────────────────── */
   /* Render one slide. The router owns navigation, history and scrolling:
      every jump enters through Route.goTo, so this runs exactly once per
-     change and the memo is always captured before the DOM swap (F10/F11). */
+     change and the memo is always captured before the DOM swap. */
   function go(n) {
     const next = Math.max(0, Math.min(lastSlide, Number(n)));
     current = next;
@@ -237,7 +233,7 @@
   document.addEventListener('keydown', (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     /* The palette is a modal above the deck: its keys belong to it, not
-       to the slides underneath (F4). */
+       to the slides underneath. */
     if (window.Palette && window.Palette.isOpen()) return;
     const target = event.target;
     /* Widgets that own arrow keys (editable regions, the inspector
@@ -245,7 +241,7 @@
     if (target && (target.isContentEditable || (target.closest && target.closest('[role="tablist"]')))) return;
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
     /* At the first or last slide there is nowhere to go: re-rendering the
-       same slide would reset the inspector tab and scroll for nothing (F3). */
+       same slide would reset the inspector tab and scroll for nothing. */
     if (event.key === 'ArrowRight' && current < lastSlide) { event.preventDefault(); window.Route.goTo(current + 1, null); }
     if (event.key === 'ArrowLeft' && current > 0) { event.preventDefault(); window.Route.goTo(current - 1, null); }
   });

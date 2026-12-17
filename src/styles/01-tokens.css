@@ -9,14 +9,16 @@
      background (rail, deck card, inspector, casebar, mobile nav and controls).
      --shadow-pop sits on overlays (command palette, toast). In-card elements
      (panel-card, state-item, callout, diagram, codebox, branches, pills) carry no
-     elevation shadow; the inset accent bars on focused code lines and active loop
-     stages are focus indicators, not shadows.
+     elevation shadow; the inset accent bars on focused code lines are focus
+     indicators, not shadows, and the active loop stage draws its ring with an
+     outline.
    - Border: 1px --line for separators, hairlines and cards; 1px --line-strong for
      interactive controls. The 3px accent bar on callouts and the 3px warning bar on
-     roadblock cards are the only heavier edges.
-   - Ink: --ink-1..--ink-5, dark to light. Steps 1-3 pass 4.5:1 on white for body
-     copy, step 4 passes 4.5:1 for muted text, step 5 is faint and decorative only
-     (>= 3:1). Colours keep their distinct roles: accent, warning, good, terminal,
+     roadblock cards are the only heavier edges, declared once in 03-components.css.
+   - Ink: --ink-1..--ink-5, dark to light. Steps 1-4 pass 4.5:1 on the paper ground
+     and on the dark ground (measured: light 13.8, 10.0, 6.9, 5.5; dark 17.2, 14.0,
+     9.8, 7.6), step 5 is faint and decorative only (>= 3:1; light 3.8, dark 5.0).
+     Colours keep their distinct roles: accent, warning, good, terminal,
      code surfaces and syntax hues. */
 
 /* Body face: Atkinson Hyperlegible Next, latin subset, variable weight 200..800,
@@ -33,62 +35,105 @@
 }
 
 :root {
-      color-scheme: light;
-      /* surfaces: warm pale paper; the page is the deepest step, the card surface
-         the lightest, with soft and sunken one notch below it each */
-      --bg: #f7f3e8; --surface: #fdfbf6; --surface-soft: #faf7ef; --surface-sunken: #f1ecdf;
-      /* ink ramp: sepia-olive black */
-      --ink-1: #2a2519; --ink-2: #423b2b; --ink-3: #5b5340; --ink-4: #6b624c; --ink-5: #867b62;
-      --ink-inverse: #fdfbf6; --hint-glyph: #bdb08f;
-      /* nav rail: the open group sits on the softer step and a hovered item deepens to
-         sunken, so the tint stays off the deepest step while hover still reads */
-      --nav-tint: var(--surface-soft); --nav-hover: var(--surface-sunken);
-      /* lines: warm hairlines, eased to match the lifted paper; --line for hairlines and
-         cards, --line-strong for interactive controls */
-      --line: #e0d8c5; --line-strong: #bfb59b;
-      --accent-line: #a6c1b6; --callout-line: #c2d2c0; --warning-border: #e4cf9f; --good-border: #bfd2ac;
-      --warning-line: #a2711e; --good-line: #6d8f5c;
-      /* radius scale */
-      --r-xs: 4px; --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-pill: 999px;
-      /* shadow tiers: card for page-level surfaces, pop for overlays */
-      --shadow-card: 0 10px 30px rgba(74,60,32,.07);
-      --shadow-pop: 0 26px 64px rgba(74,60,32,.26);
-      /* accent: ink teal, muted against the paper */
-      --accent: #2f6b63; --accent-dark: #1f524b; --accent-soft: #e6ede0; --accent-muted: #4f6f65;
-      /* warning + good: amber and sage that sit on paper */
-      --warning-soft: #f5e9cf; --warning-ink: #5d4f30; --warning-ink-deep: #4d3d1c;
-      --good-soft: #e8efdc;
-      /* code + terminal: warm code sheets, a dark ink terminal printed on them */
-      --code-bg: #f7f3e6; --code-hover: #efe9d8; --code-focus: #e9f0e2; --code-preview: #efeee0;
-      --link-hover: #edf2e5; --runbox-head: #f2eddd;
-      --terminal-bg: #221f17; --terminal-head: #2b271d; --terminal-line: #443c2c;
-      --terminal-ink: #ece3cf; --terminal-head-ink: #b3a88c; --terminal-prompt: #e0b76a;
-      --mark-bg: #f2dfa0; --mark-ink: #40330a;
-      --glass-surface: rgba(253,251,246,.96); --toast-bg: rgba(253,251,246,.97);
-      --backdrop: rgba(42,36,22,.38);
-      /* syntax hues */
-      --tok-kw: #6b3d84; --tok-str: #2c6a44; --tok-num: #9a4e22; --tok-call: #1e5870;
-      --sans: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      /* type scale: seven steps by role; nothing below 11px, --fs-display is the one fluid size.
-         xs: kbd, chips, pills, counters, phase labels and micro-labels;
-         sm: captions, nav descriptions, hints, panel meta, table headers and code hints;
-         md: nav labels, buttons, inspector tabs and small UI text;
-         base: body copy, list items, callout text and table body;
-         lg: card titles and h3; xl: h2 section headings; display: slide title. */
-      --fs-xs: 11px; --fs-sm: 12px; --fs-md: 13px; --fs-base: 15px; --fs-lg: 17px; --fs-xl: 21px;
-      --fs-display: clamp(1.9rem, 4vw, 3rem);
-      /* scrollbars: one slim themed scrollbar for every scrolling pane */
-      --scroll-thumb: rgba(92,82,60,.30); --scroll-thumb-hover: rgba(92,82,60,.54); --scroll-track: transparent;
-    }
+  color-scheme: light;
+  /* Raw palette values for the light theme: one --t-* value per semantic token.
+     The dark contexts below override only these raw values; the semantic
+     mapping further down is written once and never repeated. */
+  /* surfaces: warm pale paper; the page is the deepest step, the card surface
+     the lightest, with soft and sunken one notch below it each */
+  --t-bg: #f7f3e8; --t-surface: #fdfbf6; --t-surface-soft: #faf7ef; --t-surface-sunken: #f1ecdf;
+  /* ink ramp: sepia-olive black */
+  --t-ink-1: #2a2519; --t-ink-2: #423b2b; --t-ink-3: #5b5340; --t-ink-4: #6b624c; --t-ink-5: #867b62;
+  --t-ink-inverse: #fdfbf6; --t-hint-glyph: #bdb08f;
+  /* nav rail: the open group sits on the softer step and a hovered item deepens to
+     sunken, so the tint stays off the deepest step while hover still reads */
+  --t-nav-tint: var(--t-surface-soft); --t-nav-hover: var(--t-surface-sunken);
+  /* lines: warm hairlines, eased to match the lifted paper; --line for hairlines and
+     cards, --line-strong for interactive controls */
+  --t-line: #e0d8c5; --t-line-strong: #bfb59b;
+  --t-accent-line: #a6c1b6; --t-callout-line: #c2d2c0; --t-warning-border: #e4cf9f; --t-good-border: #bfd2ac;
+  --t-warning-line: #a2711e; --t-good-line: #6d8f5c;
+  /* accent: ink teal, muted against the paper */
+  --t-accent: #2f6b63; --t-accent-dark: #1f524b; --t-accent-soft: #e6ede0; --t-accent-muted: #4f6f65;
+  /* warning + good: amber and sage that sit on paper */
+  --t-warning-soft: #f5e9cf; --t-warning-ink: #5d4f30; --t-warning-ink-deep: #4d3d1c;
+  --t-good-soft: #e8efdc;
+  /* code + terminal: warm code sheets, a dark ink terminal printed on them */
+  --t-code-bg: #f7f3e6; --t-code-hover: #efe9d8; --t-code-focus: #e9f0e2; --t-code-preview: #efeee0;
+  --t-link-hover: #edf2e5; --t-runbox-head: #f2eddd;
+  --t-terminal-bg: #221f17; --t-terminal-head: #2b271d; --t-terminal-line: #443c2c;
+  --t-terminal-ink: #ece3cf; --t-terminal-head-ink: #b3a88c; --t-terminal-prompt: #e0b76a;
+  --t-mark-bg: #f2dfa0; --t-mark-ink: #40330a;
+  --t-glass-surface: rgba(253,251,246,.96); --t-toast-bg: rgba(253,251,246,.97);
+  --t-backdrop: rgba(42,36,22,.38);
+  /* syntax hues */
+  --t-tok-kw: #6b3d84; --t-tok-str: #2c6a44; --t-tok-num: #9a4e22; --t-tok-call: #1e5870;
+  --t-shadow-card: 0 10px 30px rgba(74,60,32,.07);
+  --t-shadow-pop: 0 26px 64px rgba(74,60,32,.26);
+  --t-scroll-thumb: rgba(92,82,60,.30); --t-scroll-thumb-hover: rgba(92,82,60,.54); --t-scroll-track: transparent;
 
-/* Theme layers. The :root block above is the light theme and never changes.
-   The dark palette is written once as private --d-* values, then mapped onto the
-   semantic tokens in two contexts:
+  /* Semantic mapping, written once: every consumer reads these names, and a
+     theme only ever swaps the --t-* raw values above. */
+  --bg: var(--t-bg); --surface: var(--t-surface); --surface-soft: var(--t-surface-soft); --surface-sunken: var(--t-surface-sunken);
+  --ink-1: var(--t-ink-1); --ink-2: var(--t-ink-2); --ink-3: var(--t-ink-3); --ink-4: var(--t-ink-4); --ink-5: var(--t-ink-5);
+  --ink-inverse: var(--t-ink-inverse); --hint-glyph: var(--t-hint-glyph);
+  --nav-tint: var(--t-nav-tint); --nav-hover: var(--t-nav-hover);
+  --line: var(--t-line); --line-strong: var(--t-line-strong);
+  --accent-line: var(--t-accent-line); --callout-line: var(--t-callout-line);
+  --warning-border: var(--t-warning-border); --good-border: var(--t-good-border);
+  --warning-line: var(--t-warning-line); --good-line: var(--t-good-line);
+  --shadow-card: var(--t-shadow-card); --shadow-pop: var(--t-shadow-pop);
+  --accent: var(--t-accent); --accent-dark: var(--t-accent-dark); --accent-soft: var(--t-accent-soft); --accent-muted: var(--t-accent-muted);
+  --warning-soft: var(--t-warning-soft); --warning-ink: var(--t-warning-ink); --warning-ink-deep: var(--t-warning-ink-deep);
+  --good-soft: var(--t-good-soft);
+  --code-bg: var(--t-code-bg); --code-hover: var(--t-code-hover); --code-focus: var(--t-code-focus); --code-preview: var(--t-code-preview);
+  --link-hover: var(--t-link-hover); --runbox-head: var(--t-runbox-head);
+  --terminal-bg: var(--t-terminal-bg); --terminal-head: var(--t-terminal-head); --terminal-line: var(--t-terminal-line);
+  --terminal-ink: var(--t-terminal-ink); --terminal-head-ink: var(--t-terminal-head-ink); --terminal-prompt: var(--t-terminal-prompt);
+  --mark-bg: var(--t-mark-bg); --mark-ink: var(--t-mark-ink);
+  --glass-surface: var(--t-glass-surface); --toast-bg: var(--t-toast-bg); --backdrop: var(--t-backdrop);
+  --tok-kw: var(--t-tok-kw); --tok-str: var(--t-tok-str); --tok-num: var(--t-tok-num); --tok-call: var(--t-tok-call);
+  --scroll-thumb: var(--t-scroll-thumb); --scroll-thumb-hover: var(--t-scroll-thumb-hover); --scroll-track: var(--t-scroll-track);
+
+  /* Scales that both themes share, declared once. */
+  /* radius scale */
+  --r-xs: 4px; --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-pill: 999px;
+  /* type scale: seven steps by role; nothing below 11px, --fs-display is the one fluid size.
+     xs: kbd, chips, pills, counters, phase labels and micro-labels;
+     sm: captions, nav descriptions, hints, panel meta, table headers and code hints;
+     md: nav labels, buttons, inspector tabs and small UI text;
+     base: body copy, list items, callout text and table body;
+     lg: card titles and h3; xl: h2 section headings; display: slide title. */
+  --fs-xs: 11px; --fs-sm: 12px; --fs-md: 13px; --fs-base: 15px; --fs-lg: 17px; --fs-xl: 21px;
+  --fs-display: clamp(1.9rem, 4vw, 3rem);
+  /* spacing scale: eight steps on a 4px grid, in rem so it tracks the root size.
+     One-off geometry stays a literal: clamp paddings, viewport units, hairline
+     paddings below a quarter rem, border and outline widths, component sizes. */
+  --s1: .25rem; --s2: .375rem; --s3: .5rem; --s4: .625rem;
+  --s5: .75rem; --s6: 1rem; --s7: 1.25rem; --s8: 1.5rem;
+  /* weight ramp for the variable body face; 450 is the design's lightest step */
+  --weight-regular: 450; --weight-medium: 520; --weight-semibold: 680;
+  --weight-bold: 700; --weight-heavy: 820;
+  /* leading: tight for dense labels, normal for body and captions, relaxed for
+     code and long passages */
+  --leading-tight: 1.3; --leading-normal: 1.5; --leading-relaxed: 1.65;
+  /* tracking: display titles, headings, uppercase labels */
+  --tracking-display: -.045em; --tracking-tight: -.025em;
+  --tracking-wide: .05em; --tracking-wider: .1em;
+  /* faces */
+  --sans: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+/* Theme layers. The :root block above is the light theme: it sets the light
+   --t-* raw values and maps them onto the semantic tokens once. Dark applies in
+   two contexts, and each overrides only the --t-* raw values, never the mapping:
    1. @media (prefers-color-scheme: dark) with :not([data-theme="light"]) so the
       reader's system preference applies until they choose;
    2. :root[data-theme="dark"] for an explicit choice (or a resolved system
       default), which wins over the media query.
+   CSS cannot share declarations across a media-query boundary, so the dark raw
+   values necessarily appear in both dark blocks; keep them identical.
    An explicit [data-theme="light"] keeps the base light values because the
    media rule excludes it.
 
@@ -100,84 +145,63 @@
    dark the accent lightens for links, the primary button flips to dark ink on
    light cyan, the terminal is a near-black teal block distinct from the
    blue-black code surfaces, and the amber mark becomes a deep amber chip. The
-   nav rail adds two tokens, --nav-tint and --nav-hover; the dark blocks map
-   them back to the sunken tint and soft hover the dark rail already used, so
-   lifting the light group tint changes only the light rail. */
-:root {
-  --d-bg: #060c13; --d-surface: #0c1621; --d-surface-soft: #112132; --d-surface-sunken: #09121b;
-  --d-ink-1: #e6f2f6; --d-ink-2: #c9dde6; --d-ink-3: #a3bbc7; --d-ink-4: #8ba5b4; --d-ink-5: #6c8494;
-  --d-ink-inverse: #041016; --d-hint-glyph: #46606f;
-  --d-line: #162a3b; --d-line-strong: #24425a;
-  --d-accent-line: #1d5a66; --d-callout-line: #1f4d57; --d-warning-border: #5e4a21; --d-good-border: #1f4a3a;
-  --d-warning-line: #d9a441; --d-good-line: #5cc18d;
-  --d-shadow-card: 0 10px 30px rgba(0,5,10,.55);
-  --d-shadow-pop: 0 26px 64px rgba(0,5,10,.72);
-  --d-accent: #55dfd5; --d-accent-dark: #9df2e8; --d-accent-soft: #0c2b30; --d-accent-muted: #7fb9bd;
-  --d-warning-soft: #2a2113; --d-warning-ink: #dbc79c; --d-warning-ink-deep: #f0dfb6;
-  --d-good-soft: #0c241d;
-  --d-code-bg: #0a141e; --d-code-hover: #11202e; --d-code-focus: #0f2f3a; --d-code-preview: #102a36;
-  --d-link-hover: #0f2430; --d-runbox-head: #0e1a26;
-  --d-terminal-bg: #03100f; --d-terminal-head: #071c1b; --d-terminal-line: #12403e;
-  --d-terminal-ink: #d9f2ec; --d-terminal-head-ink: #86b3ab; --d-terminal-prompt: #5fe0c8;
-  --d-mark-bg: #6f5210; --d-mark-ink: #ffe6a0;
-  --d-glass-surface: rgba(12,22,33,.94); --d-toast-bg: rgba(10,19,28,.97);
-  --d-backdrop: rgba(1,5,9,.68);
-  --d-tok-kw: #c79aff; --d-tok-str: #74e0b0; --d-tok-num: #f0a878; --d-tok-call: #7fd0ff;
-  --d-scroll-thumb: rgba(150,205,215,.34); --d-scroll-thumb-hover: rgba(170,225,235,.60); --d-scroll-track: transparent;
-}
+   nav rail tints flip with the surfaces: the open group sits on the sunken
+   step and hover deepens to soft. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: var(--d-bg); --surface: var(--d-surface); --surface-soft: var(--d-surface-soft); --surface-sunken: var(--d-surface-sunken);
-    --ink-1: var(--d-ink-1); --ink-2: var(--d-ink-2); --ink-3: var(--d-ink-3); --ink-4: var(--d-ink-4); --ink-5: var(--d-ink-5);
-    --ink-inverse: var(--d-ink-inverse); --hint-glyph: var(--d-hint-glyph);
-    --line: var(--d-line); --line-strong: var(--d-line-strong);
-    --nav-tint: var(--d-surface-sunken); --nav-hover: var(--d-surface-soft);
-    --accent-line: var(--d-accent-line); --callout-line: var(--d-callout-line);
-    --warning-border: var(--d-warning-border); --good-border: var(--d-good-border);
-    --warning-line: var(--d-warning-line); --good-line: var(--d-good-line);
-    --shadow-card: var(--d-shadow-card); --shadow-pop: var(--d-shadow-pop);
-    --accent: var(--d-accent); --accent-dark: var(--d-accent-dark); --accent-soft: var(--d-accent-soft); --accent-muted: var(--d-accent-muted);
-    --warning-soft: var(--d-warning-soft); --warning-ink: var(--d-warning-ink); --warning-ink-deep: var(--d-warning-ink-deep);
-    --good-soft: var(--d-good-soft);
-    --code-bg: var(--d-code-bg); --code-hover: var(--d-code-hover); --code-focus: var(--d-code-focus); --code-preview: var(--d-code-preview);
-    --link-hover: var(--d-link-hover); --runbox-head: var(--d-runbox-head);
-    --terminal-bg: var(--d-terminal-bg); --terminal-head: var(--d-terminal-head); --terminal-line: var(--d-terminal-line);
-    --terminal-ink: var(--d-terminal-ink); --terminal-head-ink: var(--d-terminal-head-ink); --terminal-prompt: var(--d-terminal-prompt);
-    --mark-bg: var(--d-mark-bg); --mark-ink: var(--d-mark-ink);
-    --glass-surface: var(--d-glass-surface); --toast-bg: var(--d-toast-bg); --backdrop: var(--d-backdrop);
-    --tok-kw: var(--d-tok-kw); --tok-str: var(--d-tok-str); --tok-num: var(--d-tok-num); --tok-call: var(--d-tok-call);
-    --scroll-thumb: var(--d-scroll-thumb); --scroll-thumb-hover: var(--d-scroll-thumb-hover); --scroll-track: var(--d-scroll-track);
+    --t-bg: #060c13; --t-surface: #0c1621; --t-surface-soft: #112132; --t-surface-sunken: #09121b;
+    --t-ink-1: #e6f2f6; --t-ink-2: #c9dde6; --t-ink-3: #a3bbc7; --t-ink-4: #8ba5b4; --t-ink-5: #6c8494;
+    --t-ink-inverse: #041016; --t-hint-glyph: #46606f;
+    --t-nav-tint: var(--t-surface-sunken); --t-nav-hover: var(--t-surface-soft);
+    --t-line: #162a3b; --t-line-strong: #24425a;
+    --t-accent-line: #1d5a66; --t-callout-line: #1f4d57; --t-warning-border: #5e4a21; --t-good-border: #1f4a3a;
+    --t-warning-line: #d9a441; --t-good-line: #5cc18d;
+    --t-accent: #55dfd5; --t-accent-dark: #9df2e8; --t-accent-soft: #0c2b30; --t-accent-muted: #7fb9bd;
+    --t-warning-soft: #2a2113; --t-warning-ink: #dbc79c; --t-warning-ink-deep: #f0dfb6;
+    --t-good-soft: #0c241d;
+    --t-code-bg: #0a141e; --t-code-hover: #11202e; --t-code-focus: #0f2f3a; --t-code-preview: #102a36;
+    --t-link-hover: #0f2430; --t-runbox-head: #0e1a26;
+    --t-terminal-bg: #03100f; --t-terminal-head: #071c1b; --t-terminal-line: #12403e;
+    --t-terminal-ink: #d9f2ec; --t-terminal-head-ink: #86b3ab; --t-terminal-prompt: #5fe0c8;
+    --t-mark-bg: #6f5210; --t-mark-ink: #ffe6a0;
+    --t-glass-surface: rgba(12,22,33,.94); --t-toast-bg: rgba(10,19,28,.97);
+    --t-backdrop: rgba(1,5,9,.68);
+    --t-tok-kw: #c79aff; --t-tok-str: #74e0b0; --t-tok-num: #f0a878; --t-tok-call: #7fd0ff;
+    --t-shadow-card: 0 10px 30px rgba(0,5,10,.55);
+    --t-shadow-pop: 0 26px 64px rgba(0,5,10,.72);
+    --t-scroll-thumb: rgba(150,205,215,.34); --t-scroll-thumb-hover: rgba(170,225,235,.60); --t-scroll-track: transparent;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: var(--d-bg); --surface: var(--d-surface); --surface-soft: var(--d-surface-soft); --surface-sunken: var(--d-surface-sunken);
-  --ink-1: var(--d-ink-1); --ink-2: var(--d-ink-2); --ink-3: var(--d-ink-3); --ink-4: var(--d-ink-4); --ink-5: var(--d-ink-5);
-  --ink-inverse: var(--d-ink-inverse); --hint-glyph: var(--d-hint-glyph);
-  --line: var(--d-line); --line-strong: var(--d-line-strong);
-  --nav-tint: var(--d-surface-sunken); --nav-hover: var(--d-surface-soft);
-  --accent-line: var(--d-accent-line); --callout-line: var(--d-callout-line);
-  --warning-border: var(--d-warning-border); --good-border: var(--d-good-border);
-  --warning-line: var(--d-warning-line); --good-line: var(--d-good-line);
-  --shadow-card: var(--d-shadow-card); --shadow-pop: var(--d-shadow-pop);
-  --accent: var(--d-accent); --accent-dark: var(--d-accent-dark); --accent-soft: var(--d-accent-soft); --accent-muted: var(--d-accent-muted);
-  --warning-soft: var(--d-warning-soft); --warning-ink: var(--d-warning-ink); --warning-ink-deep: var(--d-warning-ink-deep);
-  --good-soft: var(--d-good-soft);
-  --code-bg: var(--d-code-bg); --code-hover: var(--d-code-hover); --code-focus: var(--d-code-focus); --code-preview: var(--d-code-preview);
-  --link-hover: var(--d-link-hover); --runbox-head: var(--d-runbox-head);
-  --terminal-bg: var(--d-terminal-bg); --terminal-head: var(--d-terminal-head); --terminal-line: var(--d-terminal-line);
-  --terminal-ink: var(--d-terminal-ink); --terminal-head-ink: var(--d-terminal-head-ink); --terminal-prompt: var(--d-terminal-prompt);
-  --mark-bg: var(--d-mark-bg); --mark-ink: var(--d-mark-ink);
-  --glass-surface: var(--d-glass-surface); --toast-bg: var(--d-toast-bg); --backdrop: var(--d-backdrop);
-  --tok-kw: var(--d-tok-kw); --tok-str: var(--d-tok-str); --tok-num: var(--d-tok-num); --tok-call: var(--d-tok-call);
-  --scroll-thumb: var(--d-scroll-thumb); --scroll-thumb-hover: var(--d-scroll-thumb-hover); --scroll-track: var(--d-scroll-track);
+  /* identical raw values to the media block above */
+  --t-bg: #060c13; --t-surface: #0c1621; --t-surface-soft: #112132; --t-surface-sunken: #09121b;
+  --t-ink-1: #e6f2f6; --t-ink-2: #c9dde6; --t-ink-3: #a3bbc7; --t-ink-4: #8ba5b4; --t-ink-5: #6c8494;
+  --t-ink-inverse: #041016; --t-hint-glyph: #46606f;
+  --t-nav-tint: var(--t-surface-sunken); --t-nav-hover: var(--t-surface-soft);
+  --t-line: #162a3b; --t-line-strong: #24425a;
+  --t-accent-line: #1d5a66; --t-callout-line: #1f4d57; --t-warning-border: #5e4a21; --t-good-border: #1f4a3a;
+  --t-warning-line: #d9a441; --t-good-line: #5cc18d;
+  --t-accent: #55dfd5; --t-accent-dark: #9df2e8; --t-accent-soft: #0c2b30; --t-accent-muted: #7fb9bd;
+  --t-warning-soft: #2a2113; --t-warning-ink: #dbc79c; --t-warning-ink-deep: #f0dfb6;
+  --t-good-soft: #0c241d;
+  --t-code-bg: #0a141e; --t-code-hover: #11202e; --t-code-focus: #0f2f3a; --t-code-preview: #102a36;
+  --t-link-hover: #0f2430; --t-runbox-head: #0e1a26;
+  --t-terminal-bg: #03100f; --t-terminal-head: #071c1b; --t-terminal-line: #12403e;
+  --t-terminal-ink: #d9f2ec; --t-terminal-head-ink: #86b3ab; --t-terminal-prompt: #5fe0c8;
+  --t-mark-bg: #6f5210; --t-mark-ink: #ffe6a0;
+  --t-glass-surface: rgba(12,22,33,.94); --t-toast-bg: rgba(10,19,28,.97);
+  --t-backdrop: rgba(1,5,9,.68);
+  --t-tok-kw: #c79aff; --t-tok-str: #74e0b0; --t-tok-num: #f0a878; --t-tok-call: #7fd0ff;
+  --t-shadow-card: 0 10px 30px rgba(0,5,10,.55);
+  --t-shadow-pop: 0 26px 64px rgba(0,5,10,.72);
+  --t-scroll-thumb: rgba(150,205,215,.34); --t-scroll-thumb-hover: rgba(170,225,235,.60); --t-scroll-track: transparent;
 }
 :root[data-theme="light"] { color-scheme: light; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--ink-1); font-family: var(--sans); font-size: var(--fs-base); line-height: 1.58; text-rendering: optimizeLegibility; }
+body { margin: 0; background: var(--bg); color: var(--ink-1); font-family: var(--sans); font-size: var(--fs-base); line-height: var(--leading-normal); text-rendering: optimizeLegibility; }
 button, a { font: inherit; }
 a { color: var(--accent-dark); text-underline-offset: .18em; }
 button { color: inherit; }
-kbd { display: inline-block; padding: .1rem .25rem; border: 1px solid var(--line); border-radius: var(--r-xs); background: var(--surface-soft); color: var(--ink-3); font: 700 var(--fs-xs) var(--mono); white-space: nowrap; }

@@ -1,29 +1,28 @@
 /* Command palette, history controls, match highlight. */
-/* ── command palette (Ctrl/⌘ K) ───────────────────────────────────── */
-    .cmdk-backdrop { position: fixed; inset: 0; z-index: 70; display: flex; align-items: flex-start; justify-content: center; padding: 8vh 1rem 1rem; background: var(--backdrop); backdrop-filter: blur(4px); }
+    .cmdk-backdrop { position: fixed; inset: 0; z-index: 70; display: flex; align-items: flex-start; justify-content: center; padding: 8vh var(--s6) var(--s6); background: var(--backdrop); backdrop-filter: blur(4px); }
 .cmdk-backdrop[hidden] { display: none; }
-.cmdk { display: flex; flex-direction: column; width: min(780px, 100%); max-height: 80vh; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-pop); }
-.cmdk-head { display: flex; align-items: center; gap: .6rem; padding: .7rem .85rem; border-bottom: 1px solid var(--line); }
+.cmdk { display: flex; flex-direction: column; width: min(780px, 100%); max-height: 80vh; overflow: hidden; box-shadow: var(--shadow-pop); }
+.cmdk-head { display: flex; align-items: center; gap: var(--s4); padding: var(--s5) var(--s5); border-bottom: 1px solid var(--line); }
 .cmdk-icon { color: var(--accent); font-size: var(--fs-base); line-height: 1; }
-.cmdk-head input { flex: 1; min-width: 0; padding: .15rem 0; border: 0; outline: 0; background: transparent; color: var(--ink-1); font: 520 var(--fs-base) var(--sans); }
+.cmdk-head input { flex: 1; min-width: 0; padding: .15rem 0; border: 0; outline: 0; background: transparent; color: var(--ink-1); font: var(--weight-medium) var(--fs-base) var(--sans); }
 .cmdk-head input::placeholder { color: var(--ink-5); }
-.cmdk-meta { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .5rem .9rem; border-bottom: 1px solid var(--line); background: var(--surface-soft); color: var(--ink-4); font-size: var(--fs-sm); }
-.cmdk-meta #cmdkCount { flex: none; color: var(--accent-dark); font: 750 var(--fs-xs) var(--mono); }
-.cmdk-results { flex: 1; overflow: auto; padding: .45rem; overscroll-behavior: contain; }
+.cmdk-meta { display: flex; align-items: center; justify-content: space-between; gap: var(--s5); padding: var(--s3) var(--s6); border-bottom: 1px solid var(--line); background: var(--surface-soft); color: var(--ink-4); font-size: var(--fs-sm); }
+.cmdk-meta #cmdkCount { flex: none; color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); }
+.cmdk-results { flex: 1; overflow: auto; padding: var(--s3); overscroll-behavior: contain; }
 
-.cmdk-hit { display: block; width: 100%; margin: .18rem 0; padding: .58rem .66rem; border: 1px solid transparent; border-radius: var(--r-sm); background: transparent; text-align: left; cursor: pointer; }
+.cmdk-hit { display: block; width: 100%; margin: .18rem 0; padding: var(--s4); text-align: left; }
 .cmdk-hit:hover { background: var(--surface-soft); }
 .cmdk-hit[aria-selected="true"] { border-color: var(--accent-line); background: var(--accent-soft); }
-.cmdk-hit-top { display: flex; align-items: center; gap: .45rem; min-width: 0; }
-.cmdk-num { flex: none; padding: .05rem .3rem; border: 1px solid var(--line); border-radius: var(--r-xs); background: var(--surface); color: var(--accent-dark); font: 750 var(--fs-xs) var(--mono); }
-.cmdk-slide { flex: 1; overflow: hidden; color: var(--ink-2); font-size: var(--fs-md); font-weight: 720; text-overflow: ellipsis; white-space: nowrap; }
-.cmdk-kind { flex: none; color: var(--ink-5); font: 700 var(--fs-xs) var(--mono); letter-spacing: .03em; }
-.cmdk-count { flex: none; padding: .05rem .3rem; border-radius: var(--r-xs); background: var(--surface); color: var(--accent-dark); font: 750 var(--fs-xs) var(--mono); }
-.cmdk-snippet { display: block; margin-top: .22rem; color: var(--ink-3); font-size: var(--fs-sm); line-height: 1.5; }
+.cmdk-hit-top { display: flex; align-items: center; gap: var(--s3); min-width: 0; }
+.cmdk-num { flex: none; padding: .05rem var(--s1); color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); }
+.cmdk-slide { flex: 1; overflow: hidden; color: var(--ink-2); font-size: var(--fs-md); font-weight: var(--weight-bold); text-overflow: ellipsis; white-space: nowrap; }
+.cmdk-kind { flex: none; color: var(--ink-5); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wide); }
+.cmdk-count { flex: none; padding: .05rem var(--s1); border-radius: var(--r-xs); background: var(--surface); color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); }
+.cmdk-snippet { display: block; margin-top: var(--s1); color: var(--ink-3); font-size: var(--fs-sm); line-height: var(--leading-normal); }
 .cmdk-snippet + .cmdk-snippet { margin-top: .06rem; color: var(--ink-5); }
-.cmdk-snippet mark { padding: 0 .12rem; border-radius: var(--r-xs); background: var(--mark-bg); color: var(--mark-ink); font-weight: 720; }
-.cmdk-empty { margin: 0; padding: 1.1rem .9rem; color: var(--ink-4); font-size: var(--fs-sm); line-height: 1.6; text-align: center; }
-.cmdk-foot { display: flex; flex-wrap: wrap; gap: .45rem 1.1rem; padding: .5rem .9rem; border-top: 1px solid var(--line); background: var(--surface-sunken); color: var(--ink-4); font-size: var(--fs-xs); }
+.cmdk-snippet mark { padding: 0 .12rem; border-radius: var(--r-xs); background: var(--mark-bg); color: var(--mark-ink); font-weight: var(--weight-bold); }
+.cmdk-empty { margin: 0; padding: var(--s6) var(--s6); color: var(--ink-4); font-size: var(--fs-sm); line-height: var(--leading-relaxed); text-align: center; }
+.cmdk-foot { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s6); padding: var(--s3) var(--s6); border-top: 1px solid var(--line); background: var(--surface-sunken); color: var(--ink-4); font-size: var(--fs-xs); }
 .cmdk-foot kbd + kbd { margin-left: .18rem; }
 .search-hit { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--r-sm); animation: hitflash 2.8s ease-out; }
 @keyframes hitflash { 0% { background: var(--mark-bg); } 100% { background: transparent; } }

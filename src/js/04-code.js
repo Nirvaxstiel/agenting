@@ -2,8 +2,8 @@
 (() => {
   const KEYWORDS = new Set(['and', 'as', 'assert', 'async', 'await', 'break', 'class', 'continue', 'def', 'del', 'elif', 'else', 'except', 'finally', 'for', 'from', 'global', 'if', 'import', 'in', 'is', 'lambda', 'nonlocal', 'not', 'or', 'pass', 'raise', 'return', 'try', 'while', 'with', 'yield']);
   const CONSTS = new Set(['True', 'False', 'None']);
-  const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;' };
-  const esc = (s) => s.replace(/[&<>]/g, (c) => ESC[c]);
+  /* One escape helper for the app: the deck engine owns it. */
+  const esc = window.Deck.escapeHtml;
   const isDigit = (c) => c >= '0' && c <= '9';
   const isWord = (c) => (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c === '_' || isDigit(c);
 
@@ -58,7 +58,7 @@
     return out;
   }
 
-  /* Only Python blocks are passed to the Python highlighter (F17). */
+  /* Only Python blocks are passed to the Python highlighter. */
   document.querySelectorAll('.code[data-lang="python"] .code-text').forEach((el) => {
     el.innerHTML = highlight(el.textContent);
   });
