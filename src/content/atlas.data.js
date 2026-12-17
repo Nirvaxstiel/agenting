@@ -62,7 +62,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "Inventory",
-    "12 example files in scope"
+    "{{word:files}} example files in scope"
    ],
    [
     "Classification",
@@ -111,7 +111,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "Inventory",
-    "12 example files in scope"
+    "{{word:files}} example files in scope"
    ],
    [
     "Classification",
@@ -156,7 +156,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "Inventory",
-    "12 example files in scope"
+    "{{word:files}} example files in scope"
    ],
    [
     "Classification",
@@ -210,7 +210,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "Inventory",
-    "12 example files in scope"
+    "{{word:files}} example files in scope"
    ],
    [
     "Classification",
@@ -260,7 +260,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "Inventory",
-    "12 files inventoried"
+    "{{word:files}} files inventoried"
    ],
    [
     "Classification",
@@ -305,11 +305,11 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "Inventory",
-    "9 likely destinations"
+    "{{word:likely-moves}} likely destinations"
    ],
    [
     "Classification",
-    "3 files held for review"
+    "{{word:left-for-review}} files held for review"
    ],
    [
     "Plan",
@@ -355,15 +355,15 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "Inventory",
-    "12 files accounted for"
+    "{{word:files}} files accounted for"
    ],
    [
     "Classification",
-    "9 proposed moves"
+    "{{word:likely-moves}} proposed moves"
    ],
    [
     "Plan",
-    "3 held for review"
+    "{{word:left-for-review}} held for review"
    ],
    [
     "Execution",
@@ -400,11 +400,11 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "Inventory",
-    "9 moves pass initial checks"
+    "{{word:likely-moves}} moves pass initial checks"
    ],
    [
     "Classification",
-    "3 files remain untouched"
+    "{{word:left-for-review}} files remain untouched"
    ],
    [
     "Plan",
@@ -450,11 +450,11 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "Inventory",
-    "9 files moved in illustration"
+    "{{word:likely-moves}} files moved in illustration"
    ],
    [
     "Classification",
-    "3 files left for review"
+    "{{word:left-for-review}} files left for review"
    ],
    [
     "Plan",
@@ -663,7 +663,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "Execution",
-    "No swarm needed for 12 files"
+    "No swarm needed for {{word:files}} files"
    ]
   ],
   "related": [

@@ -1,4 +1,4 @@
-<article data-key="whole-program" class="slide" data-kicker="BUILD · THE WHOLE PROGRAM" data-title="The whole program, before the pieces" data-subtitle="Forty-one lines that call a model, run a tool and loop. The shape comes first; every part is then built on its own.">
+<article data-key="whole-program" class="slide" data-kicker="BUILD · THE WHOLE PROGRAM" data-title="The whole program, before the pieces" data-subtitle="{{Word:script-lines}} lines that call a model, run a tool and loop. The shape comes first; every part is then built on its own.">
   <p class="lead">This is the finished script. You are not expected to understand every line yet. Read it for the shape: three functions at the top, a list of tools, and a loop at the bottom that asks, decides, acts and reports.</p>
   <div class="code" data-lang="python">
     <div class="code-line" id="blk-setup" data-block="setup" data-go="{{num:call}}" tabindex="0" role="button" aria-label="Setup: imports, the key, the model name, the conversation. Opens {{slide:call}}."><span class="code-text">import json, os, urllib.request</span><span class="code-note">Bring in three standard-library modules: json, os and urllib.request.</span></div>
@@ -95,7 +95,7 @@ Looking at Downloads</pre></div>
 
 <article data-key="for-loop" class="slide" data-kicker="BUILD · LOOPS" data-title="A for loop: doing the same thing to every item" data-subtitle="A loop repeats one block for every item in a list. An agent loop is the same shape with more parts inside it.">
   <p class="script-ref"><a class="button" href="#slide-{{num:whole-program}}~blk-loop">The same shape as lines 30 to 34 of the whole script</a></p>
-  <p class="lead">You have twelve files in a folder. You could write twelve print statements. A loop says it once and lets the computer walk the list.</p>
+  <p class="lead">You have {{word:files}} files in a folder. You could write {{word:files}} print statements. A loop says it once and lets the computer walk the list.</p>
   <div class="code" data-lang="python">
     <div class="code-line"><span class="code-text">files = ["invoice_042.pdf", "IMG_0821.jpg", "notes.txt"]</span><span class="code-note">A list of three names, in order.</span></div>
     <div class="code-line"><span class="code-text">for name in files:</span><span class="code-note">For each item in the list, give it the label <b>name</b> and run the block below.</span></div>
@@ -305,7 +305,7 @@ else:
 
 <article data-key="loop" class="slide" data-kicker="BUILD · THE LOOP" data-title="Complete the loop" data-subtitle="One function, five steps, repeated until a stopping condition is met. This is the harness.">
   <p class="lead">Here is the script from {{slide:whole-program}} again, now that every part of it has been built. The loop at the bottom is the piece you assembled. The functions above it are the ones it uses.</p>
-  <p>The last twelve lines are the loop, marked on the script you read at the start.</p>
+  <p>The last {{word:loop-lines}} lines are the loop, marked on the script you read at the start.</p>
   <div class="code" data-lang="python">
     <div class="code-line is-focus"><span class="code-text">for turn in range(10):</span><span class="code-note">The loop. Ten turns at most, then it stops.</span></div>
     <div class="code-line is-focus"><span class="code-text">    reply = ask_model(MESSAGES)</span><span class="code-note">Ask.</span></div>
@@ -348,10 +348,10 @@ else:
   <div class="callout good"><p><b>You have now read a complete agent harness.</b> The rest of this guide (permissions, memory, subagents, cheaper models, local models) shows what makes this loop safe, affordable and useful. None of it is a different idea.</p></div>
 </article>
 
-<article data-key="folder-loop" class="slide" data-kicker="BUILD · BACK TO THE FOLDER" data-title="The same loop, with the folder's twelve files" data-subtitle="Each step in the running example is one function in your loop, plus the small addition it still needs.">
+<article data-key="folder-loop" class="slide" data-kicker="BUILD · BACK TO THE FOLDER" data-title="The same loop, with the folder's {{word:files}} files" data-subtitle="Each step in the running example is one function in your loop, plus the small addition it still needs.">
   <p class="lead">The first half of the guide described an application that inspects a folder, classifies the files, plans, asks for review, then acts and verifies. The loop from {{slide:loop}} covers Inspect, Act and Verify. The other three phases are small additions you make around it. Here is the mapping.</p>
   <div class="table-wrap"><table><thead><tr><th>Running example phase</th><th>What it is in your loop</th><th>What it has to be careful about</th></tr></thead><tbody>
-    <tr><td>Inspect</td><td>A <code class="inline-code box box--xs box--soft">list_folder</code> tool that returns names, types and sizes. In the walkthrough it is a two-file mock; a real one lists the folder's twelve files.</td><td>Reads metadata first. Cheap, and nothing leaves the machine.</td></tr>
+    <tr><td>Inspect</td><td>A <code class="inline-code box box--xs box--soft">list_folder</code> tool that returns names, types and sizes. In the walkthrough it is a two-file mock; a real one lists the folder's {{word:files}} files.</td><td>Reads metadata first. Cheap, and nothing leaves the machine.</td></tr>
     <tr><td>Classify</td><td>The model's reply, constrained to a small set of labels</td><td>It can be confidently wrong. Keep a <code class="inline-code box box--xs box--soft">review</code> label instead of forcing a guess.</td></tr>
     <tr><td>Plan</td><td>A reply containing a list of actions</td><td>Validate the whole list before running any of it.</td></tr>
     <tr><td>Review</td><td>Print the plan, then read one line from the keyboard. This is the call you would add.</td><td>It is a function call, not a prompt. The answer comes from the person at the keyboard, not from the model.</td></tr>
@@ -441,7 +441,7 @@ invoice_042.pdf</pre></div>
   <p class="muted small">The provider slide in the running example covers how subscriptions and API keys differ. {{Slide:run-local}} of the Run locally section covers the other end: what changes when the model runs on your own machine.</p>
 </article>
 
-<article data-key="safeguards" class="slide" data-kicker="BUILD · SAFEGUARDS" data-title="Guardrails a beginner can actually set" data-subtitle="Six layers: a cap in your loop, an allow-list, argument and path checks, redaction, a scoped credential, and a human at the door.">
+<article data-key="safeguards" class="slide" data-kicker="BUILD · SAFEGUARDS" data-title="Guardrails a beginner can actually set" data-subtitle="{{Word:safeguard-layers}} layers: a cap in your loop, an allow-list, argument and path checks, redaction, a scoped credential, and a human at the door.">
   <p class="lead">None of this is exotic. Each item is a few lines or a setting, and each one removes a whole class of surprise.</p>
   <p>These layers are code and settings written by people. The harness also decides what happens when a step fails: retry it or stop the run. It is a control boundary, not an infallible guardian: it reduces risk, it cannot guarantee correctness.</p>
   <div class="steps">
@@ -537,7 +537,7 @@ turn 1   3 messages   + reply, + result
 turn 2   5 messages   + reply, + result
 turn 3   7 messages   + reply, + result
 turn 4   9 messages   the reply says done; the loop stops</pre></div>
-  <p>Turn 4 sends nine messages where turn 0 sent one. With a project file, a skill and a few long tool results in the list, the growth is steeper, and every message is paid for again on every call. <button class="concept-link button" type="button" data-go="{{num:context}}">Open {{slide:context}} for what runs out</button></p>
+  <p>Turn 4 sends {{word:messages}} messages where turn 0 sent one. With a project file, a skill and a few long tool results in the list, the growth is steeper, and every message is paid for again on every call. <button class="concept-link button" type="button" data-go="{{num:context}}">Open {{slide:context}} for what runs out</button></p>
   <div class="callout"><h3>What real harnesses add on top</h3><p>Modern agents do not append until the list is full. They choose what goes in: retrieve the memory note or document that matches this request, load a skill only when the task needs it, summarise or compact old turns, drop what no longer matters. The loop is the same. What changed is the decision about what to put in the list, and a real harness makes that decision every turn.</p><p>This guide does not teach those choices. They are what the products differ on: how much they load by default, how they decide what to keep, and whether you can see any of it.</p></div>
   <div class="callout good"><p><b>Why build the bare loop first.</b> Once you can see that the list is just text, every trick above is visible for what it is: text added, text left out or text shortened, before the call, by a program someone could read. Nothing about it is hidden. What a product does differently is a choice you can now inspect.</p></div>
 </article>
