@@ -1,6 +1,7 @@
 /* Overview blocks: hovering a shaded block previews the lesson that builds it. */
 (() => {
-  const slide = document.querySelector('.slide[data-slide="15"]');
+  const slides = window.Deck.slides;
+  const slide = slides[15];
   const toast = document.getElementById('codeToast');
   if (!slide || !toast) return;
   const tag = document.getElementById('codeToastTag');
@@ -10,7 +11,7 @@
   const DEFAULT = text.textContent;
 
   function lesson(n) {
-    const target = document.querySelector('.slide[data-slide="' + n + '"]');
+    const target = slides[n];
     if (!target) return null;
     return {
       title: target.dataset.title || '',
@@ -64,6 +65,11 @@
     const line = event.target.closest('.code-line[data-block][tabindex]');
     if (!line) return;
     event.preventDefault();
+    hide();
     window.Route.goTo(Number(line.dataset.go), null);
   });
+
+  /* Leaving slide 15 via any route must drop the toast and preview shading,
+     otherwise they are still open when the reader comes back (F8). */
+  window.addEventListener('hashchange', hide);
 })();

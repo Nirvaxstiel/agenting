@@ -52,10 +52,10 @@
     </details>
 
     <main class="deck-column">
-      <div class="casebar" role="status" aria-live="polite">
+      <div class="casebar">
         <div class="casebar-top">
           <div class="case-title"><strong id="caseTitle">Running example</strong><span id="caseNote"></span></div>
-          <span class="case-status" id="caseStatus"></span>
+          <span class="case-status" id="caseStatus" aria-live="polite"></span>
         </div>
         <div class="phase-track" id="phaseTrack"></div>
       </div>
@@ -75,7 +75,7 @@
         </div>
 
         <footer class="nav-controls">
-          <span class="hint">Use ← and → to move between slides. Open a folder in the left rail to jump to a topic. Ctrl K searches every track.</span>
+          <span class="hint">Use ← and → to move between slides. Open a folder in the left rail to jump to a topic. <kbd class="cmdk-key">Ctrl K</kbd> searches every track.</span>
           <div class="control-buttons"><button class="control" id="prevBtn" type="button">← Previous</button><button class="control primary" id="nextBtn" type="button">Next →</button></div>
         </footer>
       </section>
@@ -84,14 +84,14 @@
     <aside class="inspector" aria-label="Contextual information">
       <div class="inspector-head"><strong>Explore this point</strong><span>Related ideas, roadblocks, and the current state.</span></div>
       <div class="inspector-tabs" role="tablist" aria-label="Inspector panels">
-        <button class="inspector-tab" role="tab" data-panel="related" aria-selected="true">Related</button>
-        <button class="inspector-tab" role="tab" data-panel="roadblocks" aria-selected="false">Roadblocks</button>
-        <button class="inspector-tab" role="tab" data-panel="state" aria-selected="false">State</button>
+        <button class="inspector-tab" role="tab" id="tab-related" aria-controls="panel-related" data-panel="related" aria-selected="true">Related</button>
+        <button class="inspector-tab" role="tab" id="tab-roadblocks" aria-controls="panel-roadblocks" data-panel="roadblocks" aria-selected="false">Roadblocks</button>
+        <button class="inspector-tab" role="tab" id="tab-state" aria-controls="panel-state" data-panel="state" aria-selected="false">State</button>
       </div>
       <div class="inspector-body">
-        <section class="panel-view active" id="panel-related" role="tabpanel"><p class="panel-intro">These ideas connect to the current slide. Select one to jump to its explanation.</p><div id="relatedList"></div></section>
-        <section class="panel-view" id="panel-roadblocks" role="tabpanel"><p class="panel-intro">Common things that interrupt this part of the work. Open one to see a cause and a practical response.</p><div id="roadblockList"></div><div id="roadblockDetail" aria-live="polite"></div></section>
-        <section class="panel-view" id="panel-state" role="tabpanel"><p class="panel-intro">What exists at this point in the example. This changes as the story progresses.</p><div class="state-list" id="stateList"></div></section>
+        <section class="panel-view active" id="panel-related" role="tabpanel" aria-labelledby="tab-related"><p class="panel-intro">These ideas connect to the current slide. Select one to jump to its explanation.</p><div id="relatedList"></div></section>
+        <section class="panel-view" id="panel-roadblocks" role="tabpanel" aria-labelledby="tab-roadblocks"><p class="panel-intro">Common things that interrupt this part of the work. Open one to see a cause and a practical response.</p><div id="roadblockList"></div><div id="roadblockDetail" aria-live="polite"></div></section>
+        <section class="panel-view" id="panel-state" role="tabpanel" aria-labelledby="tab-state"><p class="panel-intro">What exists at this point in the example. This changes as the story progresses.</p><div class="state-list" id="stateList"></div></section>
       </div>
     </aside>
   </div>
@@ -100,7 +100,7 @@
     <div class="cmdk" role="dialog" aria-modal="true" aria-label="Search this guide">
       <div class="cmdk-head">
         <span class="cmdk-icon" aria-hidden="true">⌕</span>
-        <input id="cmdkInput" type="text" role="combobox" aria-expanded="true" aria-controls="cmdkResults" aria-autocomplete="list" placeholder="Search concepts, examples, roadblocks…" autocomplete="off" spellcheck="false">
+        <input id="cmdkInput" type="text" role="combobox" aria-expanded="false" aria-controls="cmdkResults" aria-autocomplete="list" placeholder="Search concepts, examples, roadblocks…" autocomplete="off" spellcheck="false">
         <kbd>Esc</kbd>
       </div>
       <div class="cmdk-meta"><span id="cmdkMeta">Jump to a slide, or type to search every slide, callout, table cell and roadblock.</span><span id="cmdkCount"></span></div>

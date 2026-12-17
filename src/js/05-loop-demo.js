@@ -57,8 +57,12 @@
   function render() {
     const frame = FRAMES[at] || null;
     stagesEl.querySelectorAll('.loop-stage').forEach((node, i) => {
-      node.classList.toggle('active', !!frame && frame.stage === i);
+      const active = !!frame && frame.stage === i;
+      node.classList.toggle('active', active);
       node.classList.toggle('done', !!frame && i < frame.stage);
+      /* Stage state is visible by class only; expose it to assistive tech. */
+      if (active) node.setAttribute('aria-current', 'step');
+      else node.removeAttribute('aria-current');
     });
     payloadEl.replaceChildren();
     if (!frame) {
@@ -72,7 +76,7 @@
       stepBtn.disabled = false;
       return;
     }
-    turnEl.textContent = `turn ${frame.turn} - stage ${frame.stage + 1} of 5`;
+    turnEl.textContent = `turn ${frame.turn} - stage ${frame.stage + 1} of ${STAGES.length}`;
     const h = document.createElement('h4');
     h.textContent = frame.title;
     const pre = document.createElement('pre');
