@@ -320,15 +320,19 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "What exists",
-    "A message list with tool results"
+    "A message list with roles and tool results"
    ],
    [
     "What the model sees",
-    "The whole conversation"
+    "The whole conversation history for this run"
    ],
    [
     "What it can do now",
     "Correct itself on the next turn"
+   ],
+   [
+    "What it is not",
+    "Persistent memory between runs"
    ]
   ],
   "related": [
