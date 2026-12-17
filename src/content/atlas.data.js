@@ -684,6 +684,78 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
+ "{{num:model-capability}}": {
+  "state": [
+   [
+    "Current phase",
+    "CAPABILITY COMPARED"
+   ],
+   [
+    "Inventory",
+    "Advertised window is a ceiling"
+   ],
+   [
+    "Classification",
+    "Benchmarks are rough guides"
+   ],
+   [
+    "Plan",
+    "Cost per completed task decided"
+   ],
+   [
+    "Execution",
+    "No new file operations"
+   ]
+  ],
+  "roadblocks": [
+   [
+    "The benchmark score did not hold on your task",
+    "Published tests differ from your work, and the effort setting used for the score may not match yours.",
+    "Run a few of your own examples at the setting you intend to use. Let the benchmark rule models out, not in."
+   ],
+   [
+    "A long input is ignored in the middle",
+    "The advertised context window is a maximum. Accuracy falls as the input grows, especially with irrelevant material.",
+    "Treat the usable window as smaller. Split long work and send only what the task needs."
+   ]
+  ]
+ },
+ "{{num:reasoning-effort}}": {
+  "state": [
+   [
+    "Current phase",
+    "EFFORT EXPLAINED"
+   ],
+   [
+    "Inventory",
+    "One dial per call, named per provider"
+   ],
+   [
+    "Classification",
+    "Raise for planning, drop for routine work"
+   ],
+   [
+    "Plan",
+    "Lowest level that passes the bar"
+   ],
+   [
+    "Execution",
+    "No new file operations"
+   ]
+  ],
+  "roadblocks": [
+   [
+    "The answer got worse at the highest setting",
+    "A model that overthinks can second-guess a correct answer or reinforce a wrong assumption, and the extra reasoning is billed.",
+    "Step the effort down and rerun the same task. Keep the lowest level that passes."
+   ],
+   [
+    "The bill or the wait grew without a better result",
+    "Reasoning tokens are billed as output tokens and add latency even when the reasoning text is hidden.",
+    "Lower effort before raising the output limit for routine tasks. Raise it only where a mistake is expensive."
+   ]
+  ]
+ },
  "{{num:model-routing}}": {
   "state": [
    [
