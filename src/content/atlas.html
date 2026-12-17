@@ -99,18 +99,23 @@
           </article>
 
 <article data-key="first-run-install" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Install one harness and open a folder" data-subtitle="The first run needs one application, one copy of the example folder, and a window that shows both.">
-            <p class="lead">A {{ref:harness|harness}} is the application with the loop around the {{ref:model|model}}. Installing one is the only setup step this first run asks of you: one application, one copy of a folder, and no configuration yet. OpenCode Desktop is one worked example here, dated as of December 2026, not a ranking. {{ref:starting-point|The list of options}} is where to compare others.</p>
+            <p class="lead">A {{ref:harness|harness}} is the application with the loop around the {{ref:model|model}}. Installing one is the only setup step this first run asks of you: one application, one copy of a folder, no configuration yet. OpenCode is the default example below. The other harnesses follow the same shape, and the five are examples, not a ranking; {{ref:starting-point|the list of options}} compares them.</p>
             <h2>Get the copy ready first</h2>
-            <p>Make a copy of the folder before anything else. Use the {{word:files}} files from {{ref:request|the running example}}, or any folder you can lose, and place the copy somewhere you can find again. Never point a first run at your real Downloads folder. The whole point of a copy is that a wrong move costs nothing.</p>
+            <p>Make a copy of the folder before anything else. Use the {{word:files}} files from {{ref:request|the running example}}, or any folder you can lose, and place it somewhere you can find. Never point a first run at your real Downloads folder: the copy makes a wrong move cost nothing.</p>
             <h2>Install, launch, open</h2>
-            <div class="steps">
-              <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Download the desktop app</h3><p>Get OpenCode Desktop from its official site for Windows, macOS, or Linux. Install it as you would any application.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Open the copy, not Downloads</h3><p>Launch the app and point it at the copied folder. If it starts on a home screen, choose the folder from there.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">3</span><div><h3>Look at the window</h3><p>You want the folder visible alongside a conversation pane, with the copied folder's name showing.</p></div></div>
+            <div class="guides" data-guides-mount>
+              <div class="steps">
+                <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Download the desktop installer</h3><p>Get OpenCode Desktop from opencode.ai/desktop for macOS, Windows, or Linux. On macOS, brew install --cask opencode-desktop also works.</p></div></div>
+                <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Launch and open the copy</h3><p>Start the app and open the copied folder. From a home screen, choose Open project and pick the copy, not your home folder or Downloads.</p></div></div>
+                <div class="step-row box box--md"><span class="step-no">3</span><div><h3>Pick a model</h3><p>Open the model picker (/models in the terminal). Free models work without a provider; /connect or Settings &gt; Providers adds another.</p></div></div>
+                <div class="step-row box box--md"><span class="step-no">4</span><div><h3>Optional: the terminal version</h3><p>curl -fsSL https://opencode.ai/v2/install | bash, brew install anomalyco/tap/opencode-v2, or npm install -g @opencode/cli.</p></div></div>
+              </div>
+              <p class="guides-look"><b>Look for:</b> An Open project option, a Local Server indicator, and a Getting started card that offers Connect provider. These labels come from a third-party walkthrough, not official docs.</p>
+              <div class="callout warning"><p><b>Caveat:</b> The 12 free Console models are marked Free for a limited time and require the OpenCode app; Console bills pay-as-you-go credits, and Go is $10 a month. Desktop v2.6.0 (December 2026) replaced Electron with a Rune runtime and breaking changes.</p></div>
+              <p class="guides-source caption">as of December 2026. <a href="https://opencode.ai/desktop">Official install page</a></p>
             </div>
-            <div class="callout"><p><b>As of December 2026:</b> the app opens a folder from its file menu or from the folder name at the top of the window. If your labels differ, look for “Open folder”, “Add workspace”, or a folder button.</p></div>
-            <div class="callout good"><p><b>Expected result:</b> a window that names your copied folder and shows an empty conversation pane beside it. A window that lists files but has nowhere to type the request is the wrong place; a conversation with no folder attached is the wrong screen.</p></div>
-            <div class="callout warning"><p>If the app offers to open your home folder or a whole drive, choose the copy instead. A wider folder is not a better first run.</p></div>
+            <div class="callout"><p><b>As of December 2026:</b> labels move between versions. When a control is missing, look for the same behavior under another name, such as “Open folder”.</p></div>
+            <div class="callout good"><p><b>Expected result:</b> a window naming your copied folder with an empty conversation pane. A file list with nowhere to type is the wrong screen.</p></div>
             <p>The empty conversation needs someone to answer: {{ref:first-run-access|connect a model}}.</p>
           </article>
 
