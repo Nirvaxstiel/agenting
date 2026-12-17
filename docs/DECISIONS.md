@@ -212,3 +212,21 @@ point), folding the material into the protocol slide (it would carry two ideas),
 compaction loop (it is a product choice, not the bare loop). Also updated: `tracks.js` nav
 items and `phaseForSlide` entries for both keys, the "sixteen slides" counts on the nav note,
 the Build case bar and the map index (now eighteen), and the two concept links on the map.
+
+## Copy pass from the newcomer and prose audits
+
+**P1 and P2 findings applied; P0s were already fixed or handled separately.** Reason: the
+newcomer audit's remaining items were plain-clause glosses at first use, author-voice leaks
+and stale inspector links; the prose pass trimmed self-restating tails and repeated maxims.
+Applied: definitions for context, token, inference, MCP, orchestrator and subagent; real
+script line references on the for-loop and parsing slides; the "three checks" card now names
+the one check that slide performs; "Case study", "Why this guide exists" and "build/local
+models track" replaced by "the running example", "The problem we're solving" and the section
+names; stale Related entries removed or retargeted. The slide 11 Related entry "Context
+window" now points to `context-grows` rather than the old slide 23 (`tool-result`): the
+tool-result callout no longer carries the context-window sentence, and `context-grows` is the
+slide that covers it. Slide 31 drops its repeated model/harness/agent cards and points back
+to slide 00. Slide 39 drops the repeated "Neither is automatically right" and the closing map
+line so the callout is the single close. Rejected: editing the slide 03 restructure (it is
+tracked separately) and adding a new term callout.
+
