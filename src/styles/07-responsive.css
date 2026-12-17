@@ -1,6 +1,7 @@
 /* Responsive overrides and reduced-motion. */
 @media (max-width: 1120px) {
       .app-shell { grid-template-columns: 210px minmax(0,1fr); height: auto; overflow: visible; }
+      .side-nav { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); }
       .deck-column { overflow-y: visible; }
       .inspector { grid-column: 2; max-height: none; }
       .inspector-body { max-height: 330px; }
