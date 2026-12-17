@@ -35,6 +35,10 @@ window.DECK_TRACKS = {
       }
     ],
     "phaseForSlide": {
+      "{{num:first-run-install}}": 0,
+      "{{num:first-run-access}}": 0,
+      "{{num:first-run-verify}}": 0,
+      "{{num:first-run-settings}}": 0,
       "{{num:intro}}": 0,
       "{{num:request}}": 0,
       "{{num:model}}": 0,
@@ -195,6 +199,26 @@ window.DECK_NAV = [
             "{{num:request}}",
             "A familiar task",
             "Organize a messy folder"
+          ],
+          [
+            "{{num:first-run-install}}",
+            "First run: install",
+            "Open a copy of the example folder"
+          ],
+          [
+            "{{num:first-run-access}}",
+            "First run: connect a model",
+            "A free catalog, an existing account, or a gateway key"
+          ],
+          [
+            "{{num:first-run-verify}}",
+            "First run: prove it works",
+            "One small change, read and undone"
+          ],
+          [
+            "{{num:first-run-settings}}",
+            "First run: set the switches",
+            "Approvals, lists, model picker, visible steps"
           ]
         ]
       },

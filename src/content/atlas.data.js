@@ -67,6 +67,165 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
+ "{{num:first-run-install}}": {
+  "state": [
+   [
+    "Current phase",
+    "APP INSTALLED"
+   ],
+   [
+    "Application",
+    "One harness installed"
+   ],
+   [
+    "Folder",
+    "A copy of the example folder"
+   ],
+   [
+    "Model access",
+    "Not connected"
+   ],
+   [
+    "First change",
+    "None yet"
+   ]
+  ],
+  "roadblocks": [
+   [
+    "The installer does not run or the app opens with no folder",
+    "The operating system may have blocked the installer, or the copy was never selected.",
+    "Approve the installer from its official source, launch the app again, and open the copied folder explicitly. Check the app's stated system requirements against your version."
+   ],
+   [
+    "The app opens my whole home folder by mistake",
+    "A default directory was accepted without reading the prompt.",
+    "Close the folder and open the copy instead. Do not run the first task in a folder that holds real files."
+   ]
+  ]
+ },
+ "{{num:first-run-access}}": {
+  "state": [
+   [
+    "Current phase",
+    "MODEL CONNECTED"
+   ],
+   [
+    "Application",
+    "OpenCode Desktop, date noted"
+   ],
+   [
+    "Folder",
+    "Copy open"
+   ],
+   [
+    "Model access",
+    "Connected through one route"
+   ],
+   [
+    "Data policy",
+    "Read before private files"
+   ]
+  ],
+  "roadblocks": [
+   [
+    "The first message fails with an error",
+    "A free model may be rate limited, unavailable in your region, or tied to one application; a key may be missing or out of credit.",
+    "Try another model in the picker, check the provider sign-in inside the app, or use a gateway key. Read the error before changing settings."
+   ],
+   [
+    "The same free model is refused in another harness",
+    "An application's free allowance can be tied to that application; another client receives an access error even with a key.",
+    "Treat entitlements as per application and per model. Use a supported sign-in or a key issued for programmatic use."
+   ],
+   [
+    "I am not sure what happens to the files I send",
+    "Each provider and model has its own data policy, and a gateway in the middle has one too.",
+    "Read the policy before sending anything private, and keep confidential material out of the folder while it is unclear."
+   ]
+  ]
+ },
+ "{{num:first-run-verify}}": {
+  "state": [
+   [
+    "Current phase",
+    "FIRST RUN VERIFIED"
+   ],
+   [
+    "Application",
+    "Installed"
+   ],
+   [
+    "Folder",
+    "Copy open"
+   ],
+   [
+    "Model access",
+    "Connected"
+   ],
+   [
+    "First change",
+    "Made, read, undone"
+   ]
+  ],
+  "roadblocks": [
+   [
+    "The app cannot see the folder",
+    "The folder was not selected, or the operating system did not grant access to it.",
+    "Select the copied folder again and accept the permission prompt for that folder only. Do not widen access to the whole computer."
+   ],
+   [
+    "The reply describes a change that did not happen",
+    "The model can describe an action without a tool that performs it.",
+    "Check the folder and the diff yourself. The file manager, not the reply, is the evidence."
+   ],
+   [
+    "Undo is not obvious",
+    "The change was accepted through an action with no visible reverse.",
+    "Delete the new file or restore the line from the diff, then confirm the folder matches its earlier state."
+   ]
+  ]
+ },
+ "{{num:first-run-settings}}": {
+  "state": [
+   [
+    "Current phase",
+    "READY TO FOLLOW ALONG"
+   ],
+   [
+    "Approvals",
+    "Writes wait for approval"
+   ],
+   [
+    "Allow and deny",
+    "Deletion denied"
+   ],
+   [
+    "Visibility",
+    "Reasoning and tool steps shown"
+   ],
+   [
+    "Folder",
+    "Copy stays open"
+   ]
+  ],
+  "roadblocks": [
+   [
+    "The app writes without asking",
+    "Automatic approval is on, or the folder was trusted earlier.",
+    "Turn approvals back on for writes, or move the work into the copy before continuing."
+   ],
+   [
+    "Every step asks for permission and the session stalls",
+    "Each tool call waits for a prompt, which is the intended default for writes.",
+    "Approve the specific action after reading it. Do not switch to automatic approval for a folder that holds real files."
+   ],
+   [
+    "I cannot tell what the agent did",
+    "Reasoning and tool-call display are off, so only the final reply is visible.",
+    "Turn on reasoning blocks and visible tool steps. Treat the reasoning text as a partial view, not a full record."
+   ]
+  ]
+ },
  "{{num:model}}": {
   "state": [
    [
