@@ -36,6 +36,15 @@ The repository has to be public.
 6. Site: `https://nirvaxstiel.codeberg.page/agenting/`
 7. Codeberg takes its default branch from the first branch pushed. If that was `pages`, set Settings, General, Default branch to `master` so the source is what people see first.
 
+## Why not GitHub Actions
+
+Codeberg runs `.github/workflows` when `.forgejo/workflows` is absent, but GitHub Actions are
+not compatible: the runner labels and the deploy actions do not exist there. One workflow
+cannot publish to both hosts. A branch needs no CI at all, which is why it is used here.
+
+`.nojekyll` is insurance. The built HTML contains no `{{` or `{%` sequences, so GitHub's
+Jekyll step would pass it through unchanged; the empty file removes that dependency.
+
 ## Remotes
 
 `origin` fetches from GitHub and pushes to both hosts, so a normal `git push origin master`
