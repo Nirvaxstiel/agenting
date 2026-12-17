@@ -21,7 +21,7 @@ Object.assign(window.DECK_SLIDES, {
   ],
   "related": [
    [
-    "Why this guide exists",
+    "The problem we're solving",
     "{{num:intro}}"
    ],
    [
@@ -42,7 +42,7 @@ Object.assign(window.DECK_SLIDES, {
    [
     "I skipped most of it",
     "A map is only useful once some of the territory is familiar.",
-    "Pick one track and read it end to end. The case study is the shortest route to the vocabulary."
+    "Pick one track and read it end to end. The running example is the shortest route to the vocabulary."
    ]
   ]
  }

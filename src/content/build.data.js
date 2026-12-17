@@ -29,7 +29,7 @@ Object.assign(window.DECK_SLIDES, {
     "{{num:harness}}"
    ],
    [
-    "Why this guide exists",
+    "The problem we're solving",
     "{{num:intro}}"
    ]
   ],
@@ -159,8 +159,8 @@ Object.assign(window.DECK_SLIDES, {
   ],
   "related": [
    [
-    "Model versus harness",
-    "{{num:model}}"
+    "The harness",
+    "{{num:harness}}"
    ],
    [
     "Tools and access",
@@ -308,7 +308,7 @@ Object.assign(window.DECK_SLIDES, {
    [
     "The tool moved a file outside the folder",
     "The destination was not checked against the base folder.",
-    "Resolve the path and confirm it stays inside the base folder, as the real move_file on slide 22 does with BASE and target.parents."
+    "Resolve the path and confirm it stays inside the base folder, as the real move_file above does with BASE and target.parents."
    ]
   ]
  },
@@ -416,7 +416,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "What exists",
-    "The case study mapped to functions"
+    "The running example mapped to functions"
    ],
    [
     "What is still manual",

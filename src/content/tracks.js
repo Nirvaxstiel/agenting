@@ -113,7 +113,7 @@ window.DECK_TRACKS = {
   "local": {
     "label": "Run locally",
     "caseTitle": "Run locally",
-    "caseNote": "What the weights are, what quantization costs, and what running it yourself means",
+    "caseNote": "What a model is made of, and what changes when it runs on your machine",
     "phases": [
       {
         "label": "WEIGHTS",
@@ -328,7 +328,7 @@ window.DECK_NAV = [
           [
             "{{num:folder-loop}}",
             "Back to the folder",
-            "The case study mapped to functions"
+            "The running example mapped to functions"
           ],
           [
             "{{num:tool-basics}}",

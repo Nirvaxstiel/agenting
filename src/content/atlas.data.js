@@ -477,10 +477,6 @@ Object.assign(window.DECK_SLIDES, {
    [
     "Failure recovery",
     "{{num:obstacles}}"
-   ],
-   [
-    "Observability",
-    "{{num:obstacles}}"
    ]
   ],
   "roadblocks": [
@@ -571,12 +567,8 @@ Object.assign(window.DECK_SLIDES, {
   ],
   "related": [
    [
-    "Inference caching",
-    "{{num:providers}}"
-   ],
-   [
-    "Retrieval and RAG",
-    "{{num:context}}"
+    "Context window",
+    "{{num:context-grows}}"
    ],
    [
     "Decision models",
