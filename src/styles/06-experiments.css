@@ -50,6 +50,8 @@
 .branch-rows { display: grid; gap: .55rem; }
 .branch-line { display: flex; align-items: center; gap: .5rem; }
 .branch-line .diagram-box { flex: 1 1 0; min-width: 0; max-width: none; min-height: 70px; }
+.fan-arrows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin: .5rem 0; }
+.fan-arrows .arrow { text-align: center; }
 .branch-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .diagram-return { display: flex; align-items: center; justify-content: center; gap: .55rem; margin-top: .65rem; padding: .5rem .75rem; border: 1px dashed var(--line-strong); border-radius: 8px; background: #fff; color: #56646d; font-size: .72rem; line-height: 1.45; }
 .diagram-return .arrow { font-size: 1rem; }
