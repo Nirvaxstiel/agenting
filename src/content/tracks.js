@@ -50,7 +50,7 @@ window.DECK_TRACKS = {
   "build": {
     "label": "Build",
     "caseTitle": "Build",
-    "caseNote": "Fifteen steps from print to a loop that calls a model, a tool, and itself",
+    "caseNote": "Sixteen slides, from print to a loop that calls a model, a tool, and itself",
     "phases": [
       {
         "label": "OVERVIEW",
@@ -265,7 +265,7 @@ window.DECK_NAV = [
   {
     "track": "build",
     "label": "Build",
-    "note": "From a print statement to a working loop, in fifteen steps.",
+    "note": "From a print statement to a working loop, across sixteen slides.",
     "groups": [
       {
         "name": "From zero to a loop",
@@ -353,7 +353,7 @@ window.DECK_NAV = [
           [
             30,
             "Why a protocol exists",
-            "They have what you do not"
+            "A published tool for a system you do not reach"
           ]
         ]
       }

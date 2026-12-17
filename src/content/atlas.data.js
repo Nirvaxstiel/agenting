@@ -725,7 +725,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "Windows setup",
-    0
+    16
    ]
   ],
   "roadblocks": [

@@ -88,7 +88,9 @@ Looking at Downloads</pre></div>
     <div class="criterion"><b>03</b><span>Explain why the order of the lines matters.</span></div>
     <div class="criterion"><b>04</b><span>Name the thing that runs the lines.</span></div>
   </div>
-  <p class="muted small">To run a file yourself you need Python installed. The last slide of the case study covers where to get software on Windows; the same advice applies here.</p>
+  <h2>Before you type it: Python on Windows</h2>
+  <p>To run the lines above yourself, install Python from python.org. Download the official Windows installer, run it, and tick the box that adds Python to your PATH on the first screen. Then open a terminal and check the version with <code class="inline-code">python --version</code>.</p>
+  <p class="muted small">If the command is not recognised, run the installer again and choose the PATH option. Package managers such as WinGet, Scoop or Chocolatey can also install Python; python.org is the source the Python project documents. Any command you find in a tutorial is still worth reading before you run it.</p>
 </article>
 
 <article class="slide" data-slide="17" data-track="build" data-kicker="BUILD · LOOPS" data-title="A for loop: doing the same thing to every item" data-subtitle="A loop is the only trick an agent loop is built from. Everything after this is a loop with more parts.">
@@ -319,6 +321,11 @@ else:
     <div class="code-line is-focus"><span class="code-text">    MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: json.dumps(result)})</span><span class="hint">The result goes back in. The next turn starts here.</span></div>
   </div>
   <div class="callout"><p><b>Read it as five steps.</b> Ask the model. Read the reply. Decide whether to act. Act. Report what happened. Then do it again.</p></div>
+  <div class="mini-card"><span class="tag">HOW TO READ THESE LINES</span><h3>Three Python shapes</h3>
+    <p><b>A dictionary</b> is a lookup from a name to a value: <code class="inline-code">TOOLS</code> maps each action name to the function that does it.</p>
+    <p><b>**fields</b> unpacks a dictionary into named arguments: <code class="inline-code">TOOLS[decision["action"]](**fields)</code> calls a tool with the fields as its arguments.</p>
+    <p><b>A comprehension</b> builds a new dictionary in one line: <code class="inline-code">fields</code> is every field of <code class="inline-code">decision</code> except <code class="inline-code">action</code>. You only need to read these lines, not write them from memory.</p>
+  </div>
 
   <div class="loop-demo" id="loopDemo">
     <div class="loop-demo-head"><strong>The loop, one step at a time</strong><span id="loopTurn">turn 0 · idle</span></div>
@@ -407,8 +414,7 @@ invoice_042.pdf</pre></div>
     <div class="code-line"><span class="code-text">    request = urllib.request.Request(url_for(folder), headers=headers)</span><span class="hint">An address and a header. That is the whole call.</span></div>
     <div class="code-line"><span class="code-text">    return json.loads(urllib.request.urlopen(request).read())</span><span class="hint">The result is JSON again, so it goes back into the loop exactly like the mocked one.</span></div>
   </div>
-  <h2>Why a protocol exists</h2>
-  <p>If every service invented its own way of describing a tool, one harness would need custom code for each. A protocol is an agreement about that description: a tool has a name, a description, a schema for its inputs, and a result. MCP is one such agreement. There have been others and there will be more; the pattern is what is worth knowing.</p>
+  <p>Slide 30 covers why this becomes a standard.</p>
   <div class="two-col">
     <div class="mini-card"><span class="tag">WHAT THE MODEL SEES</span><h3>A list of tool descriptions</h3><p>Names, what each does, and what inputs it takes. It chooses from that list. It never sees your token.</p></div>
     <div class="mini-card"><span class="tag">WHAT THE CONNECTOR HOLDS</span><h3>The credential</h3><p>A token, an OAuth grant, a client secret. Whoever holds it can do what it allows.</p></div>
@@ -463,7 +469,7 @@ invoice_042.pdf</pre></div>
   </div>
 </article>
 
-<article class="slide" data-slide="30" data-track="build" data-kicker="BUILD · WHY MCP EXISTS" data-title="Why a protocol exists at all" data-subtitle="Because they have something you do not: a working interface to a system you only ever see through a web page.">
+<article class="slide" data-slide="30" data-track="build" data-kicker="BUILD · WHY MCP EXISTS" data-title="Why a protocol exists at all" data-subtitle="Because a published tool already speaks to a system you do not reach directly.">
   <p class="lead">You could write a tool for your cloud storage. You would first have to learn its authentication, its endpoints, its pagination, its error codes and its rate limits, and then keep it working when any of that changes. Someone who has already done that can publish the tool instead.</p>
   <div class="diagram diagram-branch">
     <div class="branch-source"><div class="diagram-box emphasis"><strong>Your harness</strong><span>one loop, one tool list</span></div></div>
