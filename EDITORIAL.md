@@ -93,6 +93,6 @@ Rules of the house:
 - One idea per slide. The subtitle states the consequence, not the topic.
 - A `warning` callout is for a real limitation or a common mistake. Never for decoration.
 - Roadblocks are things that actually interrupt that step, with a cause and a response.
-- Related concepts point at slides that exist, through `{{ref:key|text}}` in the prose. Wrap the first salient mention per paragraph; the build fails if an article names no other slide.
+- Related concepts point at slides that exist, through `{{ref:key|text}}` in the prose. Wrap the first salient mention per paragraph; the build fails if an article names no other slide. A ref renders as an inline keyword link, so it must stay `display: inline` in CSS: an inline-block with vertical padding grows the line box and breaks the paragraph rhythm.
 - Numbers get a source or a qualifier ("illustrative", "as of <date>").
 - Code is shown with its meaning beside it, never as a wall.
