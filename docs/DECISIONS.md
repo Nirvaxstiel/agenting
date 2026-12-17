@@ -89,11 +89,13 @@ before the loop). Accepted: Windows command prompt, diffusion qualifier, slide 2
 atlas 14 statement. Challenged: a persistent code panel, separating volatile content, naming
 track 3 "Run", re-sequencing the build track, consolidating navigation.
 
-**Review 3 (2026-12-17, pending).** "Make agents recognisable before defining them": show
+**Review 3 (2026-12-17, implemented).** "Make agents recognisable before defining them": show
 familiar agent interfaces (script, IDE, terminal, desktop, browser, chat app, platform) with
-real screenshots before any formal definition. Not yet agreed. Open questions: where it fits
-without disturbing the progression, whether the guide privileges terminal agents, and whether
-seven examples is more than a contrast needs.
+real screenshots before any formal definition. Settled as the seven-card interface strip on
+slide 00, recorded under "Interface strip on slide 00" above. Still open: whether seven
+examples is more than a contrast needs, and whether the guide still privileges terminal
+agents. The placement audit at `docs/research/placement-audit.md` records the analysis before
+the strip and is superseded.
 
 ## Design language
 
@@ -148,3 +150,9 @@ text 11.98:1, accent 7.92:1, accent link 10.52:1, terminal text 14.41:1, mark 6.
 The rail does not overflow at 1440, 1120, 900 or 760px. Rejected: storing a resolved
 system value as an explicit choice (would stop following the OS changes), keeping a raw
 hex in the theme-color meta, writing the dark values three times.
+**Curriculum audit (2026-12-17).** A read-only audit of the guide's accuracy, lesson map and
+documentation, kept at `docs/research/curriculum-audit.md`. Batches A to E are applied: the
+script runs as written, the local-track numbers and diffusion wording are corrected, the
+lesson map and the claims on slides 25 and 29 are repaired, slide 14 is trimmed with bridges
+added, and documentation and inspector data are aligned. Batch F, the proposed context, memory
+and skills material, is not applied and awaits the owner's decision.

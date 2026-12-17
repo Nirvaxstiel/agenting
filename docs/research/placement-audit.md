@@ -1,4 +1,5 @@
 # Placement audit: "agents are not defined by their interface"
+Superseded 2026-12-17: slide 00 now carries the seven-card interface strip with six embedded screenshots, and slides 25 and 26 have been reworded. This file is kept as the historical record of the analysis before that strip; see `docs/DECISIONS.md` and `docs/research/curriculum-audit.md`.
 Date: 2026-12-17. Read-only audit of `src/content/*.html`, `tracks.js`, `*.data.js`, `src/js/*`, `EDITORIAL.md`, `docs/DECISIONS.md`, `docs/STATE.md`. Proposal under review: State.md open work, "third external review, 'make agents recognisable before defining them'". Slide numbers are absolute.
 
 ## 1. What already communicates the idea

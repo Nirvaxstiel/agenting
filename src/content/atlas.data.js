@@ -724,8 +724,8 @@ Object.assign(window.DECK_SLIDES, {
     12
    ],
    [
-    "Windows setup",
-    0
+    "Python on Windows",
+    16
    ]
   ],
   "roadblocks": [

@@ -43,6 +43,7 @@
               <h3>First, what do we mean by “agent”?</h3>
               <p><b>For this guide, an AI agent is a software system given an objective that uses a model to help choose what to do, uses tools to act on its environment, observes the results, and decides what to do next.</b> It continues until the task is complete, blocked, stopped, or handed back to a person.</p>
               <p>An agent does not need consciousness, desires, or human-like independence. Here, <b>agency</b> means the practical ability to pursue an objective through decisions and actions.</p>
+              <p>The loop of ask, act and check is what makes the system an agent; the window is only where you talk to it.</p>
             </div>
             <h2>Three things people often mix together</h2>
             <div class="three-col">
@@ -118,6 +119,7 @@
 
 <article data-track="atlas" class="slide" data-slide="3" data-kicker="UNDERSTAND · THE HARNESS" data-title="The harness is the runtime machinery inside an agent" data-subtitle="The agent is the overall system; the harness manages its model interactions, tools, state, and execution.">
             <p class="lead">The agent is the overall software system pursuing the task. The harness is the runtime machinery that makes the workflow operate: it prepares context, calls the model, interprets structured responses, checks permissions, invokes tools, records results, and decides whether to continue.</p>
+            <p>In the Build track, the program you write is the harness.</p>
             <div class="diagram"><div class="diagram-row"><div class="diagram-box"><strong>You</strong><span>Request and constraints</span></div><span class="arrow">→</span><div class="diagram-box emphasis"><strong>Agent system</strong><span>Uses a harness, model, and tools</span></div><span class="arrow">↔</span><div class="diagram-box"><strong>Model</strong><span>Generates proposals</span></div></div><div class="diagram-row" style="margin-top:.7rem"><span class="arrow">↓</span><div class="diagram-box"><strong>Tools</strong><span>Read, create, move, verify</span></div><span class="arrow">↔</span><div class="diagram-box"><strong>Your files</strong><span>The real environment</span></div></div></div>
             <h2>One request becomes a controlled loop</h2>
             <div class="steps">
@@ -294,23 +296,6 @@ repeat until done or blocked</div>
               <tr><td>A more persistent, extensible assistant</td><td>Hermes, OpenClaw, OpenHands</td><td>Worth investigating when you want longer-lived workflows, integrations, or broader orchestration.</td></tr>
             </tbody></table></div>
             <p class="muted small">These are starting points to investigate, not a ranking or a guarantee of current plan features. Check each project's official documentation, supported authentication methods, permissions, and data policies before connecting sensitive work.</p>
-            <h2>Before the first experiment: installing software on Windows</h2>
-            <p>For many beginners, the first obstacle is not AI. It is deciding where to get the application and how to install it. Treat installation as a choice of source and delivery method, not as a test of technical bravery.</p>
-            <div class="two-col">
-              <div class="mini-card"><span class="tag">PREFERRED STARTING POINTS</span><h3>Use a source you can identify</h3><p>Check the Microsoft Store or a recognized package manager such as WinGet, Scoop, or Chocolatey when the application is listed there. A package manager helps discover, install, update, and list software; it is not a guarantee that every package is safe.</p></div>
-              <div class="mini-card"><span class="tag">DIRECT DOWNLOADS</span><h3>Check the publisher</h3><p>If you download an installer from a project website or GitHub release, verify that it is the official project, that the release matches Windows and your device, and that the publisher or project documents the installation method.</p></div>
-            </div>
-            <h3>What are EXE, MSI, ZIP, and package managers?</h3>
-            <ul class="plain-list">
-              <li><b>.exe:</b> an executable program or installer. The extension alone says nothing about whether it is trustworthy.</li>
-              <li><b>.msi:</b> a Windows Installer package used by Windows' installation service.</li>
-              <li><b>.zip:</b> an archive. It may contain a portable application or an installer; inspect its contents and project instructions.</li>
-              <li><b>Package manager:</b> a tool that finds software from configured sources and helps install and maintain it.</li>
-            </ul>
-            <h3>“I don't open the terminal.” What is it?</h3>
-            <p>A terminal is a window for interacting with command-line programs. A command is still just a program you ask the computer to run, with optional arguments. You do not need to use a terminal for every task, and many package managers have graphical front ends such as UniGetUI.</p>
-            <div class="callout"><p><b>Useful discovery habit:</b> many command-line programs support <code>--help</code> or <code>-h</code> to show available commands and options. Read the help output before copying commands from an unfamiliar tutorial. Do not run a command you do not understand just because someone says it is required.</p></div>
-            <p class="muted small">Package managers can also have compromised or misleading packages. Prefer established sources, check the publisher and package identity, and keep software updated. No installation route removes the need for basic source checks.</p>
             <h2>A practical first experiment</h2>
             <div class="steps">
               <div class="step-row"><span class="step-no">1</span><div><h3>Pick a harmless task</h3><p>Ask an application to summarize a few non-sensitive files or organize a temporary test folder.</p></div></div>
@@ -319,7 +304,5 @@ repeat until done or blocked</div>
               <div class="step-row"><span class="step-no">4</span><div><h3>Change one thing at a time</h3><p>Only then try a different harness, model, memory provider, or orchestration feature.</p></div></div>
             </div>
             <div class="callout good"><p><b>The point of this guide:</b> give you a mental model that lets you make your own decisions. Start small, understand the boundaries, and add complexity when a real limitation gives you a reason.</p></div>
-            <h2>Questions and discussion</h2>
-            <p>Which part still feels unclear? What would you like to see demonstrated with a different everyday task? The most useful next topic is usually the one that exposes a gap in the mental model.</p>
-            
+            <p>Next: slide 15 shows the same loop as a short script.</p>
           </article>

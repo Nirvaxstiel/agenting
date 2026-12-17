@@ -96,8 +96,8 @@
             <h2>Estimating memory before downloading</h2>
             <p>Start with bytes per parameter times the parameter count. Add working memory for the context, meaning the tokens in the prompt and every token generated so far. Each of those tokens needs state that the model keeps during the request, and that state grows with length. Add a margin for the runtime. If you know those three figures, you can predict whether a model fits before spending an hour on the download.</p>
             <div class="table-wrap"><table><thead><tr><th>Model size</th><th>Weights at 4-bit</th><th>Weights at 16-bit</th><th>Fits where</th></tr></thead><tbody>
-              <tr><td>7B parameters</td><td>About 4 GB</td><td>About 14 GB</td><td>4-bit fits many laptops with a modest GPU; 16-bit wants a large GPU or generous unified memory.</td></tr>
-              <tr><td>13B parameters</td><td>About 7 GB</td><td>About 26 GB</td><td>Fits a mid-range discrete GPU at 4-bit.</td></tr>
+              <tr><td>7B parameters</td><td>About 3.5 GB</td><td>About 14 GB</td><td>4-bit fits many laptops with a modest GPU; 16-bit wants a large GPU or generous unified memory.</td></tr>
+              <tr><td>13B parameters</td><td>About 6.5 GB</td><td>About 26 GB</td><td>Fits a mid-range discrete GPU at 4-bit.</td></tr>
               <tr><td>70B parameters</td><td>About 35 GB</td><td>About 140 GB</td><td>Needs a multi-GPU machine or a server at 4-bit.</td></tr>
             </tbody></table></div>
             <p class="muted small">Illustrative arithmetic for the weights alone. A 70B model at 4-bit is about 35 GB before context and overhead.</p>
@@ -119,6 +119,7 @@
 
 <article class="slide" data-slide="36" data-track="local" data-kicker="RUN LOCALLY · MODALITIES" data-title="Language models and image models are not built the same way" data-subtitle="One predicts the next token; the other produces pixels in a different way. Each is good at a different job and fails differently.">
             <p class="lead">A language model produces tokens from a vocabulary of text. Most image models today produce pixels by starting from noise and removing it step by step. That is one approach, diffusion, and it is the common one; other architectures exist. They are trained for different targets, structured differently, and fail in different ways.</p>
+            <p>Running either one locally means a separate file to download, a separate memory cost and a separate licence.</p>
             <div class="two-col">
               <div class="mini-card"><span class="tag">LANGUAGE MODEL</span><h3>Predicts the next token</h3><p>Input: text. Output: a score for every token in a vocabulary, then one chosen token at a time. Failure mode: fluent, well-formed text that is wrong, out of date, or internally inconsistent.</p></div>
               <div class="mini-card"><span class="tag">IMAGE MODEL</span><h3>Removes noise</h3><p>Input: noise and a prompt. Output: pixels. Training adds noise to images in stages and teaches the model to reverse it. Failure mode: a plausible picture with wrong details, unreadable lettering, or shapes that do not add up.</p></div>
@@ -137,7 +138,7 @@
               </div>
               <div class="branch-grid two">
                 <div class="branch"><strong>Text model</strong><span>produces tokens, one at a time</span></div>
-                <div class="branch"><strong>Image model</strong><span>produces an image, in one pass</span></div>
+                <div class="branch"><strong>Image model</strong><span>produces an image, in a series of steps</span></div>
               </div>
             </div>
             <h2>What each cannot do</h2>
@@ -148,7 +149,7 @@
           </article>
 
 <article class="slide" data-slide="37" data-track="local" data-kicker="RUN LOCALLY · GENERATION" data-title="One token at a time, or a whole image at once" data-subtitle="Text arrives piece by piece while an image is assembled over steps, and the two costs are counted in different units.">
-            <p class="lead">Text generation and image generation have opposite time profiles. Text streams out a token at a time, and each token is conditioned on everything before it. An image has no usable form until its denoising steps are nearly finished.</p>
+            <p class="lead">When you run a text model locally, the unit you watch is the token: time and memory per token. An image model works in a different unit, the denoising step. Text streams out a token at a time, and each token is conditioned on everything before it. An image has no usable form until its denoising steps are nearly finished.</p>
             <h2>Autoregressive text generation</h2>
             <div class="steps">
               <div class="step-row"><span class="step-no">1</span><div><h3>The prompt is processed</h3><p>The whole prompt is read in one pass, building the state the model will use for every following token.</p></div></div>
@@ -172,6 +173,7 @@
 
 <article class="slide" data-slide="38" data-track="local" data-kicker="RUN LOCALLY · AUDIO" data-title="Speech and voice models" data-subtitle="Speech-to-text and text-to-speech are separate models, and voice input brings a recording of a person into the system.">
             <p class="lead">A voice interface is usually a pipeline of two speech models, with a language model between them. Understanding the order explains where the errors come from and what leaves your machine.</p>
+            <p>Running speech locally makes that pipeline literal: each stage is a separate file to download, and all of them have to fit in memory.</p>
             <div class="diagram">
               <div class="diagram-row">
                 <div class="diagram-box"><strong>Microphone</strong><span>audio recording</span></div>
@@ -221,6 +223,13 @@
               <div class="criterion"><b>3</b><span>Is the task within what a model that fits your hardware can do?</span></div>
               <div class="criterion"><b>4</b><span>Is your usage steady enough for a subscription, or occasional enough for metered API calls?</span></div>
             </div>
+            <h2>A smallest first run</h2>
+            <div class="mini-card"><span class="tag">SMALLEST FIRST RUN</span><h3>One runtime, one small model, two measurements</h3>
+              <p><b>Choose a runtime.</b> Ollama, llama.cpp and vLLM are open-source examples with different interfaces and hardware assumptions. LM Studio is a commercial example with a graphical interface. These names are examples, not a ranking.</p>
+              <p><b>Download a small quantized model.</b> A 7B model at 4-bit is about 3.5 GB before overhead; leave room on disk for the model file and the runtime. Each model carries its own licence, and some licences restrict commercial use, so read the model card before you rely on it.</p>
+              <p><b>Run offline and measure.</b> Note tokens per second and memory use on a prompt that resembles your own work. Those two numbers are what the criteria on this slide ask you to judge.</p>
+            </div>
             <p>Mixing is a valid arrangement. Some people run a local model for routine or sensitive work and use a rented provider for tasks that need more capability, choosing per task. Others prefer one arrangement and accept its limits. One view, offered as an opinion rather than a recommendation: start with whichever you can observe and debug most easily, because a setup you understand is easier to judge.</p>
             <div class="callout good"><p><b>Neither is automatically right.</b> Convenience has a price, and control has a cost. The estimates on these slides are enough to compare the two on your own hardware and your own tasks; the choice stays with you.</p></div>
+            <p>Slide 40 draws the whole map.</p>
           </article>

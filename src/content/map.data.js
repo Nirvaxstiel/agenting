@@ -12,7 +12,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "What it links to",
-    "Every slide in all three tracks"
+    "Every slide in the three reading tracks"
    ],
    [
     "What happens next",

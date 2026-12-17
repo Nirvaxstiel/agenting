@@ -192,7 +192,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "7B weights at 4-bit",
-    "About 4 GB"
+    "About 3.5 GB"
    ],
    [
     "Working memory",
@@ -383,6 +383,10 @@ Object.assign(window.DECK_SLIDES, {
     "Your hardware, your copy, your upkeep"
    ],
    [
+    "First run",
+    "One runtime, a small quantized model, tokens per second and memory"
+   ],
+   [
     "Decision",
     "Open: depends on your tasks and constraints"
    ]
@@ -406,6 +410,11 @@ Object.assign(window.DECK_SLIDES, {
     "A local model does not fit the task",
     "Hardware limits the model size, and there is no automatic fallback to a stronger one.",
     "Use a smaller model for routine work, or send that particular task to a rented provider."
+   ],
+   [
+    "I want to try it but do not know what to download",
+    "There is no single default runtime, and model files carry their own licences.",
+    "Pick one runtime from the examples, download a small quantized model, and measure tokens per second and memory on your own prompt."
    ],
    [
     "The costs are not where they seemed",

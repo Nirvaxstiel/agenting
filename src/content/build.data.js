@@ -274,7 +274,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "What exists",
-    "A function with a name and a result"
+    "A function with two inputs and a result"
    ],
    [
     "What it does now",
@@ -302,13 +302,13 @@ Object.assign(window.DECK_SLIDES, {
   "roadblocks": [
    [
     "The real tool overwrote a file",
-    "No existence check before the move.",
-    "Check the destination first and return an error result instead of overwriting."
+    "A version of the tool without the existence check.",
+    "Keep the target.exists() check from the real move_file before shutil.move, and return an error result instead of overwriting."
    ],
    [
     "The tool moved a file outside the folder",
-    "The destination was not validated.",
-    "Resolve the path and confirm it stays inside the folder the user chose."
+    "The destination was not checked against the base folder.",
+    "Resolve the path and confirm it stays inside the base folder, as the real move_file on slide 22 does with BASE and target.parents."
    ]
   ]
  },
@@ -366,11 +366,11 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "What exists",
-    "A working harness in about twenty lines"
+    "A working harness in forty-one lines"
    ],
    [
     "What is missing",
-    "Limits, validation, logging"
+    "Validation, argument and path checks, logging, context limits, a human gate"
    ],
    [
     "What it is not",
@@ -395,7 +395,7 @@ Object.assign(window.DECK_SLIDES, {
    [
     "The loop never ends",
     "The model never says done, or the stop condition is never reached.",
-    "Add an iteration cap and stop when it is reached."
+    "The cap of ten already stops it; check why the model is not replying done, and raise the cap only after that."
    ],
    [
     "The same action repeats forever",
@@ -457,7 +457,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "What it teaches",
-    "Text is the model's only interface"
+    "Text is the one thing a model can work with directly"
    ],
    [
     "What it warns about",
@@ -576,7 +576,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "What exists",
-    "Five layers, each a few lines"
+    "Six layers, each a few lines"
    ],
    [
     "What they stop",
@@ -658,7 +658,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "What you are looking at",
-    "The finished script, about 40 lines"
+    "The finished script, forty-one lines"
    ],
    [
     "What it contains",
