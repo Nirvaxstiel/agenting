@@ -91,7 +91,7 @@ Object.assign(window.DECK_SLIDES, {
     "{{num:tools}}"
    ],
    [
-    "Case-study inspection",
+    "Inspection in the running example",
     "{{num:inspect}}"
    ]
   ],
