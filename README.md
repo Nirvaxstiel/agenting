@@ -13,11 +13,11 @@ better questions about anything that calls itself an agent.
 
 Three routes through one page, plus a map at the end. Take one, take all of them, or take none.
 
-- **Understand** (slides 00 to 14). One Downloads folder, twelve files, followed from request to
+- **Understand** (slides 00 to 18). One Downloads folder, twelve files, followed from request to
   verified result.
-- **Build** (slides 15 to 30). The whole script first, then from `print` to a working loop in
+- **Build** (slides 19 to 40). The whole script first, then from `print` to a working loop in
   Python.
-- **Run locally** (slides 31 to 39). What the weights are, what quantization costs, and what
+- **Run locally** (slides 41 to 49). What the weights are, what quantization costs, and what
   changes when the model runs on your machine.
-- **The whole map** (slide 40). How the pieces connect, every slide as a clickable index, and a
-  closing choice that is yours to make.
+- **The whole map** (slides 50 to 51). One task through the whole system, then how the pieces
+  connect, every slide as a clickable index, and a closing choice that is yours to make.

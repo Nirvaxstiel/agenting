@@ -162,12 +162,17 @@ window.DECK_TRACKS = {
     "caseNote": "Every track and every slide in one view, with links back to each one",
     "phases": [
       {
+        "label": "CAPSTONE",
+        "go": "{{num:combined-demo}}"
+      },
+      {
         "label": "MAP",
         "go": "{{num:whole-map}}"
       }
     ],
     "phaseForSlide": {
-      "{{num:whole-map}}": 0
+      "{{num:combined-demo}}": 0,
+      "{{num:whole-map}}": 1
     }
   }
 };
@@ -499,6 +504,16 @@ window.DECK_NAV = [
     "label": "The whole map",
     "note": "Every slide in one place, and the route that leads through them.",
     "groups": [
+      {
+        "name": "Capstone",
+        "items": [
+          [
+            "{{num:combined-demo}}",
+            "One task, eight moves",
+            "From an instruction to a system that keeps its history"
+          ]
+        ]
+      },
       {
         "name": "Closing",
         "items": [
