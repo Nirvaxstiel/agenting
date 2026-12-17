@@ -1,10 +1,10 @@
-<article class="slide" data-slide="15" data-track="build" data-kicker="BUILD · THE WHOLE PROGRAM" data-title="The whole program, before the pieces" data-subtitle="Thirty-five lines that call a model, run a tool and loop. Read it once for the shape; every slide after this explains one part of it.">
-  <p class="lead">This is the finished script. You are not expected to understand every line yet. Read it for the shape: two functions at the top, a list of tools, and a loop at the bottom that asks, decides, acts and reports.</p>
+<article class="slide" data-slide="15" data-track="build" data-kicker="BUILD · THE WHOLE PROGRAM" data-title="The whole program, before the pieces" data-subtitle="Forty-one lines that call a model, run a tool and loop. Read it once for the shape; every slide after this explains one part of it.">
+  <p class="lead">This is the finished script. You are not expected to understand every line yet. Read it for the shape: three functions at the top, a list of tools, and a loop at the bottom that asks, decides, acts and reports.</p>
   <div class="code" data-lang="python">
     <div class="code-line" id="blk-setup" data-block="setup" data-go="18" data-label="Setup: imports, the key, the model name, the conversation" tabindex="0" role="button" aria-label="Setup: imports, the key, the model name, the conversation. Opens slide 18."><span class="code-text">import json, os, urllib.request</span><span class="hint">Bring in three standard-library modules: json, os and urllib.request.</span></div>
     <div class="code-line" data-block="setup" data-go="18" data-label="Setup: imports, the key, the model name, the conversation"><span class="code-text"> </span></div>
     <div class="code-line" data-block="setup" data-go="18" data-label="Setup: imports, the key, the model name, the conversation"><span class="code-text">API_KEY = os.environ[&quot;API_KEY&quot;]</span><span class="hint">The secret stays in the environment, not in the file.</span></div>
-    <div class="code-line" data-block="setup" data-go="18" data-label="Setup: imports, the key, the model name, the conversation"><span class="code-text">MODEL = &quot;some-model-name&quot;</span><span class="hint">Which model to ask. A setting, not logic.</span></div>
+    <div class="code-line" data-block="setup" data-go="18" data-label="Setup: imports, the key, the model name, the conversation"><span class="code-text">MODEL = &quot;some-model-name&quot;</span><span class="hint">Which model to ask. A setting, not logic. Names in capitals (API_KEY, MODEL, MESSAGES) are constants set once here at the top.</span></div>
     <div class="code-line" data-block="setup" data-go="18" data-label="Setup: imports, the key, the model name, the conversation"><span class="code-text">MESSAGES = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Organise the files. Reply with JSON only.&quot;}]</span><span class="hint">The conversation. This list is the only memory the model has.</span></div>
     <div class="code-line"><span class="code-text"> </span></div>
     <div class="code-line"><span class="code-text"> </span></div>
@@ -20,12 +20,12 @@
     <div class="code-line" data-block="ask" data-go="18" data-label="ask_model: one request and the reply"><span class="code-text">    return data[&quot;choices&quot;][0][&quot;message&quot;][&quot;content&quot;]</span><span class="hint">The answer is text, nothing more.</span></div>
     <div class="code-line"><span class="code-text"> </span></div>
     <div class="code-line"><span class="code-text"> </span></div>
-    <div class="code-line" id="blk-tools" data-block="tools" data-go="21" data-label="Tools and the allow-list" tabindex="0" role="button" aria-label="Tools and the allow-list. Opens slide 21."><span class="code-text">def list_folder(folder):</span><span class="hint">A tool you wrote.</span></div>
+    <div class="code-line" id="blk-tools" data-block="tools" data-go="21" data-label="Tools and the allow-list" tabindex="0" role="button" aria-label="Tools and the allow-list. Opens slide 21."><span class="code-text">def list_folder(folder=None):</span><span class="hint">A tool you wrote. The folder argument is optional.</span></div>
     <div class="code-line" data-block="tools" data-go="21" data-label="Tools and the allow-list"><span class="code-text">    return {&quot;files&quot;: [&quot;invoice_042.pdf&quot;, &quot;IMG_0821.jpg&quot;]}</span></div>
     <div class="code-line" data-block="tools" data-go="21" data-label="Tools and the allow-list"><span class="code-text"> </span></div>
     <div class="code-line" data-block="tools" data-go="21" data-label="Tools and the allow-list"><span class="code-text"> </span></div>
-    <div class="code-line" data-block="tools" data-go="21" data-label="Tools and the allow-list"><span class="code-text">def move_file(name, destination):</span><span class="hint">Another tool. Same shape.</span></div>
-    <div class="code-line" data-block="tools" data-go="21" data-label="Tools and the allow-list"><span class="code-text">    return {&quot;ok&quot;: True, &quot;moved&quot;: name, &quot;to&quot;: destination}</span></div>
+    <div class="code-line" data-block="tools" data-go="21" data-label="Tools and the allow-list"><span class="code-text">def move_file(file, to):</span><span class="hint">Another tool. Same shape. The argument names match the reply fields.</span></div>
+    <div class="code-line" data-block="tools" data-go="21" data-label="Tools and the allow-list"><span class="code-text">    return {&quot;ok&quot;: True, &quot;moved&quot;: file, &quot;to&quot;: to}</span></div>
     <div class="code-line" data-block="tools" data-go="21" data-label="Tools and the allow-list"><span class="code-text"> </span></div>
     <div class="code-line" data-block="tools" data-go="21" data-label="Tools and the allow-list"><span class="code-text"> </span></div>
     <div class="code-line" data-block="tools" data-go="21" data-label="Tools and the allow-list"><span class="code-text">TOOLS = {&quot;list&quot;: list_folder, &quot;move&quot;: move_file}</span><span class="hint">The allow-list. Only these two names can be called.</span></div>
@@ -111,7 +111,7 @@ done</pre></div>
     <div class="mini-card"><span class="tag">WHAT A LOOP GIVES YOU</span><h3>One place to change</h3><p>Change the body once and it applies to every item. Add an item to the list and it is handled.</p></div>
   </div>
   <h2>Why this matters for an agent</h2>
-  <p>An agent harness runs a loop. Not this one exactly: it does not know in advance how many times it will go round, so it uses <code class="inline-code">while</code> with a condition that can stop it. You will meet that in slide 24. The idea is identical: a block that runs again, with the same indentation rule deciding what belongs inside it.</p>
+  <p>An agent harness runs a loop. Not this one exactly: it does not know in advance how many turns it will take, so the script repeats a fixed maximum number of turns and stops early when the reply says done. You will meet that on slide 24. The idea is identical: a block that runs again, with the same indentation rule deciding what belongs inside it.</p>
   <div class="callout good"><p><b>The habit to build:</b> when you read code, look at the indentation first. The shape of the block tells you what repeats, what happens once, and what is nested inside something else.</p></div>
 </article>
 
@@ -122,19 +122,19 @@ done</pre></div>
   <div class="code" data-lang="python">
     <div class="code-line"><span class="code-text">import json, urllib.request</span><span class="hint">Two tools from the standard library: one builds and reads JSON, one makes the call.</span></div>
     <div class="code-line"><span class="code-text">payload = {
-    "model": "some-model-name",
+    "model": MODEL,
     "messages": [
         {"role": "user", "content": "Name three things in a Downloads folder."}
     ],
-}</span><span class="hint">The request body. <b>model</b> chooses which model; <b>messages</b> is the conversation so far.</span></div>
+}</span><span class="hint">The request body. The <b>model</b> field takes MODEL, set at the top; <b>messages</b> is the conversation so far.</span></div>
     <div class="code-line"><span class="code-text">request = urllib.request.Request(
     "https://example-provider.invalid/v1/chat/completions",
     data=json.dumps(payload).encode("utf-8"),
     headers={
         "Content-Type": "application/json",
-        "Authorization": "Bearer " + api_key,
+        "Authorization": "Bearer " + API_KEY,
     },
-)</span><span class="hint">The address, the body as bytes, and the headers. <b>Authorization</b> identifies you; <b>api_key</b> is a secret string you keep outside the code.</span></div>
+)</span><span class="hint">The address, the body as bytes, and the headers. <b>Authorization</b> identifies you; <b>API_KEY</b> is a secret string you keep outside the code.</span></div>
     <div class="code-line"><span class="code-text">response = urllib.request.urlopen(request)</span><span class="hint">Send it and wait. This is the only line that touches the network.</span></div>
     <div class="code-line"><span class="code-text">data = json.loads(response.read())</span><span class="hint">Turn the reply text back into fields.</span></div>
     <div class="code-line"><span class="code-text">text = data["choices"][0]["message"]["content"]</span><span class="hint">The model's answer is nested inside the reply. Dig it out by name.</span></div>
@@ -185,7 +185,7 @@ done</pre></div>
   <p class="script-ref"><a href="#slide-15~blk-loop">Lines 30 to 34 of the whole script</a></p>
   <p class="lead">You do not want a paragraph. You want a decision your program can branch on: which action, which file, which destination. That means fields with names.</p>
   <div class="code" data-lang="python">
-    <div class="code-line"><span class="code-text">messages[0]["content"] = (
+    <div class="code-line"><span class="code-text">MESSAGES[0]["content"] = (
     "You organise files. Reply with JSON only: "
     '{"action": "move", "file": "...", "to": "..."}'
 )</span><span class="hint">The instruction now includes the shape you want back. Field names, in advance.</span></div>
@@ -214,11 +214,11 @@ None</pre></div>
   <p class="script-ref"><a href="#slide-15~blk-tools">Lines 20 to 28 of the whole script</a></p>
   <p class="lead">A tool request is not a special kind of message. It is a data structure your program chooses to honour, and the choice happens in ordinary code.</p>
   <div class="code" data-lang="python">
-    <div class="code-line"><span class="code-text">def list_folder(folder):
+    <div class="code-line"><span class="code-text">def list_folder(folder=None):
     return {"files": ["invoice_042.pdf", "IMG_0821.jpg"]}
 
-def move_file(name, destination):
-    return {"ok": True, "moved": name, "to": destination}</span><span class="hint">Two tools: functions you wrote, with names you chose. For now they only pretend.</span></div>
+def move_file(file, to):
+    return {"ok": True, "moved": file, "to": to}</span><span class="hint">Two tools: functions you wrote, with names you chose. For now they only pretend.</span></div>
     <div class="code-line"><span class="code-text">TOOLS = {"list": list_folder, "move": move_file}</span><span class="hint">A dictionary from the name the model will use to the function that does it.</span></div>
     <div class="code-line"><span class="code-text">wanted = decision.get("action")</span><span class="hint">Read the field. <b>get</b> returns nothing if the field is missing instead of failing.</span></div>
     <div class="code-line"><span class="code-text">if wanted in TOOLS:
@@ -242,9 +242,9 @@ else:
   <p class="script-ref"><a href="#slide-15~blk-tools">Lines 20 to 28 of the whole script</a></p>
   <p class="lead">Before a tool touches your files, it should return a result that looks like one. That lets you finish the loop, watch it work, and see exactly what the model asked for before anything can go wrong.</p>
   <div class="code" data-lang="python">
-    <div class="code-line"><span class="code-text">def move_file(name, destination):</span><span class="hint"><b>def</b> defines a function: a named block of code you can call later. <b>name</b> and <b>destination</b> are its inputs.</span></div>
+    <div class="code-line"><span class="code-text">def move_file(file, to):</span><span class="hint"><b>def</b> defines a function: a named block of code you can call later. <b>file</b> and <b>to</b> are its inputs.</span></div>
     <div class="code-line"><span class="code-text">    """Pretend to move a file."""</span><span class="hint">A docstring: a note for humans. Python keeps it, ignores it.</span></div>
-    <div class="code-line"><span class="code-text">    return {"ok": True, "moved": name, "to": destination}</span><span class="hint">Hand a value back to whoever called it. This is the tool result.</span></div>
+    <div class="code-line"><span class="code-text">    return {"ok": True, "moved": file, "to": to}</span><span class="hint">Hand a value back to whoever called it. This is the tool result.</span></div>
     <div class="code-line"><span class="code-text">print(move_file("invoice_042.pdf", "Invoices"))</span><span class="hint">Call it and print what comes back.</span></div>
   </div>
   <div class="runbox"><div class="runbox-head"><span>What you see</span><span>scripted</span></div><pre class="runbox-body">{'ok': True, 'moved': 'invoice_042.pdf', 'to': 'Invoices'}</pre></div>
@@ -257,12 +257,12 @@ else:
   <p>When you are ready, the real version has the same name, the same inputs and the same kind of result. Only the body changes:</p>
   <div class="code" data-lang="python">
     <div class="code-line"><span class="code-text">import pathlib, shutil</span><span class="hint">Two standard-library modules for paths and for moving files.</span></div>
-    <div class="code-line"><span class="code-text">def move_file(name, destination):
-    target = pathlib.Path(destination) / name
+    <div class="code-line"><span class="code-text">def move_file(file, to):
+    target = pathlib.Path(to) / file
     if target.exists():
         return {"ok": False, "error": "destination exists"}
-    shutil.move(name, target)
-    return {"ok": True, "moved": name, "to": destination}</span><span class="hint">Check first, then act. The result shape is unchanged, so the loop cannot tell the difference.</span></div>
+    shutil.move(file, target)
+    return {"ok": True, "moved": file, "to": to}</span><span class="hint">Check first, then act. The result shape is unchanged, so the loop cannot tell the difference.</span></div>
   </div>
   <div class="callout warning"><p><b>The real version is where the rules live.</b> Refuse if the destination already exists. Refuse if the destination is outside the folder the user chose. Never delete. These checks belong in the tool, not in the prompt: a prompt is a request to the model, and the tool is where the answer is enforced.</p></div>
   <div class="callout good"><p><b>Same interface, different body.</b> That is what makes a tool replaceable: a mock, a real one, a command-line wrapper, or a published connector all look the same to the loop. This is the practical meaning of the case study's "tools are interchangeable".</p></div>
@@ -272,10 +272,10 @@ else:
   <p class="script-ref"><a href="#slide-15~blk-call">Lines 38 to 41 of the whole script</a></p>
   <p class="lead">After a tool runs, the program puts the result into the conversation and asks again. That single step is what turns a one-shot question into a loop that can recover from its own mistakes.</p>
   <div class="code" data-lang="python">
-    <div class="code-line"><span class="code-text">messages.append({"role": "assistant", "content": raw})</span><span class="hint">Keep the model's own reply, so the history reads in order.</span></div>
-    <div class="code-line"><span class="code-text">result = move_file(name, destination)</span><span class="hint">Run the tool. <b>result</b> is a dictionary.</span></div>
-    <div class="code-line"><span class="code-text">messages.append({"role": "user", "content": json.dumps(result)})</span><span class="hint">Add the result as the next message. JSON turns the dictionary back into text.</span></div>
-    <div class="code-line"><span class="code-text">reply = ask_model(messages)</span><span class="hint">The next request sends the whole list again, not just the new line.</span></div>
+    <div class="code-line"><span class="code-text">MESSAGES.append({"role": "assistant", "content": raw})</span><span class="hint">Keep the model's own reply, so the history reads in order.</span></div>
+    <div class="code-line"><span class="code-text">result = move_file(file, to)</span><span class="hint">Run the tool. <b>result</b> is a dictionary.</span></div>
+    <div class="code-line"><span class="code-text">MESSAGES.append({"role": "user", "content": json.dumps(result)})</span><span class="hint">Add the result as the next message. JSON turns the dictionary back into text.</span></div>
+    <div class="code-line"><span class="code-text">reply = ask_model(MESSAGES)</span><span class="hint">The next request sends the whole list again, not just the new line.</span></div>
   </div>
   <div class="runbox"><div class="runbox-head"><span>What the second request contains</span><span>scripted</span></div><pre class="runbox-body">[
   {"role": "user",      "content": "Organise these files. Reply with JSON only."},

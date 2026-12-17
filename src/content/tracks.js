@@ -318,7 +318,7 @@ window.DECK_NAV = [
           [
             24,
             "Complete the loop",
-            "The harness in twenty lines"
+            "The harness in forty-one lines"
           ]
         ]
       },

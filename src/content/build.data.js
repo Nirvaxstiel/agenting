@@ -366,7 +366,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "What exists",
-    "A working harness in about twenty lines"
+    "A working harness in forty-one lines"
    ],
    [
     "What is missing",
@@ -395,7 +395,7 @@ Object.assign(window.DECK_SLIDES, {
    [
     "The loop never ends",
     "The model never says done, or the stop condition is never reached.",
-    "Add an iteration cap and stop when it is reached."
+    "The cap of ten already stops it; check why the model is not replying done, and raise the cap only after that."
    ],
    [
     "The same action repeats forever",
@@ -658,7 +658,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "What you are looking at",
-    "The finished script, about 40 lines"
+    "The finished script, forty-one lines"
    ],
    [
     "What it contains",
