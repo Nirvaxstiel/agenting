@@ -36,6 +36,7 @@
       "label": "The whole map",
       "source": "map.html",
       "groups": [
+        { "name": "Capstone", "slides": ["combined-demo"] },
         { "name": "Closing", "slides": ["whole-map"] }
       ]
     }
