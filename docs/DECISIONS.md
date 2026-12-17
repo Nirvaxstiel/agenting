@@ -94,3 +94,33 @@ familiar agent interfaces (script, IDE, terminal, desktop, browser, chat app, pl
 real screenshots before any formal definition. Not yet agreed. Open questions: where it fits
 without disturbing the progression, whether the guide privileges terminal agents, and whether
 seven examples is more than a contrast needs.
+
+## Design language
+
+**One radius, shadow, border and ink scale (B3, 2026-12-17).** The owner reported the nav
+panel mixing right angles, curves and shadows. Four rules now cover the whole stylesheet set,
+stated in a comment at the top of `src/styles/01-tokens.css`:
+(radius) five steps, `--r-xs` 4px for kbd, inline code and chips; `--r-sm` 8px for buttons,
+nav items and items nested inside a card; `--r-md` 12px for cards, panels and callouts;
+`--r-lg` 16px for the shell cards (rail, deck, inspector) and the palette; `--r-pill` for
+fully round elements. Every former raw radius snapped to the nearest step, 13 values gone.
+(shadow) exactly two tiers: `--shadow-card` on surfaces resting on the page background
+(rail, deck card, inspector, casebar, mobile nav and controls), `--shadow-pop` on overlays
+(palette, toast), and none on in-card elements; the inset accent bars on focused code lines
+and active loop stages are focus indicators, not shadows. (border) 1px `--line` for
+separators, hairlines and cards, 1px `--line-strong` for interactive controls; the 3px
+callout accent bar and the 3px roadblock warning bar are the only heavier edges. (ink) the
+one-to-one colour tokens of B1 collapsed onto `--ink-1..5` dark to light, steps 1 to 3
+passing 4.5:1 for body copy, step 4 passing 4.5:1 for muted text and step 5 reserved for
+faint and decorative text at 3:1 or better; lines collapse to `--line` and `--line-strong`.
+Accent, warning, good, terminal, code surfaces and syntax hues keep their tokens.
+Rejected: keeping the 13 raw radii; a third shadow tier for the toast; renaming `--line`
+to `--line-1..3` (the border rule names the two weights it uses); snapping `--hint-glyph`
+onto the ramp (its lightness is far from every step and it is decorative); a 2px border on
+`.diagram-box.emphasis` (emphasis is now carried by the accent border colour and the soft
+fill, so one weight rules); dropping the dashed border on `.diagram-return` (dashed marks
+the return path, a meaning, not a leftover).
+Also in this pass: the rail header fits the 210px rail. The brand clamps to two lines, the
+history buttons and Search sit on one row and the Ctrl K kbd stays inline, so
+`scrollWidth - clientWidth` is 0 at 1440, 1120, 900 and 760px. Rejected: hiding the Search
+word or the kbd at narrow rails.
