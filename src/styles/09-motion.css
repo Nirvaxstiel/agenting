@@ -1,0 +1,213 @@
+/* Motion system: CSS only, transform and opacity, one easing family.
+   Every duration and the single easing come from the tokens in 01-tokens.css.
+   Nothing here reads layout or runs per frame; the reduced-motion block at the
+   end turns all of it off. */
+
+/* Nav: the hover state wipes in from the left like the reference menu button,
+   and the active item indicator slides into place. */
+.nav-item::after { content: ""; position: absolute; inset: 0; z-index: 0; border-radius: inherit; background: var(--nav-hover); transform: scaleX(0); transform-origin: left center; transition: transform var(--dur-mid) var(--ease); }
+.nav-item:hover:not([aria-current="step"])::after { transform: scaleX(1); }
+.nav-item[aria-current="step"]::before { animation: nav-indicator var(--dur-mid) var(--ease) both; }
+@keyframes nav-indicator {
+  from { transform: scaleY(.2) translateY(-30%); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+/* Buttons: the hard offset shadow press, 1px on hover and 2px on press. */
+.control { transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
+.control:hover:not(:disabled) { transform: translate(1px,1px); box-shadow: var(--shadow-hard-press); }
+.control:active:not(:disabled) { transform: translate(2px,2px); box-shadow: var(--shadow-hard-down); }
+
+/* Slide change: a short entrance on the slide, then the head and callouts
+   staggered by a few milliseconds; fill-mode both does not delay reading
+   because the delays stay under 120ms. */
+.slide.active { animation: slide-enter var(--dur-slow) var(--ease) both; }
+@keyframes slide-enter {
+  from { opacity: .72; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+.slide-head .kicker, .slide-head h1, .slide-head .slide-subtitle { animation-duration: var(--dur-slow); animation-timing-function: var(--ease); animation-fill-mode: both; }
+.slide-head .kicker { animation-delay: 0ms; }
+.slide-head h1 { animation-delay: 35ms; }
+.slide-head .slide-subtitle { animation-delay: 70ms; }
+@keyframes head-rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes callout-in {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: none; }
+}
+.slide.active .callout { animation: callout-in var(--dur-mid) var(--ease) both; animation-delay: 60ms; }
+.slide.active .callout ~ .callout { animation-delay: 120ms; }
+
+/* Case bar: the phase segments fill left to right in sequence as the phase
+   advances. The steps are rebuilt on each slide render, so the animation
+   restarts on the change without any class toggling. */
+.phase-step.done .phase-line, .phase-step.active .phase-line { transform-origin: left center; animation: phase-fill var(--dur-slow) var(--ease) both; }
+.phase-step:nth-child(1) .phase-line { animation-delay: 0ms; }
+.phase-step:nth-child(2) .phase-line { animation-delay: 40ms; }
+.phase-step:nth-child(3) .phase-line { animation-delay: 80ms; }
+.phase-step:nth-child(4) .phase-line { animation-delay: 120ms; }
+.phase-step:nth-child(5) .phase-line { animation-delay: 160ms; }
+.phase-step:nth-child(6) .phase-line { animation-delay: 200ms; }
+@keyframes phase-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Inspector tabs and palette rows: the underline slides in from the left. */
+.inspector-tab, .cmdk-hit { position: relative; }
+.inspector-tab::after, .cmdk-hit::after { content: ""; position: absolute; left: var(--s3); right: var(--s3); bottom: 0; height: 2px; border-radius: var(--r-pill); background: var(--accent); transform: scaleX(0); transform-origin: left center; transition: transform var(--dur-mid) var(--ease); }
+.inspector-tab[aria-selected="true"]::after, .cmdk-hit[aria-selected="true"]::after { transform: scaleX(1); }
+
+/* Command palette: fades and rises 3px on open. The close is instant because
+   the backdrop is removed with [hidden] and the JS is out of scope here. */
+.cmdk-backdrop:not([hidden]) { animation: palette-fade var(--dur-mid) var(--ease) both; }
+.cmdk-backdrop:not([hidden]) .cmdk { animation: palette-rise var(--dur-mid) var(--ease) both; }
+@keyframes palette-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes palette-rise {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Slide head entrance: one rule per slide number. The head lives outside the
+   slides, so the :has() match on the active slide data-slide attribute is the
+   only CSS-only way to restart the animation on a slide change. */
+.deck-card:has(.slide.active[data-slide="0"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="0"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="0"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="1"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="1"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="1"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="2"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="2"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="2"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="3"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="3"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="3"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="4"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="4"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="4"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="5"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="5"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="5"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="6"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="6"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="6"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="7"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="7"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="7"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="8"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="8"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="8"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="9"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="9"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="9"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="10"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="10"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="10"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="11"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="11"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="11"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="12"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="12"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="12"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="13"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="13"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="13"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="14"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="14"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="14"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="15"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="15"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="15"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="16"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="16"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="16"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="17"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="17"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="17"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="18"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="18"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="18"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="19"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="19"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="19"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="20"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="20"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="20"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="21"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="21"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="21"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="22"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="22"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="22"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="23"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="23"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="23"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="24"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="24"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="24"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="25"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="25"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="25"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="26"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="26"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="26"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="27"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="27"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="27"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="28"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="28"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="28"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="29"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="29"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="29"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="30"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="30"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="30"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="31"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="31"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="31"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="32"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="32"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="32"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="33"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="33"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="33"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="34"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="34"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="34"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="35"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="35"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="35"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="36"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="36"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="36"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="37"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="37"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="37"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="38"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="38"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="38"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="39"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="39"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="39"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+.deck-card:has(.slide.active[data-slide="40"]) .slide-head .kicker,
+.deck-card:has(.slide.active[data-slide="40"]) .slide-head h1,
+.deck-card:has(.slide.active[data-slide="40"]) .slide-head .slide-subtitle { animation-name: head-rise; }
+
+/* Remaining transitions in the shared motion language: the outline thumb and
+   the code toast were the last stray timings, kept on the same token pair. */
+.scroll-thumb { transition: opacity var(--dur-mid) var(--ease); }
+.code-toast { transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease); }
+
+/* Reduced motion: every animation and transition is removed outright, so
+   getAnimations() reports nothing running and nothing fades or slides. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

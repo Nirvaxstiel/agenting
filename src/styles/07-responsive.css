@@ -40,7 +40,8 @@
       .nav-controls .hint { display: none; }
       .control { min-height: 42px; }
     }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+/* The reduced-motion off-switch lives in 09-motion.css, which loads after this
+   file and turns every animation and transition off outright. */
 @media (max-width: 760px) {
       .cmdk-backdrop { padding: 5vh var(--s4) var(--s4); }
       .cmdk { max-height: 86vh; }
