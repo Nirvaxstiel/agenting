@@ -252,12 +252,26 @@ repeat until done or blocked</div>
               <div class="mini-card"><span class="tag">CONTEXT</span><h3>What the model sees now</h3><p>The current request, selected filenames, relevant document excerpts, task rules, and recent tool results.</p></div>
               <div class="mini-card"><span class="tag">MEMORY</span><h3>Information kept for later</h3><p>Preferences, project facts, prior decisions, or records that a memory system can retrieve when useful.</p></div>
             </div>
+            <h2>How an application remembers</h2>
+            <p>Memory is a set of mechanisms, not one feature. An application can use any of them:</p>
+            <ul class="plain-list">
+              <li><b>Conversation history:</b> messages from the current run, kept in the list and sent again with each call.</li>
+              <li><b>A summary written earlier:</b> a shorter note that stands in for turns which no longer fit.</li>
+              <li><b>Stored notes or structured data:</b> preferences, decisions or project facts kept in a file or a small table.</li>
+              <li><b>An external database:</b> records kept outside the application and queried when needed.</li>
+              <li><b>Retrieval at the start of a task:</b> a search that selects items and puts them into the request.</li>
+              <li><b>Combinations:</b> a summary, a stored note and a search result supplied together.</li>
+            </ul>
+            <p>The surrounding application decides what gets supplied. It chooses which history, notes or retrieved items enter the next request, and the model sees only that selection. Products differ in what they offer and what they call it.</p>
+            <div class="callout warning"><p><b>Persistence is not truth.</b> A stored note can be stale, incomplete, irrelevant or wrong. A summary can lose the detail that mattered. Retrieval is a guess about relevance, so the model receives what was kept and retrieved, not a record of what happened.</p></div>
+            <div class="callout"><p><b>Months later:</b> an agent that organised a project months ago only remembers what was persisted and retrieved. Those decisions are in the request only if something wrote them down and something fetched them back. Nothing in the model carries them.</p></div>
             <h2>Retrieval should match the problem</h2>
             <p>Sometimes a filename search or <code class="inline-code">grep</code> is enough. For code, AST-aware search can find structural matches. Full-text search, databases, or semantic retrieval may help when the information is harder to locate.</p>
             <p>RAG (retrieval-augmented generation) is one useful pattern: retrieve relevant information and supply it to the model. It is not a mandatory layer for every application.</p>
             <h2>Why context size and reuse matter</h2>
             <p>Sending irrelevant information costs tokens and can bury important details. Reusing stable prompt prefixes may also help inference caching when the provider supports it. The goal is not to preserve stale context for the sake of caching; it is to supply the right information with sensible reuse.</p>
             <div class="callout"><p><b>In our folder example:</b> the harness does not need to send every full document to the model. It can inspect metadata first, extract only relevant sections, and retrieve a saved naming preference when needed.</p></div>
+            <p><b>What changes:</b> everything on this slide changes what the model sees in one call and none of it changes the model file. <button class="concept-link" type="button" data-go="31">Open slide 31</button></p>
           </article>
 
 <article data-track="atlas" class="slide" data-slide="12" data-kicker="UNDERSTAND · PROVIDERS AND ECONOMICS" data-title="The model, provider, harness, and bill are separate choices" data-subtitle="An application, a model, and the service that hosts the model are not the same product.">

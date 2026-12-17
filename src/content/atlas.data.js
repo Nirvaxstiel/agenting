@@ -553,7 +553,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "Classification",
-    "Memory is retrieved as needed"
+    "Memory is a set of mechanisms"
    ],
    [
     "Plan",
@@ -588,6 +588,11 @@ Object.assign(window.DECK_SLIDES, {
     "Search does not find the right thing",
     "Exact text search cannot always find information expressed in different words.",
     "Use the simplest retrieval method that matches the problem: filename search, full-text search, AST search, structured indexes, or semantic retrieval."
+   ],
+   [
+    "A remembered fact is out of date",
+    "Persistence is not truth: a stored note, summary or retrieved item can be stale, incomplete or wrong.",
+    "Record when the note was written, check it against a primary source, and let the person correct or remove it."
    ]
   ]
  },
