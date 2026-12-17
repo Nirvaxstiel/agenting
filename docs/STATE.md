@@ -1,0 +1,77 @@
+# State of the guide
+
+Written for whoever picks this up next, human or agent. Read this first, then `README.md`,
+then `EDITORIAL.md`. `docs/DECISIONS.md` records what was decided and what was rejected.
+
+## What this is
+
+"Agenting, in plain terms" is an interactive field guide to AI agents for someone starting
+from zero. One self-contained HTML page, four tracks, 41 slides. The point is not to sell a
+workflow; it is that the reader understands the machinery, the options, and the trade-offs.
+
+North star: **understand the machinery, understand your options, make your own choice.**
+
+## Current state (2026-12-17)
+
+- 41 slides, numbered 00 to 40, in four tracks. Slide numbers are absolute, not per track.
+- Build: `python tools/build.py` writes `dist/agenting.html` (about 270 KB, no dependencies).
+- Six commits on `master`. `dist/` and `reference/` are ignored.
+
+| Track | Slides | What it covers |
+|---|---|---|
+| The case study | 00 to 14 | One Downloads folder, twelve files, from request to verified result |
+| Build an agent | 15 to 30 | The whole script first, then `print` to a working loop in Python |
+| Local models | 31 to 39 | What weights are, quantization, memory, local inference trade-offs |
+| The whole map | 40 | Concept graph, clickable index of every slide, closing choice |
+
+## Source layout
+
+```
+src/index.html            shell, rail, inspector, palette markup, script order
+src/styles/01..07         tokens, shell, components, palette, tracks, experiments, responsive
+src/js/01-deck.js         engine: slides, rail, case bar, inspector panels, keyboard nav
+src/js/02-route.js        hash routing, deep links #slide-N~anchor, history push
+src/js/03-palette.js      Ctrl+K / Cmd+K search over every passage
+src/js/04-code.js         Python token highlighting for .code blocks
+src/js/05-loop-demo.js    the five-stage step-through on slide 24
+src/js/06-boot.js         starts the deck
+src/js/07-atlas-map.js    concept graph on slide 40
+src/js/08-code-map.js     clickable overview blocks on slide 15
+src/content/*.html        slide markup, one file per track
+src/content/*.data.js     per-slide inspector data (state, related, roadblocks)
+src/content/tracks.js     DECK_TRACKS and DECK_NAV: labels, case bars, phase bars
+tools/build.py            inliner, stdlib only
+EDITORIAL.md              the editorial contract every slide has to pass
+TODO.md                   local working list, untracked on purpose
+```
+
+## Invariants worth not breaking
+
+- No em-dashes anywhere in `src/`. Use colons, commas, parentheses, full stops. This was an
+  explicit correction from the owner.
+- Running example numbers are fixed: 12 files, 9 likely moves, 3 left for review. They appear
+  in the case study, the build track and the map.
+- Every slide has `data-slide`, `data-track`, `data-kicker`, `data-title`, `data-subtitle`.
+- Links are `data-go="N"` (handled by one delegated listener in `01-deck.js`). `N` must be a
+  real slide. Slide 40 is the only index, generated from `DECK_NAV`.
+- Script load order in `src/index.html` matters: content, then data, then modules, then boot.
+
+## How to check a change
+
+1. `python tools/build.py`.
+2. Grep the built file: slide count, `—` count must be 0, placeholder artefacts must be 0.
+3. Open `dist/agenting.html#slide-N` in a browser and look at it, desktop width and 420 px.
+4. The browser harness in this environment is a fresh profile; no logins involved.
+
+## Known open work
+
+- `TODO.md` (untracked): rename the rail groups, rebrand the repo to `agenting`, page title
+  "Your AI Subscription Can Do More", extend the overview blocks to the lesson side.
+- Third external review, "make agents recognisable before defining them": product
+  screenshots before the formal definition. Proposal not yet agreed; see DECISIONS.md.
+- Nothing is committed without the owner saying so.
+
+## Reviews so far
+
+Two external reviews have been processed. Both are in the session history and summarised in
+`docs/DECISIONS.md`: what was accepted, what was challenged, and why.

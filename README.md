@@ -17,6 +17,8 @@ src/js/               engine, router, palette, code highlighting, loop demo, con
 src/content/          per-track markup (atlas, build, local, map) and their data objects
 tools/build.py        inlines everything into dist/agenting.html
 EDITORIAL.md          the rules every slide has to pass
+docs/STATE.md         where things stand, how to check a change, open work
+docs/DECISIONS.md     what was decided, why, and what was rejected
 ```
 
 The source is split so each responsibility has one home. `tools/build.py` concatenates

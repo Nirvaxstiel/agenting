@@ -1,0 +1,92 @@
+# Decisions
+
+One entry per decision that would be expensive to reverse or easy to forget. Newest last.
+Format: what was decided, why, and what was rejected.
+
+## Structure
+
+**Split source, single output.** Content, styles and modules live in `src/`; `tools/build.py`
+inlines them into one HTML file. Reason: the file gets sent to people, but editing a single
+270 KB HTML file is not maintainable. Rejected: keeping one file.
+
+**Four tracks, one flat slide index.** Tracks are a reading order, not separate pages. Reason:
+the rail, search, deep links and history all address slides by one number.
+
+**Track order: case study, build, local models, map.** Reason: the case study gives a
+beginner the vocabulary before any code; the build track then takes the same loop apart; the
+map closes. Rejected: opening with the build track.
+
+**Overview first, then pieces, then the same script again.** Slide 15 shows the whole script
+with hints; slides 16 to 23 build one part each; slide 24 returns to the same script with the
+loop lines marked. Reason: a reader needs the shape before the parts. This came from owner
+feedback on an earlier flat sequence.
+
+**Editorial contract as a file.** `EDITORIAL.md` holds the ten rules, the voice table and the
+teaching pattern. Reason: tone is a gate, not a mood. Every content change is checked against
+it (banned words, exclamations, hype, unlabelled opinion).
+
+## Interaction
+
+**Ctrl+K palette over a passage index.** Searches titles, headings, paragraphs, list items,
+table cells, code blocks, roadblocks and related concepts; multi-token AND with a partial
+fallback. Reason: the owner asked for the documentation-site pattern, with previews.
+
+**History and deep links.** `#slide-N~anchor`, pushed on every navigation, `history.scrollRestoration`
+set to manual, back and forward buttons plus Alt+arrows. Reason: the owner asked to be able to
+walk back and forth through their own trail.
+
+**Inlay hints instead of a two-column code table.** Code is highlighted Python with `.hint`
+notes floated after the line. Reason: the table read like a spreadsheet; an IDE-style hint is
+the pattern readers already know.
+
+**Code blocks and lessons are not rendered side by side.** Rejected: cloning a lesson into a
+side panel. The lessons share the DOM and carry ids (the loop demo); a clone would collide and
+be cramped. Instead slide 15 has six shaded blocks; hovering previews the lesson's title and
+subtitle in a fixed toast; clicking opens the lesson; the first line of each block is
+focusable. Mobile hides the toast and a tap opens directly.
+
+**Closing map slide with a concept graph.** Slide 40 has twelve nodes and twelve edges, one
+node per idea, every node backed by a slide. Selecting a node highlights its neighbours and
+shows a note with an open button. The chip index underneath is the fallback list. Rejected:
+a graph on every slide, or replacing the chip list.
+
+## Content corrections
+
+**Windows first in the command-line slide.** `dir`, `mkdir`, `move`, `copy`, with the macOS
+and Linux names in a second column. Added a callout for Microsoft Coreutils for Windows
+(`winget install Microsoft.Coreutils`), with the caveat that some names collide with
+PowerShell aliases. Reason: the audience is Windows beginners; Unix commands were being shown
+without qualification. Verified against learn.microsoft.com/en-us/windows/core-utils/overview.
+
+**Image models: diffusion is one approach.** Slide 36 no longer says an image model removes
+noise as a definition; it says most do today, that this is diffusion, and that other
+architectures exist.
+
+**Slide 24 table row renamed.** "Permission checks" became "Argument and path checks", because
+slide 21 already teaches the allow-list; what is missing is checking the arguments.
+
+**Atlas 14: the product table stays, with a statement above it.** Names are kept as examples;
+the lead now says the field moves fast, the names are a snapshot, and the left column is the
+part that stays true. Rejected: moving volatile content into a separate section (invites the
+drift it claims to prevent) and dating the table (owner preferred the statement).
+
+**Rail and case-bar names are frozen until a name is chosen.** Current: "The case study",
+"Build an agent", "Local models". Candidate: Understand, Build, Run locally. Recorded in
+`TODO.md`; do not half-rename.
+
+## Reviews
+
+**Review 1 (2026-12-16).** Asked for a full-program overview, a cleaner build sequence,
+interactive teaching, local models track, and a split repository. All built.
+
+**Review 2 (2026-12-17).** Eight of its technical points were already addressed (MCP not
+oversold, quantization caveats, model/agent/harness boundaries, allow-list step, variables
+before the loop). Accepted: Windows command prompt, diffusion qualifier, slide 24 wording,
+atlas 14 statement. Challenged: a persistent code panel, separating volatile content, naming
+track 3 "Run", re-sequencing the build track, consolidating navigation.
+
+**Review 3 (2026-12-17, pending).** "Make agents recognisable before defining them": show
+familiar agent interfaces (script, IDE, terminal, desktop, browser, chat app, platform) with
+real screenshots before any formal definition. Not yet agreed. Open questions: where it fits
+without disturbing the progression, whether the guide privileges terminal agents, and whether
+seven examples is more than a contrast needs.
