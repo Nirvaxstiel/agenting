@@ -16,8 +16,8 @@
      interactive controls. The 3px accent bar on callouts and the 3px warning bar on
      roadblock cards are the only heavier edges, declared once in 03-components.css.
    - Ink: --ink-1..--ink-5, dark to light. Steps 1-4 pass 4.5:1 on the paper ground
-     and on the dark ground (measured: light 13.8, 10.0, 6.9, 5.5; dark 17.2, 14.0,
-     9.8, 7.6), step 5 is faint and decorative only (>= 3:1; light 3.8, dark 5.0).
+     and on the dark ground (measured: light 13.8, 10.0, 7.2, 5.5; dark 17.1, 14.0,
+     9.5, 7.0), step 5 is faint and decorative only (>= 3:1; light 3.8, dark 4.5).
      Colours keep their distinct roles: accent, warning, good, terminal,
      code surfaces and syntax hues. */
 
@@ -43,11 +43,20 @@
      the lightest, with soft and sunken one notch below it each */
   --t-bg: #f7f3e8; --t-surface: #fdfbf6; --t-surface-soft: #faf7ef; --t-surface-sunken: #f1ecdf;
   /* ink ramp: sepia-olive black */
-  --t-ink-1: #2a2519; --t-ink-2: #423b2b; --t-ink-3: #5b5340; --t-ink-4: #6b624c; --t-ink-5: #867b62;
+  --t-ink-1: #2a2519; --t-ink-2: #423b2b; --t-ink-3: #57503d; --t-ink-4: #6b624c; --t-ink-5: #867b62;
   --t-ink-inverse: #fdfbf6; --t-hint-glyph: #bdb08f;
-  /* nav rail: the open group sits on the softer step and a hovered item deepens to
-     sunken, so the tint stays off the deepest step while hover still reads */
-  --t-nav-tint: var(--t-surface-soft); --t-nav-hover: var(--t-surface-sunken);
+  /* nav rail: the open group sits on a mid-ground warmed tint (visible against the
+    card, not a beige slab), a hovered item deepens one step, and the active item
+    keeps the accent tint with a left rule so it never becomes the darkest thing
+    on the rail */
+  --t-nav-tint: #f0e9d9; --t-nav-hover: #e6dcc5; --t-nav-active: #dfeae2;
+  /* NieR-inspired structure: warm ink hard offset shadow, a low-alpha scanline
+    page texture and a geometric rule ornament under the slide head */
+  --t-hard-ink: rgba(77,69,58,.55);
+  --t-shadow-hard: 3px 3px 0 var(--t-hard-ink);
+  --t-shadow-hard-press: 2px 2px 0 var(--t-hard-ink);
+  --t-texture-line: rgba(77,69,58,.045);
+  --t-ornament: #b3a888;
   /* lines: warm hairlines, eased to match the lifted paper; --line for hairlines and
      cards, --line-strong for interactive controls */
   --t-line: #e0d8c5; --t-line-strong: #bfb59b;
@@ -77,7 +86,10 @@
   --bg: var(--t-bg); --surface: var(--t-surface); --surface-soft: var(--t-surface-soft); --surface-sunken: var(--t-surface-sunken);
   --ink-1: var(--t-ink-1); --ink-2: var(--t-ink-2); --ink-3: var(--t-ink-3); --ink-4: var(--t-ink-4); --ink-5: var(--t-ink-5);
   --ink-inverse: var(--t-ink-inverse); --hint-glyph: var(--t-hint-glyph);
-  --nav-tint: var(--t-nav-tint); --nav-hover: var(--t-nav-hover);
+  --nav-tint: var(--t-nav-tint); --nav-hover: var(--t-nav-hover); --nav-active: var(--t-nav-active);
+  --hard-ink: var(--t-hard-ink);
+  --shadow-hard: var(--t-shadow-hard); --shadow-hard-press: var(--t-shadow-hard-press);
+  --texture-line: var(--t-texture-line); --ornament: var(--t-ornament);
   --line: var(--t-line); --line-strong: var(--t-line-strong);
   --accent-line: var(--t-accent-line); --callout-line: var(--t-callout-line);
   --warning-border: var(--t-warning-border); --good-border: var(--t-good-border);
@@ -153,8 +165,13 @@
     --t-bg: #060c13; --t-surface: #0c1621; --t-surface-soft: #112132; --t-surface-sunken: #09121b;
     --t-ink-1: #e6f2f6; --t-ink-2: #c9dde6; --t-ink-3: #a3bbc7; --t-ink-4: #8ba5b4; --t-ink-5: #6c8494;
     --t-ink-inverse: #041016; --t-hint-glyph: #46606f;
-    --t-nav-tint: var(--t-surface-sunken); --t-nav-hover: var(--t-surface-soft);
-    --t-line: #162a3b; --t-line-strong: #24425a;
+    --t-nav-tint: var(--t-surface-sunken); --t-nav-hover: var(--t-surface-soft); --t-nav-active: #0c2b30;
+        --t-hard-ink: rgba(85,223,213,.28);
+        --t-shadow-hard: 3px 3px 0 var(--t-hard-ink);
+        --t-shadow-hard-press: 2px 2px 0 var(--t-hard-ink);
+        --t-texture-line: rgba(120,180,200,.03);
+        --t-ornament: #1d5a66;
+        --t-line: #162a3b; --t-line-strong: #24425a;
     --t-accent-line: #1d5a66; --t-callout-line: #1f4d57; --t-warning-border: #5e4a21; --t-good-border: #1f4a3a;
     --t-warning-line: #d9a441; --t-good-line: #5cc18d;
     --t-accent: #55dfd5; --t-accent-dark: #9df2e8; --t-accent-soft: #0c2b30; --t-accent-muted: #7fb9bd;
@@ -179,8 +196,13 @@
   --t-bg: #060c13; --t-surface: #0c1621; --t-surface-soft: #112132; --t-surface-sunken: #09121b;
   --t-ink-1: #e6f2f6; --t-ink-2: #c9dde6; --t-ink-3: #a3bbc7; --t-ink-4: #8ba5b4; --t-ink-5: #6c8494;
   --t-ink-inverse: #041016; --t-hint-glyph: #46606f;
-  --t-nav-tint: var(--t-surface-sunken); --t-nav-hover: var(--t-surface-soft);
-  --t-line: #162a3b; --t-line-strong: #24425a;
+  --t-nav-tint: var(--t-surface-sunken); --t-nav-hover: var(--t-surface-soft); --t-nav-active: #0c2b30;
+      --t-hard-ink: rgba(85,223,213,.28);
+      --t-shadow-hard: 3px 3px 0 var(--t-hard-ink);
+      --t-shadow-hard-press: 2px 2px 0 var(--t-hard-ink);
+      --t-texture-line: rgba(120,180,200,.03);
+      --t-ornament: #1d5a66;
+      --t-line: #162a3b; --t-line-strong: #24425a;
   --t-accent-line: #1d5a66; --t-callout-line: #1f4d57; --t-warning-border: #5e4a21; --t-good-border: #1f4a3a;
   --t-warning-line: #d9a441; --t-good-line: #5cc18d;
   --t-accent: #55dfd5; --t-accent-dark: #9df2e8; --t-accent-soft: #0c2b30; --t-accent-muted: #7fb9bd;
@@ -201,7 +223,7 @@
 :root[data-theme="light"] { color-scheme: light; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--ink-1); font-family: var(--sans); font-size: var(--fs-base); line-height: var(--leading-normal); text-rendering: optimizeLegibility; }
+body { margin: 0; background-color: var(--bg); background-image: repeating-linear-gradient(0deg, var(--texture-line) 0 1px, transparent 1px 4px); color: var(--ink-1); font-family: var(--sans); font-size: var(--fs-base); line-height: var(--leading-normal); text-rendering: optimizeLegibility; }
 button, a { font: inherit; }
 a { color: var(--accent-dark); text-underline-offset: .18em; }
 button { color: inherit; }

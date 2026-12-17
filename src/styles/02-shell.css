@@ -48,9 +48,11 @@
 .folder-glyph { display: inline-block; width: .8rem; color: var(--accent); font-size: var(--fs-sm); transition: transform .15s ease; }
 .nav-group:not([open]) .folder-glyph { transform: rotate(-90deg); }
 .nav-group .nav-item { margin-left: .1rem; }
-.nav-item { display: grid; grid-template-columns: 27px minmax(0,1fr); align-items: start; gap: var(--s3); width: 100%; padding: var(--s3) var(--s3); border-radius: var(--r-sm); }
+.nav-item { position: relative; display: grid; grid-template-columns: 27px minmax(0,1fr); align-items: start; gap: var(--s3); width: 100%; padding: var(--s3) var(--s3); border-radius: var(--r-sm); }
 .nav-item:hover { background: var(--nav-hover); }
-.nav-item[aria-current="step"] { background: var(--accent-soft); color: var(--accent-dark); }
+.nav-item[aria-current="step"] { background: var(--nav-active); color: var(--accent-dark); box-shadow: var(--shadow-hard); }
+/* NieR-style left rule on the active item: a short geometric bar, not a slab. */
+.nav-item[aria-current="step"]::before { content: ""; position: absolute; left: 4px; top: var(--s3); bottom: var(--s3); width: 3px; border-radius: var(--r-pill); background: var(--accent-dark); }
 .nav-num { padding-top: .07rem; color: var(--ink-5); font: var(--weight-bold) var(--fs-xs) var(--mono); }
 .nav-item[aria-current="step"] .nav-num { color: var(--accent-dark); }
 .nav-label { font-size: var(--fs-md); font-weight: var(--weight-semibold); line-height: var(--leading-tight); }
@@ -62,12 +64,12 @@
    it, and the deck card is the only scroll container of the centre pane, so
    its overlay thumb is drawn inside the card's own rounded border. */
 .deck-column { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
-.casebar { flex: none; margin-bottom: var(--s5); padding: var(--s5) var(--s5) var(--s4); }
+.casebar { flex: none; margin-bottom: var(--s5); padding: var(--s5) var(--s5) var(--s4); box-shadow: var(--shadow-hard); }
 .casebar-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s5); }
 .case-title { display: flex; align-items: center; gap: var(--s3); min-width: 0; }
 .case-title strong { font-size: var(--fs-md); white-space: nowrap; }
 .case-title span { overflow: hidden; color: var(--ink-4); font-size: var(--fs-sm); text-overflow: ellipsis; white-space: nowrap; }
-.case-status { flex: none; color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); }
+.case-status { flex: none; color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wider); text-transform: uppercase; }
 .phase-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: var(--s1); margin-top: var(--s4); }
 .phase-step { display: grid; gap: var(--s1); padding: 0; }
 .phase-line { height: 4px; border-radius: var(--r-pill); background: var(--line); }
@@ -75,10 +77,13 @@
 .phase-step span:last-child { color: var(--ink-5); font-size: var(--fs-xs); font-weight: var(--weight-bold); }
 .phase-step.active span:last-child { color: var(--accent-dark); }
 .deck-card { flex: 1 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; overflow-anchor: none; }
-.slide-head { padding: clamp(1.25rem,3vw,2.25rem) clamp(1.25rem,3.4vw,2.6rem) var(--s6); border-bottom: 1px solid var(--line); background: var(--surface); }
+.slide-head { position: relative; padding: clamp(1.25rem,3vw,2.25rem) clamp(1.25rem,3.4vw,2.6rem) var(--s6); border-bottom: 1px solid var(--line); background: var(--surface); }
+/* Geometric rule ornament under the head: a repeating long-bar plus square motif. */
+.slide-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 4px; background: repeating-linear-gradient(90deg, var(--ornament) 0 18px, transparent 18px 22px, var(--ornament) 22px 26px, transparent 26px 30px); }
 .slide-meta { display: flex; align-items: center; justify-content: space-between; gap: var(--s5); margin-bottom: var(--s5); }
 .kicker { color: var(--accent); font-size: var(--fs-xs); font-weight: var(--weight-heavy); letter-spacing: var(--tracking-wider); text-transform: uppercase; }
 .slide-count, .loop-demo-head span { color: var(--ink-4); font: var(--weight-bold) var(--fs-xs) var(--mono); }
+.slide-count { letter-spacing: var(--tracking-wider); text-transform: uppercase; }
 .slide-head h1 { max-width: 850px; margin: 0; font-size: var(--fs-display); line-height: 1.08; letter-spacing: var(--tracking-display); }
 .slide-subtitle { max-width: 830px; margin: var(--s5) 0 0; color: var(--ink-3); font-size: var(--fs-base); }
 .slide-content { min-height: 390px; padding: clamp(1.25rem,3vw,2.6rem); }
@@ -91,7 +96,7 @@
 .slide-content p { color: var(--ink-3); font-size: var(--fs-base); }
 .nav-controls { display: flex; justify-content: space-between; align-items: center; gap: var(--s5); padding: var(--s5) var(--s6); border-top: 1px solid var(--line); background: var(--surface-sunken); }
 .control-buttons { display: flex; flex: none; gap: var(--s3); }
-.control { min-height: 38px; padding: var(--s3) var(--s5); color: var(--ink-1); font-size: var(--fs-md); font-weight: var(--weight-bold); white-space: nowrap; }
+.control { min-height: 38px; padding: var(--s3) var(--s5); color: var(--ink-1); font-size: var(--fs-md); font-weight: var(--weight-bold); white-space: nowrap; box-shadow: var(--shadow-hard); }
 .control.primary { border-color: var(--accent-dark); background: var(--accent-dark); color: var(--ink-inverse); }
 .control:disabled { opacity: .38; cursor: not-allowed; }
 /* The inspector is the card variant that clips: the card itself never scrolls
