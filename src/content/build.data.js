@@ -370,7 +370,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "What exists",
-    "A working harness in forty-one lines"
+    "A working harness in {{word:script-lines}} lines"
    ],
    [
     "What is missing",
@@ -584,7 +584,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "What exists",
-    "Six layers, each a few lines"
+    "{{Word:safeguard-layers}} layers, each a few lines"
    ],
    [
     "What they stop",
@@ -684,7 +684,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "What you are looking at",
-    "The finished script, forty-one lines"
+    "The finished script, {{word:script-lines}} lines"
    ],
    [
     "What it contains",
@@ -788,7 +788,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "Turn 4",
-    "Nine messages sent"
+    "{{Word:messages}} messages sent"
    ],
    [
     "What grows",

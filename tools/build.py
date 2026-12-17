@@ -18,6 +18,15 @@ Cross-references are written as keys in the source and resolved to numbers here:
   {{num:key}}     -> "24"         (attributes; in JS a quoted "{{num:key}}" becomes 24)
   {{pad:key}}     -> "00"         (zero-padded two-digit label)
 
+Counts live in src/content/counts.json, except derived ones: track:<id> and
+slides come from the manifest, script-lines, loop-lines and safeguard-layers are
+counted from the markup. Prose spells them out with:
+  {{word:<name>}}       -> "twelve"
+  {{Word:<name>}}       -> "Twelve"  (sentence start)
+  {{num:<name>}}        -> "12"
+  {{word:track:<id>}}   -> "eighteen"
+  {{word:slides}}       -> "43"
+
 Run:  python tools/build.py   ->   dist/agenting.html
 """
 from pathlib import Path
@@ -30,13 +39,14 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 CONTENT = SRC / "content"
 MANIFEST = CONTENT / "slides.json"
+COUNTS = CONTENT / "counts.json"
 OUT = ROOT / "dist" / "agenting.html"
 INCLUDE = re.compile(r"<!--@include:([^>]+?)-->")
 LINK = re.compile(r'<link rel="stylesheet" href="([^"]+)">')
 SCRIPT = re.compile(r'<script src="([^"]+)"></script>')
 IMAGE = re.compile(r'(<img\b[^>]*?\ssrc=")(assets/[^"]+)(")')
 FONT = re.compile(r'url\("?(assets/[^"\\)]+\.woff2)"?\)')
-TOKEN = re.compile(r"\{\{(num|slide|Slide|pad):([A-Za-z0-9_-]+)\}\}")
+TOKEN = re.compile(r"\{\{(num|slide|Slide|pad|word|Word):([A-Za-z0-9_:-]+)\}\}")
 JS_KEY = re.compile(r'"\{\{num:([A-Za-z0-9_-]+)\}\}"(\s*:)')
 JS_NUM = re.compile(r'"\{\{num:([A-Za-z0-9_-]+)\}\}"')
 ARTICLE = re.compile(r"<article\b([^>]*)>(.*?)</article>", re.S)
@@ -106,6 +116,82 @@ def load_manifest():
     return tracks, order
 
 
+ONES = (
+    "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
+    "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen",
+    "seventeen", "eighteen", "nineteen",
+)
+TENS = ("", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety")
+DERIVED = ("slides", "script-lines", "loop-lines", "safeguard-layers")
+
+
+def number_to_words(n):
+    if isinstance(n, bool) or not isinstance(n, int) or n < 0 or n > 999:
+        raise BuildError(f"count {n!r} is outside the spelling range 0..999")
+    if n < 20:
+        return ONES[n]
+    if n < 100:
+        tens, ones = divmod(n, 10)
+        return TENS[tens] + ("-" + ONES[ones] if ones else "")
+    hundreds, rest = divmod(n, 100)
+    words = ONES[hundreds] + " hundred"
+    if rest:
+        words += " " + number_to_words(rest)
+    return words
+
+
+def load_counts():
+    if not COUNTS.exists():
+        raise BuildError(f"missing counts file: {COUNTS}")
+    try:
+        data = json.loads(COUNTS.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise BuildError(f"counts.json is not valid JSON: {exc}")
+    if not isinstance(data, dict) or not data:
+        raise BuildError("counts.json must be a non-empty object of name: number")
+    counts = {}
+    for name, value in data.items():
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", name):
+            raise BuildError(f"counts.json: bad count name '{name}'")
+        if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+            raise BuildError(f"counts.json: count '{name}' must be a non-negative integer")
+        if name in DERIVED or name.startswith("track:"):
+            raise BuildError(f"counts.json: count name '{name}' is reserved for a derived count")
+        counts[name] = value
+    return counts
+
+
+def count_markup(articles, key, pattern, label):
+    if key not in articles:
+        raise BuildError(f"derived count '{label}': slide key '{key}' not found")
+    return len(re.findall(pattern, articles[key]))
+
+
+def build_counts(base, tracks, order, articles):
+    counts = dict(base)
+    counts["slides"] = len(order)
+    for track in tracks:
+        counts[f"track:{track['id']}"] = sum(1 for _, tid, _ in order if tid == track["id"])
+    counts["script-lines"] = count_markup(
+        articles, "whole-program", r'<div class="code-line[\s"]', "script-lines"
+    )
+    counts["loop-lines"] = count_markup(
+        articles, "loop", r'<div class="code-line is-focus"', "loop-lines"
+    )
+    counts["safeguard-layers"] = count_markup(
+        articles, "safeguards", r'<div class="step-row[\s"]', "safeguard-layers"
+    )
+    return counts
+
+
+def resolve_count(name, counts, where):
+    if name in counts:
+        return counts[name]
+    if name.startswith("track:"):
+        raise BuildError(f"{where}: unknown track id '{name.split(':', 1)[1]}' in count token")
+    raise BuildError(f"{where}: unknown count name '{name}'")
+
+
 def collect_articles(source, track_id):
     text = read(f"content/{source}")
     articles = {}
@@ -125,9 +211,15 @@ def collect_articles(source, track_id):
     return articles
 
 
-def resolve_text(text, indexes, where):
+def resolve_text(text, indexes, counts, where):
     def repl(match):
         kind, key = match.group(1), match.group(2)
+        if kind == "word":
+            return number_to_words(resolve_count(key, counts, where))
+        if kind == "Word":
+            return number_to_words(resolve_count(key, counts, where)).capitalize()
+        if kind == "num" and (key in counts or key.startswith("track:")):
+            return str(resolve_count(key, counts, where))
         if key not in indexes:
             raise BuildError(f"{where}: unknown slide key '{key}'")
         n = indexes[key]
@@ -141,11 +233,11 @@ def resolve_text(text, indexes, where):
     return TOKEN.sub(repl, text)
 
 
-def resolve_html(text, indexes, where):
-    return resolve_text(text, indexes, where)
+def resolve_html(text, indexes, counts, where):
+    return resolve_text(text, indexes, counts, where)
 
 
-def resolve_js(text, indexes, where):
+def resolve_js(text, indexes, counts, where):
     def key_repl(match):
         key = match.group(1)
         if key not in indexes:
@@ -160,11 +252,12 @@ def resolve_js(text, indexes, where):
 
     text = JS_KEY.sub(key_repl, text)
     text = JS_NUM.sub(num_repl, text)
-    return resolve_text(text, indexes, where)
+    return resolve_text(text, indexes, counts, where)
 
 
 def main():
     tracks, order = load_manifest()
+    base_counts = load_counts()
     indexes = {key: i for i, (key, _, _) in enumerate(order)}
 
     articles = {}
@@ -177,6 +270,8 @@ def main():
                 raise BuildError(f"{track['source']}: article key '{key}' is not in slides.json")
         articles.update(found)
 
+    counts = build_counts(base_counts, tracks, order, articles)
+
     slides_html = []
     for i, (key, track_id, source) in enumerate(order):
         if key not in articles:
@@ -186,17 +281,17 @@ def main():
         attrs = re.sub(r'\s+data-(?:slide|track)="[^"]*"', "", attrs)
         tag = f'{attrs} data-slide="{i}" data-track="{track_id}">'
         article = tag + body
-        slides_html.append(resolve_html(article, indexes, source))
+        slides_html.append(resolve_html(article, indexes, counts, source))
 
     html = read("index.html")
     if "<!--@slides-->" not in html:
         raise BuildError("index.html: <!--@slides--> marker not found")
     html = html.replace("<!--@slides-->", "\n".join(slides_html))
-    html = resolve_html(html, indexes, "index.html")
+    html = resolve_html(html, indexes, counts, "index.html")
     html = INCLUDE.sub(lambda m: read(m.group(1)), html)
     html = LINK.sub(lambda m: "<style>\n" + read(m.group(1)) + "\n</style>", html)
     html = SCRIPT.sub(
-        lambda m: "<script>\n" + resolve_js(read(m.group(1)), indexes, m.group(1)) + "\n</script>",
+        lambda m: "<script>\n" + resolve_js(read(m.group(1)), indexes, counts, m.group(1)) + "\n</script>",
         html,
     )
     html = IMAGE.sub(inline_image, html)
@@ -204,9 +299,9 @@ def main():
 
     leftover = TOKEN.findall(html)
     if leftover:
-        raise BuildError(f"unresolved slide tokens in output: {leftover[:5]}")
-    if "{{" in html and ("slide:" in html or "num:" in html):
-        raise BuildError("unresolved slide token in output")
+        raise BuildError(f"unresolved tokens in output: {leftover[:5]}")
+    if "{{" in html and ("slide:" in html or "num:" in html or "word:" in html or "Word:" in html):
+        raise BuildError("unresolved slide or count token in output")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT, "w", encoding="utf-8", newline="") as fh:

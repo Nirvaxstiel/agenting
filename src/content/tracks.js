@@ -3,7 +3,7 @@ window.DECK_TRACKS = {
   "atlas": {
     "label": "Understand",
     "caseTitle": "The running example",
-    "caseNote": "Organize 12 example files in Downloads · follow this folder from request to verified result",
+    "caseNote": "Organize {{word:files}} example files in Downloads · follow this folder from request to verified result",
     "phases": [
       {
         "label": "REQUEST",
@@ -50,7 +50,7 @@ window.DECK_TRACKS = {
   "build": {
     "label": "Build",
     "caseTitle": "Build",
-    "caseNote": "Eighteen slides, from print to a loop that calls a model, a tool, and itself",
+    "caseNote": "{{Word:track:build}} slides, from print to a loop that calls a model, a tool, and itself",
     "phases": [
       {
         "label": "OVERVIEW",
@@ -168,7 +168,7 @@ window.DECK_NAV = [
   {
     "track": "atlas",
     "label": "Understand",
-    "note": "One folder, twelve files, followed from request to verified result.",
+    "note": "One folder, {{word:files}} files, followed from request to verified result.",
     "groups": [
       {
         "name": "Start here",
@@ -265,7 +265,7 @@ window.DECK_NAV = [
   {
     "track": "build",
     "label": "Build",
-    "note": "From a print statement to a working loop, across eighteen slides.",
+    "note": "From a print statement to a working loop, across {{word:track:build}} slides.",
     "groups": [
       {
         "name": "From zero to a loop",
@@ -318,7 +318,7 @@ window.DECK_NAV = [
           [
             "{{num:loop}}",
             "Complete the loop",
-            "The harness in forty-one lines"
+            "The harness in {{word:script-lines}} lines"
           ]
         ]
       },
@@ -348,7 +348,7 @@ window.DECK_NAV = [
           [
             "{{num:safeguards}}",
             "Safeguards",
-            "Six layers a beginner can set"
+            "{{Word:safeguard-layers}} layers a beginner can set"
           ],
           [
             "{{num:protocol}}",

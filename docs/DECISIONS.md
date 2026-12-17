@@ -230,3 +230,18 @@ to slide 00. Slide 39 drops the repeated "Neither is automatically right" and th
 line so the callout is the single close. Rejected: editing the slide 03 restructure (it is
 tracked separately) and adding a new term callout.
 
+## Dynamic counts
+
+**Counts live in one file and the build spells them out (2026-12-17).** `src/content/counts.json`
+holds the running example's own numbers (`files` 12, `likely-moves` 9, `left-for-review` 3) and
+the illustrative `messages` count (9). The build derives track slide counts and the total from
+`src/content/slides.json`, and derives `script-lines` (41), `loop-lines` (12) and
+`safeguard-layers` (6) by counting the markup on their slides. Prose uses `{{word:name}}`
+(`twelve`), `{{Word:name}}` at sentence start (`Twelve`), `{{num:name}}` (`12`),
+`{{word:track:<id>}}` (`eighteen`) and `{{word:slides}}` (`43`); `tools/build.py` converts the
+number to English words and fails the build on an unknown name. Reason: hand-typed number words
+go stale when the case data or manifest changes, and the owner wants the English flavour kept.
+Rejected: typing digits only (loses the English flavour), a client-side JS formatter (prose must
+be right in the static file and in search indexes), and spelling counts in CSS or data
+attributes. Left as typed prose: numbers that describe code structure or rhetoric rather than a
+tracked collection (for example "three functions", "three parts", "five steps", "three lines").
