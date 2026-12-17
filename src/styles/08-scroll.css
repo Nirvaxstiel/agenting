@@ -18,6 +18,6 @@
 [data-scroller] { position: relative; scrollbar-width: none; }
 [data-scroller]::-webkit-scrollbar { display: none; }
 .scroll-rail { position: absolute; top: 0; right: 0; width: 10px; height: 100%; z-index: 6; background: var(--scroll-track); pointer-events: none; }
-.scroll-thumb { position: absolute; top: 0; right: 3px; width: 6px; border-radius: var(--r-pill); background: var(--scroll-thumb); opacity: 0; pointer-events: none; transition: opacity .22s ease; }
+.scroll-thumb { position: absolute; top: 0; right: 3px; width: 6px; border-radius: var(--r-pill); background: var(--scroll-thumb); opacity: 0; pointer-events: none; }
 .scroll-rail.is-active .scroll-thumb { opacity: 1; pointer-events: auto; }
 .scroll-rail.is-active .scroll-thumb:hover { background: var(--scroll-thumb-hover); }
