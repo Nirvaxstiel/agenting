@@ -65,6 +65,14 @@
       --tok-kw: #6b3d84; --tok-str: #2c6a44; --tok-num: #9a4e22; --tok-call: #1e5870;
       --sans: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      /* type scale: seven steps by role; nothing below 11px, --fs-display is the one fluid size.
+         xs: kbd, chips, pills, counters, phase labels and micro-labels;
+         sm: captions, nav descriptions, hints, panel meta, table headers and code hints;
+         md: nav labels, buttons, inspector tabs and small UI text;
+         base: body copy, list items, callout text and table body;
+         lg: card titles and h3; xl: h2 section headings; display: slide title. */
+      --fs-xs: 11px; --fs-sm: 12px; --fs-md: 13px; --fs-base: 15px; --fs-lg: 17px; --fs-xl: 21px;
+      --fs-display: clamp(1.9rem, 4vw, 3rem);
       /* scrollbars: one slim themed scrollbar for every scrolling pane */
       --scroll-thumb: rgba(92,82,60,.30); --scroll-thumb-hover: rgba(92,82,60,.54); --scroll-track: transparent;
     }
@@ -158,8 +166,8 @@
 :root[data-theme="light"] { color-scheme: light; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--ink-1); font-family: var(--sans); line-height: 1.58; text-rendering: optimizeLegibility; }
+body { margin: 0; background: var(--bg); color: var(--ink-1); font-family: var(--sans); font-size: var(--fs-base); line-height: 1.58; text-rendering: optimizeLegibility; }
 button, a { font: inherit; }
 a { color: var(--accent-dark); text-underline-offset: .18em; }
 button { color: inherit; }
-kbd { display: inline-block; padding: .1rem .25rem; border: 1px solid var(--line); border-radius: var(--r-xs); background: var(--surface-soft); color: var(--ink-3); font: 700 .55rem var(--mono); white-space: nowrap; }
+kbd { display: inline-block; padding: .1rem .25rem; border: 1px solid var(--line); border-radius: var(--r-xs); background: var(--surface-soft); color: var(--ink-3); font: 700 var(--fs-xs) var(--mono); white-space: nowrap; }
