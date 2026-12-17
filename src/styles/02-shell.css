@@ -1,34 +1,22 @@
 /* App shell: rail, case bar, deck frame, inspector, controls. */
 
-/* Scrollbars: one shared model for every scrolling pane (rail, deck card,
-   inspector, palette results, code and table wraps, mobile list, page).
-   The WebKit pseudo-elements draw a slim 10px gutter with no arrow buttons, a
-   transparent track and a rounded token-coloured thumb inset 2px from the card
-   edge. Firefox takes the standard properties; they are scoped to engines
-   without ::-webkit-scrollbar because Chromium drops the WebKit rules as soon
-   as scrollbar-width or scrollbar-color is set. */
-*::-webkit-scrollbar { width: 10px; height: 10px; background: transparent; }
-*::-webkit-scrollbar-track { background: var(--scroll-track); border-radius: var(--r-pill); }
-*::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: var(--r-pill); background: var(--scroll-thumb); background-clip: padding-box; }
-*::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); background-clip: padding-box; }
-*::-webkit-scrollbar-corner { background: transparent; }
-@supports not selector(::-webkit-scrollbar) {
-  * { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) var(--scroll-track); }
-}
-
 .brand { display: inline-flex; align-items: center; gap: .65rem; color: var(--ink-1); text-decoration: none; font-size: var(--fs-md); font-weight: 780; white-space: nowrap; }
 .brand-mark { display: grid; place-items: center; width: 29px; height: 29px; border: 1px solid var(--line); border-radius: var(--r-sm); color: var(--accent-dark); background: var(--surface); font: 750 var(--fs-xs) var(--mono); }
-.top-link { padding: .42rem .68rem; border: 1px solid var(--line-strong); font-size: var(--fs-md); border-radius: var(--r-sm); background: var(--surface); color: var(--ink-1); text-decoration: none; font-weight: 680; }
+.top-link { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: .42rem .68rem; border: 1px solid var(--line-strong); font-size: var(--fs-md); line-height: 1; border-radius: var(--r-sm); background: var(--surface); color: var(--ink-1); text-decoration: none; font-weight: 680; }
 .top-link:hover { border-color: var(--accent); color: var(--accent-dark); }
 .app-shell { display: grid; grid-template-columns: 236px minmax(0,1fr) 286px; gap: 1rem; width: min(1580px, 100%); height: 100dvh; margin: 0 auto; padding: 1rem; overflow: hidden; }
-.side-nav, .inspector, .deck-card { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-card); }
-.side-nav { display: flex; flex-direction: column; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: .9rem .72rem 1rem; }
+/* One card primitive for the shell surfaces: border, radius, shadow and fill.
+   The three panes add --scroll (overflow and overscroll containment); the case
+   bar adds --bar for the tighter radius and translucent fill. */
+.card { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-card); }
+.card--scroll { overflow: auto; overscroll-behavior: contain; }
+.card--bar { border-radius: var(--r-md); background: var(--glass-surface); }
+.side-nav { display: flex; flex-direction: column; min-height: 0; padding: .9rem .72rem 1rem; }
 .rail-head { padding: .25rem .3rem .8rem; border-bottom: 1px solid var(--line); }
 .rail-head .brand { margin-bottom: .7rem; white-space: normal; line-height: 1.3; }
 .rail-head .brand > span:last-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .rail-actions { display: flex; align-items: center; gap: .2rem; flex-wrap: wrap; min-width: 0; }
-.rail-actions .search-open { flex: 1 1 auto; min-width: 0; justify-content: center; gap: .2rem; padding: .42rem .25rem; }
-.rail-actions .search-open .cmdk-key { display: none; }
+.rail-actions .search-open { flex: 1 1 auto; min-width: 0; gap: .2rem; padding: .32rem .25rem; }
 .rail-actions .top-link.icon { min-width: 24px; padding: .42rem .28rem; }
 .rail-actions .history-controls { gap: .2rem; }
 .search-glyph { flex: none; line-height: 1; }
@@ -56,9 +44,9 @@
 .mobile-controls { display: none; }
 /* One scroll model: the column is a plain frame, the case bar sits pinned in
    it, and the deck card is the only scroll container of the centre pane, so
-   its scrollbar is drawn inside the card's own rounded border. */
+   its overlay thumb is drawn inside the card's own rounded border. */
 .deck-column { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
-.casebar { flex: none; margin-bottom: .85rem; padding: .72rem .85rem .65rem; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--glass-surface); box-shadow: var(--shadow-card); }
+.casebar { flex: none; margin-bottom: .85rem; padding: .72rem .85rem .65rem; }
 .casebar-top { display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
 .case-title { display: flex; align-items: center; gap: .55rem; min-width: 0; }
 .case-title strong { font-size: var(--fs-md); white-space: nowrap; }
@@ -70,7 +58,7 @@
 .phase-step.active .phase-line, .phase-step.done .phase-line { background: var(--accent); }
 .phase-step span:last-child { color: var(--ink-5); font-size: var(--fs-xs); font-weight: 700; }
 .phase-step.active span:last-child { color: var(--accent-dark); }
-.deck-card { flex: 1 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; overflow-anchor: none; overscroll-behavior: contain; }
+.deck-card { flex: 1 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; overflow-anchor: none; }
 .slide-head { padding: clamp(1.25rem,3vw,2.25rem) clamp(1.25rem,3.4vw,2.6rem) 1rem; border-bottom: 1px solid var(--line); background: var(--surface); }
 .slide-meta { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-bottom: .85rem; }
 .kicker { color: var(--accent); font-size: var(--fs-xs); font-weight: 840; letter-spacing: .13em; text-transform: uppercase; }
@@ -121,8 +109,7 @@
 .state-item strong { display: block; margin-top: .14rem; color: var(--ink-2); font-size: var(--fs-md); }
 .mobile-inspector-toggle { display: none; }
 .history-controls { display: flex; gap: .25rem; }
-.top-link.icon { min-width: 28px; padding: .42rem .4rem; font: 700 var(--fs-md) var(--mono); text-align: center; }
-.top-link.search-open { display: inline-flex; align-items: center; gap: .45rem; }
+.top-link.icon { min-width: 28px; padding: .42rem .4rem; font: 700 var(--fs-md)/1 var(--mono); }
 .top-link:disabled { opacity: .4; cursor: not-allowed; }
 .theme-toggle { flex: none; }
 .theme-toggle .theme-glyph { display: block; line-height: 1; }

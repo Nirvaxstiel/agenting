@@ -1,0 +1,23 @@
+/* Scrollbars: one shared model for every scrolling pane (rail, deck card,
+   inspector, palette results, code and table wraps, mobile list, page).
+   The WebKit pseudo-elements draw a slim gutter with no arrow buttons, a
+   transparent track and a rounded token-coloured thumb. Firefox takes the
+   standard properties; they are scoped to engines without ::-webkit-scrollbar
+   because Chromium drops the WebKit rules as soon as scrollbar-width or
+   scrollbar-color is set. Shell panes marked [data-scroller] hide the native
+   bar and draw an overlay thumb from js/00-scroll.js, so they reserve no width
+   and the card's border and shadow stay whole. */
+*::-webkit-scrollbar { width: 10px; height: 10px; background: transparent; }
+*::-webkit-scrollbar-track { background: var(--scroll-track); border-radius: var(--r-pill); }
+*::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: var(--r-pill); background: var(--scroll-thumb); background-clip: padding-box; }
+*::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); background-clip: padding-box; }
+*::-webkit-scrollbar-corner { background: transparent; }
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) var(--scroll-track); }
+}
+[data-scroller] { position: relative; scrollbar-width: none; }
+[data-scroller]::-webkit-scrollbar { display: none; }
+.scroll-rail { position: absolute; top: 0; right: 0; width: 10px; height: 100%; z-index: 6; background: var(--scroll-track); pointer-events: none; }
+.scroll-thumb { position: absolute; top: 0; right: 3px; width: 6px; border-radius: var(--r-pill); background: var(--scroll-thumb); opacity: 0; pointer-events: none; transition: opacity .22s ease; }
+.scroll-rail.is-active .scroll-thumb { opacity: 1; pointer-events: auto; }
+.scroll-rail.is-active .scroll-thumb:hover { background: var(--scroll-thumb-hover); }

@@ -18,12 +18,12 @@
 @media (max-width: 760px) {
       .app-shell { display: block; height: auto; overflow: visible; padding: .65rem; }
       .side-nav { display: none; }
-      .mobile-controls { display: flex; align-items: center; gap: .5rem; margin-bottom: .65rem; padding: .5rem .65rem; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-card); }
+      .mobile-controls { display: flex; align-items: center; gap: .5rem; margin-bottom: .65rem; padding: .5rem .65rem; }
       .mobile-controls .brand { flex: 1; min-width: 0; overflow: hidden; }
       .mobile-controls .brand > span:last-child { overflow: hidden; text-overflow: ellipsis; }
       .mobile-controls .history-controls { flex: none; }
       .mobile-controls .search-open { flex: none; }
-      .mobile-nav { display: block; margin-bottom: .65rem; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-card); overflow: hidden; }
+      .mobile-nav { display: block; margin-bottom: .65rem; overflow: hidden; }
       .mobile-nav summary { padding: .7rem .85rem; color: var(--accent-dark); font-size: var(--fs-md); font-weight: 760; cursor: pointer; }
       .mobile-nav .mobile-list { max-height: 48vh; overflow: auto; padding: 0 .55rem .65rem; }
       .mobile-nav .nav-item { display: grid; }
