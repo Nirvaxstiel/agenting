@@ -7,6 +7,28 @@
       --highlight: #e8f1f2; --warning-soft: #f6f1e8; --warning-line: #b78b4b;
       --good-soft: #edf5ef; --good-line: #6d9274;
       --shadow: 0 10px 30px rgba(22,34,43,.055);
+      /* B1 semantic tokens: every former hardcoded colour, values unchanged. */
+      --surface-sunken: #fbfcfc; --code-bg: #f7f9fa; --code-hover: #f1f7f8; --code-focus: #eaf4f4;
+      --code-preview: #edf5f6; --link-hover: #f6fbfb; --runbox-head: #f2f6f7;
+      --terminal-bg: #1d262b; --terminal-head: #232e34; --terminal-line: #2b363d;
+      --terminal-ink: #dbe7ec; --terminal-head-ink: #9db0ba; --terminal-prompt: #7fd3ca;
+      --mark-bg: #ffe6a3; --mark-ink: #4a3c10;
+      --glass-bg: rgba(244,245,246,.95); --glass-line: rgba(220,226,230,.92);
+      --glass-surface: rgba(255,255,255,.96); --toast-bg: rgba(255,255,255,.97);
+      --backdrop: rgba(22,34,43,.34);
+      --shadow-pop: 0 26px 64px rgba(22,34,43,.24); --shadow-toast: 0 10px 28px rgba(22,34,43,.16);
+      --line-soft: #e5eaed; --line-faint: #edf0f2; --line-ghost: #e3eaee; --line-code: #d9e0e4;
+      --edge-line: #dde5e9; --accent-line: #a8c9cd; --done-line: #c6dde0; --callout-line: #c9dfe1;
+      --warning-border: #e5d8c1; --good-border: #ccdfd0; --runbox-line: #cfd9de;
+      --ink-inverse: #fff; --ink-body: #53616a; --ink-subhead: #52616a; --ink-cell: #4f5c64;
+      --ink-quiet: #4b5961; --ink-label: #77838b; --ink-strong: #37454d; --ink-title: #34424a;
+      --ink-soft: #56646d; --ink-faint: #87939a; --ink-placeholder: #93a0a8; --snippet-dim: #7b8891;
+      --lead-ink: #35434b; --code-ink: #2f3d45; --inline-ink: #334149; --accent-muted: #4e7278;
+      --graph-title: #22313a; --graph-sub: #7b8a93; --graph-detail: #4f5e67; --diagram-ink: #7a8991;
+      --file-ink: #415059; --runbox-ink: #5d6b74; --note-ink: #5b6972;
+      --hint-ink: #8d99a1; --hint-glyph: #b9c4cb; --hint-strong: #5f737a; --track-ink: #6c7a83;
+      --warning-ink: #5d594f; --warning-ink-deep: #514735;
+      --tok-kw: #7b3fa0; --tok-str: #1c7a56; --tok-num: #a3562a; --tok-call: #1c5f7a;
       --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
@@ -16,4 +38,4 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--s
 button, a { font: inherit; }
 a { color: var(--accent-dark); text-underline-offset: .18em; }
 button { color: inherit; }
-kbd { display: inline-block; padding: .08rem .32rem; border: 1px solid var(--line); border-radius: 4px; background: var(--surface-soft); color: #4b5961; font: 700 .6rem var(--mono); }
+kbd { display: inline-block; padding: .08rem .32rem; border: 1px solid var(--line); border-radius: 4px; background: var(--surface-soft); color: var(--ink-quiet); font: 700 .6rem var(--mono); }

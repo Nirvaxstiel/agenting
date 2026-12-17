@@ -5,7 +5,7 @@
       .topbar { padding: .5rem .75rem; } .top-meta .top-meta-note { display: none; }
       .app-shell { display: block; padding: .65rem; }
       .side-nav { display: none; }
-      .mobile-nav { display: block; margin-bottom: .65rem; border: 1px solid var(--line); border-radius: 10px; background: #fff; box-shadow: var(--shadow); }
+      .mobile-nav { display: block; margin-bottom: .65rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); }
       .mobile-nav summary { padding: .7rem .85rem; color: var(--accent-dark); font-size: .78rem; font-weight: 760; cursor: pointer; }
       .mobile-nav .mobile-list { max-height: 48vh; overflow: auto; padding: 0 .55rem .65rem; }
       .mobile-nav .nav-item { display: grid; }

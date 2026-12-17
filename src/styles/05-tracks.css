@@ -3,5 +3,5 @@
 .nav-track:first-child { margin-top: 0; }
 .nav-track strong { letter-spacing: -.01em; }
 .panel-empty { margin: 0; padding: .2rem .1rem; color: var(--muted); font-size: .68rem; line-height: 1.5; }
-.cmdk-track { flex: none; padding: .04rem .3rem; border-radius: 5px; background: var(--surface-soft); color: #6c7a83; font: 700 .58rem var(--mono); }
-.cmdk-hit[aria-selected="true"] .cmdk-track { background: #fff; color: var(--accent-dark); }
+.cmdk-track { flex: none; padding: .04rem .3rem; border-radius: 5px; background: var(--surface-soft); color: var(--track-ink); font: 700 .58rem var(--mono); }
+.cmdk-hit[aria-selected="true"] .cmdk-track { background: var(--surface); color: var(--accent-dark); }
