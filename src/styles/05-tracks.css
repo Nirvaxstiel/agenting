@@ -2,6 +2,6 @@
 .nav-track { margin-top: var(--s5); }
 .nav-track:first-child { margin-top: 0; }
 .nav-track strong { letter-spacing: var(--tracking-tight); }
-.panel-empty { margin: 0; padding: var(--s1) .1rem; color: var(--ink-4); font-size: var(--fs-sm); line-height: var(--leading-normal); }
+.panel-empty { margin: 0; padding: var(--s1) .1rem; line-height: var(--leading-normal); }
 .cmdk-track { flex: none; padding: .04rem var(--s1); border-radius: var(--r-xs); background: var(--surface-soft); color: var(--ink-4); font: var(--weight-bold) var(--fs-xs) var(--mono); }
 .cmdk-hit[aria-selected="true"] .cmdk-track { background: var(--surface); color: var(--accent-dark); }

@@ -66,7 +66,7 @@
     button.type = 'button';
     button.className = 'control primary button';
     button.dataset.go = String(node.slide);
-    button.textContent = 'Open slide ' + String(node.slide).padStart(2, '0');
+    button.textContent = 'Open slide ' + window.Deck.pad(node.slide);
     detail.append(text, button);
   }
 

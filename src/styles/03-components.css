@@ -10,8 +10,9 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .slide-content .muted { color: var(--ink-4); }
 .small, .slide-content .small { font-size: var(--fs-sm); }
 /* One caption: the quiet second line under a head, in the rail, the inspector,
-   the case bar footer, the concept graph and the interface strip. */
-.caption { color: var(--ink-4); font-size: var(--fs-sm); }
+   the case bar footer, the concept graph and the interface strip. Every local
+   rule that used to repeat the ink-4 / fs-sm pair reads this one declaration. */
+.caption, .nav-desc, .case-title span, .panel-intro, .panel-card span, .diagram-box span, .branch span, .cmdk-meta, .cmdk-empty, .panel-empty { color: var(--ink-4); font-size: var(--fs-sm); }
 /* .kicker serves the slide head and the content sections alike; the content
    copy needs the bottom margin, the slide head does not. */
 .slide-content .kicker { margin: 0 0 var(--s2); }
@@ -61,7 +62,6 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .diagram .branch-grid { margin: 0; }
 .diagram-box { width: 100%; max-width: 240px; min-width: 0; min-height: 88px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .18rem; padding: .8rem; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); text-align: center; }
 .diagram-box strong { font-size: var(--fs-md); }
-.diagram-box span { color: var(--ink-4); font-size: var(--fs-sm); }
 .diagram-box.emphasis { border: 1px solid var(--accent); background: var(--select); }
 .arrow { color: var(--ink-5); font-size: var(--fs-lg); font-weight: var(--weight-bold); }
 .codebox { overflow-x: auto; margin: var(--s5) 0; padding: var(--s6) var(--s6); color: var(--ink-2); font: var(--fs-md)/var(--leading-relaxed) var(--mono); white-space: pre; }
@@ -80,7 +80,6 @@ td { color: var(--ink-3); }
 .branch-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .6rem; margin: .9rem 0; }
 .branch { padding: .75rem; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
 .branch strong { display: block; margin-bottom: .2rem; font-size: var(--fs-lg); }
-.branch span { color: var(--ink-4); font-size: var(--fs-sm); }
 
 /* Interface strip on slide 00: real screenshots of the same loop in different windows. */
 .iface-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); margin: var(--s5) 0 var(--s4); align-items: start; }

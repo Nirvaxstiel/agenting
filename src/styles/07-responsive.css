@@ -37,7 +37,7 @@
       .criteria { grid-template-columns: 1fr; }
       .inspector { margin-top: var(--s5); }
       .inspector-body { max-height: none; }
-      .nav-controls .hint { display: none; }
+      .nav-controls .caption { display: none; }
       .control { min-height: 42px; }
     }
 /* The reduced-motion off-switch lives in 09-motion.css, which loads after this
