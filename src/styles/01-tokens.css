@@ -34,35 +34,35 @@
 
 :root {
       color-scheme: light;
-      /* surfaces */
-      --bg: #f4f5f6; --surface: #fff; --surface-soft: #f8f9fa; --surface-sunken: #fbfcfc;
-      /* ink ramp */
-      --ink-1: #20272d; --ink-2: #34424a; --ink-3: #52616a; --ink-4: #65717b; --ink-5: #87939a;
-      --ink-inverse: #fff; --hint-glyph: #b9c4cb;
-      /* lines: --line for hairlines and cards, --line-strong for interactive controls */
-      --line: #dce2e6; --line-strong: #bdc8d0;
-      --accent-line: #a8c9cd; --callout-line: #c9dfe1; --warning-border: #e5d8c1; --good-border: #ccdfd0;
-      --warning-line: #b78b4b; --good-line: #6d9274;
+      /* surfaces: warm paper, surface lighter than the page, sunken a shade deeper */
+      --bg: #f2ecdd; --surface: #fbf8ef; --surface-soft: #f5f0e2; --surface-sunken: #ece5d3;
+      /* ink ramp: sepia-olive black */
+      --ink-1: #2a2519; --ink-2: #423b2b; --ink-3: #5b5340; --ink-4: #6b624c; --ink-5: #867b62;
+      --ink-inverse: #fbf8ef; --hint-glyph: #bdb08f;
+      /* lines: warm hairlines, --line for hairlines and cards, --line-strong for interactive controls */
+      --line: #d9d0b9; --line-strong: #b9ad90;
+      --accent-line: #a6c1b6; --callout-line: #c2d2c0; --warning-border: #e4cf9f; --good-border: #bfd2ac;
+      --warning-line: #a2711e; --good-line: #6d8f5c;
       /* radius scale */
       --r-xs: 4px; --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-pill: 999px;
       /* shadow tiers: card for page-level surfaces, pop for overlays */
-      --shadow-card: 0 10px 30px rgba(22,34,43,.055);
-      --shadow-pop: 0 26px 64px rgba(22,34,43,.24);
-      /* accent */
-      --accent: #236b75; --accent-dark: #174d55; --accent-soft: #e4f0f1; --accent-muted: #4e7278;
-      /* warning + good */
-      --warning-soft: #f6f1e8; --warning-ink: #5d594f; --warning-ink-deep: #514735;
-      --good-soft: #edf5ef;
-      /* code + terminal */
-      --code-bg: #f7f9fa; --code-hover: #f1f7f8; --code-focus: #eaf4f4; --code-preview: #edf5f6;
-      --link-hover: #f6fbfb; --runbox-head: #f2f6f7;
-      --terminal-bg: #1d262b; --terminal-head: #232e34; --terminal-line: #2b363d;
-      --terminal-ink: #dbe7ec; --terminal-head-ink: #9db0ba; --terminal-prompt: #7fd3ca;
-      --mark-bg: #ffe6a3; --mark-ink: #4a3c10;
-      --glass-surface: rgba(255,255,255,.96); --toast-bg: rgba(255,255,255,.97);
-      --backdrop: rgba(22,34,43,.34);
+      --shadow-card: 0 10px 30px rgba(74,60,32,.07);
+      --shadow-pop: 0 26px 64px rgba(74,60,32,.26);
+      /* accent: ink teal, muted against the paper */
+      --accent: #2f6b63; --accent-dark: #1f524b; --accent-soft: #e6ede0; --accent-muted: #4f6f65;
+      /* warning + good: amber and sage that sit on paper */
+      --warning-soft: #f5e9cf; --warning-ink: #5d4f30; --warning-ink-deep: #4d3d1c;
+      --good-soft: #e8efdc;
+      /* code + terminal: warm code sheets, a dark ink terminal printed on them */
+      --code-bg: #f6f1e1; --code-hover: #eee7d2; --code-focus: #e3ead9; --code-preview: #eae9d3;
+      --link-hover: #e9efe0; --runbox-head: #ede6d4;
+      --terminal-bg: #221f17; --terminal-head: #2b271d; --terminal-line: #443c2c;
+      --terminal-ink: #ece3cf; --terminal-head-ink: #b3a88c; --terminal-prompt: #e0b76a;
+      --mark-bg: #f2dfa0; --mark-ink: #40330a;
+      --glass-surface: rgba(251,248,239,.96); --toast-bg: rgba(251,248,239,.97);
+      --backdrop: rgba(42,36,22,.38);
       /* syntax hues */
-      --tok-kw: #7b3fa0; --tok-str: #1c7a56; --tok-num: #a3562a; --tok-call: #1c5f7a;
+      --tok-kw: #6b3d84; --tok-str: #2c6a44; --tok-num: #9a4e22; --tok-call: #1e5870;
       --sans: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
@@ -75,30 +75,36 @@
    2. :root[data-theme="dark"] for an explicit choice (or a resolved system
       default), which wins over the media query.
    An explicit [data-theme="light"] keeps the base light values because the
-   media rule excludes it. Dark surfaces are a neutral ramp rather than inverted
-   white: ink is light, teal accent becomes light for links, the primary button
-   flips to dark ink on light teal, the terminal stays green-black while code
-   blocks stay neutral, and the amber mark becomes a deep amber chip. */
+   media rule excludes it.
+
+   Two palettes, both deliberate: light is a warm paper scheme (cream ground,
+   sepia-olive ink, warm hairlines, a muted ink-teal accent) inspired by the
+   NieR: Automata UI; dark is a blue-black cyberpunk scheme (layered cool
+   surfaces, a cyan glow accent, cyan-cast hairlines) inspired by Ghost in the
+   Shell. Both are inspirations, not copies, and carry the same token set. In
+   dark the accent lightens for links, the primary button flips to dark ink on
+   light cyan, the terminal is a near-black teal block distinct from the
+   blue-black code surfaces, and the amber mark becomes a deep amber chip. */
 :root {
-  --d-bg: #0f1419; --d-surface: #171d23; --d-surface-soft: #1c232a; --d-surface-sunken: #131920;
-  --d-ink-1: #e6edf1; --d-ink-2: #cdd8de; --d-ink-3: #a9b7c0; --d-ink-4: #8d9ca6; --d-ink-5: #6f7f8a;
-  --d-ink-inverse: #0f1419; --d-hint-glyph: #4d5b65;
-  --d-line: #2a343d; --d-line-strong: #3d4a55;
-  --d-accent-line: #2e5a60; --d-callout-line: #2a4f54; --d-warning-border: #5a4a30; --d-good-border: #35543d;
-  --d-warning-line: #b99658; --d-good-line: #7ea888;
-  --d-shadow-card: 0 10px 30px rgba(0,0,0,.42);
-  --d-shadow-pop: 0 26px 64px rgba(0,0,0,.66);
-  --d-accent: #58c0c9; --d-accent-dark: #93d7dd; --d-accent-soft: #16333a; --d-accent-muted: #86b3b8;
-  --d-warning-soft: #2a2419; --d-warning-ink: #d6c9ad; --d-warning-ink-deep: #e8dbbc;
-  --d-good-soft: #17271d;
-  --d-code-bg: #141b21; --d-code-hover: #1a262d; --d-code-focus: #173039; --d-code-preview: #172b33;
-  --d-link-hover: #1a2a30; --d-runbox-head: #1a2229;
-  --d-terminal-bg: #07181b; --d-terminal-head: #0d2327; --d-terminal-line: #1f4449;
-  --d-terminal-ink: #dbe7ec; --d-terminal-head-ink: #9db0ba; --d-terminal-prompt: #7fd3ca;
-  --d-mark-bg: #6b4e12; --d-mark-ink: #ffe7a8;
-  --d-glass-surface: rgba(23,29,35,.94); --d-toast-bg: rgba(20,26,32,.97);
-  --d-backdrop: rgba(4,8,11,.62);
-  --d-tok-kw: #c79afe; --d-tok-str: #7dd9a8; --d-tok-num: #f0a878; --d-tok-call: #86c9ea;
+  --d-bg: #060c13; --d-surface: #0c1621; --d-surface-soft: #112132; --d-surface-sunken: #09121b;
+  --d-ink-1: #e6f2f6; --d-ink-2: #c9dde6; --d-ink-3: #a3bbc7; --d-ink-4: #8ba5b4; --d-ink-5: #6c8494;
+  --d-ink-inverse: #041016; --d-hint-glyph: #46606f;
+  --d-line: #162a3b; --d-line-strong: #24425a;
+  --d-accent-line: #1d5a66; --d-callout-line: #1f4d57; --d-warning-border: #5e4a21; --d-good-border: #1f4a3a;
+  --d-warning-line: #d9a441; --d-good-line: #5cc18d;
+  --d-shadow-card: 0 10px 30px rgba(0,5,10,.55);
+  --d-shadow-pop: 0 26px 64px rgba(0,5,10,.72);
+  --d-accent: #55dfd5; --d-accent-dark: #9df2e8; --d-accent-soft: #0c2b30; --d-accent-muted: #7fb9bd;
+  --d-warning-soft: #2a2113; --d-warning-ink: #dbc79c; --d-warning-ink-deep: #f0dfb6;
+  --d-good-soft: #0c241d;
+  --d-code-bg: #0a141e; --d-code-hover: #11202e; --d-code-focus: #0f2f3a; --d-code-preview: #102a36;
+  --d-link-hover: #0f2430; --d-runbox-head: #0e1a26;
+  --d-terminal-bg: #03100f; --d-terminal-head: #071c1b; --d-terminal-line: #12403e;
+  --d-terminal-ink: #d9f2ec; --d-terminal-head-ink: #86b3ab; --d-terminal-prompt: #5fe0c8;
+  --d-mark-bg: #6f5210; --d-mark-ink: #ffe6a0;
+  --d-glass-surface: rgba(12,22,33,.94); --d-toast-bg: rgba(10,19,28,.97);
+  --d-backdrop: rgba(1,5,9,.68);
+  --d-tok-kw: #c79aff; --d-tok-str: #74e0b0; --d-tok-num: #f0a878; --d-tok-call: #7fd0ff;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
