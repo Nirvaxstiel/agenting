@@ -17,9 +17,11 @@ BUILT = ROOT / "dist" / "agenting.html"
 BRANCH = "pages"
 
 
-def git(args, data=None):
+def git(args, data=None, quiet=False):
     result = subprocess.run(["git", *args], cwd=ROOT, input=data, capture_output=True)
     if result.returncode != 0:
+        if quiet:
+            return None
         sys.stderr.write(result.stderr.decode("utf-8", "replace"))
         raise SystemExit(1)
     return result.stdout.decode("utf-8").strip()
@@ -31,7 +33,7 @@ def main():
     tree = git(["mktree"], data=f"100644 blob {blob}\tindex.html\n".encode("utf-8"))
 
     try:
-        parent = git(["rev-parse", "--verify", f"refs/heads/{BRANCH}"])
+        parent = git(["rev-parse", "--verify", f"refs/heads/{BRANCH}"], quiet=True)
     except SystemExit:
         parent = None
     subject = git(["log", "-1", "--pretty=%h %s", "master"])

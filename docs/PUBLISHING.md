@@ -34,6 +34,7 @@ The repository has to be public.
 4. Branch filter: **pages**.
 5. Add webhook. The next push to `pages` is served.
 6. Site: `https://nirvaxstiel.codeberg.page/agenting/`
+7. Codeberg takes its default branch from the first branch pushed. If that was `pages`, set Settings, General, Default branch to `master` so the source is what people see first.
 
 ## Remotes
 
