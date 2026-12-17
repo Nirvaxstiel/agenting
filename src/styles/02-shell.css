@@ -2,8 +2,7 @@
 
 .brand { display: inline-flex; align-items: center; gap: var(--s4); color: var(--ink-1); text-decoration: none; font-size: var(--fs-md); font-weight: var(--weight-bold); white-space: nowrap; }
 .brand-mark { display: grid; place-items: center; width: 29px; height: 29px; color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); }
-.tool-button { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: var(--s2) var(--s4); font-size: var(--fs-md); line-height: 1; color: var(--ink-1); text-decoration: none; font-weight: var(--weight-semibold); }
-.tool-button:hover { border-color: var(--accent); color: var(--accent-dark); }
+.tool-button { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: var(--s2) var(--s4); border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); font-size: var(--fs-md); line-height: 1; color: var(--ink-1); text-decoration: none; font-weight: var(--weight-semibold); cursor: pointer; }
 .app-shell { display: grid; grid-template-columns: 236px minmax(0,1fr) 286px; gap: var(--s6); width: min(1580px, 100%); height: 100dvh; margin: 0 auto; padding: var(--s6); overflow: hidden; }
 /* One card primitive for the shell surfaces: border, radius, shadow and fill.
    The three panes add --scroll (overflow and overscroll containment); the case
@@ -50,7 +49,7 @@
 .nav-group .nav-item { margin-left: .1rem; }
 .nav-item { position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: 27px minmax(0,1fr); align-items: start; gap: var(--s3); width: 100%; padding: var(--s3) var(--s3); border-radius: var(--r-sm); }
 .nav-item > * { position: relative; z-index: 1; }
-.nav-item[aria-current="step"] { background: var(--nav-active); color: var(--accent-dark); box-shadow: var(--shadow-hard); }
+.nav-item[aria-current="step"] { background: var(--select); color: var(--accent-dark); box-shadow: var(--shadow-hard); }
 /* NieR-style left rule on the active item: a short geometric bar, not a slab. */
 .nav-item[aria-current="step"]::before { content: ""; position: absolute; left: 4px; top: var(--s3); bottom: var(--s3); width: 3px; border-radius: var(--r-pill); background: var(--accent-dark); }
 .nav-num { padding-top: .07rem; color: var(--ink-5); font: var(--weight-bold) var(--fs-xs) var(--mono); }
@@ -110,13 +109,12 @@
 .inspector-head { flex: none; padding: var(--s6) var(--s6) var(--s5); border-bottom: 1px solid var(--line); }
 .inspector-tabs { flex: none; display: grid; grid-template-columns: repeat(3,1fr); gap: var(--s1); padding: var(--s3); border-bottom: 1px solid var(--line); background: var(--surface-soft); }
 .inspector-tab { padding: var(--s3) var(--s1); color: var(--ink-4); font-size: var(--fs-md); font-weight: var(--weight-bold); }
-.inspector-tab[aria-selected="true"] { border-color: var(--line); background: var(--surface); color: var(--accent-dark); }
+.inspector-tab[aria-selected="true"] { border-color: var(--select-line); background: var(--select); color: var(--accent-dark); }
 .inspector-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: var(--s5); }
 .panel-view { display: none; }
 .panel-view.active { display: block; }
 .panel-intro { margin: 0 0 var(--s5); color: var(--ink-4); font-size: var(--fs-sm); }
 .panel-card { width: 100%; display: block; margin: var(--s3) 0; padding: var(--s4) var(--s5); text-align: left; cursor: pointer; }
-.panel-card:hover { border-color: var(--accent); background: var(--surface-soft); }
 .panel-card strong { display: block; margin-bottom: .16rem; color: var(--ink-2); font-size: var(--fs-md); }
 .panel-card span { display: block; color: var(--ink-4); font-size: var(--fs-sm); line-height: var(--leading-normal); }
 .roadblock-card { border-left-color: var(--warning-line); }
@@ -133,4 +131,3 @@
 .tool-button:disabled { opacity: .4; cursor: not-allowed; }
 .theme-toggle { flex: none; }
 .theme-toggle .theme-glyph { display: block; line-height: 1; }
-.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
