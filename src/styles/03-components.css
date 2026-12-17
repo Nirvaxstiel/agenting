@@ -27,9 +27,23 @@
 .criteria { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; margin: .9rem 0; }
 .criterion { display: flex; gap: .55rem; align-items: start; padding: .58rem .7rem; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-soft); color: var(--ink-3); font-size: var(--fs-base); }
 .criterion b { color: var(--accent-dark); }
-.diagram { margin: 1rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-soft); }
-.diagram-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .55rem; }
-.diagram-box { flex: 1 1 135px; max-width: 220px; min-height: 88px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .18rem; padding: .8rem; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); text-align: center; }
+.diagram { --diagram-cols: minmax(0,1fr) 1.6rem minmax(0,1fr) 1.6rem minmax(0,1fr); display: grid; grid-template-columns: minmax(0,1fr); gap: .55rem; margin: 1rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-soft); }
+.diagram.cols-2 { --diagram-cols: minmax(0,1fr) 1.6rem minmax(0,1fr); }
+.diagram.cols-4 { --diagram-cols: minmax(0,1fr) 1.6rem minmax(0,1fr) 1.6rem minmax(0,1fr) 1.6rem minmax(0,1fr); }
+.diagram-row { display: grid; grid-template-columns: var(--diagram-cols); align-items: center; justify-items: center; column-gap: .5rem; min-width: 0; }
+.diagram-row.from-2 > :nth-child(1) { grid-column: 3; }
+.diagram-row.from-2 > :nth-child(2) { grid-column: 4; }
+.diagram-row.from-2 > :nth-child(3) { grid-column: 5; }
+.diagram-row.from-3 > :nth-child(1) { grid-column: 5; }
+.diagram-row.from-3 > :nth-child(2) { grid-column: 6; }
+.diagram-row.from-3 > :nth-child(3) { grid-column: 7; }
+.diagram-row.solo > :first-child { grid-column: 1 / -1; }
+.diagram-link > .arrow { grid-column: 1 / -1; justify-self: center; line-height: 1; }
+.diagram-link > .arrow.at-3 { grid-column: 5; }
+.diagram-fan { grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: .6rem; }
+.diagram-fan > .arrow { justify-self: center; }
+.diagram .branch-grid { margin: 0; }
+.diagram-box { width: 100%; max-width: 240px; min-width: 0; min-height: 88px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .18rem; padding: .8rem; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); text-align: center; }
 .diagram-box strong { font-size: var(--fs-md); }
 .diagram-box span { color: var(--ink-4); font-size: var(--fs-sm); }
 .diagram-box.emphasis { border: 1px solid var(--accent); background: var(--accent-soft); }
