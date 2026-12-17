@@ -99,6 +99,16 @@ td { color: var(--ink-3); }
 .iface figcaption span { display: block; color: var(--ink-3); font-size: var(--fs-sm); line-height: var(--leading-normal); }
 .iface figcaption a, .iface figcaption .concept-link { display: inline-block; margin-top: var(--s2); }
 .iface figcaption a { color: var(--accent-dark); font-size: var(--fs-sm); border-radius: var(--r-sm); }
+/* An external reference is a link, not a button: a small outbound marker that
+   nudges on hover, with the same wipe underline the other controls share. */
+a[href^="http"]::before {
+  content: "\2197";
+  display: inline-block;
+  margin-right: .32ch;
+  font-size: .92em;
+  transition: transform var(--dur-fast) var(--ease);
+}
+a[href^="http"]:hover::before { transform: translate(1px, -1px); }
 @media (max-width: 760px) {
   .iface-grid { grid-template-columns: 1fr; }
 }
