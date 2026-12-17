@@ -53,7 +53,6 @@ a[href^="http"]:active, .iface figcaption a[href^="http"]:active {
    line box and breaks the paragraph rhythm. A plain .kw span stays static
    because it is not a control. */
 .slide-content .kw.ref {
-  position: relative;
   padding: 0 .28em; margin: 0 -.28em;
   background-image: linear-gradient(var(--hover), var(--hover));
   background-repeat: no-repeat; background-position: left center; background-size: 0% 100%;

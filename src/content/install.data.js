@@ -16,7 +16,7 @@ window.DECK_GUIDES = {
       ["Optional: the terminal version", "curl -fsSL https://opencode.ai/v2/install | bash, brew install anomalyco/tap/opencode-v2, or npm install -g @opencode/cli."]
     ],
     lookFor: "An Open project option, a Local Server indicator, and a Getting started card that offers Connect provider. These labels come from a third-party walkthrough, not official docs.",
-    caveat: "The 12 free Console models are marked Free for a limited time and require the OpenCode app; Console bills pay-as-you-go credits, and Go is $10 a month. Desktop v2.6.0 (December 2026) replaced Electron with a Rune runtime and breaking changes.",
+    caveat: "The free Console models are marked Free for a limited time and require the OpenCode app; usage beyond them is billed as credits, and the desktop app changed its runtime in December 2026 (v2.6.0), so older walkthroughs may differ.",
     source: "https://opencode.ai/desktop"
   },
   "claude-code": {
@@ -59,7 +59,7 @@ window.DECK_GUIDES = {
       ["Or use the desktop app", "Install the Codex app for macOS or Windows, run codex app, or open Codex mode in the ChatGPT desktop app."]
     ],
     lookFor: "A first-run sign-in choice, then a prompt inside the current folder.",
-    caveat: "Free is desktop only: ChatGPT Free and Go include Codex but get only GPT-6 Luna in the desktop app, subject to rollout. The CLI and IDE extension are listed from Plus ($20 a month), and Codex Cloud is not included with Free or Go.",
+    caveat: "The free route is the desktop app only: a free account includes Codex in the desktop app with a limited model set, subject to rollout. The command line and the IDE extension are listed from paid plans, and the cloud variant is not included with free accounts.",
     source: "https://developers.openai.com/codex"
   },
   "hermes": {
@@ -73,7 +73,7 @@ window.DECK_GUIDES = {
       ["Choose a provider", "Run hermes model to pick a provider, or hermes setup --portal for Nous Portal. hermes doctor gives install diagnostics."]
     ],
     lookFor: "A setup prompt during an interactive install, then the terminal chat prompt.",
-    caveat: "The desktop bundle needs Windows 11 22H2 or newer, or macOS 13 or newer on Apple Silicon; older systems use the source installer or WSL2. The Nous Portal free tier is $0 and free models only; Plus is $20 a month.",
+    caveat: "The desktop bundle needs Windows 11 22H2 or newer, or macOS 13 or newer on Apple Silicon; older systems use the source installer or WSL2. The free portal tier covers free models only; paid tiers add the rest.",
     source: "https://hermesagent.com/docs/getting-started/installation"
   }
 };
