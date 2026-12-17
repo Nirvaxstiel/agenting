@@ -1,5 +1,5 @@
 /* Build-track components: code with inlay hints, scripted output, terminal, loop demo. */
-.code { margin: var(--s6) 0; padding: var(--s4) var(--s5) var(--s4) var(--s5); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-sunken); overflow: hidden; }
+.code { margin: var(--s6) 0; padding: var(--s4) var(--s5) var(--s4) var(--s5); overflow: hidden; }
 .code-line { display: block; padding: .06rem var(--s3) .06rem var(--s2); border-radius: var(--r-xs); font: var(--fs-md)/var(--leading-relaxed) var(--mono); }
 .code-line:hover { background: var(--code-hover); }
 .code-line.is-focus { background: var(--code-focus); box-shadow: inset 2px 0 0 var(--accent); }
@@ -14,25 +14,24 @@
 .tok-call { color: var(--tok-call); }
 .tok-const { color: var(--tok-num); }
 .tok-com { color: var(--ink-5); font-style: italic; }
-.runbox { margin: var(--s6) 0; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: var(--surface-sunken); }
+.runbox { margin: var(--s6) 0; overflow: hidden; }
 .runbox-head { display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s2) var(--s5); border-bottom: 1px solid var(--line); background: var(--runbox-head); color: var(--ink-4); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
 .runbox-body { margin: 0; padding: var(--s5) var(--s5); color: var(--ink-2); font: var(--fs-md)/var(--leading-relaxed) var(--mono); white-space: pre-wrap; }
 .terminal { margin: var(--s6) 0; border: 1px solid var(--terminal-line); border-radius: var(--r-md); overflow: hidden; background: var(--terminal-bg); }
 .terminal-head { display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s2) var(--s5); border-bottom: 1px solid var(--terminal-line); background: var(--terminal-head); color: var(--terminal-head-ink); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
 .terminal-body { margin: 0; padding: var(--s5) var(--s5); color: var(--terminal-ink); font: var(--fs-md)/var(--leading-relaxed) var(--mono); white-space: pre-wrap; }
 .terminal-body .prompt { color: var(--terminal-prompt); }
-.loop-demo { margin: var(--s6) 0; padding: var(--s6); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-soft); }
+.loop-demo { margin: var(--s6) 0; padding: var(--s6); }
 .loop-demo-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); margin-bottom: var(--s5); }
-.loop-demo-head strong { font-size: var(--fs-md); }
-.loop-demo-head span { color: var(--ink-4); font: var(--weight-bold) var(--fs-xs) var(--mono); }
+.loop-demo-head strong, .atlas-head strong { font-size: var(--fs-md); }
 .loop-stages { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--s2); }
-.loop-stage { padding: var(--s3) var(--s3); border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); text-align: left; cursor: pointer; }
+.loop-stage { padding: var(--s3) var(--s3); text-align: left; }
 .loop-stage span { display: block; color: var(--ink-5); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
 .loop-stage strong { display: block; margin-top: .16rem; color: var(--ink-2); font-size: var(--fs-md); font-weight: var(--weight-semibold); line-height: var(--leading-tight); }
 .loop-stage.done { border-color: var(--callout-line); }
 .loop-stage.active { border-color: var(--accent); background: var(--accent-soft); outline: 1px solid var(--accent); }
 .loop-stage.active strong { color: var(--accent-dark); }
-.loop-payload { margin-top: var(--s5); padding: var(--s5) var(--s5); border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); }
+.loop-payload { margin-top: var(--s5); padding: var(--s5) var(--s5); }
 .loop-payload h4 { margin: 0 0 var(--s2); color: var(--accent-dark); font-size: var(--fs-md); }
 .loop-payload pre { margin: 0; color: var(--ink-2); font: var(--fs-md)/var(--leading-relaxed) var(--mono); white-space: pre-wrap; }
 .loop-note { margin: var(--s3) 0 0; color: var(--ink-3); font-size: var(--fs-sm); line-height: var(--leading-normal); }
@@ -62,10 +61,8 @@
 }
 
 /* Closing concept graph: nodes and edges in one SVG, selection highlights what it touches. */
-.atlas-panel { margin: var(--s6) 0; padding: var(--s5) var(--s6); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+.atlas-panel { margin: var(--s6) 0; padding: var(--s5) var(--s6); }
 .atlas-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); margin-bottom: var(--s2); }
-.atlas-head strong { font-size: var(--fs-md); }
-.atlas-head span { color: var(--ink-4); font-size: var(--fs-sm); }
 .atlas-scroll { overflow-x: auto; }
 .atlas-scroll svg { display: block; width: 100%; min-width: 540px; height: auto; }
 .atlas-edge { stroke: var(--line); stroke-width: 1.6; }
@@ -81,7 +78,7 @@
 .atlas-node.active .n-title { fill: var(--accent-dark); }
 svg.has-selection .atlas-node:not(.active):not(.related) { opacity: .38; }
 svg.has-selection .atlas-edge:not(.active) { opacity: .35; }
-.atlas-detail { display: flex; align-items: center; justify-content: space-between; gap: var(--s5); margin-top: var(--s4); padding: var(--s4) var(--s5); border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-soft); }
+.atlas-detail { display: flex; align-items: center; justify-content: space-between; gap: var(--s5); margin-top: var(--s4); padding: var(--s4) var(--s5); }
 .atlas-detail p { margin: 0; color: var(--ink-3); font-size: var(--fs-sm); line-height: var(--leading-normal); }
 .atlas-detail strong { display: block; margin-bottom: .15rem; color: var(--accent-dark); font-size: var(--fs-md); }
 .atlas-legend { display: flex; flex-wrap: wrap; gap: var(--s5); margin-top: var(--s3); color: var(--ink-4); font-size: var(--fs-xs); }
@@ -104,5 +101,5 @@ svg.has-selection .atlas-edge:not(.active) { opacity: .35; }
 
 /* Lesson-side pointer back to the block on slide 15 that this slide builds. */
 .script-ref { margin: 0 0 var(--s5); }
-.script-ref a { display: inline-block; padding: var(--s1) var(--s4); border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--accent-dark); font-size: var(--fs-md); font-weight: var(--weight-bold); text-decoration: none; }
+.script-ref a { display: inline-block; padding: var(--s1) var(--s4); color: var(--accent-dark); font-size: var(--fs-md); font-weight: var(--weight-bold); text-decoration: none; }
 .script-ref a:hover { border-color: var(--accent); background: var(--link-hover); }

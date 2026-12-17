@@ -204,7 +204,7 @@
       const entry = result.entry;
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = 'cmdk-hit';
+      button.className = 'cmdk-hit button button--ghost';
       button.setAttribute('role', 'option');
       button.id = `cmdk-opt-${i}`;
       button.setAttribute('aria-selected', String(i === selected));
@@ -212,7 +212,7 @@
       const top = document.createElement('span');
       top.className = 'cmdk-hit-top';
       const num = document.createElement('span');
-      num.className = 'cmdk-num';
+      num.className = 'cmdk-num box box--xs';
       num.textContent = String(entry.slide).padStart(2, '0');
       const track = document.createElement('span');
       track.className = 'cmdk-track';

@@ -24,7 +24,7 @@
       .mobile-controls .history-controls { flex: none; }
       .mobile-controls .search-open { flex: none; }
       .mobile-nav { display: block; margin-bottom: var(--s4); overflow: hidden; }
-      .mobile-nav summary { padding: var(--s5) var(--s5); color: var(--accent-dark); font-size: var(--fs-md); font-weight: var(--weight-bold); cursor: pointer; }
+      .mobile-nav summary { padding: var(--s5) var(--s5); color: var(--accent-dark); font-size: var(--fs-md); font-weight: var(--weight-bold); }
       .mobile-nav .mobile-list { max-height: 48vh; overflow: auto; padding: 0 var(--s3) var(--s4); }
       .mobile-nav .nav-item { display: grid; }
       .casebar { margin-bottom: var(--s4); }

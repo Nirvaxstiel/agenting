@@ -30,7 +30,7 @@
     const [go, label, desc] = item;
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'nav-item';
+    b.className = 'nav-item row';
     b.dataset.go = String(go);
     const num = document.createElement('span');
     num.className = 'nav-num';
@@ -57,6 +57,7 @@
       const strong = document.createElement('strong');
       strong.textContent = track.label;
       const span = document.createElement('span');
+      span.className = 'caption';
       span.textContent = track.note || '';
       head.append(strong, span);
       el.railGroups.append(head);
@@ -92,7 +93,7 @@
     (cfg.phases || []).forEach((phase, i) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'phase-step';
+      b.className = 'phase-step row';
       b.dataset.go = String(phase.go);
       const line = document.createElement('span');
       line.className = 'phase-line';
@@ -125,7 +126,7 @@
     items.forEach(([label, slide]) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'panel-card';
+      b.className = 'panel-card box';
       const strong = document.createElement('strong');
       strong.textContent = label;
       const span = document.createElement('span');
@@ -163,7 +164,7 @@
     items.forEach((item, i) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'panel-card roadblock-card';
+      b.className = 'panel-card box roadblock-card';
       const strong = document.createElement('strong');
       strong.textContent = item[0];
       const span = document.createElement('span');
@@ -180,7 +181,7 @@
     if (!items.length) { el.stateList.append(emptyNote('Nothing recorded yet for this slide.')); return; }
     items.forEach(([label, value]) => {
       const item = document.createElement('div');
-      item.className = 'state-item';
+      item.className = 'state-item box box--soft';
       const span = document.createElement('span');
       span.textContent = label;
       const strong = document.createElement('strong');

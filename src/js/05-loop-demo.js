@@ -39,7 +39,7 @@
     STAGES.forEach(([label, desc], i) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'loop-stage';
+      b.className = 'loop-stage button';
       const s = document.createElement('span');
       s.textContent = label;
       const t = document.createElement('strong');

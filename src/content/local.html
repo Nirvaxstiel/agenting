@@ -15,9 +15,9 @@
             <p>A model does not store records with their sources attached. It stores numerical regularities: which word tends to follow which, how sentences are shaped, how ideas are usually related. Facts that appeared often in the training text are reproduced reliably. Facts that appeared rarely or not at all still receive a fluent answer, because fluency is what the numbers were tuned to produce. There is no internal lookup that replies “no record of that.” Whether a statement is true is not something the model can check from its parameters alone; it can only check against text supplied to it in the current request.</p>
             <h2>Model, harness, agent</h2>
             <div class="three-col">
-              <div class="mini-card"><span class="tag">MODEL</span><h3>Produces an output</h3><p>Reads the text it is given and returns a continuation, a classification, structured data, or a proposed tool call.</p></div>
-              <div class="mini-card"><span class="tag">HARNESS</span><h3>Runs the machinery</h3><p>Assembles the context, calls the model, dispatches tool calls, keeps state, enforces permissions, and repeats until the task ends.</p></div>
-              <div class="mini-card"><span class="tag">AGENT</span><h3>Pursues the objective</h3><p>Uses the model’s outputs and the results of its tools to decide what happens next, until the task is done or stopped.</p></div>
+              <div class="mini-card box box--md"><span class="tag">MODEL</span><h3>Produces an output</h3><p>Reads the text it is given and returns a continuation, a classification, structured data, or a proposed tool call.</p></div>
+              <div class="mini-card box box--md"><span class="tag">HARNESS</span><h3>Runs the machinery</h3><p>Assembles the context, calls the model, dispatches tool calls, keeps state, enforces permissions, and repeats until the task ends.</p></div>
+              <div class="mini-card box box--md"><span class="tag">AGENT</span><h3>Pursues the objective</h3><p>Uses the model’s outputs and the results of its tools to decide what happens next, until the task is done or stopped.</p></div>
             </div>
             <p>These are the working definitions used throughout this guide. Running a model on your own computer changes where the model sits. It does not turn the model into a harness or an agent, and it does not change what the harness has to do around it.</p>
             <h2>No consciousness, no intent</h2>
@@ -45,15 +45,15 @@
 <article class="slide" data-slide="33" data-track="local" data-kicker="RUN LOCALLY · THE OPERATION" data-title="Matrix multiplication, over and over" data-subtitle="Once loaded, a model is arithmetic: numbers in, weighted sums, then the same pattern across many layers.">
             <p class="lead">Once the numbers are loaded, inference is arithmetic. The input is turned into numbers, multiplied against the weights, and combined. The result moves to the next layer, and the pattern repeats.</p>
             <div class="steps">
-              <div class="step-row"><span class="step-no">1</span><div><h3>Text becomes identifiers</h3><p>The tokenizer splits the input into pieces and replaces each piece with a number from its fixed vocabulary.</p></div></div>
-              <div class="step-row"><span class="step-no">2</span><div><h3>Identifiers become vectors</h3><p>Each identifier is mapped to a list of numbers, so a sentence becomes a set of numeric vectors.</p></div></div>
-              <div class="step-row"><span class="step-no">3</span><div><h3>Vectors meet weight matrices</h3><p>Each vector is multiplied by matrices of weights, the results are added, and a simple nonlinear step is applied.</p></div></div>
-              <div class="step-row"><span class="step-no">4</span><div><h3>Repeat through the layers</h3><p>The output of one layer is the input of the next. The model’s depth is this repetition. One component inside a layer, attention, mixes information across positions in the input.</p></div></div>
-              <div class="step-row"><span class="step-no">5</span><div><h3>Score the next token</h3><p>The final layer produces one score for every token in the vocabulary. A selection rule turns those scores into the next token.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Text becomes identifiers</h3><p>The tokenizer splits the input into pieces and replaces each piece with a number from its fixed vocabulary.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Identifiers become vectors</h3><p>Each identifier is mapped to a list of numbers, so a sentence becomes a set of numeric vectors.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">3</span><div><h3>Vectors meet weight matrices</h3><p>Each vector is multiplied by matrices of weights, the results are added, and a simple nonlinear step is applied.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">4</span><div><h3>Repeat through the layers</h3><p>The output of one layer is the input of the next. The model’s depth is this repetition. One component inside a layer, attention, mixes information across positions in the input.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">5</span><div><h3>Score the next token</h3><p>The final layer produces one score for every token in the vocabulary. A selection rule turns those scores into the next token.</p></div></div>
             </div>
             <h2>A small worked example</h2>
             <p>Matrix multiplication takes a list of numbers and produces another list, where each output is a weighted sum of the inputs. Here a two-number vector meets a two-by-two weight matrix:</p>
-            <div class="codebox">input vector      weights (2 x 2)       output
+            <div class="codebox box box--md box--code">input vector      weights (2 x 2)       output
 [ 5 ]             [ 1  2 ]              [ 1*5 + 2*6 ]     [ 17 ]
 [ 6 ]      x      [ 3  4 ]     =        [ 3*5 + 4*6 ]  =  [ 39 ]</div>
             <p>The first output is 5 times 1 plus 6 times 2. The second is 5 times 3 plus 6 times 4. Change one weight and both effects change. In a real model the vectors are thousands of numbers long, the matrices hold millions or billions of weights, and a single generated token passes through dozens of layers.</p>
@@ -87,7 +87,7 @@
             <p>Each weight is rounded to the nearest value the smaller format can represent. The error on any one weight is small, but the model applies billions of them, layer after layer, and the errors accumulate. The result is not a broken model but a slightly different one: a model that fits in less memory and makes somewhat different choices in hard cases. Because the difference is not a single, visible symptom, it is easy to underestimate from one short conversation.</p>
             <h2>The trade, and why it is not free</h2>
             <p>Lower bits buy three things: a smaller download and less disk used, a smaller memory footprint, and often faster generation because fewer bytes are read from memory for each token. They cost accuracy, and the cost is not uniform. Some models tolerate 4-bit variants well and show little change on everyday writing. Others degrade visibly on multi-step arithmetic, code, rare languages, or long documents where small errors compound. The same model can look unchanged on casual tasks and less dependable on the tasks you care about most. A lower-bit file is a trade-off, not free compression.</p>
-            <div class="pill-row"><span class="pill">16-bit</span><span class="pill">8-bit</span><span class="pill">4-bit</span><span class="pill">rounding error</span><span class="pill">less memory read</span></div>
+            <div class="pill-row"><span class="pill box box--pill">16-bit</span><span class="pill box box--pill">8-bit</span><span class="pill box box--pill">4-bit</span><span class="pill box box--pill">rounding error</span><span class="pill box box--pill">less memory read</span></div>
             <div class="callout warning"><p><b>“No quality loss” is always a claim about particular tests.</b> A 4-bit file is a different set of numbers from the 16-bit file, and benchmarks check a narrow set of tasks. If your work depends on precision, keep the higher-precision file for those tasks and compare on your own examples.</p></div>
           </article>
 
@@ -104,16 +104,16 @@
             <h2>RAM and VRAM</h2>
             <p>A CPU uses system memory (RAM). A graphics card has its own memory (VRAM), which is much faster for this kind of arithmetic and much smaller. Some machines share one pool between processor and graphics. If the model is larger than VRAM, the runtime can keep part of it on the GPU and part in system memory; that works but is slower. If the model does not fit in memory at all, the operating system may move pieces to disk. Performance then falls sharply, because reading from a drive is an order of magnitude slower than reading from memory.</p>
             <div class="two-col">
-              <div class="mini-card"><span class="tag">FITS IN MEMORY</span><h3>Predictable speed</h3><p>The whole model is resident, so each token requires reading weights from memory and computing. Speed stays roughly constant as you use it.</p></div>
-              <div class="mini-card"><span class="tag">DOES NOT FIT</span><h3>Swaps to disk</h3><p>Parts of the model are moved in and out. A larger model in this state can be slower than a smaller one that fits, and the machine becomes busy for everything else.</p></div>
+              <div class="mini-card box box--md"><span class="tag">FITS IN MEMORY</span><h3>Predictable speed</h3><p>The whole model is resident, so each token requires reading weights from memory and computing. Speed stays roughly constant as you use it.</p></div>
+              <div class="mini-card box box--md"><span class="tag">DOES NOT FIT</span><h3>Swaps to disk</h3><p>Parts of the model are moved in and out. A larger model in this state can be slower than a smaller one that fits, and the machine becomes busy for everything else.</p></div>
             </div>
             <p>This is the comparison worth remembering: a smaller model that fits comfortably can answer faster and more predictably than a larger one that is constantly moving data to and from disk. Quality and speed are two separate questions, and the hardware turns one into the other.</p>
             <div class="callout warning"><p><b>Check both ends of a session.</b> A model that loads with almost no memory free will slow down once the context grows. Leave room for the longest conversation or document you expect to put through it, not only for the empty prompt.</p></div>
             <div class="criteria">
-              <div class="criterion"><b>1</b><span>Does the weights size fit in available memory?</span></div>
-              <div class="criterion"><b>2</b><span>Is there room left for the context you will use?</span></div>
-              <div class="criterion"><b>3</b><span>Is the tokens-per-second rate enough for your workflow?</span></div>
-              <div class="criterion"><b>4</b><span>Does the answer quality, at that quantization, hold on your own examples?</span></div>
+              <div class="criterion box box--soft"><b>1</b><span>Does the weights size fit in available memory?</span></div>
+              <div class="criterion box box--soft"><b>2</b><span>Is there room left for the context you will use?</span></div>
+              <div class="criterion box box--soft"><b>3</b><span>Is the tokens-per-second rate enough for your workflow?</span></div>
+              <div class="criterion box box--soft"><b>4</b><span>Does the answer quality, at that quantization, hold on your own examples?</span></div>
             </div>
           </article>
 
@@ -121,8 +121,8 @@
             <p class="lead">A language model produces tokens from a vocabulary of text. Most image models today produce pixels by starting from noise and removing it step by step. That is one approach, diffusion, and it is the common one; other architectures exist. They are trained for different targets, structured differently, and fail in different ways.</p>
             <p>Running either one locally means a separate file to download, a separate memory cost and a separate licence.</p>
             <div class="two-col">
-              <div class="mini-card"><span class="tag">LANGUAGE MODEL</span><h3>Predicts the next token</h3><p>Input: text. Output: a score for every token in a vocabulary, then one chosen token at a time. Failure mode: fluent, well-formed text that is wrong, out of date, or internally inconsistent.</p></div>
-              <div class="mini-card"><span class="tag">IMAGE MODEL</span><h3>Removes noise</h3><p>Input: noise and a prompt. Output: pixels. Training adds noise to images in stages and teaches the model to reverse it. Failure mode: a plausible picture with wrong details, unreadable lettering, or shapes that do not add up.</p></div>
+              <div class="mini-card box box--md"><span class="tag">LANGUAGE MODEL</span><h3>Predicts the next token</h3><p>Input: text. Output: a score for every token in a vocabulary, then one chosen token at a time. Failure mode: fluent, well-formed text that is wrong, out of date, or internally inconsistent.</p></div>
+              <div class="mini-card box box--md"><span class="tag">IMAGE MODEL</span><h3>Removes noise</h3><p>Input: noise and a prompt. Output: pixels. Training adds noise to images in stages and teaches the model to reverse it. Failure mode: a plausible picture with wrong details, unreadable lettering, or shapes that do not add up.</p></div>
             </div>
             <h2>What denoising means</h2>
             <p>An image model is not given a text description and then asked to “write” a picture. During training, images are progressively corrupted with noise, and the model learns to predict what a cleaner version would look like. During generation it begins with random noise and takes a series of steps that each move the image toward something that fits the prompt. The prompt is read by a text encoder, which is a separate component; it supplies a direction for each step. The resulting numbers are then decoded into pixels.</p>
@@ -152,10 +152,10 @@
             <p class="lead">When you run a text model locally, the unit you watch is the token: time and memory per token. An image model works in a different unit, the denoising step. Text streams out a token at a time, and each token is conditioned on everything before it. An image has no usable form until its denoising steps are nearly finished.</p>
             <h2>Autoregressive text generation</h2>
             <div class="steps">
-              <div class="step-row"><span class="step-no">1</span><div><h3>The prompt is processed</h3><p>The whole prompt is read in one pass, building the state the model will use for every following token.</p></div></div>
-              <div class="step-row"><span class="step-no">2</span><div><h3>One token is scored and chosen</h3><p>The model produces scores for the next token, and a sampling rule selects one.</p></div></div>
-              <div class="step-row"><span class="step-no">3</span><div><h3>The token is appended and the process repeats</h3><p>The new token joins the input. The model runs again to choose the next one.</p></div></div>
-              <div class="step-row"><span class="step-no">4</span><div><h3>Generation stops</h3><p>A stop token, a length limit, or your harness ends the answer. Each token after the first required its own pass through the model.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">1</span><div><h3>The prompt is processed</h3><p>The whole prompt is read in one pass, building the state the model will use for every following token.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">2</span><div><h3>One token is scored and chosen</h3><p>The model produces scores for the next token, and a sampling rule selects one.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">3</span><div><h3>The token is appended and the process repeats</h3><p>The new token joins the input. The model runs again to choose the next one.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">4</span><div><h3>Generation stops</h3><p>A stop token, a length limit, or your harness ends the answer. Each token after the first required its own pass through the model.</p></div></div>
             </div>
             <p>The first token can arrive quickly because only the prompt has to be processed. The rest arrive at a steady rate, so a longer answer takes longer in direct proportion to its length. Streaming makes the wait feel shorter because you read as it goes, but the total time still grows with the number of tokens. Feeding the growing answer back in is also why context length costs something: there is more state to carry with each token.</p>
             <h2>Diffusion image generation</h2>
@@ -204,8 +204,8 @@
             <p>An API call sends a request to a provider and returns a response, billed per token or per request. A subscription pays for access through an app, often with limits on how much you can use. In both cases the provider owns the hardware, applies its terms, updates its models when it chooses, and generally can run models far larger than a laptop holds. Your prompt and the material you include travel to that provider and are handled under its policy.</p>
             <h2>What local gives, and what it asks</h2>
             <div class="two-col">
-              <div class="mini-card"><span class="tag">YOU GAIN</span><h3>Control and independence</h3><p>Works without a network. No per-token bill. Text and files stay on your machine. No provider can change the model, its price, or its policy under you. The snapshot keeps working as long as the software does.</p></div>
-              <div class="mini-card"><span class="tag">YOU TAKE ON</span><h3>Hardware and upkeep</h3><p>You need a machine with enough memory. You install the runtime, choose a model and a quantization, and manage updates. Speed depends on your hardware. Electricity and heat are real. There is no automatic fallback to a stronger model when a task exceeds this one.</p></div>
+              <div class="mini-card box box--md"><span class="tag">YOU GAIN</span><h3>Control and independence</h3><p>Works without a network. No per-token bill. Text and files stay on your machine. No provider can change the model, its price, or its policy under you. The snapshot keeps working as long as the software does.</p></div>
+              <div class="mini-card box box--md"><span class="tag">YOU TAKE ON</span><h3>Hardware and upkeep</h3><p>You need a machine with enough memory. You install the runtime, choose a model and a quantization, and manage updates. Speed depends on your hardware. Electricity and heat are real. There is no automatic fallback to a stronger model when a task exceeds this one.</p></div>
             </div>
             <p>Some points are easy to miss. A local model does not improve itself while you sleep; a newer model is something you find, compare, and download. Speed varies with context length, so a task that is quick at the start of a session can slow down later. And quality is yours to judge: a rented service may quietly use a better model for hard requests, while a local setup uses what you installed, every time.</p>
             <div class="table-wrap"><table><thead><tr><th>Question</th><th>Rented inference</th><th>Local inference</th></tr></thead><tbody>
@@ -218,13 +218,13 @@
             </tbody></table></div>
             <h2>Deciding for yourself</h2>
             <div class="criteria">
-              <div class="criterion"><b>1</b><span>Does the work need to function offline?</span></div>
-              <div class="criterion"><b>2</b><span>Would it matter if the material left your machine?</span></div>
-              <div class="criterion"><b>3</b><span>Is the task within what a model that fits your hardware can do?</span></div>
-              <div class="criterion"><b>4</b><span>Is your usage steady enough for a subscription, or occasional enough for metered API calls?</span></div>
+              <div class="criterion box box--soft"><b>1</b><span>Does the work need to function offline?</span></div>
+              <div class="criterion box box--soft"><b>2</b><span>Would it matter if the material left your machine?</span></div>
+              <div class="criterion box box--soft"><b>3</b><span>Is the task within what a model that fits your hardware can do?</span></div>
+              <div class="criterion box box--soft"><b>4</b><span>Is your usage steady enough for a subscription, or occasional enough for metered API calls?</span></div>
             </div>
             <h2>A smallest first run</h2>
-            <div class="mini-card"><span class="tag">SMALLEST FIRST RUN</span><h3>One runtime, one small model, two measurements</h3>
+            <div class="mini-card box box--md"><span class="tag">SMALLEST FIRST RUN</span><h3>One runtime, one small model, two measurements</h3>
               <p><b>Choose a runtime.</b> Ollama, llama.cpp and vLLM are open-source examples with different interfaces and hardware assumptions. LM Studio is a commercial example with a graphical interface. These names are examples, not a ranking.</p>
               <p><b>Download a small quantized model.</b> A 7B model at 4-bit is about 3.5 GB before overhead; leave room on disk for the model file and the runtime. Each model carries its own licence, and some licences restrict commercial use, so read the model card before you rely on it.</p>
               <p><b>Run offline and measure.</b> Note tokens per second and memory use on a prompt that resembles your own work. Those two numbers are what the criteria on this slide ask you to judge.</p>
