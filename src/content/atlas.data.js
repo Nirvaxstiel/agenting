@@ -724,7 +724,7 @@ Object.assign(window.DECK_SLIDES, {
     12
    ],
    [
-    "Windows setup",
+    "Python on Windows",
     16
    ]
   ],
