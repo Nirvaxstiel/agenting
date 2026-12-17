@@ -34,7 +34,7 @@
      --select-line (their matching border). */
 
 /* Body face: Atkinson Hyperlegible Next, latin subset, variable weight 200..800,
-   SIL Open Font License 1.1 (licence text in src/assets/fonts/OFL.txt). The url is
+   SIL Open Font License 1.1 (license text in src/assets/fonts/OFL.txt). The url is
    relative in the source; tools/build.py replaces it with a base64 data URI so the
    built single file makes no font request. --mono stays a system stack with a
    slashed zero in code. */

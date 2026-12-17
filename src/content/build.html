@@ -5,7 +5,7 @@
     <div class="code-line" data-block="setup" data-go="{{num:call}}"><span class="code-text"> </span></div>
     <div class="code-line" data-block="setup" data-go="{{num:call}}"><span class="code-text">API_KEY = os.environ[&quot;API_KEY&quot;]</span><span class="code-note">The secret stays in the environment, not in the file.</span></div>
     <div class="code-line" data-block="setup" data-go="{{num:call}}"><span class="code-text">MODEL = &quot;some-model-name&quot;</span><span class="code-note">Which model to ask. A setting, not logic. Names in capitals (API_KEY, MODEL, MESSAGES) are constants set once here at the top.</span></div>
-    <div class="code-line" data-block="setup" data-go="{{num:call}}"><span class="code-text">MESSAGES = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Organise the files. Reply with JSON only.&quot;}]</span><span class="code-note">The conversation. This list is the only memory the model has.</span></div>
+    <div class="code-line" data-block="setup" data-go="{{num:call}}"><span class="code-text">MESSAGES = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Organize the files. Reply with JSON only.&quot;}]</span><span class="code-note">The conversation. This list is the only memory the model has.</span></div>
     <div class="code-line"><span class="code-text"> </span></div>
     <div class="code-line"><span class="code-text"> </span></div>
     <div class="code-line" id="blk-ask" data-block="ask" data-go="{{num:call}}" tabindex="0" role="button" aria-label="ask_model: one request and the reply. Opens {{slide:call}}."><span class="code-text">def ask_model(messages):</span><span class="code-note">A function: everything indented under it belongs to it.</span></div>
@@ -289,7 +289,7 @@ else:
     <div class="code-line"><span class="code-text">reply = ask_model(MESSAGES)</span><span class="code-note">The next request sends the whole list again, not just the new line.</span></div>
   </div>
   <div class="runbox box box--md box--sunken"><div class="runbox-head"><span>What the second request contains</span><span>scripted</span></div><pre class="runbox-body">[
-  {"role": "user",      "content": "Organise these files. Reply with JSON only."},
+  {"role": "user",      "content": "Organize these files. Reply with JSON only."},
   {"role": "assistant", "content": "{\"action\": \"list\"}"},
   {"role": "user",      "content": "{\"files\": [\"invoice_042.pdf\", \"IMG_0821.jpg\"]}"}
 ]</pre></div>
@@ -507,7 +507,7 @@ invoice_042.pdf</pre></div>
     <div class="code-line"><span class="code-text">MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: open(&quot;CLAUDE.md&quot;).read()})</span><span class="code-note">A project file: read from disk, added as text.</span></div>
     <div class="code-line"><span class="code-text">MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: open(&quot;skills/tidy/SKILL.md&quot;).read()})</span><span class="code-note">A skill: a Markdown file, added when the harness decides it is relevant.</span></div>
     <div class="code-line"><span class="code-text">MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: open(&quot;memory/tidy-notes.md&quot;).read()})</span><span class="code-note">A memory note: stored text, retrieved and pasted in.</span></div>
-    <div class="code-line"><span class="code-text">MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Organise the files in Downloads.&quot;})</span><span class="code-note">Your request. The list is now ready to send.</span></div>
+    <div class="code-line"><span class="code-text">MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Organize the files in Downloads.&quot;})</span><span class="code-note">Your request. The list is now ready to send.</span></div>
     <div class="code-line"><span class="code-text">reply = ask_model(MESSAGES)</span><span class="code-note">The same function from {{slide:loop}}. No new code path.</span></div>
   </div>
   <div class="table-wrap"><table><thead><tr><th>Kind of input</th><th>Where it lands</th><th>Who writes it</th></tr></thead><tbody>
@@ -543,7 +543,7 @@ turn 2   5 messages   + reply, + result
 turn 3   7 messages   + reply, + result
 turn 4   9 messages   the reply says done; the loop stops</pre></div>
   <p>Turn 4 sends {{word:messages}} messages where turn 0 sent one. With a project file, a skill and a few long tool results in the list, the growth is steeper, and every message is paid for again on every call. <button class="concept-link button" type="button" data-go="{{num:context}}">Open {{slide:context}} for what runs out</button></p>
-  <div class="callout"><h3>What real harnesses add on top</h3><p>Modern agents do not append until the list is full. They choose what goes in: retrieve the memory note or document that matches this request, load a skill only when the task needs it, summarise or compact old turns, drop what no longer matters. The loop is the same. What changed is the decision about what to put in the list, and a real harness makes that decision every turn.</p><p>This guide does not teach those choices. They are what the products differ on: how much they load by default, how they decide what to keep, and whether you can see any of it.</p></div>
+  <div class="callout"><h3>What real harnesses add on top</h3><p>Modern agents do not append until the list is full. They choose what goes in: retrieve the memory note or document that matches this request, load a skill only when the task needs it, summarize or compact old turns, drop what no longer matters. The loop is the same. What changed is the decision about what to put in the list, and a real harness makes that decision every turn.</p><p>This guide does not teach those choices. They are what the products differ on: how much they load by default, how they decide what to keep, and whether you can see any of it.</p></div>
   <div class="callout good"><p><b>Why build the bare loop first.</b> Once you can see that the list is just text, every trick above is visible for what it is: text added, text left out or text shortened, before the call, by a program someone could read. Nothing about it is hidden. What a product does differently is a choice you can now inspect.</p></div>
 </article>
 

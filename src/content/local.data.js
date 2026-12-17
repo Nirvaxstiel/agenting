@@ -417,7 +417,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "I want to try it but do not know what to download",
-    "There is no single default runtime, and model files carry their own licences.",
+    "There is no single default runtime, and model files carry their own licenses.",
     "Pick one runtime from the examples, download a small quantized model, and measure tokens per second and memory on your own prompt."
    ],
    [

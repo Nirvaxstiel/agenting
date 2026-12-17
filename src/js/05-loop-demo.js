@@ -17,11 +17,11 @@
   ];
 
   const FRAMES = [
-    { stage: 0, turn: 1, title: 'Request 1: the task', body: 'messages = [\n  {"role": "user",\n   "content": "Organise these files. Reply with JSON only."}\n]', note: 'One user message. Nothing else has happened yet.' },
+    { stage: 0, turn: 1, title: 'Request 1: the task', body: 'messages = [\n  {"role": "user",\n   "content": "Organize these files. Reply with JSON only."}\n]', note: 'One user message. Nothing else has happened yet.' },
     { stage: 1, turn: 1, title: 'Reply 1: text', body: '{"action": "list", "folder": "Downloads"}', note: 'A string. It looks like JSON because we asked for JSON.' },
     { stage: 2, turn: 1, title: 'Parsed', body: 'decision = {"action": "list", "folder": "Downloads"}\n"list" in TOOLS  ->  allowed', note: 'Fields we can branch on, and the action is in the allow-list.' },
     { stage: 3, turn: 1, title: 'Tool call', body: 'list_folder(folder="Downloads")\n-> {"files": ["invoice_042.pdf", "IMG_0821.jpg", "notes.txt"]}', note: 'Your function. It read the folder and returned a dictionary.' },
-    { stage: 4, turn: 1, title: 'Result appended', body: 'messages = [\n  user:      "Organise these files. Reply with JSON only.",\n  assistant: {"action": "list", "folder": "Downloads"},\n  user:      {"files": ["invoice_042.pdf", ...]}\n]', note: 'The loop goes round again with the result in the conversation.' },
+    { stage: 4, turn: 1, title: 'Result appended', body: 'messages = [\n  user:      "Organize these files. Reply with JSON only.",\n  assistant: {"action": "list", "folder": "Downloads"},\n  user:      {"files": ["invoice_042.pdf", ...]}\n]', note: 'The loop goes round again with the result in the conversation.' },
     { stage: 0, turn: 2, title: 'Request 2: with the listing', body: 'the same list, now three messages long', note: 'The model can see the file names it asked for.' },
     { stage: 1, turn: 2, title: 'Reply 2: a move', body: '{"action": "move", "file": "invoice_042.pdf", "to": "Invoices"}', note: 'Chosen from the tools you described.' },
     { stage: 2, turn: 2, title: 'Parsed and checked', body: 'decision = {"action": "move", "file": "invoice_042.pdf", "to": "Invoices"}\n"move" in TOOLS  ->  allowed\nfile exists      ->  yes', note: 'Validation is a line of code, not a prompt.' },

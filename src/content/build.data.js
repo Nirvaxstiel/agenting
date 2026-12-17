@@ -353,7 +353,7 @@ Object.assign(window.DECK_SLIDES, {
    [
     "The list grows until the request is rejected",
     "Every turn adds messages; nothing is trimmed.",
-    "Keep only what the task needs, or summarise older turns."
+    "Keep only what the task needs, or summarize older turns."
    ],
    [
     "The model ignores the tool result",
@@ -821,7 +821,7 @@ Object.assign(window.DECK_SLIDES, {
    [
     "The request gets too large or too expensive",
     "The whole list is sent again on every turn, and a long tool result stays in it for the rest of the run.",
-    "Cap the loop, keep tool results short, and in a product that supports it, compact or summarise old turns."
+    "Cap the loop, keep tool results short, and in a product that supports it, compact or summarize old turns."
    ],
    [
     "The agent forgets a rule from the start of a long run",

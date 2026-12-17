@@ -291,11 +291,11 @@ repeat until done or blocked</div>
               <li><b>Duplicated or conflicting instructions:</b> two sources may say different things. Which one wins depends on position and the harness, not on intent.</li>
               <li><b>Stale or irrelevant information:</b> a stored note or a retrieved document may have been right for another task.</li>
               <li><b>Discovery and coordination overhead:</b> the agent, and you, must find, choose and sequence the right capability for each step.</li>
-              <li><b>More chances of unexpected behaviour:</b> every new tool, plugin and instruction is another path not tested with the others.</li>
+              <li><b>More chances of unexpected behavior:</b> every new tool, plugin and instruction is another path not tested with the others.</li>
             </ul>
             <h2>Available is not the same as loaded</h2>
             <p>A capability can be available to the harness without being in every request. Progressive disclosure keeps the name or description in context and loads the full details only when the task needs them. Selective retrieval does the same for documents and memory: fetch the few items that match this request instead of everything that exists. Deliberate context management is the general discipline: decide what enters each call, what stays out, and what is written for later.</p>
-            <div class="callout warning"><p><b>More capability is not a neutral choice.</b> An addition can improve one result and dilute the instructions that already worked. When behaviour changes, remove the newest capability and test again.</p></div>
+            <div class="callout warning"><p><b>More capability is not a neutral choice.</b> An addition can improve one result and dilute the instructions that already worked. When behavior changes, remove the newest capability and test again.</p></div>
             <div class="callout good"><p><b>The question:</b> does this capability improve the result enough to justify the additional complexity? <button class="concept-link button" type="button" data-go="{{num:context-grows}}">Open {{slide:context-grows}}</button> shows the list growing.</p></div>
           </article>
 
@@ -353,7 +353,7 @@ repeat until done or blocked</div>
             </div>
             <p>A router is the component that makes the choice: a fixed table, a rule based on task type, or the coordinator deciding as it delegates. One harness can send different steps to different models, and different workers can share one plan.</p>
             <h2>Fallback and provider diversity</h2>
-            <p>Fallback defines a second route: another model or provider, used when the first is unavailable, rate limited or over budget. Provider diversity holds more than one provider, so an outage or an exhausted allowance does not stop the work. Each adds behaviour to test, because a fallback can read the same instructions differently.</p>
+            <p>Fallback defines a second route: another model or provider, used when the first is unavailable, rate limited or over budget. Provider diversity holds more than one provider, so an outage or an exhausted allowance does not stop the work. Each adds behavior to test, because a fallback can read the same instructions differently.</p>
             <h2>What a route trades away</h2>
             <div class="table-wrap"><table><thead><tr><th>Attribute</th><th>What changes with the route</th><th>What to check</th></tr></thead><tbody>
               <tr><td>Quality</td><td>A stronger model interprets and recovers better</td><td>Weaker models fail quietly on open-ended steps</td></tr>
