@@ -277,6 +277,28 @@ repeat until done or blocked</div>
             <p><b>What changes:</b> everything on this slide changes what the model sees in one call and none of it changes the model file. <button class="concept-link button" type="button" data-go="{{num:what-model-is}}">Open {{slide:what-model-is}}</button></p>
           </article>
 
+<article data-key="capabilities" class="slide" data-kicker="UNDERSTAND · CAPABILITIES" data-title="Every capability you add changes the context" data-subtitle="A capability can make the agent more useful and make its next decision harder.">
+            <p class="lead">A harness can be extended with custom instructions, skills, tools and MCP servers, persistent memory, retrieved documents, plugins and integrations, subagents, and workflows. Each one adds a capability. Each also adds text, rules and decisions for the harness to manage.</p>
+            <h2>What a capability adds</h2>
+            <div class="three-col">
+              <div class="mini-card box box--md"><span class="tag">INSTRUCTIONS</span><h3>Custom instructions and skills</h3><p>Standing rules and procedures the agent may load for a task.</p></div>
+              <div class="mini-card box box--md"><span class="tag">ACCESS</span><h3>Tools, MCP servers, plugins</h3><p>New actions and services, each with its own interface and permissions.</p></div>
+              <div class="mini-card box box--md"><span class="tag">COORDINATION</span><h3>Memory, retrieval, subagents</h3><p>More information to read, more steps to track, more workers to connect.</p></div>
+            </div>
+            <h2>What it costs</h2>
+            <ul class="plain-list">
+              <li><b>Larger and noisier context:</b> every extra rule competes for attention with what this task needs.</li>
+              <li><b>Duplicated or conflicting instructions:</b> two sources may say different things. Which one wins depends on position and the harness, not on intent.</li>
+              <li><b>Stale or irrelevant information:</b> a stored note or a retrieved document may have been right for another task.</li>
+              <li><b>Discovery and coordination overhead:</b> the agent, and you, must find, choose and sequence the right capability for each step.</li>
+              <li><b>More chances of unexpected behaviour:</b> every new tool, plugin and instruction is another path not tested with the others.</li>
+            </ul>
+            <h2>Available is not the same as loaded</h2>
+            <p>A capability can be available to the harness without being in every request. Progressive disclosure keeps the name or description in context and loads the full details only when the task needs them. Selective retrieval does the same for documents and memory: fetch the few items that match this request instead of everything that exists. Deliberate context management is the general discipline: decide what enters each call, what stays out, and what is written for later.</p>
+            <div class="callout warning"><p><b>More capability is not a neutral choice.</b> An addition can improve one result and dilute the instructions that already worked. When behaviour changes, remove the newest capability and test again.</p></div>
+            <div class="callout good"><p><b>The question:</b> does this capability improve the result enough to justify the additional complexity? <button class="concept-link button" type="button" data-go="{{num:context-grows}}">Open {{slide:context-grows}}</button> shows the list growing.</p></div>
+          </article>
+
 <article data-key="providers" class="slide" data-kicker="UNDERSTAND · PROVIDERS AND ECONOMICS" data-title="The model, provider, harness, and bill are separate choices" data-subtitle="An application, a model, and the service that hosts the model are not the same product.">
             <p class="lead">A harness sends a request to a model endpoint and gets back an inference response: the output the model computes from the input, without changing the model. That endpoint may be operated by the model vendor, a cloud platform, an aggregator, or a local service on your own machine. A gateway or aggregator is a service in the middle that forwards requests to a model provider and may handle billing.</p>
             <div class="diagram" data-edges="harness>gateway,gateway>model"><div class="diagram-row"><div class="diagram-box" data-node="harness"><strong>Your harness</strong><span>Application and tools</span></div><span class="arrow">→</span><div class="diagram-box emphasis" data-node="gateway"><strong>Provider or gateway</strong><span>Authentication · routing · billing</span></div><span class="arrow">→</span><div class="diagram-box" data-node="model"><strong>Model</strong><span>Inference response</span></div></div></div>
@@ -307,6 +329,70 @@ repeat until done or blocked</div>
             <h2>Prefer a coherent runtime by default</h2>
             <p>Native subagents (workers started by the same harness) often share tool semantics, execution state, and context conventions with their parent harness. Mixing unrelated runtimes can be justified, but it adds integration and coordination work. Add that boundary when a concrete requirement calls for it.</p>
             <div class="callout"><p><b>In the folder example:</b> {{word:files}} files do not need a swarm. The same task graph divides the same way if the workload grows.</p></div>
+          </article>
+
+<article data-key="model-routing" class="slide" data-kicker="UNDERSTAND · MODEL ROUTING" data-title="Send each task to the model it needs" data-subtitle="Different steps require different strengths. Routing chooses which model answers each one.">
+            <p class="lead">Not every step needs the same model. Sorting files needs a small, fast model, or none at all. Drafting a plan and reviewing the result may need the strongest model you can reach. Choosing a model for each role is called routing.</p>
+            <h2>Route by the role of the task</h2>
+            <div class="three-col">
+              <div class="mini-card box box--md"><span class="tag">DECIDE</span><h3>Bounded choices</h3><p>A classifier or narrow model for a label, branch or ranking.</p></div>
+              <div class="mini-card box box--md"><span class="tag">ACT</span><h3>Steps with tools</h3><p>A general worker for steps that read, write and call tools.</p></div>
+              <div class="mini-card box box--md"><span class="tag">PLAN AND REVIEW</span><h3>Hardest reasoning</h3><p>The strongest model you can reach for splitting the task and checking the outcome.</p></div>
+            </div>
+            <p>A router is the component that makes the choice: a fixed table, a rule based on task type, or the coordinator deciding as it delegates. One harness can send different steps to different models, and different workers can share one plan.</p>
+            <h2>Fallback and provider diversity</h2>
+            <p>Fallback defines a second route: another model or provider, used when the first is unavailable, rate limited or over budget. Provider diversity holds more than one provider, so an outage or an exhausted allowance does not stop the work. Each adds behaviour to test, because a fallback can read the same instructions differently.</p>
+            <h2>What a route trades away</h2>
+            <div class="table-wrap"><table><thead><tr><th>Attribute</th><th>What changes with the route</th><th>What to check</th></tr></thead><tbody>
+              <tr><td>Quality</td><td>A stronger model interprets and recovers better</td><td>Weaker models fail quietly on open-ended steps</td></tr>
+              <tr><td>Latency</td><td>Small models answer faster</td><td>Extra retries can erase the gain</td></tr>
+              <tr><td>Billing</td><td>Flat allowances and metered calls differ</td><td>Compare cost per completed task</td></tr>
+              <tr><td>Data policy</td><td>Providers differ in retention and input use</td><td>Read the terms for each provider you add</td></tr>
+              <tr><td>Credential scope</td><td>Each provider has its own key and terms</td><td>Keep credentials separate and scoped</td></tr>
+            </tbody></table></div>
+            <div class="callout warning"><p><b>A router is another component that can fail.</b> A fallback may be answering while you believe the first choice did. Record which model served each step and test every route.</p></div>
+            <p>For endpoints, <button class="concept-link button" type="button" data-go="{{num:providers}}">Open {{slide:providers}}</button>. For the cost of holding them, <button class="concept-link button" type="button" data-go="{{num:subscription-economics}}">Open {{slide:subscription-economics}}</button>.</p>
+          </article>
+
+<article data-key="subscription-economics" class="slide" data-kicker="UNDERSTAND · ROUTING AND ECONOMICS" data-title="More subscriptions are not more workers" data-subtitle="Count the products you pay for separately from the work your system can coordinate.">
+            <p class="lead">The number of AI products you pay for is not the same quantity as the number of workers your system can coordinate. This slide compares the arrangements people actually assemble, and the costs that do not appear on the bill.</p>
+            <h2>Five arrangements</h2>
+            <div class="table-wrap"><table><thead><tr><th>Arrangement</th><th>What you are buying</th><th>What it costs</th></tr></thead><tbody>
+              <tr><td>Several isolated agent subscriptions</td><td>Separate products, each with its own agent and login</td><td>Each works alone; you move context between them by hand</td></tr>
+              <tr><td>One subscription with subagent orchestration</td><td>One harness starting workers under one coordinator</td><td>Parallel work within one allowance; coordination limited to that harness</td></tr>
+              <tr><td>One harness, several providers</td><td>A harness you choose, connected to more than one provider</td><td>Model choice per task; you own configuration, credentials and fallback</td></tr>
+              <tr><td>Pay-per-use API access</td><td>Metered calls, no flat fee</td><td>No unused allowance; cost follows retries and repeated context</td></tr>
+              <tr><td>A hybrid</td><td>Subscription for interactive work, metered access for automation</td><td>Fits different work; two bills and two data policies to track</td></tr>
+            </tbody></table></div>
+            <h2>What actually costs more</h2>
+            <ul class="plain-list">
+              <li><b>Context duplication:</b> each worker and each product needs its own copy of the instructions and files that matter.</li>
+              <li><b>Orchestration overhead:</b> decomposition, handover, integration and review take time and tokens of their own.</li>
+              <li><b>Parallel execution:</b> workers run at the same time, so usage is spent concurrently and limits arrive sooner.</li>
+              <li><b>Integration and model switching:</b> moving a result between products, or changing models, loses some context and needs checking.</li>
+            </ul>
+            <div class="callout good"><p><b>The distinction to keep:</b> more subscriptions do not automatically mean more intelligence, more coordination or better results. Learn to distinguish the number of products you pay for from the number of workers your system can coordinate.</p></div>
+            <p>No plan names and no prices appear here; plans, limits and terms change, and they differ by region. Compare what each arrangement lets a completed task cost, not the monthly headline. <button class="concept-link button" type="button" data-go="{{num:providers}}">Open {{slide:providers}}</button> for the conceptual choices underneath.</p>
+          </article>
+
+<article data-key="convenience-cost" class="slide" data-kicker="UNDERSTAND · CONVENIENCE AND UNDERSTANDING" data-title="Convenience is real, and so is its cost" data-subtitle="An agent can run the whole task without you understanding any of it. Decide when that is what you want.">
+            <p class="lead">A current agent can inspect the environment, install dependencies, configure a tool, run a command, retry when it fails and verify the result. None of that requires the person asking to understand a step. That is the convenience, and it is real.</p>
+            <h2>Three postures for the same task</h2>
+            <div class="steps">
+              <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Delegate it</h3><p>Describe the outcome, let the agent find the steps, and review the result. You spend supervision and you trust an interpretation you did not make.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Understand it</h3><p>Do the task once, or follow closely while the agent does. You spend time now and gain the ability to judge, correct and adapt it.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">3</span><div><h3>Automate it</h3><p>Once the sequence is known, write it down as deterministic steps. The Build track takes this route from {{slide:whole-program}}.</p></div></div>
+            </div>
+            <p>The goal is not to discourage delegating. Delegation is often the right posture, especially for a one-off task or one you cannot yet judge. The point is to recognise when you are paying for intelligence you no longer need. Interpretation and adaptation need a model. A known sequence of deterministic steps does not.</p>
+            <h2>What convenience does not cover</h2>
+            <ul class="plain-list">
+              <li><b>OS, version and dependency differences:</b> a command that works on one machine may fail on another.</li>
+              <li><b>Destructive commands:</b> an agent can delete or overwrite, and a retry is not an undo.</li>
+              <li><b>Untrusted commands:</b> a command copied from a page or a file is not automatically safe.</li>
+              <li><b>Credentials and permissions:</b> success may depend on access you granted without noticing.</li>
+              <li><b>A successful command is not a configured system:</b> one exit code of zero does not mean the tool is set up correctly for next time.</li>
+            </ul>
+            <div class="callout"><p><b>When understanding is worth the cost:</b> when the task will repeat, when a failure would be expensive, or when you must decide what to trust. <button class="concept-link button" type="button" data-go="{{num:starting-point}}">Open {{slide:starting-point}}</button> is about choosing where to begin.</p></div>
           </article>
 
 <article data-key="starting-point" class="slide" data-kicker="UNDERSTAND · CHOOSE A STARTING POINT" data-title="Start with one tool and one real task" data-subtitle="You do not need to buy every subscription, install every harness, or build a swarm on day one.">

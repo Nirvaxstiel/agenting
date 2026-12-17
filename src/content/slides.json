@@ -7,7 +7,9 @@
       "groups": [
         { "name": "Start here", "slides": ["intro", "request"] },
         { "name": "Understand the moving parts", "slides": ["model", "harness", "tools", "inspect", "classify", "plan", "review", "execute"] },
-        { "name": "Go further", "slides": ["obstacles", "context", "providers", "delegation", "starting-point"] }
+        { "name": "Go further", "slides": ["obstacles", "context", "capabilities", "providers", "delegation"] },
+        { "name": "Routing and economics", "slides": ["model-routing", "subscription-economics"] },
+        { "name": "Choose a starting point", "slides": ["convenience-cost", "starting-point"] }
       ]
     },
     {
