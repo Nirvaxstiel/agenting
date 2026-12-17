@@ -132,7 +132,7 @@
   background-image: linear-gradient(var(--reg-mark), var(--reg-mark)), linear-gradient(var(--reg-mark), var(--reg-mark)), linear-gradient(var(--reg-mark), var(--reg-mark)), linear-gradient(var(--reg-mark), var(--reg-mark));
   background-repeat: no-repeat;
   background-size: 10px 1px, 1px 10px, 10px 1px, 1px 10px;
-  background-position: left 6px bottom 6px, left 6px bottom 6px, right 6px bottom 6px, right 6px bottom 6px; }
+  background-position: left bottom, left bottom, right bottom, right bottom; }
 .control-buttons { display: flex; flex: none; gap: var(--s3); }
 .control { min-height: 38px; padding: var(--s3) var(--s5); color: var(--ink-1); font-size: var(--fs-md); font-weight: var(--weight-bold); white-space: nowrap; box-shadow: var(--shadow-hard); }
 .control.primary { border-color: var(--accent-dark); background: var(--accent-dark); color: var(--ink-inverse); }
