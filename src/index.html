@@ -30,10 +30,10 @@
         </a>
         <div class="rail-actions">
           <div class="history-controls">
-            <button class="tool-button icon" id="histBack" type="button" title="Back to where you were (Alt+←)" aria-label="Back through your trail">←</button>
-            <button class="tool-button icon" id="histForward" type="button" title="Forward again (Alt+→)" aria-label="Forward through your trail">→</button>
+            <button class="tool-button icon" id="histBack" type="button" data-history="back" title="Back to where you were (Alt+←)" aria-label="Back through your trail">←</button>
+            <button class="tool-button icon" id="histForward" type="button" data-history="forward" title="Forward again (Alt+→)" aria-label="Forward through your trail">→</button>
           </div>
-          <button class="tool-button search-open" id="cmdkOpen" type="button" title="Search every slide, callout, table cell and roadblock (Ctrl K)" aria-keyshortcuts="Control+K Meta+K" aria-label="Search every slide, callout, table cell and roadblock (Ctrl K)"><span class="search-glyph" aria-hidden="true">⌕</span><span class="search-label">Search</span><kbd class="cmdk-key">Ctrl K</kbd></button>
+          <button class="tool-button search-open" id="cmdkOpen" type="button" data-search-open title="Search every slide, callout, table cell and roadblock (Ctrl K)" aria-keyshortcuts="Control+K Meta+K" aria-label="Search every slide, callout, table cell and roadblock (Ctrl K)"><span class="search-glyph" aria-hidden="true">⌕</span><span class="search-label">Search</span><kbd class="cmdk-key">Ctrl K</kbd></button>
           <button class="tool-button icon theme-toggle" id="themeToggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-glyph" aria-hidden="true">☀</span></button>
         </div>
       </div>
@@ -45,15 +45,15 @@
         <span class="brand-mark box">AI</span><span>Your AI Subscription Can Do More</span>
       </a>
       <div class="history-controls">
-        <button class="tool-button icon" id="mHistBack" type="button" title="Back to where you were (Alt+←)" aria-label="Back through your trail">←</button>
-        <button class="tool-button icon" id="mHistForward" type="button" title="Forward again (Alt+→)" aria-label="Forward through your trail">→</button>
+        <button class="tool-button icon" id="mHistBack" type="button" data-history="back" title="Back to where you were (Alt+←)" aria-label="Back through your trail">←</button>
+        <button class="tool-button icon" id="mHistForward" type="button" data-history="forward" title="Forward again (Alt+→)" aria-label="Forward through your trail">→</button>
       </div>
-      <button class="tool-button search-open" id="mCmdkOpen" type="button" title="Search every slide, callout, table cell and roadblock (Ctrl K)" aria-keyshortcuts="Control+K Meta+K" aria-label="Search">Search</button>
+      <button class="tool-button search-open" id="mCmdkOpen" type="button" data-search-open title="Search every slide, callout, table cell and roadblock (Ctrl K)" aria-keyshortcuts="Control+K Meta+K" aria-label="Search">Search</button>
       <button class="tool-button icon theme-toggle" id="mThemeToggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-glyph" aria-hidden="true">☀</span></button>
     </div>
 
     <details class="mobile-nav card" id="mobileNav">
-      <summary id="mobileNavSummary">Your learning route · Slide 00</summary>
+      <summary id="mobileNavSummary" class="row">Your learning route · Slide 00</summary>
       <div class="mobile-list" id="mobileNavList"></div>
     </details>
 

@@ -48,35 +48,35 @@
     return b;
   }
 
+  /* Render into both targets: the mobile list gets the same markup, not a clone. */
   function renderNav() {
-    el.railGroups.replaceChildren();
-    el.mobileList.replaceChildren();
-    (window.DECK_NAV || []).forEach((track) => {
-      const head = document.createElement('div');
-      head.className = 'nav-head nav-track';
-      const strong = document.createElement('strong');
-      strong.textContent = track.label;
-      const span = document.createElement('span');
-      span.className = 'caption';
-      span.textContent = track.note || '';
-      head.append(strong, span);
-      el.railGroups.append(head);
-      (track.groups || []).forEach((group) => {
-        const details = document.createElement('details');
-        details.className = 'nav-group';
-        details.open = true;
-        const summary = document.createElement('summary');
-        summary.className = 'nav-group-label';
-        const glyph = document.createElement('span');
-        glyph.className = 'folder-glyph';
-        glyph.setAttribute('aria-hidden', 'true');
-        glyph.textContent = '▾';
-        summary.append(glyph, document.createTextNode(group.name));
-        details.append(summary);
-        group.items.forEach((item) => details.append(navItem(item, true)));
-        el.railGroups.append(details);
-        const mobileGroup = details.cloneNode(true);
-        el.mobileList.append(mobileGroup);
+    [el.railGroups, el.mobileList].forEach((target) => {
+      target.replaceChildren();
+      (window.DECK_NAV || []).forEach((track) => {
+        const head = document.createElement('div');
+        head.className = 'nav-head nav-track';
+        const strong = document.createElement('strong');
+        strong.textContent = track.label;
+        const span = document.createElement('span');
+        span.className = 'caption';
+        span.textContent = track.note || '';
+        head.append(strong, span);
+        target.append(head);
+        (track.groups || []).forEach((group) => {
+          const details = document.createElement('details');
+          details.className = 'nav-group';
+          details.open = true;
+          const summary = document.createElement('summary');
+          summary.className = 'nav-group-label row';
+          const glyph = document.createElement('span');
+          glyph.className = 'folder-glyph';
+          glyph.setAttribute('aria-hidden', 'true');
+          glyph.textContent = '▾';
+          summary.append(glyph, document.createTextNode(group.name));
+          details.append(summary);
+          group.items.forEach((item) => details.append(navItem(item, true)));
+          target.append(details);
+        });
       });
     });
   }
@@ -117,11 +117,15 @@
     return p;
   }
 
+  /* One renderer for the three inspector lists: clear, empty note or items. */
+  function renderList(container, items, emptyText, build) {
+    container.replaceChildren();
+    if (!items.length) { container.append(emptyNote(emptyText)); return; }
+    items.forEach((item, i) => container.append(build(item, i)));
+  }
+
   function renderRelated(n) {
-    el.related.replaceChildren();
-    const items = (data()[n] || {}).related || [];
-    if (!items.length) { el.related.append(emptyNote('No linked ideas for this slide.')); return; }
-    items.forEach(([label, slide]) => {
+    renderList(el.related, (data()[n] || {}).related || [], 'No linked ideas for this slide.', ([label, slide]) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'panel-card box';
@@ -131,7 +135,7 @@
       span.textContent = `Open slide ${String(slide).padStart(2, '0')}`;
       b.append(strong, span);
       b.addEventListener('click', () => window.Route.goTo(slide, null));
-      el.related.append(b);
+      return b;
     });
   }
 
@@ -155,11 +159,8 @@
   }
 
   function renderRoadblocks(n) {
-    el.roadblocks.replaceChildren();
     el.roadblockDetail.replaceChildren();
-    const items = (data()[n] || {}).roadblocks || [];
-    if (!items.length) { el.roadblocks.append(emptyNote('No roadblocks recorded for this slide.')); return; }
-    items.forEach((item, i) => {
+    renderList(el.roadblocks, (data()[n] || {}).roadblocks || [], 'No roadblocks recorded for this slide.', (item, i) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'panel-card box roadblock-card';
@@ -169,15 +170,12 @@
       span.textContent = 'Open to see cause and common response';
       b.append(strong, span);
       b.addEventListener('click', () => openRoadblock(i));
-      el.roadblocks.append(b);
+      return b;
     });
   }
 
   function renderState(n) {
-    el.stateList.replaceChildren();
-    const items = (data()[n] || {}).state || [];
-    if (!items.length) { el.stateList.append(emptyNote('Nothing recorded yet for this slide.')); return; }
-    items.forEach(([label, value]) => {
+    renderList(el.stateList, (data()[n] || {}).state || [], 'Nothing recorded yet for this slide.', ([label, value]) => {
       const item = document.createElement('div');
       item.className = 'state-item box box--soft';
       const span = document.createElement('span');
@@ -185,7 +183,7 @@
       const strong = document.createElement('strong');
       strong.textContent = value;
       item.append(span, strong);
-      el.stateList.append(item);
+      return item;
     });
   }
 
