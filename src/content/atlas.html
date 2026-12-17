@@ -112,20 +112,18 @@
           </article>
 
 <article data-track="atlas" class="slide" data-slide="3" data-kicker="UNDERSTAND · THE HARNESS" data-title="The harness is the runtime machinery inside an agent" data-subtitle="The agent is the overall system; the harness manages its model interactions, tools, state, and execution.">
-            <p class="lead">The agent is the overall software system pursuing the task. The harness is the runtime machinery that makes the workflow operate: it prepares context, calls the model, interprets structured responses, checks permissions, invokes tools, records results, and decides whether to continue.</p>
+            <p class="lead">The agent is the overall software system pursuing the task. The harness is the runtime machinery inside it: it prepares context, calls the model, interprets structured responses, checks permissions, invokes tools, records results, and decides whether to continue. The harness is one part of the agent system, not the model and not the agent itself. Two applications using the same model can behave very differently, because their harnesses assemble context, expose tools, enforce permissions, and run the loop differently.</p>
             <p>In the Build track, the program you write is the harness.</p>
             <div class="diagram"><div class="diagram-row"><div class="diagram-box"><strong>You</strong><span>Request and constraints</span></div><span class="arrow">→</span><div class="diagram-box emphasis"><strong>Agent system</strong><span>Uses a harness, model, and tools</span></div><span class="arrow">↔</span><div class="diagram-box"><strong>Model</strong><span>Generates proposals</span></div></div><div class="diagram-row" style="margin-top:.7rem"><span class="arrow">↓</span><div class="diagram-box"><strong>Tools</strong><span>Read, create, move, verify</span></div><span class="arrow">↔</span><div class="diagram-box"><strong>Your files</strong><span>The real environment</span></div></div></div>
             <h2>One request becomes a controlled loop</h2>
             <div class="steps">
               <div class="step-row"><span class="step-no">1</span><div><h3>Prepare the request</h3><p>The harness combines your instructions with the relevant project or folder information.</p></div></div>
               <div class="step-row"><span class="step-no">2</span><div><h3>Ask the model</h3><p>The model returns a response, perhaps requesting a specific tool operation.</p></div></div>
-              <div class="step-row"><span class="step-no">3</span><div><h3>Check the proposal</h3><p>The harness checks whether the tool exists, whether its arguments and paths are valid, and whether it is permitted.</p></div></div>
+              <div class="step-row"><span class="step-no">3</span><div><h3>Check the proposal</h3><p>The harness checks whether the tool exists, whether its arguments and paths are valid, and whether it is permitted. This check is the control boundary between a proposal and anything real happening. It is not an infallible guardian: a check can contain a bug and a policy can miss a case, so it reduces risk and cannot guarantee correctness.</p></div></div>
               <div class="step-row"><span class="step-no">4</span><div><h3>Run and observe</h3><p>The harness invokes the tool, receives its result, retries or stops when a step fails, updates the task state, and decides what happens next.</p></div></div>
             </div>
-            <div class="callout good"><p><b>A useful mental model:</b> the model proposes; the harness checks and runs permitted operations; tools interact with the outside world. Together, these parts make up the agent.</p></div>
-            <p>The harness is the control boundary between a model's proposal and anything real happening, and it is not an infallible guardian: it reduces risk, it cannot guarantee correctness.</p>
-            <p>The harness is not synonymous with the agent, and it is not the model. It is one major part of the agent system. This is why two applications using the same model can behave very differently. They may assemble context differently, expose different tools, enforce different permissions, and manage the execution loop differently.</p>
-            <p>Where a product sits on that line is a configuration, not a category. A chat that only suggests becomes an actor once its harness exposes file tools and you grant access; take the tools away and it is back to suggestions. What separates a suggestion from an action is whether a tool is called, and whether it was permitted.</p>
+            <div class="callout good"><p><b>The division of labour:</b> the model proposes; the harness decides what is allowed and runs it; tools are what touch the outside world. Without the harness, a proposal changes nothing. Without the model, the harness has nothing to decide. Without tools, nothing outside the application changes.</p></div>
+            <p>Whether an application suggests or acts is a configuration, not a category: it depends on the tools the harness exposes and the permissions you grant.</p>
           </article>
 
 <article data-track="atlas" class="slide" data-slide="4" data-kicker="UNDERSTAND · TOOLS AND ACCESS" data-title="Tools are how the application interacts with the world" data-subtitle="A tool is a capability exposed through an interface. The harness decides when and how to call it.">
@@ -313,6 +311,6 @@ repeat until done or blocked</div>
               <div class="step-row"><span class="step-no">3</span><div><h3>Check the result yourself</h3><p>Compare proposed actions with actual changes. Learn where it was reliable and where it needed supervision.</p></div></div>
               <div class="step-row"><span class="step-no">4</span><div><h3>Change one thing at a time</h3><p>Only then try a different harness, model, memory provider, or orchestration feature.</p></div></div>
             </div>
-            <div class="callout good"><p><b>The point of this guide:</b> give you a mental model that lets you make your own decisions. Start small, understand the boundaries, and add complexity when a real limitation gives you a reason.</p></div>
+            <div class="callout good"><p><b>The point of this guide:</b> show you how the parts work, so you can make your own decisions. Start small, understand the boundaries, and add complexity when a real limitation gives you a reason.</p></div>
             <p>Next: slide 15 shows the same loop as a short script.</p>
           </article>

@@ -178,7 +178,7 @@ done</pre></div>
     <tr><td><code class="inline-code">{"action":"move","file":"invoice_042.pdf","to":"Invoices"}</code></td><td>Fields with names.</td><td>Parse it, check the action is allowed, then call something. That is the next two slides.</td></tr>
     <tr><td>“I have moved invoice_042.pdf to Invoices.”</td><td>A claim in the past tense.</td><td>Verification. The model may be describing an action it has no ability to perform.</td></tr>
   </tbody></table></div>
-  <div class="callout"><h3>The mental model to keep</h3><p><b>The model proposes. Your program decides. Your program acts.</b> Every later improvement in this guide is a change to the middle and last parts, not to the first.</p></div>
+  <div class="callout"><h3>The division of labour to keep</h3><p><b>The model proposes. Your program decides. Your program acts.</b> Every later improvement in this guide is a change to the middle and last parts, not to the first.</p></div>
   <div class="two-col">
     <div class="mini-card"><span class="tag">WHAT THE TEXT CAN BE</span><h3>Anything expressible</h3><p>A sentence, a list, a JSON object written as characters, a plan, an apology, a confident wrong answer.</p></div>
     <div class="mini-card"><span class="tag">WHAT THE TEXT CANNOT BE</span><h3>An action that already happened</h3><p>A model without tools cannot change your files, and a model with tools changes them only when your code calls the tool.</p></div>
