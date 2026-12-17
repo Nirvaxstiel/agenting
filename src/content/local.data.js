@@ -1,6 +1,6 @@
 window.DECK_SLIDES = window.DECK_SLIDES || {};
 Object.assign(window.DECK_SLIDES, {
- "31": {
+ "{{num:what-model-is}}": {
   "state": [
    [
     "Current step",
@@ -22,19 +22,19 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "The model in the agent loop",
-    2
+    "{{num:model}}"
    ],
    [
     "The harness",
-    3
+    "{{num:harness}}"
    ],
    [
     "Weights",
-    32
+    "{{num:weights}}"
    ],
    [
     "Context and memory",
-    11
+    "{{num:context}}"
    ]
   ],
   "roadblocks": [
@@ -50,7 +50,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "32": {
+ "{{num:weights}}": {
   "state": [
    [
     "Current step",
@@ -72,15 +72,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "What a model is",
-    31
+    "{{num:what-model-is}}"
    ],
    [
     "Matrix multiplication",
-    33
+    "{{num:matmul}}"
    ],
    [
     "Quantization",
-    34
+    "{{num:quantization}}"
    ]
   ],
   "roadblocks": [
@@ -96,7 +96,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "33": {
+ "{{num:matmul}}": {
   "state": [
    [
     "Current step",
@@ -118,15 +118,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Weights",
-    32
+    "{{num:weights}}"
    ],
    [
     "Quantization",
-    34
+    "{{num:quantization}}"
    ],
    [
     "Model size and hardware",
-    35
+    "{{num:size}}"
    ]
   ],
   "roadblocks": [
@@ -142,7 +142,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "34": {
+ "{{num:quantization}}": {
   "state": [
    [
     "Current step",
@@ -164,15 +164,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Weights",
-    32
+    "{{num:weights}}"
    ],
    [
     "Matrix multiplication",
-    33
+    "{{num:matmul}}"
    ],
    [
     "Model size and hardware",
-    35
+    "{{num:size}}"
    ]
   ],
   "roadblocks": [
@@ -188,7 +188,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "35": {
+ "{{num:size}}": {
   "state": [
    [
     "Current step",
@@ -210,15 +210,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Quantization",
-    34
+    "{{num:quantization}}"
    ],
    [
     "Weights",
-    32
+    "{{num:weights}}"
    ],
    [
     "Running it locally",
-    39
+    "{{num:run-local}}"
    ]
   ],
   "roadblocks": [
@@ -234,7 +234,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "36": {
+ "{{num:modalities}}": {
   "state": [
    [
     "Current step",
@@ -256,15 +256,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Generation: tokens and steps",
-    37
+    "{{num:generation}}"
    ],
    [
     "The model",
-    2
+    "{{num:model}}"
    ],
    [
     "The harness",
-    3
+    "{{num:harness}}"
    ]
   ],
   "roadblocks": [
@@ -280,7 +280,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "37": {
+ "{{num:generation}}": {
   "state": [
    [
     "Current step",
@@ -302,15 +302,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Language and image models",
-    36
+    "{{num:modalities}}"
    ],
    [
     "Model size and hardware",
-    35
+    "{{num:size}}"
    ],
    [
     "Speech models",
-    38
+    "{{num:audio}}"
    ]
   ],
   "roadblocks": [
@@ -326,7 +326,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "38": {
+ "{{num:audio}}": {
   "state": [
    [
     "Current step",
@@ -348,15 +348,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Providers and economics",
-    12
+    "{{num:providers}}"
    ],
    [
     "Running it locally",
-    39
+    "{{num:run-local}}"
    ],
    [
     "Generation: tokens and steps",
-    37
+    "{{num:generation}}"
    ]
   ],
   "roadblocks": [
@@ -372,7 +372,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "39": {
+ "{{num:run-local}}": {
   "state": [
    [
     "Current step",
@@ -398,15 +398,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Providers and economics",
-    12
+    "{{num:providers}}"
    ],
    [
     "Model size and hardware",
-    35
+    "{{num:size}}"
    ],
    [
     "Quantization",
-    34
+    "{{num:quantization}}"
    ]
   ],
   "roadblocks": [

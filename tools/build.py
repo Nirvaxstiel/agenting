@@ -2,26 +2,52 @@
 """Inline the split source into one transferable HTML file.
 
 Source layout:
-  src/index.html       shell with <!--@include:path--> markers, <link> and <script src> tags
+  src/index.html       shell with <!--@slides--> and <link> / <script src> tags
   src/styles/*.css     tokens, shell, components, palette, responsive, tracks, runtime
   src/js/*.js          engine, router, palette, boot
   src/content/*        per-track markup fragments and data objects
+  src/content/slides.json  the slide manifest: track order, groups and slide keys
   src/assets/*         images and the woff2 body font, base64-inlined into data URIs
+
+The manifest defines the document structure. Each <article> carries data-key; the
+build assigns data-slide (the article's zero-based index in manifest order) and
+data-track (the manifest track id), and emits the articles in manifest order.
+Cross-references are written as keys in the source and resolved to numbers here:
+  {{slide:key}}   -> "slide 24"   (prose)
+  {{Slide:key}}   -> "Slide 24"   (prose, sentence start)
+  {{num:key}}     -> "24"         (attributes; in JS a quoted "{{num:key}}" becomes 24)
+  {{pad:key}}     -> "00"         (zero-padded two-digit label)
 
 Run:  python tools/build.py   ->   dist/agenting.html
 """
 from pathlib import Path
 import base64
+import json
 import re
+import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
+CONTENT = SRC / "content"
+MANIFEST = CONTENT / "slides.json"
 OUT = ROOT / "dist" / "agenting.html"
 INCLUDE = re.compile(r"<!--@include:([^>]+?)-->")
 LINK = re.compile(r'<link rel="stylesheet" href="([^"]+)">')
 SCRIPT = re.compile(r'<script src="([^"]+)"></script>')
 IMAGE = re.compile(r'(<img\b[^>]*?\ssrc=")(assets/[^"]+)(")')
-FONT = re.compile(r'url\("?(assets/[^")]+\.woff2)"?\)')
+FONT = re.compile(r'url\("?(assets/[^"\\)]+\.woff2)"?\)')
+TOKEN = re.compile(r"\{\{(num|slide|Slide|pad):([A-Za-z0-9_-]+)\}\}")
+JS_KEY = re.compile(r'"\{\{num:([A-Za-z0-9_-]+)\}\}"(\s*:)')
+JS_NUM = re.compile(r'"\{\{num:([A-Za-z0-9_-]+)\}\}"')
+ARTICLE = re.compile(r"<article\b([^>]*)>(.*?)</article>", re.S)
+
+
+class BuildError(Exception):
+    pass
+
+
+def one_line(text):
+    return " ".join(text.split())
 
 
 def inline_image(match):
@@ -45,17 +71,152 @@ def read(rel):
     return path.read_text(encoding="utf-8") if path.exists() else ""
 
 
+def load_manifest():
+    if not MANIFEST.exists():
+        raise BuildError(f"missing manifest: {MANIFEST}")
+    try:
+        data = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise BuildError(f"slides.json is not valid JSON: {exc}")
+    tracks = data.get("tracks")
+    if not isinstance(tracks, list) or not tracks:
+        raise BuildError("slides.json: 'tracks' must be a non-empty list")
+    order = []
+    seen = set()
+    track_ids = set()
+    for track in tracks:
+        tid = track.get("id")
+        source = track.get("source")
+        groups = track.get("groups")
+        if not tid or not source or not isinstance(groups, list):
+            raise BuildError("slides.json: each track needs id, source and groups")
+        if tid in track_ids:
+            raise BuildError(f"slides.json: duplicate track id '{tid}'")
+        track_ids.add(tid)
+        if not (CONTENT / source).exists():
+            raise BuildError(f"slides.json: source file '{source}' for track '{tid}' not found")
+        for group in groups:
+            for key in group.get("slides", []):
+                if key in seen:
+                    raise BuildError(f"slides.json: slide key '{key}' repeats")
+                seen.add(key)
+                order.append((key, tid, source))
+    if not order:
+        raise BuildError("slides.json: no slides declared")
+    return tracks, order
+
+
+def collect_articles(source, track_id):
+    text = read(f"content/{source}")
+    articles = {}
+    seen = 0
+    for match in ARTICLE.finditer(text):
+        seen += 1
+        attrs = match.group(1)
+        km = re.search(r'\bdata-key="([^"]*)"', attrs)
+        if not km or not km.group(1):
+            raise BuildError(f"{source}: article {seen} has no data-key")
+        key = km.group(1)
+        if key in articles:
+            raise BuildError(f"{source}: slide key '{key}' repeats")
+        clean = re.sub(r'\s+data-(?:slide|track)="[^"]*"', "", attrs)
+        body = "<article" + clean + ">" + match.group(2) + "</article>"
+        articles[key] = body
+    return articles
+
+
+def resolve_text(text, indexes, where):
+    def repl(match):
+        kind, key = match.group(1), match.group(2)
+        if key not in indexes:
+            raise BuildError(f"{where}: unknown slide key '{key}'")
+        n = indexes[key]
+        if kind == "num":
+            return str(n)
+        if kind == "pad":
+            return f"{n:02d}"
+        if kind == "slide":
+            return f"slide {n}"
+        return f"Slide {n}"
+    return TOKEN.sub(repl, text)
+
+
+def resolve_html(text, indexes, where):
+    return resolve_text(text, indexes, where)
+
+
+def resolve_js(text, indexes, where):
+    def key_repl(match):
+        key = match.group(1)
+        if key not in indexes:
+            raise BuildError(f"{where}: unknown slide key '{key}'")
+        return '"%d"%s' % (indexes[key], match.group(2))
+
+    def num_repl(match):
+        key = match.group(1)
+        if key not in indexes:
+            raise BuildError(f"{where}: unknown slide key '{key}'")
+        return str(indexes[key])
+
+    text = JS_KEY.sub(key_repl, text)
+    text = JS_NUM.sub(num_repl, text)
+    return resolve_text(text, indexes, where)
+
+
 def main():
+    tracks, order = load_manifest()
+    indexes = {key: i for i, (key, _, _) in enumerate(order)}
+
+    articles = {}
+    for track in tracks:
+        found = collect_articles(track["source"], track["id"])
+        for key in found:
+            if key in articles:
+                raise BuildError(f"{track['source']}: slide key '{key}' repeats")
+            if key not in indexes:
+                raise BuildError(f"{track['source']}: article key '{key}' is not in slides.json")
+        articles.update(found)
+
+    slides_html = []
+    for i, (key, track_id, source) in enumerate(order):
+        if key not in articles:
+            raise BuildError(f"slides.json: manifest key '{key}' has no article in {source}")
+        attrs_and_body = articles[key]
+        attrs, body = attrs_and_body.split(">", 1)
+        attrs = re.sub(r'\s+data-(?:slide|track)="[^"]*"', "", attrs)
+        tag = f'{attrs} data-slide="{i}" data-track="{track_id}">'
+        article = tag + body
+        slides_html.append(resolve_html(article, indexes, source))
+
     html = read("index.html")
+    if "<!--@slides-->" not in html:
+        raise BuildError("index.html: <!--@slides--> marker not found")
+    html = html.replace("<!--@slides-->", "\n".join(slides_html))
+    html = resolve_html(html, indexes, "index.html")
     html = INCLUDE.sub(lambda m: read(m.group(1)), html)
     html = LINK.sub(lambda m: "<style>\n" + read(m.group(1)) + "\n</style>", html)
-    html = SCRIPT.sub(lambda m: "<script>\n" + read(m.group(1)) + "\n</script>", html)
+    html = SCRIPT.sub(
+        lambda m: "<script>\n" + resolve_js(read(m.group(1)), indexes, m.group(1)) + "\n</script>",
+        html,
+    )
     html = IMAGE.sub(inline_image, html)
     html = FONT.sub(inline_font, html)
+
+    leftover = TOKEN.findall(html)
+    if leftover:
+        raise BuildError(f"unresolved slide tokens in output: {leftover[:5]}")
+    if "{{" in html and ("slide:" in html or "num:" in html):
+        raise BuildError("unresolved slide token in output")
+
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(html, encoding="utf-8")
-    print(f"{OUT.name}: {len(html):,} bytes -> {OUT}")
+    with open(OUT, "w", encoding="utf-8", newline="") as fh:
+        fh.write(html)
+    print(f"{OUT.name}: {len(html):,} bytes, {len(order)} slides -> {OUT}")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except BuildError as exc:
+        print(f"build failed: {exc}", file=sys.stderr)
+        sys.exit(1)

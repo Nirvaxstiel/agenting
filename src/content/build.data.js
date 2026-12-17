@@ -1,6 +1,6 @@
 window.DECK_SLIDES = window.DECK_SLIDES || {};
 Object.assign(window.DECK_SLIDES, {
- "16": {
+ "{{num:hello}}": {
   "state": [
    [
     "Current step",
@@ -22,15 +22,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Tools and access",
-    4
+    "{{num:tools}}"
    ],
    [
     "The harness",
-    3
+    "{{num:harness}}"
    ],
    [
     "Why this guide exists",
-    0
+    "{{num:intro}}"
    ]
   ],
   "roadblocks": [
@@ -46,7 +46,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "17": {
+ "{{num:for-loop}}": {
   "state": [
    [
     "Current step",
@@ -68,15 +68,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "The harness",
-    3
+    "{{num:harness}}"
    ],
    [
     "Complete the loop",
-    24
+    "{{num:loop}}"
    ],
    [
     "Model versus harness",
-    2
+    "{{num:model}}"
    ]
   ],
   "roadblocks": [
@@ -92,7 +92,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "18": {
+ "{{num:call}}": {
   "state": [
    [
     "Current step",
@@ -114,15 +114,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Providers and economics",
-    12
+    "{{num:providers}}"
    ],
    [
     "Running it locally",
-    39
+    "{{num:run-local}}"
    ],
    [
     "Context is what the model sees",
-    11
+    "{{num:context}}"
    ]
   ],
   "roadblocks": [
@@ -138,7 +138,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "19": {
+ "{{num:text}}": {
   "state": [
    [
     "Current step",
@@ -160,15 +160,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Model versus harness",
-    2
+    "{{num:model}}"
    ],
    [
     "Tools and access",
-    4
+    "{{num:tools}}"
    ],
    [
     "What the model does",
-    2
+    "{{num:model}}"
    ]
   ],
   "roadblocks": [
@@ -179,7 +179,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "20": {
+ "{{num:parsing}}": {
   "state": [
    [
     "Current step",
@@ -201,15 +201,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Permissions and review",
-    8
+    "{{num:review}}"
    ],
    [
     "Decision models",
-    6
+    "{{num:classify}}"
    ],
    [
     "Tools and access",
-    4
+    "{{num:tools}}"
    ]
   ],
   "roadblocks": [
@@ -225,7 +225,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "21": {
+ "{{num:tool-request}}": {
   "state": [
    [
     "Current step",
@@ -247,15 +247,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Permissions and review",
-    8
+    "{{num:review}}"
    ],
    [
     "Tools and access",
-    4
+    "{{num:tools}}"
    ],
    [
     "The tool",
-    22
+    "{{num:mock-tool}}"
    ]
   ],
   "roadblocks": [
@@ -266,7 +266,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "22": {
+ "{{num:mock-tool}}": {
   "state": [
    [
     "Current step",
@@ -288,15 +288,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Tools and access",
-    4
+    "{{num:tools}}"
    ],
    [
     "Permissions and review",
-    8
+    "{{num:review}}"
    ],
    [
     "Complete the loop",
-    24
+    "{{num:loop}}"
    ]
   ],
   "roadblocks": [
@@ -312,7 +312,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "23": {
+ "{{num:tool-result}}": {
   "state": [
    [
     "Current step",
@@ -338,15 +338,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Context is what the model sees",
-    11
+    "{{num:context}}"
    ],
    [
     "Failure recovery",
-    10
+    "{{num:obstacles}}"
    ],
    [
     "Complete the loop",
-    24
+    "{{num:loop}}"
    ]
   ],
   "roadblocks": [
@@ -362,7 +362,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "24": {
+ "{{num:loop}}": {
   "state": [
    [
     "Current step",
@@ -384,15 +384,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "The harness",
-    3
+    "{{num:harness}}"
    ],
    [
     "Execution and verification",
-    9
+    "{{num:execute}}"
    ],
    [
     "Guardrails",
-    29
+    "{{num:safeguards}}"
    ]
   ],
   "roadblocks": [
@@ -408,7 +408,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "25": {
+ "{{num:folder-loop}}": {
   "state": [
    [
     "Current step",
@@ -430,19 +430,19 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "A familiar task",
-    1
+    "{{num:request}}"
    ],
    [
     "Execution and verification",
-    9
+    "{{num:execute}}"
    ],
    [
     "Permissions and review",
-    8
+    "{{num:review}}"
    ],
    [
     "Skills and protocols",
-    30
+    "{{num:protocol}}"
    ]
   ],
   "roadblocks": [
@@ -453,7 +453,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "26": {
+ "{{num:tool-basics}}": {
   "state": [
    [
     "Current step",
@@ -475,15 +475,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Tools and access",
-    4
+    "{{num:tools}}"
    ],
    [
     "Permissions and review",
-    8
+    "{{num:review}}"
    ],
    [
     "Why MCP exists",
-    30
+    "{{num:protocol}}"
    ]
   ],
   "roadblocks": [
@@ -494,7 +494,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "27": {
+ "{{num:services}}": {
   "state": [
    [
     "Current step",
@@ -516,15 +516,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Providers and economics",
-    12
+    "{{num:providers}}"
    ],
    [
     "What leaves your machine",
-    28
+    "{{num:data-edges}}"
    ],
    [
     "Why MCP exists",
-    30
+    "{{num:protocol}}"
    ]
   ],
   "roadblocks": [
@@ -535,7 +535,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "28": {
+ "{{num:data-edges}}": {
   "state": [
    [
     "Current step",
@@ -557,15 +557,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Privacy and providers",
-    12
+    "{{num:providers}}"
    ],
    [
     "Running it locally",
-    39
+    "{{num:run-local}}"
    ],
    [
     "Guardrails",
-    29
+    "{{num:safeguards}}"
    ]
   ],
   "roadblocks": [
@@ -576,7 +576,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "29": {
+ "{{num:safeguards}}": {
   "state": [
    [
     "Current step",
@@ -598,15 +598,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Permissions and review",
-    8
+    "{{num:review}}"
    ],
    [
     "Roadblocks",
-    10
+    "{{num:obstacles}}"
    ],
    [
     "Why MCP exists",
-    30
+    "{{num:protocol}}"
    ]
   ],
   "roadblocks": [
@@ -622,7 +622,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "30": {
+ "{{num:protocol}}": {
   "state": [
    [
     "Current step",
@@ -648,19 +648,19 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Tools and access",
-    4
+    "{{num:tools}}"
    ],
    [
     "Choosing a starting point",
-    14
+    "{{num:starting-point}}"
    ],
    [
     "Connecting to services",
-    27
+    "{{num:services}}"
    ],
    [
     "Context and memory",
-    11
+    "{{num:context}}"
    ]
   ],
   "roadblocks": [
@@ -676,7 +676,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "15": {
+ "{{num:whole-program}}": {
   "state": [
    [
     "Current step",
@@ -698,15 +698,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "The harness",
-    3
+    "{{num:harness}}"
    ],
    [
     "The loop, assembled",
-    24
+    "{{num:loop}}"
    ],
    [
     "What a program is",
-    16
+    "{{num:hello}}"
    ]
   ],
   "roadblocks": [

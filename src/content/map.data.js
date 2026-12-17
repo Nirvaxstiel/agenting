@@ -1,6 +1,6 @@
 window.DECK_SLIDES = window.DECK_SLIDES || {};
 Object.assign(window.DECK_SLIDES, {
- "40": {
+ "{{num:whole-map}}": {
   "state": [
    [
     "Current step",
@@ -22,15 +22,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Why this guide exists",
-    0
+    "{{num:intro}}"
    ],
    [
     "Choosing a starting point",
-    14
+    "{{num:starting-point}}"
    ],
    [
     "The whole program",
-    15
+    "{{num:whole-program}}"
    ]
   ],
   "roadblocks": [

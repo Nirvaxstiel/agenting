@@ -1,0 +1,40 @@
+{
+  "tracks": [
+    {
+      "id": "atlas",
+      "label": "Understand",
+      "source": "atlas.html",
+      "groups": [
+        { "name": "Start here", "slides": ["intro", "request"] },
+        { "name": "Understand the moving parts", "slides": ["model", "harness", "tools", "inspect", "classify", "plan", "review", "execute"] },
+        { "name": "Go further", "slides": ["obstacles", "context", "providers", "delegation", "starting-point"] }
+      ]
+    },
+    {
+      "id": "build",
+      "label": "Build",
+      "source": "build.html",
+      "groups": [
+        { "name": "From zero to a loop", "slides": ["whole-program", "hello", "for-loop", "call", "text", "parsing", "tool-request", "mock-tool", "tool-result", "loop"] },
+        { "name": "Beyond the loop", "slides": ["folder-loop", "tool-basics", "services", "data-edges", "safeguards", "protocol"] }
+      ]
+    },
+    {
+      "id": "local",
+      "label": "Run locally",
+      "source": "local.html",
+      "groups": [
+        { "name": "What a model is made of", "slides": ["what-model-is", "weights", "matmul", "quantization", "size"] },
+        { "name": "Modalities and trade-offs", "slides": ["modalities", "generation", "audio", "run-local"] }
+      ]
+    },
+    {
+      "id": "map",
+      "label": "The whole map",
+      "source": "map.html",
+      "groups": [
+        { "name": "Closing", "slides": ["whole-map"] }
+      ]
+    }
+  ]
+}

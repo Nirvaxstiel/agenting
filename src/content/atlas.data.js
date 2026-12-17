@@ -1,6 +1,6 @@
 window.DECK_SLIDES = window.DECK_SLIDES || {};
 Object.assign(window.DECK_SLIDES, {
- "0": {
+ "{{num:intro}}": {
   "state": [
    [
     "Current phase",
@@ -26,19 +26,19 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Model",
-    2
+    "{{num:model}}"
    ],
    [
     "Harness",
-    3
+    "{{num:harness}}"
    ],
    [
     "Tools",
-    4
+    "{{num:tools}}"
    ],
    [
     "Choose a starting point",
-    14
+    "{{num:starting-point}}"
    ]
   ],
   "roadblocks": [
@@ -54,7 +54,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "1": {
+ "{{num:request}}": {
   "state": [
    [
     "Current phase",
@@ -80,19 +80,19 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Model",
-    2
+    "{{num:model}}"
    ],
    [
     "Harness",
-    3
+    "{{num:harness}}"
    ],
    [
     "Tools and access",
-    4
+    "{{num:tools}}"
    ],
    [
     "Case-study inspection",
-    5
+    "{{num:inspect}}"
    ]
   ],
   "roadblocks": [
@@ -103,7 +103,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "2": {
+ "{{num:model}}": {
   "state": [
    [
     "Current phase",
@@ -129,15 +129,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Harness",
-    3
+    "{{num:harness}}"
    ],
    [
     "Inference providers",
-    12
+    "{{num:providers}}"
    ],
    [
     "Decision models",
-    6
+    "{{num:classify}}"
    ]
   ],
   "roadblocks": [
@@ -148,7 +148,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "3": {
+ "{{num:harness}}": {
   "state": [
    [
     "Current phase",
@@ -174,19 +174,19 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Control loop",
-    9
+    "{{num:execute}}"
    ],
    [
     "Tools",
-    4
+    "{{num:tools}}"
    ],
    [
     "Context and memory",
-    11
+    "{{num:context}}"
    ],
    [
     "Orchestration",
-    13
+    "{{num:delegation}}"
    ]
   ],
   "roadblocks": [
@@ -202,7 +202,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "4": {
+ "{{num:tools}}": {
   "state": [
    [
     "Current phase",
@@ -228,15 +228,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Permissions and review",
-    8
+    "{{num:review}}"
    ],
    [
     "Execution loop",
-    9
+    "{{num:execute}}"
    ],
    [
     "Roadblocks",
-    10
+    "{{num:obstacles}}"
    ]
   ],
   "roadblocks": [
@@ -252,7 +252,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "5": {
+ "{{num:inspect}}": {
   "state": [
    [
     "Current phase",
@@ -278,15 +278,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Context",
-    11
+    "{{num:context}}"
    ],
    [
     "Classification",
-    6
+    "{{num:classify}}"
    ],
    [
     "Privacy and providers",
-    12
+    "{{num:providers}}"
    ]
   ],
   "roadblocks": [
@@ -297,7 +297,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "6": {
+ "{{num:classify}}": {
   "state": [
    [
     "Current phase",
@@ -323,15 +323,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Decision models",
-    6
+    "{{num:classify}}"
    ],
    [
     "DAG planning",
-    7
+    "{{num:plan}}"
    ],
    [
     "Validation",
-    8
+    "{{num:review}}"
    ]
   ],
   "roadblocks": [
@@ -347,7 +347,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "7": {
+ "{{num:plan}}": {
   "state": [
    [
     "Current phase",
@@ -373,15 +373,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Decision models",
-    6
+    "{{num:classify}}"
    ],
    [
     "Subagents",
-    13
+    "{{num:delegation}}"
    ],
    [
     "Execution loop",
-    9
+    "{{num:execute}}"
    ]
   ],
   "roadblocks": [
@@ -392,7 +392,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "8": {
+ "{{num:review}}": {
   "state": [
    [
     "Current phase",
@@ -418,15 +418,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Permissions",
-    4
+    "{{num:tools}}"
    ],
    [
     "Prompt injection",
-    10
+    "{{num:obstacles}}"
    ],
    [
     "Verification",
-    9
+    "{{num:execute}}"
    ]
   ],
   "roadblocks": [
@@ -442,7 +442,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "9": {
+ "{{num:execute}}": {
   "state": [
    [
     "Current phase",
@@ -468,19 +468,19 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Harness",
-    3
+    "{{num:harness}}"
    ],
    [
     "Tools",
-    4
+    "{{num:tools}}"
    ],
    [
     "Failure recovery",
-    10
+    "{{num:obstacles}}"
    ],
    [
     "Observability",
-    10
+    "{{num:obstacles}}"
    ]
   ],
   "roadblocks": [
@@ -496,7 +496,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "10": {
+ "{{num:obstacles}}": {
   "state": [
    [
     "Current phase",
@@ -522,15 +522,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Permissions",
-    8
+    "{{num:review}}"
    ],
    [
     "Context boundaries",
-    11
+    "{{num:context}}"
    ],
    [
     "Execution state",
-    9
+    "{{num:execute}}"
    ]
   ],
   "roadblocks": [
@@ -546,7 +546,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "11": {
+ "{{num:context}}": {
   "state": [
    [
     "Current phase",
@@ -572,15 +572,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Inference caching",
-    12
+    "{{num:providers}}"
    ],
    [
     "Retrieval and RAG",
-    11
+    "{{num:context}}"
    ],
    [
     "Decision models",
-    6
+    "{{num:classify}}"
    ]
   ],
   "roadblocks": [
@@ -601,7 +601,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "12": {
+ "{{num:providers}}": {
   "state": [
    [
     "Current phase",
@@ -627,15 +627,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Model versus harness",
-    2
+    "{{num:model}}"
    ],
    [
     "Authentication",
-    12
+    "{{num:providers}}"
    ],
    [
     "Choosing a harness",
-    14
+    "{{num:starting-point}}"
    ]
   ],
   "roadblocks": [
@@ -651,7 +651,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "13": {
+ "{{num:delegation}}": {
   "state": [
    [
     "Current phase",
@@ -677,15 +677,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "DAG planning",
-    7
+    "{{num:plan}}"
    ],
    [
     "Harness",
-    3
+    "{{num:harness}}"
    ],
    [
     "Permissions",
-    8
+    "{{num:review}}"
    ]
   ],
   "roadblocks": [
@@ -701,7 +701,7 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "14": {
+ "{{num:starting-point}}": {
   "state": [
    [
     "Current phase",
@@ -727,15 +727,15 @@ Object.assign(window.DECK_SLIDES, {
   "related": [
    [
     "Model versus harness",
-    2
+    "{{num:model}}"
    ],
    [
     "Provider choices",
-    12
+    "{{num:providers}}"
    ],
    [
     "Python on Windows",
-    16
+    "{{num:hello}}"
    ]
   ],
   "roadblocks": [
