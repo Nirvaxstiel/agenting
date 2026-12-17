@@ -94,16 +94,27 @@
   --t-accent: #2f6b63; --t-accent-dark: #1f524b; --t-accent-muted: #4f6f65;
   /* warning: amber that sits on paper; the good callout shares --t-select */
   --t-warning-soft: #f5e9cf; --t-warning-ink: #5d4f30; --t-warning-ink-deep: #4d3d1c;
-  /* code + terminal: warm code sheets, a dark ink terminal printed on them */
-  --t-code-bg: #f7f3e6; --t-code-hover: #efe9d8;
+  /* code + terminal: warm code sheets, a dark ink terminal printed on them; the
+     focused code line takes the select tint here and a deeper teal in dark */
+  --t-code-bg: #f7f3e6; --t-code-hover: #efe9d8; --t-code-focus: #dfeae2;
   --t-runbox-head: #f2eddd;
   --t-terminal-bg: #221f17; --t-terminal-head: #2b271d; --t-terminal-line: #443c2c;
   --t-terminal-ink: #ece3cf; --t-terminal-head-ink: #b3a88c; --t-terminal-prompt: #e0b76a;
   --t-mark-bg: #f2dfa0; --t-mark-ink: #40330a;
   --t-glass-surface: rgba(253,251,246,.96); --t-toast-bg: rgba(253,251,246,.97);
   --t-backdrop: rgba(42,36,22,.38);
-  /* syntax hues */
-  --t-tok-kw: #6b3d84; --t-tok-str: #2c6a44; --t-tok-num: #9a4e22; --t-tok-call: #1e5870;
+  /* syntax hues: complements to the ink-teal accent on warm paper. Keyword and
+     constant share crimson; string is olive, number rust, call teal, comment
+     ink-4 (>= 4.5:1 on the code sheet and the sunken interface strip). */
+  --t-tok-kw: #b02a4a; --t-tok-const: #b02a4a; --t-tok-str: #4a6b2a; --t-tok-num: #9a4e22;
+  --t-tok-call: #1e5870; --t-tok-com: #6b624c;
+  /* prose colour: inline code chips sit on a warm tint with accent ink; the
+     editorial keyword span takes accent ink with an amber marker underline.
+     The tint is one step warmer than surface-soft so chips read as words.
+     Strong/bold text takes the keyword crimson here (5.2:1 or better on every
+     paper ground, including the green callout); dark takes the neon accent
+     because pulse pink fails on the callout ground. */
+  --t-chip-bg: #f0e8d6; --t-strong: #b02a4a;
   --t-shadow-card: 0 10px 30px rgba(74,60,32,.07);
   --t-shadow-pop: 0 26px 64px rgba(74,60,32,.26);
   --t-scroll-thumb: rgba(92,82,60,.30); --t-scroll-thumb-hover: rgba(92,82,60,.54); --t-scroll-track: transparent;
@@ -127,13 +138,15 @@
   --shadow-card: var(--t-shadow-card); --shadow-pop: var(--t-shadow-pop);
   --accent: var(--t-accent); --accent-dark: var(--t-accent-dark); --accent-muted: var(--t-accent-muted);
   --warning-soft: var(--t-warning-soft); --warning-ink: var(--t-warning-ink); --warning-ink-deep: var(--t-warning-ink-deep);
-  --code-bg: var(--t-code-bg); --code-hover: var(--t-code-hover);
+  --code-bg: var(--t-code-bg); --code-hover: var(--t-code-hover); --code-focus: var(--t-code-focus);
   --runbox-head: var(--t-runbox-head);
   --terminal-bg: var(--t-terminal-bg); --terminal-head: var(--t-terminal-head); --terminal-line: var(--t-terminal-line);
   --terminal-ink: var(--t-terminal-ink); --terminal-head-ink: var(--t-terminal-head-ink); --terminal-prompt: var(--t-terminal-prompt);
   --mark-bg: var(--t-mark-bg); --mark-ink: var(--t-mark-ink);
   --glass-surface: var(--t-glass-surface); --toast-bg: var(--t-toast-bg); --backdrop: var(--t-backdrop);
-  --tok-kw: var(--t-tok-kw); --tok-str: var(--t-tok-str); --tok-num: var(--t-tok-num); --tok-call: var(--t-tok-call);
+  --tok-kw: var(--t-tok-kw); --tok-const: var(--t-tok-const); --tok-str: var(--t-tok-str); --tok-num: var(--t-tok-num);
+  --tok-call: var(--t-tok-call); --tok-com: var(--t-tok-com);
+  --chip-bg: var(--t-chip-bg); --strong: var(--t-strong);
   --scroll-thumb: var(--t-scroll-thumb); --scroll-thumb-hover: var(--t-scroll-thumb-hover); --scroll-track: var(--t-scroll-track);
 
   /* Scales that both themes share, declared once. */
@@ -199,8 +212,16 @@
    surfaces, and the amber mark becomes a deep amber chip. The nav rail tints
    flip with the surfaces: the open group sits on a faint tint close to the card,
    hover is a neutral blue-grey step (not green), and the active item sits on the
-   reverse-video slab. Muted #4a5f6d from the scheme is used only for rules and comments; the
-   faintest text step is lifted to #5f7f8f to clear 4.5:1. */
+   reverse-video slab. Syntax hues follow the same split. Dark takes the Ghost in
+   the Shell palette: keyword and constant pulse pink, string neon green, number
+   amber, function call teal, comment the comment.doc grey-blue (the theme's own
+   comment colour fails 4.5:1 and magenta is never text). Light takes complements
+   to the ink-teal accent on warm paper: keyword and constant crimson, string
+   olive, number rust, function call teal, comment ink-4. Prose colour reads the
+   same tokens: inline code is accent ink on --t-chip-bg, strong text is
+   --t-strong, the .kw span is accent ink with a 2px --marker underline, h3 and
+   th take accent-dark and marker-ink, list markers take the accent. The faintest
+   text step is lifted to clear 4.5:1 in both themes. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
@@ -227,14 +248,21 @@
     --t-warning-line: #ffa726; --t-good-line: #00ff9f;
     --t-accent: #00ff9f; --t-accent-dark: #5cffc0; --t-accent-muted: #7fd4b8;
     --t-warning-soft: #2a1e0c; --t-warning-ink: #ffd28a; --t-warning-ink-deep: #ffe4b5;
-    --t-code-bg: #0b1118; --t-code-hover: #111a24;
+    --t-code-bg: #0b1118; --t-code-hover: #111a24; --t-code-focus: #031a13;
     --t-runbox-head: #0e161f;
     --t-terminal-bg: #05090d; --t-terminal-head: #0a1218; --t-terminal-line: #123c31;
     --t-terminal-ink: #c8f7e6; --t-terminal-head-ink: #7eae9e; --t-terminal-prompt: #00ff9f;
     --t-mark-bg: #6b4a0a; --t-mark-ink: #ffd98a;
     --t-glass-surface: rgba(13,17,23,.94); --t-toast-bg: rgba(10,14,20,.97);
     --t-backdrop: rgba(3,6,10,.72);
-    --t-tok-kw: #d08cff; --t-tok-str: #4dd0e1; --t-tok-num: #ffb74d; --t-tok-call: #ff5c8f;
+    /* syntax hues: Ghost in the Shell palette. Keyword and constant pulse pink
+       #ff0066, string neon green, number amber, call teal, comment doc grey-blue
+       #6b8e9e (the theme's #4a5f6d fails contrast; magenta #ab47bc never text). */
+    --t-tok-kw: #ff0066; --t-tok-const: #ff0066; --t-tok-str: #00ff9f; --t-tok-num: #ffa726;
+    --t-tok-call: #00d4aa; --t-tok-com: #6b8e9e;
+    /* prose colour: inline code chips on a deep teal tint with neon accent ink;
+       strong text takes the neon accent, since pulse pink fails on the callout */
+    --t-chip-bg: #102620; --t-strong: #00ff9f;
     --t-shadow-card: 0 10px 30px rgba(0,0,0,.55);
     --t-shadow-pop: 0 26px 64px rgba(0,0,0,.72);
     --t-scroll-thumb: rgba(179,229,252,.30); --t-scroll-thumb-hover: rgba(179,229,252,.55); --t-scroll-track: transparent;
@@ -266,14 +294,17 @@
   --t-warning-line: #ffa726; --t-good-line: #00ff9f;
   --t-accent: #00ff9f; --t-accent-dark: #5cffc0; --t-accent-muted: #7fd4b8;
   --t-warning-soft: #2a1e0c; --t-warning-ink: #ffd28a; --t-warning-ink-deep: #ffe4b5;
-  --t-code-bg: #0b1118; --t-code-hover: #111a24;
+  --t-code-bg: #0b1118; --t-code-hover: #111a24; --t-code-focus: #031a13;
   --t-runbox-head: #0e161f;
   --t-terminal-bg: #05090d; --t-terminal-head: #0a1218; --t-terminal-line: #123c31;
   --t-terminal-ink: #c8f7e6; --t-terminal-head-ink: #7eae9e; --t-terminal-prompt: #00ff9f;
   --t-mark-bg: #6b4a0a; --t-mark-ink: #ffd98a;
   --t-glass-surface: rgba(13,17,23,.94); --t-toast-bg: rgba(10,14,20,.97);
   --t-backdrop: rgba(3,6,10,.72);
-  --t-tok-kw: #d08cff; --t-tok-str: #4dd0e1; --t-tok-num: #ffb74d; --t-tok-call: #ff5c8f;
+  /* identical syntax and prose hues to the media block above */
+  --t-tok-kw: #ff0066; --t-tok-const: #ff0066; --t-tok-str: #00ff9f; --t-tok-num: #ffa726;
+  --t-tok-call: #00d4aa; --t-tok-com: #6b8e9e;
+  --t-chip-bg: #102620; --t-strong: #00ff9f;
   --t-shadow-card: 0 10px 30px rgba(0,0,0,.55);
   --t-shadow-pop: 0 26px 64px rgba(0,0,0,.72);
   --t-scroll-thumb: rgba(179,229,252,.30); --t-scroll-thumb-hover: rgba(179,229,252,.55); --t-scroll-track: transparent;
