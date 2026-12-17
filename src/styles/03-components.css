@@ -99,6 +99,9 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .guides-head { display: grid; gap: var(--s2); margin-bottom: var(--s3); }
 .guides-name { margin: 0; font-size: var(--fs-xl); letter-spacing: var(--tracking-tight); }
 .guides-platform { margin: 0; color: var(--ink-4); font-size: var(--fs-sm); }
+/* The two way out of a guide: the vendor's website for a download, and the
+   vendor's own walkthrough for anyone who would rather follow theirs. */
+.guides-links { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); margin: 0; font-size: var(--fs-md); }
 .guides-entry .steps { margin: var(--s4) 0; }
 .guides-look { margin: var(--s4) 0; }
 .guides-entry .callout { margin: var(--s5) 0; }

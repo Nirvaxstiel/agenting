@@ -38,7 +38,8 @@ window.DECK_GUIDES = {
     ],
     "lookFor": "An `Open project` option, a `Local Server` indicator, and a `Getting started` card that offers `Connect provider`. These labels come from a third-party walkthrough, not official docs.",
     "caveat": "The free Console models are marked Free for a limited time and require the OpenCode app; usage beyond them is billed as credits, and the desktop app changed its runtime in December 2026 (v2.6.0), so older walkthroughs may differ.",
-    "source": "https://opencode.ai/desktop"
+    "website": "https://opencode.ai/desktop",
+    "stepsPage": "https://opencode.ai/docs/"
   },
   "claude-code": {
     "id": "claude-code",
@@ -73,7 +74,8 @@ window.DECK_GUIDES = {
     ],
     "lookFor": "A terminal prompt after running `claude`, the browser sign-in page, and `/help` for the list of commands.",
     "caveat": "There is no free path. Claude Code requires a Pro, Max, Ultra, Team, Enterprise or Console account; the free claude.ai plan does not include Claude Code.",
-    "source": "https://code.claude.com/docs/en/setup"
+    "website": "https://code.claude.com/docs/en/setup",
+    "stepsPage": "https://code.claude.com/docs/en/quickstart"
   },
   "copilot": {
     "id": "copilot",
@@ -103,7 +105,8 @@ window.DECK_GUIDES = {
     ],
     "lookFor": "A trust-folder prompt on first run, a `/login` prompt if you are not signed in, then an interactive prompt.",
     "caveat": "Copilot Free includes the CLI and agent mode with limits: 2,000 completions and limited chat and agent usage. Interactions consume GitHub AI Credits, and an organization policy can disable the CLI.",
-    "source": "https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli"
+    "website": "https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli",
+    "stepsPage": "https://docs.github.com/en/copilot/get-started/cli-quickstart"
   },
   "codex": {
     "id": "codex",
@@ -134,7 +137,8 @@ window.DECK_GUIDES = {
     ],
     "lookFor": "A first-run sign-in choice, then a prompt inside the current folder.",
     "caveat": "The free route is the desktop app only: a free account includes Codex in the desktop app with a limited model set, subject to rollout. The command line and the IDE extension are listed from paid plans, and the cloud variant is not included with free accounts.",
-    "source": "https://developers.openai.com/codex"
+    "website": "https://developers.openai.com/codex",
+    "stepsPage": "https://developers.openai.com/codex/quickstart"
   },
   "hermes": {
     "id": "hermes",
@@ -168,6 +172,7 @@ window.DECK_GUIDES = {
     ],
     "lookFor": "A setup prompt during an interactive install, then the terminal chat prompt.",
     "caveat": "The desktop bundle needs Windows 11 22H2 or newer, or macOS 13 or newer on Apple Silicon; older systems use the source installer or WSL2. The free portal tier covers free models only; paid tiers add the rest.",
-    "source": "https://hermesagent.com/docs/getting-started/installation"
+    "website": "https://hermesagent.com/docs/getting-started/installation",
+    "stepsPage": "https://hermesagent.com/docs/quickstart"
   }
 };

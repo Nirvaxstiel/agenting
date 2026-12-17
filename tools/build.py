@@ -200,6 +200,9 @@ def load_guides():
                 raise BuildError(
                     f"install.data.js: guide '{gid}': '{leaked.group(0)}' is a shell command in {field}; move it to a step's commands"
                 )
+        for field in ("website", "stepsPage"):
+            if not str(guide.get(field, "")).startswith("https://"):
+                raise BuildError(f"install.data.js: guide '{gid}' needs a {field} https link")
         for index, step in enumerate(steps, 1):
             where = f"install.data.js: guide '{gid}' step {index}"
             for field in ("label", "text"):

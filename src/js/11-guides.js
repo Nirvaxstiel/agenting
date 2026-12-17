@@ -54,6 +54,20 @@
     const platform = el('p', 'guides-platform');
     platform.append(...richText(guide.platform));
     head.append(platform);
+    const links = [['guides-site', 'Website and downloads', guide.website], ['', 'Step-by-step guide', guide.stepsPage]]
+      .filter(([, , href]) => href);
+    if (links.length) {
+      const row = el('p', 'guides-links');
+      for (const [className, label, href] of links) {
+        const link = el('a', className, label);
+        link.href = href;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.title = href;
+        row.append(link);
+      }
+      head.append(row);
+    }
     entry.append(head);
 
     const steps = el('div', 'steps');
@@ -91,15 +105,7 @@
       entry.append(caveat);
     }
     const foot = el('p', 'guides-source caption');
-    foot.append(document.createTextNode((guide.date || '') + '. '));
-    if (guide.source) {
-      const link = el('a', '', 'Official install page');
-      link.href = guide.source;
-      link.target = '_blank';
-      link.rel = 'noopener';
-      link.title = guide.source;
-      foot.append(link);
-    }
+    foot.append(document.createTextNode(guide.date ? guide.date + '.' : ''));
     entry.append(foot);
     return entry;
   }
