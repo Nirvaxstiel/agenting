@@ -374,7 +374,7 @@ invoice_042.pdf</pre></div>
   <p class="lead">The tools you write yourself stop at what you can write. When a service has something you need, such as your mail, your calendar or a document store, someone exposes a tool for it, and your loop calls that instead.</p>
   <div class="diagram">
     <div class="diagram-row"><div class="diagram-box"><strong>Your loop</strong><span>tool name + arguments</span></div><span class="arrow">→</span><div class="diagram-box emphasis"><strong>Connector</strong><span>holds the credentials</span></div><span class="arrow">→</span><div class="diagram-box"><strong>External service</strong><span>does the work</span></div></div>
-    <div class="diagram-row" style="margin-top:.6rem"><span class="arrow">↑</span><div class="diagram-box"><strong>Result</strong><span>back into the message list</span></div><span class="arrow">←</span></div>
+    <div class="diagram-return"><span class="arrow">↩</span><span><b>Result</b> returns to your program, which appends it to the messages and asks again</span></div>
   </div>
   <div class="callout"><h3>A connector is a tool whose body is a network request with an identity attached</h3><p>The credentials live in the connector, not in the message the model writes. That separation is the whole design: the model asks for "the files in my Documents folder", and the connector is what proves who is asking.</p></div>
   <div class="code" data-lang="python">
@@ -440,9 +440,13 @@ invoice_042.pdf</pre></div>
 
 <article class="slide" data-slide="30" data-track="build" data-kicker="BUILD AN AGENT · WHY MCP EXISTS" data-title="Why a protocol exists at all" data-subtitle="Because they have something you do not: a working interface to a system you only ever see through a web page.">
   <p class="lead">You could write a tool for your cloud storage. You would first have to learn its authentication, its endpoints, its pagination, its error codes and its rate limits, and then keep it working when any of that changes. Someone who has already done that can publish the tool instead.</p>
-  <div class="diagram">
-    <div class="diagram-row"><div class="diagram-box emphasis"><strong>Your harness</strong><span>one loop, one tool list</span></div><span class="arrow">→</span><div class="diagram-box"><strong>Tool server: files</strong><span>the published connector</span></div><span class="arrow">→</span><div class="diagram-box"><strong>Your cloud drive</strong><span>real documents</span></div></div>
-    <div class="diagram-row" style="margin-top:.55rem"><span class="arrow">↘</span><div class="diagram-box"><strong>Tool server: calendar</strong><span>a different connector</span></div><span class="arrow">→</span><div class="diagram-box"><strong>Your calendar</strong><span>real events</span></div></div>
+  <div class="diagram diagram-branch">
+    <div class="branch-source"><div class="diagram-box emphasis"><strong>Your harness</strong><span>one loop, one tool list</span></div></div>
+    <div class="branch-arrows"><span class="arrow">→</span><span class="arrow">→</span></div>
+    <div class="branch-rows">
+      <div class="branch-line"><div class="diagram-box"><strong>Tool server: files</strong><span>the published connector</span></div><span class="arrow">→</span><div class="diagram-box"><strong>Your cloud drive</strong><span>real documents</span></div></div>
+      <div class="branch-line"><div class="diagram-box"><strong>Tool server: calendar</strong><span>a different connector</span></div><span class="arrow">→</span><div class="diagram-box"><strong>Your calendar</strong><span>real events</span></div></div>
+    </div>
   </div>
   <div class="callout"><h3>A protocol is a contract about shape, not a new capability</h3><p>Name, description, input schema, result. If every tool server describes itself that way, one harness can use all of them without new code for each. That is the entire benefit. The capability is the service; the protocol is only how it is announced.</p></div>
   <div class="two-col">
