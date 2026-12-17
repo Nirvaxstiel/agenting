@@ -38,14 +38,14 @@
 .nav-head strong { display: block; font-size: var(--fs-md); }
 .nav-head span { color: var(--ink-4); font-size: var(--fs-sm); }
 .nav-group { margin-top: .55rem; padding: .2rem .15rem .35rem; border-radius: var(--r-md); }
-.nav-group[open] { background: var(--surface-sunken); }
+.nav-group[open] { background: var(--nav-tint); }
 .nav-group-label { display: flex; align-items: center; gap: .4rem; margin: 0; padding: .45rem .45rem; color: var(--ink-4); font-size: var(--fs-xs); font-weight: 820; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; list-style: none; }
 .nav-group-label::-webkit-details-marker { display: none; }
 .folder-glyph { display: inline-block; width: .8rem; color: var(--accent); font-size: var(--fs-sm); transition: transform .15s ease; }
 .nav-group:not([open]) .folder-glyph { transform: rotate(-90deg); }
 .nav-group .nav-item { margin-left: .1rem; }
 .nav-item { display: grid; grid-template-columns: 27px minmax(0,1fr); align-items: start; gap: .5rem; width: 100%; padding: .52rem .55rem; border: 0; border-radius: var(--r-sm); background: transparent; text-align: left; cursor: pointer; }
-.nav-item:hover { background: var(--surface-soft); }
+.nav-item:hover { background: var(--nav-hover); }
 .nav-item[aria-current="step"] { background: var(--accent-soft); color: var(--accent-dark); }
 .nav-num { padding-top: .07rem; color: var(--ink-5); font: 700 var(--fs-xs) var(--mono); }
 .nav-item[aria-current="step"] .nav-num { color: var(--accent-dark); }
@@ -71,7 +71,7 @@
 .phase-step span:last-child { color: var(--ink-5); font-size: var(--fs-xs); font-weight: 700; }
 .phase-step.active span:last-child { color: var(--accent-dark); }
 .deck-card { flex: 1 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; overflow-anchor: none; overscroll-behavior: contain; }
-.slide-head { padding: clamp(1.25rem,3vw,2.25rem) clamp(1.25rem,3.4vw,2.6rem) 1rem; border-bottom: 1px solid var(--line); background: linear-gradient(180deg,var(--surface-sunken) 0%,var(--surface) 100%); }
+.slide-head { padding: clamp(1.25rem,3vw,2.25rem) clamp(1.25rem,3.4vw,2.6rem) 1rem; border-bottom: 1px solid var(--line); background: var(--surface); }
 .slide-meta { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-bottom: .85rem; }
 .kicker { color: var(--accent); font-size: var(--fs-xs); font-weight: 840; letter-spacing: .13em; text-transform: uppercase; }
 .slide-count { color: var(--ink-4); font: 700 var(--fs-xs) var(--mono); }
@@ -91,11 +91,15 @@
 .control { min-height: 38px; padding: .48rem .8rem; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--ink-1); font-size: var(--fs-md); font-weight: 730; white-space: nowrap; cursor: pointer; }
 .control.primary { border-color: var(--accent-dark); background: var(--accent-dark); color: var(--ink-inverse); }
 .control:disabled { opacity: .38; cursor: not-allowed; }
-.inspector { min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
-.inspector-head { padding: .9rem .9rem .7rem; border-bottom: 1px solid var(--line); }
+/* The inspector hugs its content instead of stretching to the shell row: it starts
+   at the top of its cell and grows with the head, tabs and active panel, capped at
+   the shell row height so the body scrolls only when a slide has many items. Below
+   1120px the card sits in the page flow and the cap is lifted. */
+.inspector { min-height: 0; max-height: calc(100dvh - 2rem); overflow: hidden; display: flex; flex-direction: column; align-self: start; height: auto; }
+.inspector-head { flex: none; padding: .9rem .9rem .7rem; border-bottom: 1px solid var(--line); }
 .inspector-head strong { display: block; font-size: var(--fs-md); }
 .inspector-head span { color: var(--ink-4); font-size: var(--fs-sm); }
-.inspector-tabs { display: grid; grid-template-columns: repeat(3,1fr); gap: .25rem; padding: .55rem; border-bottom: 1px solid var(--line); background: var(--surface-soft); }
+.inspector-tabs { flex: none; display: grid; grid-template-columns: repeat(3,1fr); gap: .25rem; padding: .55rem; border-bottom: 1px solid var(--line); background: var(--surface-soft); }
 .inspector-tab { padding: .45rem .2rem; border: 1px solid transparent; border-radius: var(--r-sm); background: transparent; color: var(--ink-4); font-size: var(--fs-md); font-weight: 750; cursor: pointer; }
 .inspector-tab[aria-selected="true"] { border-color: var(--line); background: var(--surface); color: var(--accent-dark); }
 .inspector-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: .8rem; }

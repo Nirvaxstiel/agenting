@@ -34,13 +34,18 @@
 
 :root {
       color-scheme: light;
-      /* surfaces: warm paper, surface lighter than the page, sunken a shade deeper */
-      --bg: #f2ecdd; --surface: #fbf8ef; --surface-soft: #f5f0e2; --surface-sunken: #ece5d3;
+      /* surfaces: warm pale paper; the page is the deepest step, the card surface
+         the lightest, with soft and sunken one notch below it each */
+      --bg: #f7f3e8; --surface: #fdfbf6; --surface-soft: #faf7ef; --surface-sunken: #f1ecdf;
       /* ink ramp: sepia-olive black */
       --ink-1: #2a2519; --ink-2: #423b2b; --ink-3: #5b5340; --ink-4: #6b624c; --ink-5: #867b62;
-      --ink-inverse: #fbf8ef; --hint-glyph: #bdb08f;
-      /* lines: warm hairlines, --line for hairlines and cards, --line-strong for interactive controls */
-      --line: #d9d0b9; --line-strong: #b9ad90;
+      --ink-inverse: #fdfbf6; --hint-glyph: #bdb08f;
+      /* nav rail: the open group sits on the softer step and a hovered item deepens to
+         sunken, so the tint stays off the deepest step while hover still reads */
+      --nav-tint: var(--surface-soft); --nav-hover: var(--surface-sunken);
+      /* lines: warm hairlines, eased to match the lifted paper; --line for hairlines and
+         cards, --line-strong for interactive controls */
+      --line: #e0d8c5; --line-strong: #bfb59b;
       --accent-line: #a6c1b6; --callout-line: #c2d2c0; --warning-border: #e4cf9f; --good-border: #bfd2ac;
       --warning-line: #a2711e; --good-line: #6d8f5c;
       /* radius scale */
@@ -54,12 +59,12 @@
       --warning-soft: #f5e9cf; --warning-ink: #5d4f30; --warning-ink-deep: #4d3d1c;
       --good-soft: #e8efdc;
       /* code + terminal: warm code sheets, a dark ink terminal printed on them */
-      --code-bg: #f6f1e1; --code-hover: #eee7d2; --code-focus: #e3ead9; --code-preview: #eae9d3;
-      --link-hover: #e9efe0; --runbox-head: #ede6d4;
+      --code-bg: #f7f3e6; --code-hover: #efe9d8; --code-focus: #e9f0e2; --code-preview: #efeee0;
+      --link-hover: #edf2e5; --runbox-head: #f2eddd;
       --terminal-bg: #221f17; --terminal-head: #2b271d; --terminal-line: #443c2c;
       --terminal-ink: #ece3cf; --terminal-head-ink: #b3a88c; --terminal-prompt: #e0b76a;
       --mark-bg: #f2dfa0; --mark-ink: #40330a;
-      --glass-surface: rgba(251,248,239,.96); --toast-bg: rgba(251,248,239,.97);
+      --glass-surface: rgba(253,251,246,.96); --toast-bg: rgba(253,251,246,.97);
       --backdrop: rgba(42,36,22,.38);
       /* syntax hues */
       --tok-kw: #6b3d84; --tok-str: #2c6a44; --tok-num: #9a4e22; --tok-call: #1e5870;
@@ -94,7 +99,10 @@
    Shell. Both are inspirations, not copies, and carry the same token set. In
    dark the accent lightens for links, the primary button flips to dark ink on
    light cyan, the terminal is a near-black teal block distinct from the
-   blue-black code surfaces, and the amber mark becomes a deep amber chip. */
+   blue-black code surfaces, and the amber mark becomes a deep amber chip. The
+   nav rail adds two tokens, --nav-tint and --nav-hover; the dark blocks map
+   them back to the sunken tint and soft hover the dark rail already used, so
+   lifting the light group tint changes only the light rail. */
 :root {
   --d-bg: #060c13; --d-surface: #0c1621; --d-surface-soft: #112132; --d-surface-sunken: #09121b;
   --d-ink-1: #e6f2f6; --d-ink-2: #c9dde6; --d-ink-3: #a3bbc7; --d-ink-4: #8ba5b4; --d-ink-5: #6c8494;
@@ -124,6 +132,7 @@
     --ink-1: var(--d-ink-1); --ink-2: var(--d-ink-2); --ink-3: var(--d-ink-3); --ink-4: var(--d-ink-4); --ink-5: var(--d-ink-5);
     --ink-inverse: var(--d-ink-inverse); --hint-glyph: var(--d-hint-glyph);
     --line: var(--d-line); --line-strong: var(--d-line-strong);
+    --nav-tint: var(--d-surface-sunken); --nav-hover: var(--d-surface-soft);
     --accent-line: var(--d-accent-line); --callout-line: var(--d-callout-line);
     --warning-border: var(--d-warning-border); --good-border: var(--d-good-border);
     --warning-line: var(--d-warning-line); --good-line: var(--d-good-line);
@@ -147,6 +156,7 @@
   --ink-1: var(--d-ink-1); --ink-2: var(--d-ink-2); --ink-3: var(--d-ink-3); --ink-4: var(--d-ink-4); --ink-5: var(--d-ink-5);
   --ink-inverse: var(--d-ink-inverse); --hint-glyph: var(--d-hint-glyph);
   --line: var(--d-line); --line-strong: var(--d-line-strong);
+  --nav-tint: var(--d-surface-sunken); --nav-hover: var(--d-surface-soft);
   --accent-line: var(--d-accent-line); --callout-line: var(--d-callout-line);
   --warning-border: var(--d-warning-border); --good-border: var(--d-good-border);
   --warning-line: var(--d-warning-line); --good-line: var(--d-good-line);
