@@ -35,17 +35,44 @@
     return node;
   }
 
+  /* A step's text may mark an inline token with backticks: `claude`, /help.
+     Commands are never in this text; they arrive in step.commands as
+     [when, command] pairs and print as code lines. */
+  function richText(text) {
+    const nodes = [];
+    text.split('`').forEach((part, index) => {
+      if (!part) return;
+      nodes.push(index % 2 ? el('code', 'step-code', part) : document.createTextNode(part));
+    });
+    return nodes;
+  }
+
   function guideEntry(guide) {
     const entry = el('div', 'guides-entry');
     const head = el('div', 'guides-head');
-    head.append(el('h3', 'guides-name', guide.name), el('p', 'guides-platform', guide.platform));
+    head.append(el('h3', 'guides-name', guide.name));
+    const platform = el('p', 'guides-platform');
+    platform.append(...richText(guide.platform));
+    head.append(platform);
     entry.append(head);
 
     const steps = el('div', 'steps');
     guide.steps.forEach((step, index) => {
       const row = el('div', 'step-row box box--md');
       const body = el('div');
-      body.append(el('h3', '', step[0]), el('p', '', step[1]));
+      const text = el('p');
+      text.append(...richText(step.text));
+      body.append(el('h3', '', step.label), text);
+      if (step.commands && step.commands.length) {
+        const cmds = el('div', 'step-cmds');
+        for (const [when, command] of step.commands) {
+          const line = el('div', 'step-cmd');
+          if (when) line.append(el('span', 'step-cmd-when', when));
+          line.append(el('code', 'step-cmd-line', command));
+          cmds.append(line);
+        }
+        body.append(cmds);
+      }
       row.append(el('span', 'step-no', String(index + 1)), body);
       steps.append(row);
     });
@@ -53,13 +80,13 @@
 
     if (guide.lookFor) {
       const look = el('p', 'guides-look');
-      look.append(el('b', '', 'Look for: '), document.createTextNode(guide.lookFor));
+      look.append(el('b', '', 'Look for: '), ...richText(guide.lookFor));
       entry.append(look);
     }
     if (guide.caveat) {
       const caveat = el('div', 'callout warning');
       const p = el('p');
-      p.append(el('b', '', 'Caveat: '), document.createTextNode(guide.caveat));
+      p.append(el('b', '', 'Caveat: '), ...richText(guide.caveat));
       caveat.append(p);
       entry.append(caveat);
     }

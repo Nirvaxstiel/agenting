@@ -54,6 +54,14 @@ JS_KEY = re.compile(r'"\{\{num:([A-Za-z0-9_-]+)\}\}"(\s*:)')
 JS_NUM = re.compile(r'"\{\{num:([A-Za-z0-9_-]+)\}\}"')
 ARTICLE = re.compile(r"<article\b([^>]*)>(.*?)</article>", re.S)
 REF = re.compile(r"\{\{ref:([A-Za-z0-9_-]+)\|([^{}]*)\}\}")
+GUIDES = CONTENT / "install.data.js"
+GUIDE_OBJECT = re.compile(r"window\.DECK_GUIDES\s*=\s*(\{.*\})\s*;\s*$", re.S)
+# A shell command that stayed in prose instead of a step's commands list. The
+# installer words, not the bare verbs, so a sentence can still say "install".
+COMMANDISH = re.compile(
+    r"(?i)\b(?:curl|wget|npm|npx|pnpm|yarn|brew|winget|scoop|choco|pip|pipx|apt-get|apt|dnf|apk|cargo|irm|iex)\b"
+    r"|--cask|\|\s*(?:bash|sh|zsh|iex)\b"
+)
 
 
 class BuildError(Exception):
@@ -163,6 +171,54 @@ def load_counts():
             raise BuildError(f"counts.json: count name '{name}' is reserved for a derived count")
         counts[name] = value
     return counts
+
+
+def load_guides():
+    """Load the install-guide registry and keep shell commands out of prose.
+
+    The registry stays strict JSON inside its assignment so this can read it. A
+    command belongs in a step's commands list, where the renderer prints it as
+    a code line; one that leaks into the step text or a caption fails the build.
+    """
+    if not GUIDES.exists():
+        return None
+    source = GUIDES.read_text(encoding="utf-8")
+    match = GUIDE_OBJECT.search(source)
+    if not match:
+        raise BuildError("install.data.js: expected window.DECK_GUIDES = { ... };")
+    try:
+        data = json.loads(match.group(1))
+    except json.JSONDecodeError as exc:
+        raise BuildError(f"install.data.js is not valid JSON: {exc}")
+    for gid, guide in data.items():
+        steps = guide.get("steps")
+        if not isinstance(steps, list) or not steps:
+            raise BuildError(f"install.data.js: guide '{gid}' has no steps")
+        for field in ("platform", "lookFor", "caveat"):
+            leaked = COMMANDISH.search(guide.get(field, ""))
+            if leaked:
+                raise BuildError(
+                    f"install.data.js: guide '{gid}': '{leaked.group(0)}' is a shell command in {field}; move it to a step's commands"
+                )
+        for index, step in enumerate(steps, 1):
+            where = f"install.data.js: guide '{gid}' step {index}"
+            for field in ("label", "text"):
+                if not isinstance(step.get(field), str) or not step[field].strip():
+                    raise BuildError(f"{where}: missing {field}")
+                leaked = COMMANDISH.search(step[field])
+                if leaked:
+                    raise BuildError(
+                        f"{where}: '{leaked.group(0)}' is a shell command in {field}; move it to commands"
+                    )
+            for item in step.get("commands", []):
+                if not (
+                    isinstance(item, list)
+                    and len(item) == 2
+                    and all(isinstance(value, str) for value in item)
+                    and item[1].strip()
+                ):
+                    raise BuildError(f"{where}: each command must be [when, command] with a non-empty command")
+    return data
 
 
 def count_markup(articles, key, pattern, label):
@@ -284,6 +340,7 @@ def main():
         articles.update(found)
 
     counts = build_counts(base_counts, tracks, order, articles)
+    load_guides()
 
     slides_html = []
     refs_by_slide = {}

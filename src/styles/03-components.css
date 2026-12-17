@@ -35,6 +35,14 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .step-row { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: var(--s5); align-items: start; padding: var(--s5) var(--s5); border-left: 3px solid var(--ornament); }
 .step-no { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-sm); background: var(--select); color: var(--accent-dark); font: var(--weight-heavy) var(--fs-xs) var(--mono); }
 .step-row p { margin: .15rem 0 0; font-size: var(--fs-base); }
+/* Install-guide command lines: one code strip per platform or package
+   manager, so the list reads like the chooser it names. */
+.step-cmds { display: grid; gap: var(--s2); margin: var(--s3) 0 0; }
+.step-cmd { display: grid; gap: var(--s1); justify-items: start; }
+.step-cmd-when { color: var(--ink-4); font-size: var(--fs-xs); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
+.step-cmd-line { width: 100%; padding: var(--s2) var(--s3); border: 1px solid var(--line); background: var(--surface-sunken); color: var(--ink-2); font: var(--fs-sm)/var(--leading-normal) var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+/* An inline token inside a step: a command name, a slash command, a key. */
+.step-code { padding: .05em .3em; border: 1px solid var(--line); background: var(--surface-sunken); color: var(--accent-dark); font: var(--fs-md) var(--mono); }
 .file-window { overflow: hidden; }
 .file-window-head { display: flex; justify-content: space-between; gap: var(--s5); padding: var(--s4) var(--s5); border-bottom: 1px solid var(--line); background: var(--surface-soft); font-size: var(--fs-md); font-weight: var(--weight-bold); }
 .file-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 var(--s6); padding: var(--s3) var(--s5) var(--s4); }
