@@ -95,7 +95,64 @@
               <div class="criterion box box--soft"><b>✓</b><span>Nothing is deleted or silently overwritten.</span></div>
               <div class="criterion box box--soft"><b>✓</b><span>You receive a report of what changed.</span></div>
             </div>
-            <p class="muted small">This is a teaching example. The filenames and eventual outcome are illustrative; no files on your computer are accessed or changed by this page.</p>
+            <p class="muted small">This is a teaching example. The filenames and eventual outcome are illustrative; no files on your computer are accessed or changed by this page. To try the task yourself, the first run starts with {{ref:first-run-install|installing one harness on a copy of this folder}}.</p>
+          </article>
+
+<article data-key="first-run-install" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Install one harness and open a folder" data-subtitle="The first run needs one application, one copy of the example folder, and a window that shows both.">
+            <p class="lead">A {{ref:harness|harness}} is the application with the loop around the {{ref:model|model}}. Installing one is the only setup step this first run asks of you: one application, one copy of a folder, and no configuration yet. OpenCode Desktop is one worked example here, dated as of December 2026, not a ranking. {{ref:starting-point|The list of options}} is where to compare others.</p>
+            <h2>Get the copy ready first</h2>
+            <p>Make a copy of the folder before anything else. Use the {{word:files}} files from {{ref:request|the running example}}, or any folder you can lose, and place the copy somewhere you can find again. Never point a first run at your real Downloads folder. The whole point of a copy is that a wrong move costs nothing.</p>
+            <h2>Install, launch, open</h2>
+            <div class="steps">
+              <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Download the desktop app</h3><p>Get OpenCode Desktop from its official site for Windows, macOS, or Linux. Install it as you would any application.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Open the copy, not Downloads</h3><p>Launch the app and point it at the copied folder. If it starts on a home screen, choose the folder from there.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">3</span><div><h3>Look at the window</h3><p>You want the folder visible alongside a conversation pane, with the copied folder's name showing.</p></div></div>
+            </div>
+            <div class="callout"><p><b>As of December 2026:</b> the app opens a folder from its file menu or from the folder name at the top of the window. If your labels differ, look for “Open folder”, “Add workspace”, or a folder button.</p></div>
+            <div class="callout good"><p><b>Expected result:</b> a window that names your copied folder and shows an empty conversation pane beside it. A window that lists files but has nowhere to type the request is the wrong place; a conversation with no folder attached is the wrong screen.</p></div>
+            <div class="callout warning"><p>If the app offers to open your home folder or a whole drive, choose the copy instead. A wider folder is not a better first run.</p></div>
+            <p>The empty conversation needs someone to answer: {{ref:first-run-access|connect a model}}.</p>
+          </article>
+
+<article data-key="first-run-access" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Connect a model without buying a second subscription" data-subtitle="Three routes reach a model. Which one fits depends on what you already pay for and what the model's data policy allows.">
+            <p class="lead">A {{ref:harness|harness}} with no {{ref:model|model}} answers nothing. The desktop app from the previous slide asks for a provider on first use. There are three routes, and the right one depends on what you already have.</p>
+            <div class="three-col">
+              <div class="mini-card box box--md"><span class="tag">NO SUBSCRIPTION, NO KEY</span><h3>Use the app's own catalog</h3><p>The application may list free models it supplies itself. Availability and limits depend on the current catalog, are temporary, and differ by region. Enough to finish this first run on the copy.</p></div>
+              <div class="mini-card box box--md"><span class="tag">AN ACCOUNT YOU ALREADY PAY FOR</span><h3>Connect it if the app supports it</h3><p>If you already pay for a provider, try connecting that account rather than buying something new. What a subscription grants is set by the provider's terms, not by the app.</p></div>
+              <div class="mini-card box box--md"><span class="tag">MORE FLEXIBILITY</span><h3>Use a gateway key</h3><p>A gateway account forwards requests to model providers and bills for the calls. OpenRouter is one example of this kind of service, not a ranking. Keys are billed per use.</p></div>
+            </div>
+            <div class="callout warning"><p><b>The rule underneath all three:</b> entitlements are per application and per model. A consumer subscription is not automatically an API entitlement, and an app's free models may be tied to that app: another harness can receive an HTTP 403 even with a key. {{ref:providers|Providers and entitlements}} explains the boundary.</p></div>
+            <h2>Check the data policy before anything private</h2>
+            <p>Every route sends the request, and whatever the harness includes with it, to a model provider. Before pointing a model at anything private, read that model's data policy: who processes requests, whether inputs are retained, and whether they are used for anything else. Where a model's policy is unclear, keep confidential material out of the folder. The copy from the previous slide holds harmless files for exactly this reason; {{ref:data-edges|what leaves your machine}} lists what a call carries.</p>
+            <div class="callout good"><p><b>Expected result:</b> the app shows the connected model and accepts one short message without an error.</p></div>
+          </article>
+
+<article data-key="first-run-verify" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Prove the first run with one small change" data-subtitle="Success is a change you can read and reverse, not a convincing reply.">
+            <p class="lead">The model is connected and the copied folder is open. Now give one tiny task that leaves a visible mark, and check that the loop closes. This is not the full folder request yet; it only proves that the application can read your folder, propose an action, and change something under your review.</p>
+            <h2>One tiny task</h2>
+            <div class="callout"><p>“Create a file named hello.txt in this folder with one line of text, then tell me what you changed.” Any equally small task works, such as adding a line to an existing note in the copy.</p></div>
+            <h2>Read the change</h2>
+            <p>A diff shows the lines a change adds or removes. Read it before accepting anything: the path is inside your copy, the content is what you asked for, and no other file moved. The same spine appears later in the guide as {{ref:review|review before action}} and {{ref:execute|executing and verifying}}.</p>
+            <h2>Undo it</h2>
+            <p>Reverse the change: delete the new file, or remove the added line. Do it in the app if it offers that, or in your file manager. Then confirm the folder is back the way it was. A change you can read and reverse is the whole success condition; prose describing the work is not.</p>
+            <div class="callout warning"><p><b>If the app cannot see the folder, the permission is the cause.</b> Check that the copied folder was selected and that the operating system granted access when it asked. Grant only that folder. Do not widen access to the whole computer to make the message disappear.</p></div>
+            <div class="criteria">
+              <div class="criterion box box--soft"><b>✓</b><span>The change appears in a diff you can read.</span></div>
+              <div class="criterion box box--soft"><b>✓</b><span>The changed path sits inside the copy.</span></div>
+              <div class="criterion box box--soft"><b>✓</b><span>Undo restores the folder.</span></div>
+            </div>
+          </article>
+
+<article data-key="first-run-settings" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Set the switches before you follow along" data-subtitle="A few settings decide what the agent may change and how much you can see while it works.">
+            <p class="lead">The app now answers and changes files. Before following the rest of the guide, find four settings. Defaults differ by version and installation, so locate each one by what it does. As of December 2026, the labels may read differently; if they do, look for the same behavior.</p>
+            <div class="steps">
+              <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Approvals before writes</h3><p>Keep the app asking before it creates, moves, or deletes a file. Automatic approval is reasonable only for a folder you can lose, such as the copy. Notice when the prompt stops appearing.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Allow and deny lists</h3><p>A short list of tools or commands the app may run, and ones it must refuse. Deny deletion for now. Lists are a boundary, not a guarantee; {{ref:safeguards|safeguards}} gives the layers and their limits.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">3</span><div><h3>The model picker</h3><p>Shows which model answers and lets you change it. A different model may have different limits and a different data policy, as {{ref:providers|provider choice}} sets out.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">4</span><div><h3>Reasoning and tool steps</h3><p>Turn on reasoning blocks and visible tool calls. Reasoning is the model's intermediate text; tool steps show what was read or run. Both expose part of the {{ref:context|context}} the harness assembled, though not all of it. When the app later starts {{ref:delegation|subagents}}, each one keeps its own conversation; the same visibility habit applies.</p></div></div>
+            </div>
+            <div class="callout good"><p><b>Expected result:</b> a write asks for approval, the deny list blocks something when you test it, the picker shows your connected model, and the app shows reasoning or tool steps.</p></div>
+            <p>The rest of the guide runs on the same folder. Keep the copy open and follow along with it; when a slide describes a task or a change, try it there.</p>
           </article>
 
 <article data-key="model" class="slide" data-kicker="UNDERSTAND · THE MODEL" data-title="What the model does, and what it cannot do alone" data-subtitle="The model can interpret the request and propose actions. It does not automatically have access to your computer.">
@@ -315,7 +372,7 @@ repeat until done or blocked</div>
             <p>A flat {{ref:subscription-economics|subscription}} can be good value for heavy usage. Metered API pricing can be more flexible when usage is occasional or you want to choose cheaper models for routine work and stronger models only when needed. Compare total task cost, quality, latency, limits, and data handling, not just the price of one token.</p>
             <h2>Subscriptions as sources of capacity</h2>
             <p>A subscription is best treated as a source of model capacity, not as a permanent attachment between one product and one agent. If you hold more than one, a harness that supports both can use one until its allowance is exhausted and then continue on another. The work stays in the same harness and the same {{ref:context|context}}; only the endpoint that answers changes.</p>
-            <p>Whether that works is not up to the harness alone. It depends on provider-supported authentication, subscription terms, usage restrictions and harness compatibility. A consumer subscription is not automatically an API entitlement: the terms that allow you to chat in one application may not allow programmatic use, may limit which clients or runtimes can connect, and may exclude automated traffic. Check what the provider documents before relying on a second allowance.</p>
+            <p>Whether that works is not up to the harness alone. It depends on provider-supported authentication, subscription terms, usage restrictions and harness compatibility. A consumer subscription is not automatically an API entitlement: the terms that allow you to chat in one application may not allow programmatic use, may limit which clients or runtimes can connect, and may exclude automated traffic. Check what the provider documents before relying on a second allowance. {{ref:first-run-access|The first run}} applies the same rule when connecting a model for the first time.</p>
           </article>
 
 <article data-key="delegation" class="slide" data-kicker="UNDERSTAND · ORCHESTRATION" data-title="Delegation is useful when work can be separated" data-subtitle="A swarm is not a crowd of unrelated chat windows. It is a coordinated set of bounded tasks.">
