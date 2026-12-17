@@ -1,10 +1,13 @@
 /* Design tokens, element defaults.
 
    Design language (one system, four rules):
-   - Radius: --r-xs 4px (kbd, inline code, chips) < --r-sm 8px (buttons, nav items,
-     items nested inside a card) < --r-md 12px (cards, panels, callouts) < --r-lg 16px
-     (shell cards: rail, deck, inspector; and the palette) < --r-pill (fully round).
-     Every border-radius in the set is one of these five.
+   - Radius: square corners, from the YoRHa reference (no border-radius anywhere):
+     --r-lg / --r-md / --r-sm are 0 (cards, boxes, panels, callouts, buttons, nav
+     items, controls, tables, concept panels, code blocks, runbox, terminal, palette,
+     inspector cards, diagram boxes); --r-xs is 2px, kept only for small inline
+     chips (kbd, inline code, counts, marks); --r-pill stays only for genuinely round
+     or bar-shaped parts (scrollbar thumb, the 3px nav indicator bar, the phase and
+     title bars). Every border-radius in the set is one of these five.
    - Elevation: one hard-offset ladder, NieR:Automata style, no soft drop shadows
      on resting surfaces. Tier 1: --shadow-hard (3px 3px 0) on every card resting
      on the page (rail, deck card, inspector, casebar, mobile nav and controls)
@@ -133,8 +136,9 @@
   --scroll-thumb: var(--t-scroll-thumb); --scroll-thumb-hover: var(--t-scroll-thumb-hover); --scroll-track: var(--t-scroll-track);
 
   /* Scales that both themes share, declared once. */
-  /* radius scale */
-  --r-xs: 4px; --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-pill: 999px;
+  /* radius scale: square by default; xs only for inline chips, pill only for
+     round or bar-shaped parts */
+  --r-xs: 2px; --r-sm: 0; --r-md: 0; --r-lg: 0; --r-pill: 999px;
   /* type scale: seven steps by role; nothing below 11px, --fs-display is the one fluid size.
      xs: kbd, chips, pills, counters, phase labels and micro-labels;
      sm: captions, nav descriptions, hints, panel meta, table headers and code hints;
