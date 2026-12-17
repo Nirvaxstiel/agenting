@@ -2,7 +2,7 @@
 .code { margin: var(--s6) 0; padding: var(--s4) var(--s5) var(--s4) var(--s5); overflow: hidden; }
 .code-line { display: block; padding: .06rem var(--s3) .06rem var(--s2); border-radius: var(--r-xs); font: var(--fs-md)/var(--leading-relaxed) var(--mono); }
 .code-line:hover { background: var(--code-hover); }
-.code-line.is-focus { background: var(--code-focus); box-shadow: inset 2px 0 0 var(--accent); }
+.code-line.is-focus { background: var(--select); box-shadow: inset 2px 0 0 var(--accent); }
 .code-text { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink-2); tab-size: 4; }
 .code-note { display: inline-block; max-width: 100%; margin-left: var(--s7); color: var(--ink-5); font: italic var(--fs-sm)/var(--leading-normal) var(--sans); }
 .code-note::before { content: "\2190  "; color: var(--hint-glyph); font-style: normal; }
@@ -28,8 +28,8 @@
 .loop-stage { padding: var(--s3) var(--s3); text-align: left; }
 .loop-stage span { display: block; color: var(--ink-5); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
 .loop-stage strong { display: block; margin-top: .16rem; color: var(--ink-2); font-size: var(--fs-md); font-weight: var(--weight-semibold); line-height: var(--leading-tight); }
-.loop-stage.done { border-color: var(--callout-line); }
-.loop-stage.active { border-color: var(--accent); background: var(--accent-soft); outline: 1px solid var(--accent); }
+.loop-stage.done { border-color: var(--select-line); }
+.loop-stage.active { border-color: var(--select-line); background: var(--select); }
 .loop-stage.active strong { color: var(--accent-dark); }
 .loop-payload { margin-top: var(--s5); padding: var(--s5) var(--s5); }
 .loop-payload h4 { margin: 0 0 var(--s2); color: var(--accent-dark); font-size: var(--fs-md); }
@@ -70,7 +70,7 @@
 .concept-node { cursor: pointer; outline: none; }
 .concept-node rect { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.4; }
 .concept-node:hover rect, .concept-node:focus-visible rect { stroke: var(--accent); }
-.concept-node.active rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.6; }
+.concept-node.active rect { fill: var(--select); stroke: var(--accent); stroke-width: 2.6; }
 .concept-node.related rect { stroke: var(--accent); stroke-width: 1.9; }
 .concept-node text { text-anchor: middle; font-family: var(--sans); pointer-events: none; }
 .concept-node .n-title { font-size: var(--fs-lg); font-weight: var(--weight-bold); fill: var(--ink-1); }
@@ -88,11 +88,11 @@ svg.has-selection .concept-edge:not(.active) { opacity: .35; }
 
 /* Overview blocks on slide 15: shaded lines that open the lesson which builds them. */
 .code-line[data-block] { cursor: pointer; }
-.code-line[data-block]:hover, .code-line.is-preview { background: var(--code-preview); box-shadow: inset 2px 0 0 var(--accent); }
-.code-line[data-block]:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.code-line[data-block]:hover, .code-line.is-preview { background: var(--select-hover); box-shadow: inset 2px 0 0 var(--accent); }
+.code-line[data-block]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .code-toast { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 40; display: flex; align-items: baseline; gap: var(--s3); max-width: min(30rem, calc(100vw - 2.2rem)); padding: var(--s3) var(--s5); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--toast-bg); box-shadow: var(--shadow-pop); opacity: 0; pointer-events: none; transform: translateY(6px); transition: opacity .12s ease, transform .12s ease; }
 .code-toast.is-open { opacity: 1; pointer-events: auto; transform: none; }
-.code-toast-tag { flex: 0 0 auto; padding: .14rem var(--s2); border-radius: var(--r-xs); background: var(--accent-soft); color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
+.code-toast-tag { flex: 0 0 auto; padding: .14rem var(--s2); border-radius: var(--r-xs); background: var(--select); color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
 .code-toast p { margin: 0; color: var(--ink-3); font-size: var(--fs-sm); line-height: var(--leading-normal); }
 .code-toast p strong { color: var(--accent-dark); }
 @media (max-width: 760px) {
@@ -102,4 +102,3 @@ svg.has-selection .concept-edge:not(.active) { opacity: .35; }
 /* Lesson-side pointer back to the block on slide 15 that this slide builds. */
 .script-ref { margin: 0 0 var(--s5); }
 .script-ref a { display: inline-block; padding: var(--s1) var(--s4); color: var(--accent-dark); font-size: var(--fs-md); font-weight: var(--weight-bold); text-decoration: none; }
-.script-ref a:hover { border-color: var(--accent); background: var(--link-hover); }
