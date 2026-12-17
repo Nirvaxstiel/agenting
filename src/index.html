@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive field guide to AI agents: what the pieces are, how to build the loop from scratch, and what local models actually are.">
+  <meta name="theme-color" content="#f4f5f6">
+  <title>Agenting, in plain terms · Interactive field guide</title>
+  <link rel="stylesheet" href="styles/01-tokens.css">
+  <link rel="stylesheet" href="styles/02-shell.css">
+  <link rel="stylesheet" href="styles/03-components.css">
+  <link rel="stylesheet" href="styles/04-palette.css">
+  <link rel="stylesheet" href="styles/05-tracks.css">
+  <link rel="stylesheet" href="styles/06-experiments.css">
+  <link rel="stylesheet" href="styles/07-responsive.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#slide-0" aria-label="Agenting, in plain terms, start">
+      <span class="brand-mark">AT</span><span>Agenting, in plain terms</span>
+    </a>
+    <div class="top-meta">
+      <span class="top-meta-note">One self-contained guide · three routes through it</span>
+      <div class="history-controls">
+        <button class="top-link icon" id="histBack" type="button" title="Back to where you were (Alt+←)" aria-label="Back through your trail">←</button>
+        <button class="top-link icon" id="histForward" type="button" title="Forward again (Alt+→)" aria-label="Forward through your trail">→</button>
+      </div>
+      <button class="top-link search-open" id="cmdkOpen" type="button" title="Search every slide, callout, table cell and roadblock">Search <kbd class="cmdk-key">Ctrl K</kbd></button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <nav class="side-nav" aria-label="Guide navigation" id="desktopNav"></nav>
+
+    <details class="mobile-nav" id="mobileNav">
+      <summary id="mobileNavSummary">Your learning route · Slide 00</summary>
+      <div class="mobile-list" id="mobileNavList"></div>
+    </details>
+
+    <main class="deck-column">
+      <div class="casebar" role="status" aria-live="polite">
+        <div class="casebar-top">
+          <div class="case-title"><strong id="caseTitle">Running example</strong><span id="caseNote"></span></div>
+          <span class="case-status" id="caseStatus"></span>
+        </div>
+        <div class="phase-track" id="phaseTrack"></div>
+      </div>
+
+      <section class="deck-card" aria-label="Slide">
+        <header class="slide-head">
+          <div class="slide-meta"><span class="kicker" id="slideKicker"></span><span class="slide-count" id="slideCount"></span></div>
+          <h1 id="slideTitle"></h1>
+          <p class="slide-subtitle" id="slideSubtitle"></p>
+        </header>
+
+        <div class="slide-content">
+          <!--@include:content/atlas.html-->
+          <!--@include:content/build.html-->
+          <!--@include:content/local.html-->
+        </div>
+
+        <footer class="nav-controls">
+          <span class="hint">Use ← and → to move between slides. Open a folder in the left rail to jump to a topic. Ctrl K searches every track.</span>
+          <div class="control-buttons"><button class="control" id="prevBtn" type="button">← Previous</button><button class="control primary" id="nextBtn" type="button">Next →</button></div>
+        </footer>
+      </section>
+    </main>
+
+    <aside class="inspector" aria-label="Contextual information">
+      <div class="inspector-head"><strong>Explore this point</strong><span>Related ideas, roadblocks, and the current state.</span></div>
+      <div class="inspector-tabs" role="tablist" aria-label="Inspector panels">
+        <button class="inspector-tab" role="tab" data-panel="related" aria-selected="true">Related</button>
+        <button class="inspector-tab" role="tab" data-panel="roadblocks" aria-selected="false">Roadblocks</button>
+        <button class="inspector-tab" role="tab" data-panel="state" aria-selected="false">State</button>
+      </div>
+      <div class="inspector-body">
+        <section class="panel-view active" id="panel-related" role="tabpanel"><p class="panel-intro">These ideas connect to the current slide. Select one to jump to its explanation.</p><div id="relatedList"></div></section>
+        <section class="panel-view" id="panel-roadblocks" role="tabpanel"><p class="panel-intro">Common things that interrupt this part of the work. Open one to see a cause and a practical response.</p><div id="roadblockList"></div><div id="roadblockDetail" aria-live="polite"></div></section>
+        <section class="panel-view" id="panel-state" role="tabpanel"><p class="panel-intro">What exists at this point in the example. This changes as the story progresses.</p><div class="state-list" id="stateList"></div></section>
+      </div>
+    </aside>
+  </div>
+
+  <p class="footer-note">An educational guide. Examples are illustrative; product capabilities, prices, terms and supported authentication methods can change. Verify current details with the provider before use.</p>
+
+  <div class="cmdk-backdrop" id="cmdk" hidden>
+    <div class="cmdk" role="dialog" aria-modal="true" aria-label="Search this guide">
+      <div class="cmdk-head">
+        <span class="cmdk-icon" aria-hidden="true">⌕</span>
+        <input id="cmdkInput" type="text" role="combobox" aria-expanded="true" aria-controls="cmdkResults" aria-autocomplete="list" placeholder="Search concepts, examples, roadblocks…" autocomplete="off" spellcheck="false">
+        <kbd>Esc</kbd>
+      </div>
+      <div class="cmdk-meta"><span id="cmdkMeta">Jump to a slide, or type to search every slide, callout, table cell and roadblock.</span><span id="cmdkCount"></span></div>
+      <div class="cmdk-results" id="cmdkResults" role="listbox" aria-label="Search results"></div>
+      <div class="cmdk-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> move</span>
+        <span><kbd>Enter</kbd> jump</span>
+        <span><kbd class="cmdk-key">Ctrl K</kbd> toggle</span>
+        <span><kbd>Alt</kbd><kbd>←</kbd><kbd>→</kbd> back / forward through your trail</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="content/tracks.js"></script>
+  <script src="content/atlas.data.js"></script>
+  <script src="content/build.data.js"></script>
+  <script src="content/local.data.js"></script>
+  <script src="js/01-deck.js"></script>
+  <script src="js/02-route.js"></script>
+  <script src="js/03-palette.js"></script>
+  <script src="js/04-code.js"></script>
+  <script src="js/05-loop-demo.js"></script>
+  <script src="js/06-boot.js"></script>
+</body>
+</html>

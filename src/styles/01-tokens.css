@@ -1,0 +1,19 @@
+/* Design tokens, element defaults. */
+:root {
+      color-scheme: light;
+      --bg: #f4f5f6; --surface: #fff; --surface-soft: #f8f9fa;
+      --ink: #20272d; --muted: #65717b; --line: #dce2e6; --line-strong: #bdc8d0;
+      --accent: #236b75; --accent-dark: #174d55; --accent-soft: #e4f0f1;
+      --highlight: #e8f1f2; --warning-soft: #f6f1e8; --warning-line: #b78b4b;
+      --good-soft: #edf5ef; --good-line: #6d9274;
+      --shadow: 0 10px 30px rgba(22,34,43,.055);
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.58; text-rendering: optimizeLegibility; }
+button, a { font: inherit; }
+a { color: var(--accent-dark); text-underline-offset: .18em; }
+button { color: inherit; }
+kbd { display: inline-block; padding: .08rem .32rem; border: 1px solid var(--line); border-radius: 4px; background: var(--surface-soft); color: #4b5961; font: 700 .6rem var(--mono); }

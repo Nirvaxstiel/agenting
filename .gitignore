@@ -1,0 +1,10 @@
+# Build output. Regenerate with: python tools/build.py
+dist/
+
+# One-off baseline of the pre-split single file, kept only for comparison.
+reference/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.swp

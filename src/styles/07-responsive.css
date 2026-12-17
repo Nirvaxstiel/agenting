@@ -1,0 +1,34 @@
+/* Responsive overrides and reduced-motion. */
+@media (max-width: 1280px) { .top-meta-note { display: none; } }
+@media (max-width: 1120px) { .app-shell { grid-template-columns: 210px minmax(0,1fr); } .inspector { position: static; grid-column: 2; max-height: none; } .inspector-body { max-height: 330px; } }
+@media (max-width: 760px) {
+      .topbar { padding: .5rem .75rem; } .top-meta .top-meta-note { display: none; }
+      .app-shell { display: block; padding: .65rem; }
+      .side-nav { display: none; }
+      .mobile-nav { display: block; margin-bottom: .65rem; border: 1px solid var(--line); border-radius: 10px; background: #fff; box-shadow: var(--shadow); }
+      .mobile-nav summary { padding: .7rem .85rem; color: var(--accent-dark); font-size: .78rem; font-weight: 760; cursor: pointer; }
+      .mobile-nav .mobile-list { max-height: 48vh; overflow: auto; padding: 0 .55rem .65rem; }
+      .mobile-nav .nav-item { display: grid; }
+      .casebar { top: 60px; margin-bottom: .65rem; }
+      .case-title span { display: none; }
+      .phase-step span:last-child { font-size: .49rem; }
+      .deck-card { min-height: 600px; }
+      .slide-head { padding: 1.2rem 1.05rem .9rem; }
+      .slide-head h1 { font-size: 1.9rem; }
+      .slide-subtitle { font-size: .85rem; }
+      .slide-content { padding: 1.05rem; }
+      .two-col, .three-col, .branch-grid { grid-template-columns: 1fr; }
+      .file-list { grid-template-columns: 1fr; }
+      .criteria { grid-template-columns: 1fr; }
+      .inspector { margin-top: .7rem; }
+      .inspector-body { max-height: none; }
+      .nav-controls .hint { display: none; }
+      .control { min-height: 42px; }
+    }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+@media (max-width: 760px) {
+      .cmdk-backdrop { padding: 5vh .6rem .6rem; }
+      .cmdk { max-height: 86vh; }
+      .cmdk-foot span:last-child { display: none; }
+      .top-link.search-open kbd { display: none; }
+    }

@@ -1,0 +1,222 @@
+<article class="slide" data-slide="31" data-track="local" data-kicker="LOCAL MODELS · WHAT A MODEL IS" data-title="What a model actually is" data-subtitle="A model is a fixed set of learned numbers plus a fixed procedure for using them, and that distinction settles most questions about running one.">
+            <p class="lead">When people say “the model,” they point at two things at once: a large set of learned numbers, and a small procedure for using them that does not change. Keeping those two pieces apart makes the rest of this track easier to reason about.</p>
+            <h2>Training produces the numbers; inference uses them</h2>
+            <p>Training is the process that produces the numbers. A training run compares the model’s predictions with text that actually came next and adjusts the numbers to reduce the difference, over an enormous amount of text and for a long time. Inference is the other direction. The numbers stay fixed, a request is passed through the procedure, and an output comes back. When you chat with a model, the file is not learning from your conversation; the numbers that answer you are the ones that were saved.</p>
+            <div class="diagram">
+              <div class="diagram-row">
+                <div class="diagram-box"><strong>Training</strong><span>adjusts the numbers, once</span></div>
+                <span class="arrow">→</span>
+                <div class="diagram-box emphasis"><strong>Model file</strong><span>billions of numbers, saved</span></div>
+                <span class="arrow">→</span>
+                <div class="diagram-box"><strong>Inference</strong><span>numbers fixed, output produced</span></div>
+              </div>
+            </div>
+            <h2>Statistical patterns, not a database of facts</h2>
+            <p>A model does not store records with their sources attached. It stores numerical regularities: which word tends to follow which, how sentences are shaped, how ideas are usually related. Facts that appeared often in the training text are reproduced reliably. Facts that appeared rarely or not at all still receive a fluent answer, because fluency is what the numbers were tuned to produce. There is no internal lookup that replies “no record of that.” Whether a statement is true is not something the model can check from its parameters alone; it can only check against text supplied to it in the current request.</p>
+            <h2>Model, harness, agent</h2>
+            <div class="three-col">
+              <div class="mini-card"><span class="tag">MODEL</span><h3>Produces an output</h3><p>Reads the text it is given and returns a continuation, a classification, structured data, or a proposed tool call.</p></div>
+              <div class="mini-card"><span class="tag">HARNESS</span><h3>Runs the machinery</h3><p>Assembles the context, calls the model, dispatches tool calls, keeps state, enforces permissions, and repeats until the task ends.</p></div>
+              <div class="mini-card"><span class="tag">AGENT</span><h3>Pursues the objective</h3><p>Uses the model’s outputs and the results of its tools to decide what happens next, until the task is done or stopped.</p></div>
+            </div>
+            <p>These are the working definitions used throughout this guide. Running a model on your own computer changes where the model sits. It does not turn the model into a harness or an agent, and it does not change what the harness has to do around it.</p>
+            <h2>No consciousness, no intent</h2>
+            <p>Describing a model as “wanting” a certain answer or “trying” to be helpful is shorthand for a numerical regularity: prompts of one shape tend to produce continuations of another. The shorthand is convenient in conversation and misleading when it leads you to expect plans, remembered conversations, or awareness of consequences. The model has no goal between requests. The goals in an agent system are written in the harness and in the instructions you supply.</p>
+            <div class="callout"><p><b>A practical consequence:</b> because the parameters are fixed and the model only works with what it is given, the same file can produce a correct answer or a confident error depending on what surrounds the request. That is why this guide keeps returning to what the harness supplies.</p></div>
+          </article>
+
+<article class="slide" data-slide="32" data-track="local" data-kicker="LOCAL MODELS · WEIGHTS" data-title="A model is a file full of numbers" data-subtitle="The word “weights” describes ordinary numerical data on disk, which is why a model can be copied, backed up, and run without a network.">
+            <p class="lead">Under the interface, a model is a file. “Weights” and “parameters” name the numbers inside it, and their size explains most of the hardware questions that follow.</p>
+            <h2>One number per parameter</h2>
+            <p>A parameter is a single stored number. Weights is the everyday name for the same thing. A model carries billions of them, arranged in structured groups, and the file that holds them is usually several gigabytes, sometimes hundreds. Very large models are split across several files, but the idea is unchanged: numbers, saved, with a small amount of configuration describing how they are arranged. A name such as 7B states the count directly: roughly seven billion parameters. The count is a size label, not a quality score; two models with the same count can differ in training, data, and design.</p>
+            <div class="table-wrap"><table><thead><tr><th>Part of a download</th><th>What it holds</th><th>Readable as text?</th></tr></thead><tbody>
+              <tr><td>Weight arrays</td><td>Billions of numbers in structured groups</td><td>No. Opened in a text editor, the bytes look like noise.</td></tr>
+              <tr><td>Configuration</td><td>Layer counts, sizes, and layout settings</td><td>Yes, but it describes the structure. It is not the learned knowledge.</td></tr>
+              <tr><td>Tokenizer (often separate)</td><td>The vocabulary of token pieces, mapped to identifiers</td><td>Yes, as a list of pieces. It maps text to numbers; it does not contain answers.</td></tr>
+            </tbody></table></div>
+            <p>Nothing in the weight file is a sentence, a list of facts, or a rule written in a language. The knowledge is in the numerical relationships between those billions of values, which is why you cannot open the file and read what the model knows.</p>
+            <h2>Why one changed number barely shows</h2>
+            <p>Change a single weight and the output usually shifts by a very small amount. The behavior lives in the combination of a very large number of values, so no single one carries a concept. This is the reason training works the way it does: it nudges huge numbers of parameters at once by small amounts, across many examples, and repeats. It is also why a corrupted byte in a weight file may be hard to notice at first and still worth checking if a model behaves strangely.</p>
+            <h2>Why the file can be copied and run offline</h2>
+            <p>A model file is data. Copying it is the same operation as copying any large file: no network connection is needed to compute with it afterwards, and no provider has to approve each run. Two qualifications are worth keeping. First, a license travels with the file; the technical ease of copying says nothing about whether the terms allow your use. Second, a local copy is a snapshot. A hosted service with the same name may have been updated, and a quantized file of the same model is a slightly different set of numbers, as the next two slides explain.</p>
+            <div class="callout good"><p><b>What this buys you:</b> a snapshot you control. It keeps working when the original service changes or disappears, and you decide when to replace it with a newer file.</p></div>
+          </article>
+
+<article class="slide" data-slide="33" data-track="local" data-kicker="LOCAL MODELS · THE OPERATION" data-title="Matrix multiplication, over and over" data-subtitle="Once loaded, a model is arithmetic: numbers in, weighted sums, then the same pattern across many layers.">
+            <p class="lead">Once the numbers are loaded, inference is arithmetic. The input is turned into numbers, multiplied against the weights, and combined. The result moves to the next layer, and the pattern repeats.</p>
+            <div class="steps">
+              <div class="step-row"><span class="step-no">1</span><div><h3>Text becomes identifiers</h3><p>The tokenizer splits the input into pieces and replaces each piece with a number from its fixed vocabulary.</p></div></div>
+              <div class="step-row"><span class="step-no">2</span><div><h3>Identifiers become vectors</h3><p>Each identifier is mapped to a list of numbers, so a sentence becomes a set of numeric vectors.</p></div></div>
+              <div class="step-row"><span class="step-no">3</span><div><h3>Vectors meet weight matrices</h3><p>Each vector is multiplied by matrices of weights, the results are added, and a simple nonlinear step is applied.</p></div></div>
+              <div class="step-row"><span class="step-no">4</span><div><h3>Repeat through the layers</h3><p>The output of one layer is the input of the next. The model’s depth is this repetition. One component inside a layer, attention, mixes information across positions in the input.</p></div></div>
+              <div class="step-row"><span class="step-no">5</span><div><h3>Score the next token</h3><p>The final layer produces one score for every token in the vocabulary. A selection rule turns those scores into the next token.</p></div></div>
+            </div>
+            <h2>A small worked example</h2>
+            <p>Matrix multiplication takes a list of numbers and produces another list, where each output is a weighted sum of the inputs. Here a two-number vector meets a two-by-two weight matrix:</p>
+            <div class="codebox">input vector      weights (2 x 2)       output
+[ 5 ]             [ 1  2 ]              [ 1*5 + 2*6 ]     [ 17 ]
+[ 6 ]      x      [ 3  4 ]     =        [ 3*5 + 4*6 ]  =  [ 39 ]</div>
+            <p>The first output is 5 times 1 plus 6 times 2. The second is 5 times 3 plus 6 times 4. Change one weight and both effects change. In a real model the vectors are thousands of numbers long, the matrices hold millions or billions of weights, and a single generated token passes through dozens of layers.</p>
+            <h2>The same operation, a huge number of times</h2>
+            <p>There is no separate machinery for grammar, facts, or reasoning. The arithmetic is the process, and the “meaning” is encoded in the weights. That is what makes the computation uniform: the same kind of multiply-and-add is issued again and again. A graphics processor helps because it contains many small units that perform these multiplications at the same time. It also helps because each generated token requires reading the weights from memory, so the rate at which that memory can be read is often the practical limit.</p>
+            <div class="diagram">
+              <div class="diagram-row">
+                <div class="diagram-box"><strong>Text</strong><span>tokens and identifiers</span></div>
+                <span class="arrow">→</span>
+                <div class="diagram-box"><strong>Vectors</strong><span>numbers per token</span></div>
+                <span class="arrow">→</span>
+                <div class="diagram-box emphasis"><strong>Layers</strong><span>multiply, add, repeat</span></div>
+                <span class="arrow">→</span>
+                <div class="diagram-box"><strong>Scores</strong><span>one per vocabulary token</span></div>
+              </div>
+            </div>
+            <div class="callout"><p><b>Why this matters for the next slide:</b> if the work is multiplying numbers and reading them from memory, then storing those numbers in fewer bits changes both the size of the file and how fast it can be read. That is the subject of quantization.</p></div>
+          </article>
+
+<article class="slide" data-slide="34" data-track="local" data-kicker="LOCAL MODELS · QUANTIZATION" data-title="Fewer bits per weight" data-subtitle="Storing each weight in fewer bits makes a model smaller and cheaper to run, and changes the answers it gives.">
+            <p class="lead">Quantization stores each weight with fewer bits than it was trained with. The file shrinks, the memory needed shrinks, and the numbers the model computes with are rounded. That last part is the cost.</p>
+            <h2>What bits per weight means</h2>
+            <p>Weight values are usually saved as 16-bit floating-point numbers: two bytes per parameter, with a large range of possible values. Quantization stores each weight in fewer bits, so each weight can take only a small number of distinct values. An 8-bit format allows 256 values per weight; a 4-bit format allows 16. The parameter count does not change. The precision of every parameter does.</p>
+            <div class="table-wrap"><table><thead><tr><th>Precision</th><th>Bits per weight</th><th>Size for 7B parameters</th><th>What changes</th></tr></thead><tbody>
+              <tr><td>16-bit</td><td>16</td><td>About 14 GB</td><td>The trained precision. The reference against which others are compared.</td></tr>
+              <tr><td>8-bit</td><td>8</td><td>About 7 GB</td><td>A small rounding error per weight. Usually the least noticeable reduction.</td></tr>
+              <tr><td>4-bit</td><td>4</td><td>About 3.5 GB</td><td>A larger rounding error per weight. Some variants store a few extra values to correct part of it.</td></tr>
+            </tbody></table></div>
+            <p class="muted small">The sizes are illustrative arithmetic for the weights alone: bits per weight times parameter count, then bytes. They exclude working memory, which the next slide covers.</p>
+            <h2>What is actually lost</h2>
+            <p>Each weight is rounded to the nearest value the smaller format can represent. The error on any one weight is small, but the model applies billions of them, layer after layer, and the errors accumulate. The result is not a broken model but a slightly different one: a model that fits in less memory and makes somewhat different choices in hard cases. Because the difference is not a single, visible symptom, it is easy to underestimate from one short conversation.</p>
+            <h2>The trade, and why it is not free</h2>
+            <p>Lower bits buy three things: a smaller download and less disk used, a smaller memory footprint, and often faster generation because fewer bytes are read from memory for each token. They cost accuracy, and the cost is not uniform. Some models tolerate 4-bit variants well and show little change on everyday writing. Others degrade visibly on multi-step arithmetic, code, rare languages, or long documents where small errors compound. The same model can look unchanged on casual tasks and less dependable on the tasks you care about most. A lower-bit file is a trade-off, not free compression.</p>
+            <div class="pill-row"><span class="pill">16-bit</span><span class="pill">8-bit</span><span class="pill">4-bit</span><span class="pill">rounding error</span><span class="pill">less memory read</span></div>
+            <div class="callout warning"><p><b>“No quality loss” is always a claim about particular tests.</b> A 4-bit file is a different set of numbers from the 16-bit file, and benchmarks check a narrow set of tasks. If your work depends on precision, keep the higher-precision file for those tasks and compare on your own examples.</p></div>
+          </article>
+
+<article class="slide" data-slide="35" data-track="local" data-kicker="LOCAL MODELS · SIZE AND HARDWARE" data-title="Model size, quality, and what your machine can run" data-subtitle="A larger model is not automatically the better choice; one that fits in memory without swapping usually answers faster than one that does not.">
+            <p class="lead">The useful question is not which model is best in general. It is which model fits the memory you have, leaves room for the conversation, and answers quickly enough for the work.</p>
+            <h2>Estimating memory before downloading</h2>
+            <p>Start with bytes per parameter times the parameter count. Add working memory for the context, meaning the tokens in the prompt and every token generated so far. Each of those tokens needs state that the model keeps during the request, and that state grows with length. Add a margin for the runtime. If you know those three figures, you can predict whether a model fits before spending an hour on the download.</p>
+            <div class="table-wrap"><table><thead><tr><th>Model size</th><th>Weights at 4-bit</th><th>Weights at 16-bit</th><th>Fits where</th></tr></thead><tbody>
+              <tr><td>7B parameters</td><td>About 4 GB</td><td>About 14 GB</td><td>4-bit fits many laptops with a modest GPU; 16-bit wants a large GPU or generous unified memory.</td></tr>
+              <tr><td>13B parameters</td><td>About 7 GB</td><td>About 26 GB</td><td>Fits a mid-range discrete GPU at 4-bit.</td></tr>
+              <tr><td>70B parameters</td><td>About 35 GB</td><td>About 140 GB</td><td>Needs a multi-GPU machine or a server at 4-bit.</td></tr>
+            </tbody></table></div>
+            <p class="muted small">Illustrative arithmetic for the weights alone. A 70B model at 4-bit is about 35 GB before context and overhead.</p>
+            <h2>RAM and VRAM</h2>
+            <p>A CPU uses system memory (RAM). A graphics card has its own memory (VRAM), which is much faster for this kind of arithmetic and much smaller. Some machines share one pool between processor and graphics. If the model is larger than VRAM, the runtime can keep part of it on the GPU and part in system memory; that works but is slower. If the model does not fit in memory at all, the operating system may move pieces to disk. Performance then falls sharply, because reading from a drive is an order of magnitude slower than reading from memory.</p>
+            <div class="two-col">
+              <div class="mini-card"><span class="tag">FITS IN MEMORY</span><h3>Predictable speed</h3><p>The whole model is resident, so each token requires reading weights from memory and computing. Speed stays roughly constant as you use it.</p></div>
+              <div class="mini-card"><span class="tag">DOES NOT FIT</span><h3>Swaps to disk</h3><p>Parts of the model are moved in and out. A larger model in this state can be slower than a smaller one that fits, and the machine becomes busy for everything else.</p></div>
+            </div>
+            <p>This is the comparison worth remembering: a smaller model that fits comfortably can answer faster and more predictably than a larger one that is constantly moving data to and from disk. Quality and speed are two separate questions, and the hardware turns one into the other.</p>
+            <div class="callout warning"><p><b>Check both ends of a session.</b> A model that loads with almost no memory free will slow down once the context grows. Leave room for the longest conversation or document you expect to put through it, not only for the empty prompt.</p></div>
+            <div class="criteria">
+              <div class="criterion"><b>1</b><span>Does the weights size fit in available memory?</span></div>
+              <div class="criterion"><b>2</b><span>Is there room left for the context you will use?</span></div>
+              <div class="criterion"><b>3</b><span>Is the tokens-per-second rate enough for your workflow?</span></div>
+              <div class="criterion"><b>4</b><span>Does the answer quality, at that quantization, hold on your own examples?</span></div>
+            </div>
+          </article>
+
+<article class="slide" data-slide="36" data-track="local" data-kicker="LOCAL MODELS · MODALITIES" data-title="Language models and image models are not built the same way" data-subtitle="One predicts the next token; the other removes noise to produce pixels. Each is good at a different job and fails differently.">
+            <p class="lead">A language model produces tokens from a vocabulary of text. An image model produces pixels by removing noise. They are trained for different targets, structured differently, and fail in different ways.</p>
+            <div class="two-col">
+              <div class="mini-card"><span class="tag">LANGUAGE MODEL</span><h3>Predicts the next token</h3><p>Input: text. Output: a score for every token in a vocabulary, then one chosen token at a time. Failure mode: fluent, well-formed text that is wrong, out of date, or internally inconsistent.</p></div>
+              <div class="mini-card"><span class="tag">IMAGE MODEL</span><h3>Removes noise</h3><p>Input: noise and a prompt. Output: pixels. Training adds noise to images in stages and teaches the model to reverse it. Failure mode: a plausible picture with wrong details, unreadable lettering, or shapes that do not add up.</p></div>
+            </div>
+            <h2>What denoising means</h2>
+            <p>An image model is not given a text description and then asked to “write” a picture. During training, images are progressively corrupted with noise, and the model learns to predict what a cleaner version would look like. During generation it begins with random noise and takes a series of steps that each move the image toward something that fits the prompt. The prompt is read by a text encoder, which is a separate component; it supplies a direction for each step. The resulting numbers are then decoded into pixels.</p>
+            <div class="diagram">
+              <div class="diagram-row">
+                <div class="diagram-box emphasis"><strong>Your request</strong><span>text prompt</span></div>
+                <span class="arrow">→</span>
+                <div class="diagram-box"><strong>Harness</strong><span>decides which model is needed</span></div>
+                <span class="arrow">→</span>
+                <div class="diagram-box"><strong>Text model</strong><span>writes or rewrites text</span></div>
+                <span class="arrow">→</span>
+                <div class="diagram-box"><strong>Image model</strong><span>turns a prompt into pixels</span></div>
+              </div>
+            </div>
+            <h2>What each cannot do</h2>
+            <p>A language model cannot draw. It produces tokens, so the closest it gets is text that describes a picture or code that would draw one, which something else must run. An image model cannot hold a conversation: it produces an image per request and has no mechanism for turn-taking, follow-up questions, or remembering a discussion. A product that appears to do both is usually several models behind one interface. The harness decides which model receives which part of the request, and the reply may be assembled from more than one output.</p>
+            <div class="callout good"><p><b>When a result disappoints, name the stage.</b> If the picture does not match the request, the rewriting text model or the prompt itself may be the cause, not the image model. If the text describes an image accurately but no image is produced, the image model may not have been called at all.</p></div>
+            <h2>Why the distinction matters locally</h2>
+            <p>Each modality has its own file size, memory requirement, and license. A local setup that handles text well may still need a separate download to generate an image or transcribe audio, with its own hardware needs and its own quality trade-offs. Software that combines them is a convenience, not evidence that one model can do everything.</p>
+          </article>
+
+<article class="slide" data-slide="37" data-track="local" data-kicker="LOCAL MODELS · GENERATION" data-title="One token at a time, or a whole image at once" data-subtitle="Text arrives piece by piece while an image is assembled over steps, and the two costs are counted in different units.">
+            <p class="lead">Text generation and image generation have opposite time profiles. Text streams out a token at a time, and each token is conditioned on everything before it. An image has no usable form until its denoising steps are nearly finished.</p>
+            <h2>Autoregressive text generation</h2>
+            <div class="steps">
+              <div class="step-row"><span class="step-no">1</span><div><h3>The prompt is processed</h3><p>The whole prompt is read in one pass, building the state the model will use for every following token.</p></div></div>
+              <div class="step-row"><span class="step-no">2</span><div><h3>One token is scored and chosen</h3><p>The model produces scores for the next token, and a sampling rule selects one.</p></div></div>
+              <div class="step-row"><span class="step-no">3</span><div><h3>The token is appended and the process repeats</h3><p>The new token joins the input. The model runs again to choose the next one.</p></div></div>
+              <div class="step-row"><span class="step-no">4</span><div><h3>Generation stops</h3><p>A stop token, a length limit, or your harness ends the answer. Each token after the first required its own pass through the model.</p></div></div>
+            </div>
+            <p>The first token can arrive quickly because only the prompt has to be processed. The rest arrive at a steady rate, so a longer answer takes longer in direct proportion to its length. Streaming makes the wait feel shorter because you read as it goes, but the total time still grows with the number of tokens. Feeding the growing answer back in is also why context length costs something: there is more state to carry with each token.</p>
+            <h2>Diffusion image generation</h2>
+            <p>An image model starts with random noise and refines it over a fixed number of steps. Every step processes the whole image representation, so the work per step is roughly constant and relatively heavy. No finished image exists until the last steps. The process is therefore slow to start in a useful sense: there is nothing complete to show, only the intermediate noise being shaped. After the final step the image is decoded and the result appears whole.</p>
+            <div class="table-wrap"><table><thead><tr><th></th><th>Text: tokens</th><th>Image: steps</th></tr></thead><tbody>
+              <tr><td>What one unit produces</td><td>One token appended to the answer</td><td>One refinement pass over the whole image</td></tr>
+              <tr><td>What determines the cost</td><td>Output length and context carried</td><td>Number of steps and image resolution</td></tr>
+              <tr><td>Time profile</td><td>Quick first token, then steady growth with length</td><td>Nothing complete early, then the whole result at the end</td></tr>
+              <tr><td>What you watch</td><td>Text arriving piece by piece</td><td>A preview of the refinement, if the interface shows one</td></tr>
+            </tbody></table></div>
+            <h2>Steps and tokens are different units</h2>
+            <p>A comparison of “20 tokens” against “20 steps” says nothing, because each step does far more work than one token. Cost estimates are useful only within one model and one unit. An image that takes twenty steps is not comparable in effort to a twenty-token sentence, and a provider’s price list for text does not translate into a price list for images.</p>
+            <div class="callout"><p><b>If a preview appears during generation,</b> it is an intermediate state of the noise being reduced. Seeing the image form does not change when the final output is ready; it only makes the wait visible.</p></div>
+          </article>
+
+<article class="slide" data-slide="38" data-track="local" data-kicker="LOCAL MODELS · AUDIO" data-title="Speech and voice models" data-subtitle="Speech-to-text and text-to-speech are separate models, and voice input brings a recording of a person into the system.">
+            <p class="lead">A voice interface is usually a pipeline of two speech models, with a language model between them. Understanding the order explains where the errors come from and what leaves your machine.</p>
+            <div class="diagram">
+              <div class="diagram-row">
+                <div class="diagram-box"><strong>Microphone</strong><span>audio recording</span></div>
+                <span class="arrow">→</span>
+                <div class="diagram-box emphasis"><strong>Speech-to-text</strong><span>audio becomes a transcript</span></div>
+                <span class="arrow">→</span>
+                <div class="diagram-box"><strong>Language model</strong><span>optional: interprets the text</span></div>
+                <span class="arrow">→</span>
+                <div class="diagram-box"><strong>Text-to-speech</strong><span>text becomes audio</span></div>
+              </div>
+            </div>
+            <div class="table-wrap"><table><thead><tr><th>Stage</th><th>Input</th><th>Output</th><th>Where it is used</th></tr></thead><tbody>
+              <tr><td>Speech-to-text</td><td>Audio</td><td>Transcript, sometimes with timing</td><td>Dictation, captions, voice commands passed to an agent</td></tr>
+              <tr><td>Text-to-speech</td><td>Text</td><td>Audio, often with a chosen voice</td><td>Reading an answer aloud, spoken notifications</td></tr>
+            </tbody></table></div>
+            <p>Neither is the language model. A speech-to-text model has no idea what the words mean as a conversation; it maps sounds to text. A text-to-speech model does not reason about the answer; it turns text into sound. If the transcript then goes to a language model, that is a third stage, and a fourth might turn the reply back into speech.</p>
+            <h2>Where speech-to-text goes wrong</h2>
+            <p>Accuracy depends on accent, background noise, distance from the microphone, and how unusual the names and numbers are. A later language-model stage often cleans up the transcript: it fixes punctuation, repairs a misheard word, and makes the text read naturally. That step can turn a wrong sound into a plausible sentence, which hides the original error. For anything important, check the number or name against what was said, rather than trusting the tidy result.</p>
+            <h2>Running speech locally</h2>
+            <p>Speech models are often much smaller than the language model in the same pipeline, and many run acceptably on an ordinary laptop, on the CPU or a modest GPU. Quality varies: small models make more errors in noisy conditions, and a text-to-speech voice may sound clear on short sentences and less natural on long ones. A complete offline voice loop is feasible: speech-to-text, a local language model, then text-to-speech, with no network involved.</p>
+            <div class="callout warning"><p><b>The privacy angle is different from ordinary text.</b> Voice audio records a person, and can carry identity, background conversations, and location sounds. A cloud speech service receives the recording itself, not only a transcript. A local pipeline keeps the audio on the machine, which is a reason some people choose it. Provider terms and what is retained are still worth reading either way.</p></div>
+            <p>When a voice assistant gives a wrong answer, figure out which stage failed before changing models. The speech-to-text stage may have misheard a name; the language model may have ignored it; the text-to-speech stage may only be pronouncing it oddly. Each has a different fix.</p>
+          </article>
+
+<article class="slide" data-slide="39" data-track="local" data-kicker="LOCAL MODELS · RUNNING IT YOURSELF" data-title="Running it locally instead of renting inference" data-subtitle="Renting gives you a stronger model without owning hardware; running locally gives you control without a service. Neither is automatically right.">
+            <p class="lead">Renting inference means each request is computed on someone else’s hardware and paid for. Running locally means the model is on your machine and the work happens there. Both arrangements are legitimate, and each takes something back in return.</p>
+            <h2>What renting looks like</h2>
+            <p>An API call sends a request to a provider and returns a response, billed per token or per request. A subscription pays for access through an app, often with limits on how much you can use. In both cases the provider owns the hardware, applies its terms, updates its models when it chooses, and generally can run models far larger than a laptop holds. Your prompt and the material you include travel to that provider and are handled under its policy.</p>
+            <h2>What local gives, and what it asks</h2>
+            <div class="two-col">
+              <div class="mini-card"><span class="tag">YOU GAIN</span><h3>Control and independence</h3><p>Works without a network. No per-token bill. Text and files stay on your machine. No provider can change the model, its price, or its policy under you. The snapshot keeps working as long as the software does.</p></div>
+              <div class="mini-card"><span class="tag">YOU TAKE ON</span><h3>Hardware and upkeep</h3><p>You need a machine with enough memory. You install the runtime, choose a model and a quantization, and manage updates. Speed depends on your hardware. Electricity and heat are real. There is no automatic fallback to a stronger model when a task exceeds this one.</p></div>
+            </div>
+            <p>Some points are easy to miss. A local model does not improve itself while you sleep; a newer model is something you find, compare, and download. Speed varies with context length, so a task that is quick at the start of a session can slow down later. And quality is yours to judge: a rented service may quietly use a better model for hard requests, while a local setup uses what you installed, every time.</p>
+            <div class="table-wrap"><table><thead><tr><th>Question</th><th>Rented inference</th><th>Local inference</th></tr></thead><tbody>
+              <tr><td>Where computation runs</td><td>The provider’s servers</td><td>Your CPU, GPU, or shared memory</td></tr>
+              <tr><td>Cost shape</td><td>Metered usage or a subscription</td><td>Hardware, electricity, your time</td></tr>
+              <tr><td>Data</td><td>Sent to the provider under its policy</td><td>Remains on the machine</td></tr>
+              <tr><td>Model choice</td><td>What the provider offers today</td><td>Any model and quantization you can obtain and fit</td></tr>
+              <tr><td>Updates</td><td>Provided, sometimes without notice</td><td>Chosen and installed by you</td></tr>
+              <tr><td>Ceiling</td><td>Generally higher</td><td>What your hardware can hold</td></tr>
+            </tbody></table></div>
+            <h2>Deciding for yourself</h2>
+            <div class="criteria">
+              <div class="criterion"><b>1</b><span>Does the work need to function offline?</span></div>
+              <div class="criterion"><b>2</b><span>Would it matter if the material left your machine?</span></div>
+              <div class="criterion"><b>3</b><span>Is the task within what a model that fits your hardware can do?</span></div>
+              <div class="criterion"><b>4</b><span>Is your usage steady enough for a subscription, or occasional enough for metered API calls?</span></div>
+            </div>
+            <p>Mixing is a valid arrangement. Some people run a local model for routine or sensitive work and use a rented provider for tasks that need more capability, choosing per task. Others prefer one arrangement and accept its limits. One view, offered as an opinion rather than a recommendation: start with whichever you can observe and debug most easily, because a setup you understand is easier to judge.</p>
+            <div class="callout good"><p><b>Neither is automatically right.</b> Convenience has a price, and control has a cost. The estimates on these slides are enough to compare the two on your own hardware and your own tasks; the choice stays with you.</p></div>
+          </article>
