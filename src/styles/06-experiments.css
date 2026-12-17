@@ -60,3 +60,31 @@
   .diagram-branch { grid-template-columns: 1fr; }
   .branch-arrows { flex-direction: row; gap: .6rem; }
 }
+
+/* Closing concept graph: nodes and edges in one SVG, selection highlights what it touches. */
+.atlas-panel { margin: 1rem 0; padding: .8rem .9rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.atlas-head { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; margin-bottom: .35rem; }
+.atlas-head strong { font-size: .82rem; }
+.atlas-head span { color: var(--muted); font-size: .68rem; }
+.atlas-scroll { overflow-x: auto; }
+.atlas-scroll svg { display: block; width: 100%; min-width: 540px; height: auto; }
+.atlas-edge { stroke: #dde5e9; stroke-width: 1.6; }
+.atlas-edge.active { stroke: var(--accent); stroke-width: 2.4; }
+.atlas-node { cursor: pointer; outline: none; }
+.atlas-node rect { fill: #fff; stroke: var(--line-strong); stroke-width: 1.4; }
+.atlas-node:hover rect, .atlas-node:focus-visible rect { stroke: var(--accent); }
+.atlas-node.active rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.6; }
+.atlas-node.related rect { stroke: var(--accent); stroke-width: 1.9; }
+.atlas-node text { text-anchor: middle; font-family: var(--sans); pointer-events: none; }
+.atlas-node .n-title { font-size: 19px; font-weight: 700; fill: #22313a; }
+.atlas-node .n-sub { font-size: 12.5px; fill: #7b8a93; }
+.atlas-node.active .n-title { fill: var(--accent-dark); }
+svg.has-selection .atlas-node:not(.active):not(.related) { opacity: .38; }
+svg.has-selection .atlas-edge:not(.active) { opacity: .35; }
+.atlas-detail { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-top: .6rem; padding: .6rem .75rem; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-soft); }
+.atlas-detail p { margin: 0; color: #4f5e67; font-size: .74rem; line-height: 1.5; }
+.atlas-detail strong { display: block; margin-bottom: .15rem; color: var(--accent-dark); font-size: .78rem; }
+.atlas-legend { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: .45rem; color: var(--muted); font-size: .64rem; }
+@media (max-width: 760px) {
+  .atlas-detail { flex-direction: column; align-items: flex-start; }
+}

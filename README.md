@@ -6,7 +6,7 @@ Three tracks in one page.
 - **The case study** (slides 00 to 14). One folder, twelve files, followed from request to verified result.
 - **Build an agent** (slides 15 to 30). From `print` to a working harness loop, in Python.
 - **Local models** (slides 31 to 39). What the weights are, what quantization costs, and what running it yourself means.
-- **The whole map** (slide 40). Every slide in one view, with the closing choice.
+- **The whole map** (slide 40). A concept graph of how the pieces connect, every slide as a clickable index, and the closing choice.
 
 ## Layout
 
