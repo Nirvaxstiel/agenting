@@ -11,8 +11,8 @@
      and on the resting nav controls. Tier 2: --shadow-nested (2px 2px 0 at the
      softer --hard-ink-soft alpha) on blocks nested inside a card (mini-card,
      step row, criterion, panel card, state item, callout, table, diagram,
-     branch, interface figure, palette row). Tier 3: the press/down steps of the
-     hard shadow (--shadow-hard-press 2px, --shadow-hard-down 1px) on buttons.
+     code block, branch, interface figure, palette row). Tier 3: the press/down
+     steps of the hard shadow (--shadow-hard-press 2px, --shadow-hard-down 1px) on buttons.
      True overlays (command palette, code toast) keep the soft ladder: --shadow-card
      (the ambient layer) under --shadow-pop, where an offset would read wrong.
      The inset accent bars on focused code lines are focus indicators, not shadows.
@@ -157,8 +157,12 @@
   /* tracking: display titles, headings, uppercase labels */
   --tracking-display: -.045em; --tracking-tight: -.025em;
   --tracking-wide: .05em; --tracking-wider: .1em;
-  /* motion: three durations on one easing family, shared by both themes */
+  /* motion: three short durations on one easing family, shared by both themes;
+     one long highlight for the search hit, the diagram edge draw pair and the
+     four stagger steps for the entrance sequences */
   --dur-fast: 120ms; --dur-mid: 180ms; --dur-slow: 260ms;
+  --dur-flash: 2.8s; --dur-edge: 500ms; --dur-edge-head: 10ms;
+  --delay-step: 35ms; --delay-callout: 60ms; --delay-phase: 40ms; --delay-edge-head: 420ms;
   --ease: cubic-bezier(.2,.7,.2,1);
   /* faces */
   --sans: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;

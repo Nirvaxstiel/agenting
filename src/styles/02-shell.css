@@ -33,7 +33,7 @@
    (--shadow-nested, 2px at the softer ink alpha), so a card never shares the
    casebar's exact drop. One list, one declaration. Palette rows take the same
    nested step; the overlay itself keeps the soft --shadow-pop. */
-.card .box--md, .card .criterion, .inspector .panel-card, .inspector .state-item, .slide-content .callout, .slide-content .table-wrap, .slide-content .diagram, .slide-content .branch, .slide-content .concept-panel, .cmdk-hit { box-shadow: var(--shadow-nested); }
+.card .box--md, .card .criterion, .inspector .panel-card, .inspector .state-item, .slide-content .callout, .slide-content .table-wrap, .slide-content .diagram, .slide-content .branch, .slide-content .code, .slide-content .concept-panel, .cmdk-hit { box-shadow: var(--shadow-nested); }
 /* One button primitive: the interactive control shell, declared once. --ghost
    drops the border and fill for tabs and palette rows. */
 .button { border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); cursor: pointer; }
@@ -75,7 +75,7 @@
 .nav-num { padding-top: .07rem; color: var(--ink-5); font: var(--weight-bold) var(--fs-xs) var(--mono); }
 .nav-item[aria-current="step"] .nav-num { color: var(--on-accent-muted); }
 .nav-label { font-size: var(--fs-md); font-weight: var(--weight-semibold); line-height: var(--leading-tight); }
-.nav-desc { display: block; margin-top: .12rem; color: var(--ink-4); font-size: var(--fs-sm); font-weight: var(--weight-regular); }
+.nav-desc { display: block; margin-top: .12rem; font-weight: var(--weight-regular); }
 .nav-item[aria-current="step"] .nav-desc { color: var(--on-accent-muted); }
 .mobile-nav { display: none; }
 .mobile-controls { display: none; }
@@ -87,7 +87,7 @@
 .casebar-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s5); }
 .case-title { display: flex; align-items: center; gap: var(--s3); min-width: 0; }
 .case-title strong { font-size: var(--fs-md); white-space: nowrap; }
-.case-title span { overflow: hidden; color: var(--ink-4); font-size: var(--fs-sm); text-overflow: ellipsis; white-space: nowrap; }
+.case-title span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .case-status { flex: none; color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wider); text-shadow: var(--shadow-label); text-transform: uppercase; }
 .phase-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: var(--s1); margin-top: var(--s4); }
 .phase-step { display: grid; gap: var(--s1); padding: 0; }
@@ -116,9 +116,8 @@
 .slide-head h1::after { content: ""; display: block; width: 4.5rem; height: 3px; margin-top: var(--s5); border-radius: var(--r-pill); background: var(--accent); }
 .slide-subtitle { max-width: 830px; margin: var(--s5) 0 0; color: var(--ink-3); font-size: var(--fs-base); }
 .slide-content { min-height: 390px; padding: clamp(1.25rem,3vw,2.6rem); }
-.slide { display: none; animation: arrive .18s ease-out; }
+.slide { display: none; }
 .slide.active { display: block; }
-@keyframes arrive { from { opacity: .45; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 .slide-content h2 { margin: var(--s8) 0 var(--s3); font-size: var(--fs-xl); letter-spacing: var(--tracking-tight); }
 /* Section divider: the same 50px geometric bars, one bar-and-a-half wide, as a
    short rule under each h2 instead of a full-width line. */
@@ -150,10 +149,10 @@
 .inspector-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: var(--s5); }
 .panel-view { display: none; }
 .panel-view.active { display: block; }
-.panel-intro { margin: 0 0 var(--s5); color: var(--ink-4); font-size: var(--fs-sm); }
+.panel-intro { margin: 0 0 var(--s5); }
 .panel-card { width: 100%; display: block; margin: var(--s3) 0; padding: var(--s4) var(--s5); text-align: left; cursor: pointer; }
 .panel-card strong { display: block; margin-bottom: .16rem; color: var(--ink-2); font-size: var(--fs-md); }
-.panel-card span { display: block; color: var(--ink-4); font-size: var(--fs-sm); line-height: var(--leading-normal); }
+.panel-card span { display: block; line-height: var(--leading-normal); }
 .roadblock-card { border-left-color: var(--warning-line); }
 .detail-box { position: relative; margin-top: var(--s4); padding: var(--s5); border: 1px solid var(--warning-border); border-radius: var(--r-sm); background: var(--warning-soft); box-shadow: var(--shadow-nested); }
 .detail-box::after { content: ""; position: absolute; top: 6px; right: 6px; width: 7px; height: 7px; background: var(--marker); }

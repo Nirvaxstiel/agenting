@@ -29,15 +29,17 @@ North star: **understand the machinery, understand your options, make your own c
 
 ```
 src/index.html            shell, rail, inspector, palette markup, script order
-src/styles/01..07         tokens, shell, components, palette, tracks, experiments, responsive
+src/styles/01..09         tokens, shell, components, palette, tracks, runtime, responsive, scroll, diagram-edges, motion
 src/js/01-deck.js         engine: slides, rail, case bar, inspector panels, keyboard nav
 src/js/02-route.js        hash routing, deep links #slide-N~anchor, history push
 src/js/03-palette.js      Ctrl+K / Cmd+K search over every passage
 src/js/04-code.js         Python token highlighting for .code blocks
 src/js/05-loop-demo.js    the five-stage step-through on slide 24
 src/js/06-boot.js         starts the deck
-src/js/07-atlas-map.js    concept graph on slide 40
-src/js/08-code-map.js     clickable overview blocks on slide 15
+src/js/07-concept-map.js  concept graph on slide 42
+src/js/08-code-map.js     clickable overview blocks on the whole-program slide
+src/js/09-theme.js        light and dark theme toggle, persisted choice
+src/js/10-diagram-edges.js  SVG edge layer drawn over the diagram arrows
 src/content/*.html        slide markup, one file per track
 src/content/slides.json   slide manifest: track and group order, slide keys; build derives numbers
 src/content/counts.json   named prose counts (files, likely-moves, left-for-review, messages); build spells them out
@@ -54,9 +56,9 @@ TODO.md                   local working list, untracked on purpose
 - No em-dashes anywhere in `src/`. Use colons, commas, parentheses, full stops. This was an
   explicit correction from the owner.
 - Running example numbers live once in `src/content/counts.json` (currently 12 files, 9 likely moves, 3 left for review, 9 messages). Prose and data strings use `{{word:name}}` / `{{Word:name}}` / `{{num:name}}` so the number is spelled out or printed from that file. Slide counts use `{{word:track:<id>}}` and `{{word:slides}}` from the manifest; script line counts are counted from the code blocks by the build.
-- Every slide source `<article>` has `data-key`; the build assigns `data-slide` (its index in manifest order) and `data-track` (the manifest track id). Source prose and data files use keys (`{{slide:key}}`, `{{num:key}}`, or a quoted `"{{num:key}}"` in JS); the build resolves them to numbers.
+- Every slide source `<article>` has `data-key`; the build assigns `data-slide` (its index in manifest order) and `data-track` (the manifest track id). Source prose and data files use keys (`{{slide:key}}`, `{{num:key}}`, or a quoted `"{{num:key}}"` in JS); the build resolves them to numbers. Consequence: `#slide-N` deep links shift when a slide is inserted before N, because the numbers are manifest positions.
 - Lesson slides 16 to 23 carry a `.script-ref` link to the block on slide 15 that builds them (`#slide-15~blk-<name>`), written in source as `#slide-{{num:whole-program}}~blk-<name>`.
-- Links are `data-go="{{num:key}}"` in source, resolved to `data-go="N"` (handled by one delegated listener in `01-deck.js`). The key must exist in the manifest. Slide 42 is the only index, generated from `DECK_NAV`.
+- Links are `data-go="{{num:key}}"` in source, resolved to `data-go="N"` (handled by one delegated listener in `01-deck.js`). The key must exist in the manifest. Slide 42 is the only index; its chip list in `src/content/map.html` is a hand-kept copy of `DECK_NAV`, not generated.
 - Script load order in `src/index.html` matters: content, then data, then modules, then boot.
 
 ## How to check a change

@@ -39,12 +39,8 @@
       thumb.style.transform = `translateY(${Math.round(thumbTop)}px)`;
     }
 
-    function schedule() {
-      draw();
-    }
-
     function wake() {
-      schedule();
+      draw();
       rail.classList.add('is-active');
       window.clearTimeout(idle);
       idle = window.setTimeout(() => rail.classList.remove('is-active'), IDLE);
@@ -52,7 +48,7 @@
 
     scroller.addEventListener('scroll', wake, { passive: true });
 
-    const resize = new ResizeObserver(schedule);
+    const resize = new ResizeObserver(draw);
     resize.observe(scroller);
     const watchChildren = () => {
       for (const child of scroller.children) {
@@ -64,13 +60,13 @@
     const mutate = new MutationObserver((records) => {
       if (records.every((record) => record.target === rail)) return;
       watchChildren();
-      schedule();
+      draw();
     });
     mutate.observe(scroller, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
 
-    window.addEventListener('resize', schedule);
+    window.addEventListener('resize', draw);
 
-    panes.set(scroller, { schedule });
+    panes.set(scroller, { draw });
     draw();
   }
 
@@ -82,5 +78,5 @@
 
   ready();
   window.addEventListener('load', ready);
-  window.Scroll = { refresh: () => panes.forEach((pane) => pane.schedule()) };
+  window.Scroll = { refresh: () => panes.forEach((pane) => pane.draw()) };
 })();

@@ -6,7 +6,7 @@
 .cmdk-icon { color: var(--accent); font-size: var(--fs-base); line-height: 1; }
 .cmdk-head input { flex: 1; min-width: 0; padding: .15rem 0; border: 0; outline: 0; background: transparent; color: var(--ink-1); font: var(--weight-medium) var(--fs-base) var(--sans); }
 .cmdk-head input::placeholder { color: var(--ink-5); }
-.cmdk-meta { display: flex; align-items: center; justify-content: space-between; gap: var(--s5); padding: var(--s3) var(--s6); border-bottom: 1px solid var(--line); background: var(--surface-soft); color: var(--ink-4); font-size: var(--fs-sm); }
+.cmdk-meta { display: flex; align-items: center; justify-content: space-between; gap: var(--s5); padding: var(--s3) var(--s6); border-bottom: 1px solid var(--line); background: var(--surface-soft); }
 .cmdk-meta #cmdkCount { flex: none; color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); }
 .cmdk-results { flex: 1; overflow: auto; padding: var(--s3); overscroll-behavior: contain; }
 
@@ -20,8 +20,8 @@
 .cmdk-snippet { display: block; margin-top: var(--s1); color: var(--ink-3); font-size: var(--fs-sm); line-height: var(--leading-normal); }
 .cmdk-snippet + .cmdk-snippet { margin-top: .06rem; color: var(--ink-5); }
 .cmdk-snippet mark { padding: 0 .12rem; border-radius: var(--r-xs); background: var(--mark-bg); color: var(--mark-ink); font-weight: var(--weight-bold); }
-.cmdk-empty { margin: 0; padding: var(--s6) var(--s6); color: var(--ink-4); font-size: var(--fs-sm); line-height: var(--leading-relaxed); text-align: center; }
+.cmdk-empty { margin: 0; padding: var(--s6) var(--s6); line-height: var(--leading-relaxed); text-align: center; }
 .cmdk-foot { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s6); padding: var(--s3) var(--s6); border-top: 1px solid var(--line); background: var(--surface-sunken); color: var(--ink-4); font-size: var(--fs-xs); }
 .cmdk-foot kbd + kbd { margin-left: .18rem; }
-.search-hit { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--r-sm); animation: hitflash 2.8s ease-out; }
+.search-hit { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--r-sm); animation: hitflash var(--dur-flash) var(--ease); }
 @keyframes hitflash { 0% { background: var(--mark-bg); } 100% { background: transparent; } }

@@ -8,8 +8,8 @@
 @keyframes diagram-edge-draw { to { stroke-dashoffset: 0; } }
 @keyframes diagram-edge-head { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: no-preference) {
-  .diagram--draw .diagram-edge-layer path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: diagram-edge-draw .5s ease-out forwards; }
-  .diagram--draw .diagram-edge-layer polygon { opacity: 0; animation: diagram-edge-head .01s linear .42s forwards; }
+  .diagram--draw .diagram-edge-layer path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: diagram-edge-draw var(--dur-edge) var(--ease) forwards; }
+  .diagram--draw .diagram-edge-layer polygon { opacity: 0; animation: diagram-edge-head var(--dur-edge-head) linear var(--delay-edge-head) forwards; }
 }
 /* Keep the three branch columns while the room allows it; the SVG routes
    adapt on their own and the stacked layout below switches to side lanes. */

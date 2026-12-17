@@ -230,7 +230,7 @@
       top.className = 'cmdk-hit-top';
       const num = document.createElement('span');
       num.className = 'cmdk-num box box--xs';
-      num.textContent = String(entry.slide).padStart(2, '0');
+      num.textContent = window.Deck.pad(entry.slide);
       const track = document.createElement('span');
       track.className = 'cmdk-track';
       track.textContent = trackLabel(entry.slide);
@@ -252,7 +252,7 @@
       const snippets = entry.kind === 'slide'
         ? [{ text: slides[entry.slide].dataset.subtitle, lead: false, tail: false }]
         : entry.kind === 'concept'
-          ? [{ text: `Linked idea · opens slide ${String(entry.slide).padStart(2, '0')}: ${slides[entry.slide].dataset.title}`, lead: false, tail: false }]
+          ? [{ text: `Linked idea · opens slide ${window.Deck.pad(entry.slide)}: ${slides[entry.slide].dataset.title}`, lead: false, tail: false }]
           : buildSnippets(entry.text, tokens);
       snippets.forEach((snippet) => {
         const line = document.createElement('span');

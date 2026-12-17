@@ -1,7 +1,8 @@
 /* Overview blocks: hovering a shaded block previews the lesson that builds it. */
 (() => {
   const slides = window.Deck.slides;
-  const slide = slides[15];
+  /* Resolve the whole-program slide from its manifest key, never an index. */
+  const slide = slides.find((item) => item.dataset.key === 'whole-program');
   const toast = document.getElementById('codeToast');
   if (!slide || !toast) return;
   const tag = document.getElementById('codeToastTag');
@@ -30,7 +31,7 @@
     const target = lesson(n);
     paint(block);
     toast.classList.add('is-open');
-    tag.textContent = 'Slide ' + String(n).padStart(2, '0');
+    tag.textContent = 'Slide ' + window.Deck.pad(n);
     text.replaceChildren();
     const strong = document.createElement('strong');
     strong.textContent = target ? target.title : '';

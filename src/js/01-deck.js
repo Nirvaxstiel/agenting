@@ -26,6 +26,12 @@
     return String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
+  /* Two-digit slide numbers: one helper for the nav, the counter, the
+     inspector, the palette, the concept graph and the overview toast. */
+  const pad = (n) => String(n).padStart(2, '0');
+
+  const deckCard = document.querySelector('.deck-card');
+
   function navItem(item, withDesc) {
     const [go, label, desc] = item;
     const b = document.createElement('button');
@@ -34,7 +40,7 @@
     b.dataset.go = String(go);
     const num = document.createElement('span');
     num.className = 'nav-num';
-    num.textContent = String(go).padStart(2, '0');
+    num.textContent = pad(go);
     const wrap = document.createElement('span');
     wrap.className = 'nav-label';
     wrap.textContent = label;
@@ -132,7 +138,7 @@
       const strong = document.createElement('strong');
       strong.textContent = label;
       const span = document.createElement('span');
-      span.textContent = `Open slide ${String(slide).padStart(2, '0')}`;
+      span.textContent = `Open slide ${pad(slide)}`;
       b.append(strong, span);
       b.addEventListener('click', () => window.Route.goTo(slide, null));
       return b;
@@ -203,7 +209,7 @@
     el.title.textContent = slide.dataset.title;
     el.subtitle.textContent = slide.dataset.subtitle;
     el.kicker.textContent = slide.dataset.kicker;
-    el.count.textContent = `${String(current).padStart(2, '0')} / ${String(lastSlide).padStart(2, '0')}`;
+    el.count.textContent = `${pad(current)} / ${pad(lastSlide)}`;
     el.prev.disabled = current === 0;
     el.next.disabled = current === lastSlide;
     el.next.textContent = current === lastSlide ? 'You are at the end' : 'Next →';
@@ -216,7 +222,15 @@
     renderRoadblocks(current);
     renderState(current);
     selectPanel('related');
-    el.mobileSummary.textContent = `Your learning route · Slide ${String(current).padStart(2, '0')}: ${slide.dataset.title}`;
+    el.mobileSummary.textContent = `Your learning route · Slide ${pad(current)}: ${slide.dataset.title}`;
+    if (deckCard) {
+      /* Restart the head entrance for any slide: drop the class, force a
+         reflow so the browser sees a new state, then re-add it. Reduced
+         motion removes the animation outright through 09-motion.css. */
+      deckCard.classList.remove('is-entering');
+      void deckCard.offsetWidth;
+      deckCard.classList.add('is-entering');
+    }
     if (el.mobileNav.open) el.mobileNav.open = false;
   }
 
@@ -247,7 +261,7 @@
   });
 
   window.Deck = {
-    slides, go, selectPanel, escapeHtml, trackLabel, openRoadblock,
+    slides, go, selectPanel, escapeHtml, trackLabel, openRoadblock, pad,
     current: () => current,
   };
 })();

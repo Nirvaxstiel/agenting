@@ -1,5 +1,7 @@
 /* Runtime components: code with inlay hints, scripted output, terminal, loop demo, toast and the closing concept graph. */
-.code { margin: var(--s6) 0; padding: var(--s4) var(--s5) var(--s4) var(--s5); overflow: hidden; }
+/* .code is a nested block inside the slide card: hairline border, panel radius,
+   code sheet fill and the nested elevation rung (listed in 02-shell.css). */
+.code { margin: var(--s6) 0; padding: var(--s4) var(--s5) var(--s4) var(--s5); overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--code-bg); }
 .code-line { display: block; padding: .06rem var(--s3) .06rem var(--s2); border-radius: var(--r-xs); font: var(--fs-md)/var(--leading-relaxed) var(--mono); }
 .code-line:hover { background: var(--code-hover); }
 .code-line.is-focus { background: var(--select); box-shadow: inset 2px 0 0 var(--accent); }
@@ -61,7 +63,9 @@
 }
 
 /* Closing concept graph: nodes and edges in one SVG, selection highlights what it touches. */
-.concept-panel { margin: var(--s6) 0; padding: var(--s5) var(--s6); }
+/* Panel and detail strip carry their own surface now that markup has no .box:
+   the panel is a nested block in the slide card (elevation listed in 02-shell.css). */
+.concept-panel { margin: var(--s6) 0; padding: var(--s5) var(--s6); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
 .concept-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); margin-bottom: var(--s2); }
 .concept-scroll { overflow-x: auto; }
 .concept-scroll svg { display: block; width: 100%; min-width: 540px; height: auto; }
@@ -78,7 +82,7 @@
 .concept-node.active .n-title { fill: var(--accent-dark); }
 svg.has-selection .concept-node:not(.active):not(.related) { opacity: .38; }
 svg.has-selection .concept-edge:not(.active) { opacity: .35; }
-.concept-detail { display: flex; align-items: center; justify-content: space-between; gap: var(--s5); margin-top: var(--s4); padding: var(--s4) var(--s5); }
+.concept-detail { display: flex; align-items: center; justify-content: space-between; gap: var(--s5); margin-top: var(--s4); padding: var(--s4) var(--s5); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-soft); }
 .concept-detail p { margin: 0; color: var(--ink-3); font-size: var(--fs-sm); line-height: var(--leading-normal); }
 .concept-detail strong { display: block; margin-bottom: .15rem; color: var(--accent-dark); font-size: var(--fs-md); }
 .concept-legend { display: flex; flex-wrap: wrap; gap: var(--s5); margin-top: var(--s3); color: var(--ink-4); font-size: var(--fs-xs); }
@@ -90,7 +94,7 @@ svg.has-selection .concept-edge:not(.active) { opacity: .35; }
 .code-line[data-block] { cursor: pointer; }
 .code-line[data-block]:hover, .code-line.is-preview { background: var(--select-hover); box-shadow: inset 2px 0 0 var(--accent); }
 .code-line[data-block]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.code-toast { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 40; display: flex; align-items: baseline; gap: var(--s3); max-width: min(30rem, calc(100vw - 2.2rem)); padding: var(--s3) var(--s5); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--toast-bg); box-shadow: var(--shadow-card), var(--shadow-pop); opacity: 0; pointer-events: none; transform: translateY(6px); transition: opacity .12s ease, transform .12s ease; }
+.code-toast { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 40; display: flex; align-items: baseline; gap: var(--s3); max-width: min(30rem, calc(100vw - 2.2rem)); padding: var(--s3) var(--s5); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--toast-bg); box-shadow: var(--shadow-card), var(--shadow-pop); opacity: 0; pointer-events: none; transform: translateY(6px); }
 .code-toast.is-open { opacity: 1; pointer-events: auto; transform: none; }
 .code-toast-tag { flex: 0 0 auto; padding: .14rem var(--s2); border-radius: var(--r-xs); background: var(--select); color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
 .code-toast p { margin: 0; color: var(--ink-3); font-size: var(--fs-sm); line-height: var(--leading-normal); }
