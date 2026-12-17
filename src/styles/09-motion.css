@@ -33,6 +33,20 @@
 :is(.nav-item, .row, .button, .tool-button, .panel-card, .iface figcaption a, .brand):active:where(:not(:disabled)) { transform: translate(2px,2px); box-shadow: var(--shadow-hard-down); }
 :is(.nav-item, .row, .button, .tool-button, .panel-card, .iface figcaption a, .brand):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
+/* An external reference is a link, not a button: on hover it lifts toward the
+   pointer on the quieter nested shadow instead of pressing away, and its
+   outbound arrow travels out a little. Press still presses. */
+a[href^="http"] {
+  padding: .1em .32em; margin: -.1em -.32em; border-radius: var(--r-xs);
+}
+a[href^="http"]:hover, .iface figcaption a[href^="http"]:hover {
+  transform: translate(-1px,-1px); box-shadow: var(--shadow-nested); color: var(--accent-dark);
+}
+a[href^="http"]:hover::before { transform: translate(2px,-2px); }
+a[href^="http"]:active, .iface figcaption a[href^="http"]:active {
+  transform: translate(1px,1px); box-shadow: var(--shadow-hard-down);
+}
+
 /* The active nav indicator slides into place. */
 .nav-item[aria-current="step"]::before { animation: nav-indicator var(--dur-mid) var(--ease) both; }
 @keyframes nav-indicator {
