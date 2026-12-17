@@ -122,7 +122,7 @@
               <div class="step-row"><span class="step-no">3</span><div><h3>Check the proposal</h3><p>The harness checks whether the tool exists, whether its arguments and paths are valid, and whether it is permitted. This check is the control boundary between a proposal and anything real happening. It is not an infallible guardian: a check can contain a bug and a policy can miss a case, so it reduces risk and cannot guarantee correctness.</p></div></div>
               <div class="step-row"><span class="step-no">4</span><div><h3>Run and observe</h3><p>The harness invokes the tool, receives its result, retries or stops when a step fails, updates the task state, and decides what happens next.</p></div></div>
             </div>
-            <div class="callout good"><p><b>Who does what:</b> the model proposes; the harness decides what is allowed and runs it; tools are what touch the outside world. Without the harness, a proposal changes nothing. Without the model, the harness has nothing to decide. Without tools, nothing outside the application changes.</p></div>
+            <div class="callout good"><p><b>The division of labour:</b> the model proposes; the harness decides what is allowed and runs it; tools are what touch the outside world. Without the harness, a proposal changes nothing. Without the model, the harness has nothing to decide. Without tools, nothing outside the application changes.</p></div>
             <p>Whether an application suggests or acts is a configuration, not a category: it depends on the tools the harness exposes and the permissions you grant.</p>
           </article>
 
