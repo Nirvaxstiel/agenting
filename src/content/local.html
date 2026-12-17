@@ -117,8 +117,8 @@
             </div>
           </article>
 
-<article class="slide" data-slide="36" data-track="local" data-kicker="LOCAL MODELS · MODALITIES" data-title="Language models and image models are not built the same way" data-subtitle="One predicts the next token; the other removes noise to produce pixels. Each is good at a different job and fails differently.">
-            <p class="lead">A language model produces tokens from a vocabulary of text. An image model produces pixels by removing noise. They are trained for different targets, structured differently, and fail in different ways.</p>
+<article class="slide" data-slide="36" data-track="local" data-kicker="LOCAL MODELS · MODALITIES" data-title="Language models and image models are not built the same way" data-subtitle="One predicts the next token; the other produces pixels in a different way. Each is good at a different job and fails differently.">
+            <p class="lead">A language model produces tokens from a vocabulary of text. Most image models today produce pixels by starting from noise and removing it step by step. That is one approach, diffusion, and it is the common one; other architectures exist. They are trained for different targets, structured differently, and fail in different ways.</p>
             <div class="two-col">
               <div class="mini-card"><span class="tag">LANGUAGE MODEL</span><h3>Predicts the next token</h3><p>Input: text. Output: a score for every token in a vocabulary, then one chosen token at a time. Failure mode: fluent, well-formed text that is wrong, out of date, or internally inconsistent.</p></div>
               <div class="mini-card"><span class="tag">IMAGE MODEL</span><h3>Removes noise</h3><p>Input: noise and a prompt. Output: pixels. Training adds noise to images in stages and teaches the model to reverse it. Failure mode: a plausible picture with wrong details, unreadable lettering, or shapes that do not add up.</p></div>

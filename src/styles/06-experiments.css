@@ -88,3 +88,16 @@ svg.has-selection .atlas-edge:not(.active) { opacity: .35; }
 @media (max-width: 760px) {
   .atlas-detail { flex-direction: column; align-items: flex-start; }
 }
+
+/* Overview blocks on slide 15: shaded lines that open the lesson which builds them. */
+.code-line[data-block] { cursor: pointer; }
+.code-line[data-block]:hover, .code-line.is-preview { background: #edf5f6; box-shadow: inset 2px 0 0 var(--accent); }
+.code-line[data-block]:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.code-toast { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 40; display: flex; align-items: baseline; gap: .55rem; max-width: min(30rem, calc(100vw - 2.2rem)); padding: .55rem .75rem; border: 1px solid var(--line-strong); border-radius: 10px; background: rgba(255,255,255,.97); box-shadow: 0 10px 28px rgba(22,34,43,.16); opacity: 0; pointer-events: none; transform: translateY(6px); transition: opacity .12s ease, transform .12s ease; }
+.code-toast.is-open { opacity: 1; pointer-events: auto; transform: none; }
+.code-toast-tag { flex: 0 0 auto; padding: .14rem .4rem; border-radius: 5px; background: var(--accent-soft); color: var(--accent-dark); font: 700 .58rem var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+.code-toast p { margin: 0; color: #56646d; font-size: .72rem; line-height: 1.45; }
+.code-toast p strong { color: var(--accent-dark); }
+@media (max-width: 760px) {
+  .code-toast { display: none; }
+}
