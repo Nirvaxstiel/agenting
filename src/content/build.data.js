@@ -424,7 +424,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "What is missing",
-    "Permissions, logging, cost control"
+    "Skills, memory retrieval, logging, cost control"
    ]
   ],
   "related": [
@@ -439,6 +439,10 @@ Object.assign(window.DECK_SLIDES, {
    [
     "Permissions and review",
     8
+   ],
+   [
+    "Skills and protocols",
+    30
    ]
   ],
   "roadblocks": [

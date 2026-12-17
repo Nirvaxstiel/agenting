@@ -373,6 +373,13 @@ else:
     <div class="mini-card"><span class="tag">WHAT YOU NOW HAVE</span><h3>The same core as a product</h3><p>A loop, a list of tools with checks, a conversation history, a stop condition. The human gate is one call away, the one shown above.</p></div>
     <div class="mini-card"><span class="tag">WHAT A PRODUCT ADDS</span><h3>Not a different idea</h3><p>Retries, logging, cost accounting, permissions, memory, an interface you prefer (terminal, editor panel, desktop app or chat), and someone else maintaining all of it.</p></div>
   </div>
+  <div class="callout"><h3>What the next version would add</h3><p>None of this is in the script yet. Each item extends the same loop without changing it:</p>
+    <ul class="plain-list">
+      <li><b>Skills and memory retrieval:</b> load a skill's instructions and a retrieved memory into the message list before the first request. The loop and the tools do not change.</li>
+      <li><b>Persistence:</b> save one note or decision after the loop ends, so the next session can retrieve it.</li>
+      <li><b>Checks:</b> add the argument and path checks to the tools, and a try/except around the parse.</li>
+    </ul>
+  </div>
 </article>
 
 <article class="slide" data-slide="26" data-track="build" data-kicker="BUILD · TOOLS AND THE COMMAND LINE" data-title="What a tool really is" data-subtitle="A command-line program is the same operation you click through in a window. For a model, text is the one thing it can work with directly.">
