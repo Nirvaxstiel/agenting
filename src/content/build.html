@@ -80,7 +80,7 @@ Looking at Downloads</pre></div>
     <div class="mini-card box box--md"><span class="tag">AN ORDER</span><h3>Top to bottom</h3><p>Line two runs after line one. Order is part of the meaning, not a formatting preference.</p></div>
   </div>
   <div class="callout"><h3>What this has to do with agents</h3><p>An agent harness is also a program: a file of instructions run in order. One of those instructions asks a language model for text. The rest decide what to do with the answer. Nothing about the harness is outside this model of the world.</p></div>
-  <div class="callout warning"><p><b>The computer does what you wrote, not what you meant.</b> A missing quote, a wrong name, a line in the wrong place: each is an error the interpreter reports or, worse, a different behaviour it silently carries out. Reading carefully is the skill.</p></div>
+  <div class="callout warning"><p><b>The computer does what you wrote, not what you meant.</b> A missing quote, a wrong name, a line in the wrong place: each is an error the interpreter reports or, worse, a different behavior it silently carries out. Reading carefully is the skill.</p></div>
   <h2>What you should be able to do now</h2>
   <div class="criteria">
     <div class="criterion box box--soft"><b>01</b><span>Predict the output of a three-line program before running it.</span></div>
@@ -178,7 +178,7 @@ done</pre></div>
     <tr><td><code class="inline-code box box--xs box--soft">{"action":"move","file":"invoice_042.pdf","to":"Invoices"}</code></td><td>Fields with names.</td><td>Parse it, check the action is allowed, then call something. That is the next two slides.</td></tr>
     <tr><td>“I have moved invoice_042.pdf to Invoices.”</td><td>A claim in the past tense.</td><td>Verification. The model may be describing an action it has no ability to perform.</td></tr>
   </tbody></table></div>
-  <div class="callout"><h3>The division of labour</h3><p><b>The model proposes. Your program decides. Your program acts.</b> Every later improvement in this guide is a change to the middle and last parts, not to the first.</p></div>
+  <div class="callout"><h3>The division of labor</h3><p><b>The model proposes. Your program decides. Your program acts.</b> Every later improvement in this guide is a change to the middle and last parts, not to the first.</p></div>
   <div class="two-col">
     <div class="mini-card box box--md"><span class="tag">WHAT THE TEXT CAN BE</span><h3>Anything expressible</h3><p>A sentence, a list, a JSON object written as characters, a plan, an apology, a confident wrong answer.</p></div>
     <div class="mini-card box box--md"><span class="tag">WHAT THE TEXT CANNOT BE</span><h3>An action that already happened</h3><p>A model without tools cannot change your files, and a model with tools changes them only when your code calls the tool.</p></div>
@@ -514,7 +514,7 @@ invoice_042.pdf</pre></div>
 <article data-key="where-text-goes" class="slide" data-kicker="BUILD · WHERE THE TEXT GOES" data-title="Where the text you give the agent actually goes" data-subtitle="Your instructions, a project file, a skill, an agent definition, a memory note and a fetched document all arrive as text in one list.">
   <p class="lead">Everything an agent knows about a task arrives in one place: the message list that goes to <code class="inline-code box box--xs box--soft">ask_model(MESSAGES)</code>. A harness has many kinds of input, and they travel on one channel. Each kind is text put into the list before the call.</p>
   <div class="code" data-lang="python">
-    <div class="code-line"><span class="code-text">MESSAGES = [{&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You organise files. Reply with JSON only.&quot;}]</span><span class="code-note">Your instructions. Some APIs carry a separate system role; the script on {{slide:whole-program}} puts the same text in the first user message.</span></div>
+    <div class="code-line"><span class="code-text">MESSAGES = [{&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You organize files. Reply with JSON only.&quot;}]</span><span class="code-note">Your instructions. Some APIs carry a separate system role; the script on {{slide:whole-program}} puts the same text in the first user message.</span></div>
     <div class="code-line"><span class="code-text">MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: open(&quot;CLAUDE.md&quot;).read()})</span><span class="code-note">A project file: read from disk, added as text.</span></div>
     <div class="code-line"><span class="code-text">MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: open(&quot;skills/tidy/SKILL.md&quot;).read()})</span><span class="code-note">A skill: a Markdown file, added when the harness decides it is relevant.</span></div>
     <div class="code-line"><span class="code-text">MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: open(&quot;memory/tidy-notes.md&quot;).read()})</span><span class="code-note">A memory note: stored text, retrieved and pasted in.</span></div>
