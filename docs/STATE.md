@@ -38,6 +38,7 @@ src/js/06-boot.js         starts the deck
 src/js/07-atlas-map.js    concept graph on slide 40
 src/js/08-code-map.js     clickable overview blocks on slide 15
 src/content/*.html        slide markup, one file per track
+src/content/slides.json   slide manifest: track and group order, slide keys; build derives numbers
 src/content/*.data.js     per-slide inspector data (state, related, roadblocks)
 src/content/tracks.js     DECK_TRACKS and DECK_NAV: labels, case bars, phase bars
 src/assets/interfaces/    six product screenshots (WebP, 720 px) embedded on slide 00
