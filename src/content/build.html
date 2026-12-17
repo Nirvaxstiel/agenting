@@ -526,9 +526,14 @@ invoice_042.pdf</pre></div>
 <article data-key="context-grows" class="slide" data-kicker="BUILD · THE GROWING LIST" data-title="The context keeps growing" data-subtitle="Every turn sends the whole list again, so each request is longer than the last.">
   <p class="lead">The loop from {{slide:loop}} adds to the list on every turn: the model's reply, then the tool result. Nothing is removed. The next call carries the whole history with it.</p>
   <div class="code" data-lang="python">
-    <div class="code-line"><span class="code-text">for turn in range(10):</span><span class="code-note">The same loop. One print has been added.</span></div>
+    <div class="code-line"><span class="code-text">for turn in range(10):</span><span class="code-note">The loop from {{slide:loop}}, with one print added.</span></div>
     <div class="code-line"><span class="code-text">    print(turn, len(MESSAGES), &quot;messages&quot;)</span><span class="code-note">Count what is about to be sent.</span></div>
     <div class="code-line"><span class="code-text">    reply = ask_model(MESSAGES)</span><span class="code-note">The whole list goes out again.</span></div>
+    <div class="code-line"><span class="code-text">    decision = json.loads(reply)</span><span class="code-note">Read the reply as fields.</span></div>
+    <div class="code-line"><span class="code-text">    if decision[&quot;action&quot;] == &quot;done&quot;:</span><span class="code-note">The stopping condition.</span></div>
+    <div class="code-line"><span class="code-text">        break</span></div>
+    <div class="code-line"><span class="code-text">    fields = {k: v for k, v in decision.items() if k != &quot;action&quot;}</span><span class="code-note">Everything except the action name.</span></div>
+    <div class="code-line"><span class="code-text">    result = TOOLS[decision[&quot;action&quot;]](**fields)</span><span class="code-note">Call the tool by name.</span></div>
     <div class="code-line"><span class="code-text">    MESSAGES.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: reply})</span><span class="code-note">One more message.</span></div>
     <div class="code-line"><span class="code-text">    MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: json.dumps(result)})</span><span class="code-note">Two more. The list never shrinks.</span></div>
   </div>
@@ -540,4 +545,74 @@ turn 4   9 messages   the reply says done; the loop stops</pre></div>
   <p>Turn 4 sends {{word:messages}} messages where turn 0 sent one. With a project file, a skill and a few long tool results in the list, the growth is steeper, and every message is paid for again on every call. <button class="concept-link button" type="button" data-go="{{num:context}}">Open {{slide:context}} for what runs out</button></p>
   <div class="callout"><h3>What real harnesses add on top</h3><p>Modern agents do not append until the list is full. They choose what goes in: retrieve the memory note or document that matches this request, load a skill only when the task needs it, summarise or compact old turns, drop what no longer matters. The loop is the same. What changed is the decision about what to put in the list, and a real harness makes that decision every turn.</p><p>This guide does not teach those choices. They are what the products differ on: how much they load by default, how they decide what to keep, and whether you can see any of it.</p></div>
   <div class="callout good"><p><b>Why build the bare loop first.</b> Once you can see that the list is just text, every trick above is visible for what it is: text added, text left out or text shortened, before the call, by a program someone could read. Nothing about it is hidden. What a product does differently is a choice you can now inspect.</p></div>
+</article>
+
+<article data-key="instructions-to-software" class="slide" data-kicker="BUILD · INSTRUCTIONS TO SOFTWARE" data-title="When a repeated instruction becomes a program" data-subtitle="A detailed instruction you have given twice is a procedure. When its steps are predictable, a script performs it more reliably than a model.">
+  <p class="lead">You gave the same detailed instructions last week: rename these files, move the ones with a date, leave the scans alone, check nothing was overwritten. The model may follow every step, or five of six. A procedure in prose is a request; written as a program, it runs the same way every time.</p>
+  <h2>Three questions before you automate</h2>
+  <div class="three-col">
+    <div class="mini-card box box--md"><span class="tag">RECURRING?</span><h3>Twice is a signal</h3><p>Once is a task. Twice is a signal. The tenth time is a cost you keep paying.</p></div>
+    <div class="mini-card box box--md"><span class="tag">PREDICTABLE?</span><h3>Conditions, not judgement</h3><p>If the steps can be written as conditions, a script can hold them. If each case needs judgement, the model keeps that part.</p></div>
+    <div class="mini-card box box--md"><span class="tag">RELIABLE?</span><h3>Same input, same result</h3><p>Fixed rules, no drift between runs. That is the reason to move work into code.</p></div>
+  </div>
+  <h2>Who is responsible for what</h2>
+  <div class="table-wrap"><table><thead><tr><th>Part</th><th>Responsibility</th></tr></thead><tbody>
+    <tr><td>Model</td><td>Interprets ambiguous requests.</td></tr>
+    <tr><td>Agent</td><td>Recognises when a procedure applies. The agent is the whole system, not the harness.</td></tr>
+    <tr><td>Skill</td><td>Explains how and when to use a procedure.</td></tr>
+    <tr><td>Script</td><td>Performs deterministic operations.</td></tr>
+    <tr><td>Tool</td><td>Accesses external capabilities.</td></tr>
+    <tr><td>Harness</td><td>Checks permissions and execution.</td></tr>
+  </tbody></table></div>
+  <div class="callout"><h3>The principle</h3><p>Use models for interpretation and ambiguity. Use deterministic code for predictable operations. Moving work to the right row is most of the design.</p></div>
+  <h2>Available is not loaded</h2>
+  <p>A script in a folder, or a tool on the allow-list, is available: it sits there, changing nothing. It is loaded when the agent reads the instructions describing it and decides to use it. A skill need not reproduce an implementation in natural language. It can say when to use a script, its inputs, how to run it and how to verify the output; the implementation stays in code.</p>
+  <div class="callout warning"><p><b>Deterministic does not mean correct.</b> A script still needs validation, error handling, permissions and tests. The safeguards on {{slide:safeguards}} and the checks from {{slide:mock-tool}} apply to code as they do to a model's request.</p></div>
+</article>
+
+<article data-key="version-control" class="slide" data-kicker="BUILD · VERSION CONTROL" data-title="Version control: a record of every change" data-subtitle="A repository keeps every version of your files. When agents change many things quickly, that record makes the work observable and reversible.">
+  <p class="lead">Version control stores your files with their history. The usual tool is Git; the history lives in the repository, a folder holding the current files and every commit before them.</p>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>What it is</th><th>Why it matters</th></tr></thead><tbody>
+    <tr><td>Repository</td><td>A project folder with its history</td><td>Every saved version stays reachable</td></tr>
+    <tr><td>Commit</td><td>A named snapshot of the files at one moment</td><td>You can compare and return to it</td></tr>
+    <tr><td>Branch</td><td>A separate line of history inside the repository</td><td>Unfinished work stays off the main line</td></tr>
+    <tr><td>Merge</td><td>Combining two lines into one</td><td>Finished work joins the shared line</td></tr>
+  </tbody></table></div>
+  <h2>Why a diff is meaningful</h2>
+  <p>A diff compares two versions and shows lines that were added and removed. For text that is the whole substance of the change, so a person can review it. A binary file (an image, a spreadsheet, a compiled program) generally offers no meaningful diff or merge: version control stores the new bytes and cannot say what changed inside.</p>
+  <div class="code" data-lang="diff">
+    <div class="code-line"><span class="code-text">- move invoice_042.pdf Invoices/</span><span class="code-note">The old line.</span></div>
+    <div class="code-line"><span class="code-text">+ move invoice_042.pdf Invoices/2024/</span><span class="code-note">The new line; a reviewer sees what changed.</span></div>
+  </div>
+  <p>Two ways of working follow. Alone, committing directly to the main line is normal. With others, a pull request puts a branch up for review before merging, and the diff becomes the unit of discussion. Feature branches isolate unfinished work; an integration branch collects finished branches before the stable line. A pull request is a hosting-service convention layered on branches, not part of version control itself. Git runs locally; a hosting service adds a shared copy, access control and review tools.</p>
+  <div class="callout warning"><p><b>Agents make many changes quickly.</b> Commit a checkpoint before an agent starts, not after. The work becomes a diff you can review, a change you can attribute to one run, and a state you can revert to when the result is wrong. Observable, attributable, reversible: set this up before the first agent, not later.</p></div>
+</article>
+
+<article data-key="version-control-storage" class="slide" data-kicker="BUILD · LARGE FILES AND LFS" data-title="Large binary files: pointers instead of copies" data-subtitle="Git LFS keeps pointer files in the repository and the bytes in separate storage. It moves large files efficiently; it does not make them mergeable.">
+  <p class="lead">A commit saves a snapshot of every changed file. When a large binary file changes, that means a whole new copy inside the history, and the repository grows with every version. Git was designed for text, where a change is a few lines, not a 200 MB media file.</p>
+  <h2>How LFS changes where the bytes live</h2>
+  <p>Git LFS (Large File Storage) is an extension for Git. Selected files are replaced in the repository by a small pointer file: a few lines of text naming the content and its size. The real content is stored outside the repository, in separate storage, and fetched when you check the files out. History then holds pointers, which are cheap to store, clone and compare.</p>
+  <div class="table-wrap"><table><thead><tr><th>What LFS gives you</th><th>What it does not give you</th></tr></thead><tbody>
+    <tr><td>A smaller repository and a faster clone</td><td>A diff or a merge for binary content</td></tr>
+    <tr><td>Large files tracked without bloating history</td><td>Storage for those bytes: they live in external storage, with its own quota and cost</td></tr>
+    <tr><td>On-demand download of content</td><td>A guarantee that every hosting service or tool supports the extension</td></tr>
+  </tbody></table></div>
+  <div class="callout warning"><p><b>LFS moves bytes. It does not solve merging.</b> Two people editing the same image or document still cannot merge their versions automatically: one copy wins, or the team coordinates who edits first. If review needs to see the change inside a binary, or the workflow needs parallel edits to one file, a different tool or a separate asset store fits better.</p></div>
+  <h2>When LFS is not enough</h2>
+  <p>Adopt it before large files enter history, because converting later rewrites history. If the files are generated build outputs, keep them out of the repository entirely. If they must be edited side by side, the answer is a system built for that kind of file, not version control. LFS solves size. It does not change what a binary is.</p>
+</article>
+
+<article data-key="worktrees" class="slide" data-kicker="BUILD · WORKTREES" data-title="Worktrees: one repository, several working folders" data-subtitle="A worktree is a second working directory on the same repository. Give independent work independent working environments.">
+  <p class="lead">Three words describe three different things. Keep them apart and parallel agent work becomes easier to arrange.</p>
+  <div class="table-wrap"><table><thead><tr><th>Thing</th><th>What it is</th><th>The question it answers</th></tr></thead><tbody>
+    <tr><td>Subagent</td><td>An independent agent instance with its own conversation and context</td><td>Who does the work?</td></tr>
+    <tr><td>Branch</td><td>An independent line of version history</td><td>Which history does the work belong to?</td></tr>
+    <tr><td>Worktree</td><td>A separate working directory attached to the same repository</td><td>Where on disk do the files sit?</td></tr>
+  </tbody></table></div>
+  <p>A branch alone does not separate two agents. If both work in the same folder, switching the branch changes the files under both of them. A worktree gives each one its own folder on its own branch. The coordinator works in its worktree while worker A and worker B work in theirs; no one sees another's half-finished edits.</p>
+  <h2>Review, integrate, verify</h2>
+  <p>Each worker leaves a branch with its own diff. The coordinator reviews each diff separately, integrates the branches (a merge may ask for conflict resolution where two changed the same lines), then runs the checks on the result. Give workers disjoint files where possible; two edits to one file surface only at integration, and that is the step where they are safe to resolve and verify.</p>
+  <h2>Cleanup, and when not to bother</h2>
+  <p>When a branch is merged, remove its worktree and delete the branch. A finished worktree left in place drifts from the main line and invites a later edit in the wrong folder. Worktrees are overhead for one agent, one task and a small change: a branch is enough, or none at all. Worktrees do not make subagents better at their tasks. They only stop two workers from standing on the same files.</p>
+  <div class="callout good"><p><b>Give independent work independent working environments.</b> Separate folders, separate branches, one integration point with review in between. The branch and merge terms are on {{slide:version-control}}.</p></div>
 </article>

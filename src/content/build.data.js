@@ -713,12 +713,12 @@ Object.assign(window.DECK_SLIDES, {
    [
     "It is too much to read at once",
     "The script contains every idea in the track before any of them has been explained.",
-    "Read the shape only: three functions, a dictionary of tools, a loop. Come back at slide 24."
+    "Read the shape only: three functions, a dictionary of tools, a loop. Come back at {{slide:loop}}."
    ],
    [
     "The code looks like it already works",
     "Reading is not running, and the tools here are mocks that touch nothing.",
-    "Nothing on this page runs. Slide 22 explains why the tools pretend first."
+    "Nothing on this page runs. {{Slide:mock-tool}} explains why the tools pretend first."
    ]
   ]
  },
@@ -827,6 +827,210 @@ Object.assign(window.DECK_SLIDES, {
     "The agent forgets a rule from the start of a long run",
     "Many models answer less reliably from the middle of a long list, and eventually the list no longer fits the context window.",
     "Keep the rules you rely on near the top, keep the list short where you can, and start a fresh run for a fresh task."
+   ]
+  ]
+ },
+ "{{num:instructions-to-software}}": {
+  "state": [
+   [
+    "Current step",
+    "INSTRUCTIONS TO SOFTWARE"
+   ],
+   [
+    "What you ask",
+    "A procedure repeated in prose"
+   ],
+   [
+    "What you could write",
+    "A script with a fixed rule"
+   ],
+   [
+    "Where the model still fits",
+    "Interpretation and ambiguity"
+   ],
+   [
+    "What a script still needs",
+    "Validation, error handling, permissions, tests"
+   ]
+  ],
+  "related": [
+   [
+    "Where the text goes",
+    "{{num:where-text-goes}}"
+   ],
+   [
+    "The harness",
+    "{{num:harness}}"
+   ],
+   [
+    "Guardrails",
+    "{{num:safeguards}}"
+   ],
+   [
+    "Why MCP exists",
+    "{{num:protocol}}"
+   ]
+  ],
+  "roadblocks": [
+   [
+    "The agent ignores the script and repeats the steps by hand",
+    "The skill description did not make clear when the script applies.",
+    "Say when to use it, name the script, and list its inputs and the command that runs it."
+   ],
+   [
+    "The script breaks on a filename or folder it did not expect",
+    "A deterministic rule met an input outside the cases it was written for.",
+    "Validate the inputs, return an error result, and add the new case to the tests."
+   ]
+  ]
+ },
+ "{{num:version-control}}": {
+  "state": [
+   [
+    "Current step",
+    "VERSION CONTROL"
+   ],
+   [
+    "What it stores",
+    "Files and their history"
+   ],
+   [
+    "What a commit is",
+    "A named snapshot"
+   ],
+   [
+    "Why agents need it",
+    "Many changes, made quickly"
+   ],
+   [
+    "What it makes true",
+    "Observable, attributable, reversible"
+   ]
+  ],
+  "related": [
+   [
+    "Worktrees",
+    "{{num:worktrees}}"
+   ],
+   [
+    "Large files and LFS",
+    "{{num:version-control-storage}}"
+   ],
+   [
+    "Complete the loop",
+    "{{num:loop}}"
+   ]
+  ],
+  "roadblocks": [
+   [
+    "The agent changed files and I cannot tell what it did",
+    "Changes were made without a checkpoint, so there is no earlier version to compare.",
+    "Commit before the agent starts; then review the diff and revert to the checkpoint if the result is wrong."
+   ],
+   [
+    "A merge wants me to choose between two versions of the same lines",
+    "Two branches changed the same text.",
+    "Resolve the conflicting lines, keep both intents where possible, then run the checks on the merged result."
+   ]
+  ]
+ },
+ "{{num:version-control-storage}}": {
+  "state": [
+   [
+    "Current step",
+    "LARGE FILES AND LFS"
+   ],
+   [
+    "What Git stores well",
+    "Text, line by line"
+   ],
+   [
+    "What LFS stores in the repository",
+    "Pointer files"
+   ],
+   [
+    "Where the content goes",
+    "Separate storage"
+   ],
+   [
+    "What LFS does not fix",
+    "Diff and merge of binaries"
+   ]
+  ],
+  "related": [
+   [
+    "Version control",
+    "{{num:version-control}}"
+   ],
+   [
+    "Worktrees",
+    "{{num:worktrees}}"
+   ],
+   [
+    "Guardrails",
+    "{{num:safeguards}}"
+   ]
+  ],
+  "roadblocks": [
+   [
+    "A checkout leaves a small text file where the image should be",
+    "The pointer file was committed but its content was never fetched from external storage.",
+    "Check that LFS is installed and the file pattern is tracked, then fetch the content."
+   ],
+   [
+    "The repository still grows with every version of a large file",
+    "The file was committed before LFS tracking was set up.",
+    "Set up tracking before large files enter history; converting existing history rewrites it."
+   ]
+  ]
+ },
+ "{{num:worktrees}}": {
+  "state": [
+   [
+    "Current step",
+    "WORKTREES"
+   ],
+   [
+    "What a worktree is",
+    "A second folder on one repository"
+   ],
+   [
+    "What it separates",
+    "Working files per branch"
+   ],
+   [
+    "What a subagent is",
+    "An independent agent instance"
+   ],
+   [
+    "When it is overhead",
+    "One agent, one small task"
+   ]
+  ],
+  "related": [
+   [
+    "Delegation and swarms",
+    "{{num:delegation}}"
+   ],
+   [
+    "Version control",
+    "{{num:version-control}}"
+   ],
+   [
+    "Large files and LFS",
+    "{{num:version-control-storage}}"
+   ]
+  ],
+  "roadblocks": [
+   [
+    "Two agents overwrote each other's edits",
+    "Both worked in the same folder on the same files.",
+    "Give each worker its own worktree and branch, and integrate through review."
+   ],
+   [
+    "A finished worktree still sits on disk and edits land in the wrong folder",
+    "It was never removed after the branch was merged.",
+    "Remove the worktree and delete the merged branch, so only one copy stays current."
    ]
   ]
  }

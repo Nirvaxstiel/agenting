@@ -106,7 +106,11 @@ window.DECK_TRACKS = {
       "{{num:safeguards}}": 8,
       "{{num:protocol}}": 8,
       "{{num:where-text-goes}}": 8,
+      "{{num:instructions-to-software}}": 8,
       "{{num:context-grows}}": 8,
+      "{{num:version-control}}": 8,
+      "{{num:version-control-storage}}": 8,
+      "{{num:worktrees}}": 8,
       "{{num:whole-program}}": 0
     }
   },
@@ -361,9 +365,34 @@ window.DECK_NAV = [
             "Instructions, project files, skills and memory in one list"
           ],
           [
+            "{{num:instructions-to-software}}",
+            "From instruction to script",
+            "When a procedure becomes a program"
+          ],
+          [
             "{{num:context-grows}}",
             "The context keeps growing",
             "Every turn sends the whole list again"
+          ]
+        ]
+      },
+      {
+        "name": "Git and parallel work",
+        "items": [
+          [
+            "{{num:version-control}}",
+            "Version control",
+            "Commits, branches and diffs"
+          ],
+          [
+            "{{num:version-control-storage}}",
+            "Large files and LFS",
+            "Pointers instead of copies"
+          ],
+          [
+            "{{num:worktrees}}",
+            "Worktrees",
+            "One repository, parallel work"
           ]
         ]
       }
