@@ -19,7 +19,10 @@
      and on the dark ground (measured: light 13.8, 10.0, 7.2, 5.5; dark 17.1, 14.0,
      9.5, 7.0), step 5 is faint and decorative only (>= 3:1; light 3.8, dark 4.5).
      Colours keep their distinct roles: accent, warning, good, terminal,
-     code surfaces and syntax hues. */
+     code surfaces and syntax hues. Selection and hover share one green family:
+     --select (active nav, selected palette row and inspector tab, good callout,
+     focused code line), --select-hover (every clickable hover wipe), and
+     --select-line (their matching border). */
 
 /* Body face: Atkinson Hyperlegible Next, latin subset, variable weight 200..800,
    SIL Open Font License 1.1 (licence text in src/assets/fonts/OFL.txt). The url is
