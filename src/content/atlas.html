@@ -313,6 +313,9 @@ repeat until done or blocked</div>
             <div class="callout warning"><p><b>Do not assume one credential works everywhere.</b> An ID token identifies a login; an access token authorizes specified access. Neither is automatically a universal API key. Use supported sign-in and credential flows rather than copying private session tokens.</p></div>
             <h2>Compare the whole task cost</h2>
             <p>A flat subscription can be good value for heavy usage. Metered API pricing can be more flexible when usage is occasional or you want to choose cheaper models for routine work and stronger models only when needed. Compare total task cost, quality, latency, limits, and data handling, not just the price of one token.</p>
+            <h2>Subscriptions as sources of capacity</h2>
+            <p>A subscription is best treated as a source of model capacity, not as a permanent attachment between one product and one agent. If you hold more than one, a harness that supports both can use one until its allowance is exhausted and then continue on another. The work stays in the same harness and the same context; only the endpoint that answers changes.</p>
+            <p>Whether that works is not up to the harness alone. It depends on provider-supported authentication, subscription terms, usage restrictions and harness compatibility. A consumer subscription is not automatically an API entitlement: the terms that allow you to chat in one application may not allow programmatic use, may limit which clients or runtimes can connect, and may exclude automated traffic. Check what the provider documents before relying on a second allowance.</p>
           </article>
 
 <article data-key="delegation" class="slide" data-kicker="UNDERSTAND · ORCHESTRATION" data-title="Delegation is useful when work can be separated" data-subtitle="A swarm is not a crowd of unrelated chat windows. It is a coordinated set of bounded tasks.">
@@ -326,8 +329,17 @@ repeat until done or blocked</div>
             </div>
             <h2>Delegate tasks, not artificial personalities</h2>
             <p>A useful worker needs an objective, bounded scope, relevant input, tools, permissions, an output format, and a completion condition. Calling a worker “the senior engineer” or “the analyst” does not, by itself, give it useful capabilities.</p>
-            <h2>Prefer a coherent runtime by default</h2>
-            <p>Native subagents (workers started by the same harness) often share tool semantics, execution state, and context conventions with their parent harness. Mixing unrelated runtimes can be justified, but it adds integration and coordination work. Add that boundary when a concrete requirement calls for it.</p>
+            <h2>A subagent is an instance, not a separate product</h2>
+            <p>A subagent is a delegated agent instance that runs within one orchestration architecture. It can use the same model as the coordinator or a different one, the same provider or another, the same execution environment or its own. Separate products are not required to delegate: a harness that can start a worker can do it. Native subagents, started by the same harness, usually share tool semantics, execution state and context conventions with the coordinator, which reduces integration work. A different runtime adds a boundary; add it when a concrete requirement calls for it.</p>
+            <h2>Delegation is an engineering problem</h2>
+            <ul class="plain-list">
+              <li><b>Decompose into bounded tasks.</b> One outcome per worker, small enough to finish and to describe in a sentence.</li>
+              <li><b>Hand over relevant context, not the project.</b> The files, facts and constraints this task needs. A full dump duplicates context and buries the signal.</li>
+              <li><b>State inputs, outputs and completion criteria.</b> What the worker receives, what it must return, and how the result will be judged.</li>
+              <li><b>Grant tools and permissions for the task.</b> A worker that inspects images does not need write access to the folder.</li>
+              <li><b>Answer a request for more context with a specific addition.</b> If a worker needs the whole project, the task was too broad.</li>
+              <li><b>Review before integration.</b> Check each result against its criteria, and keep one owner of the final state. Give parallel workers separate files or areas so their edits cannot overlap, sequence dependent work, and add a worker only when the time saved exceeds the coordination cost.</li>
+            </ul>
             <div class="callout"><p><b>In the folder example:</b> {{word:files}} files do not need a swarm. The same task graph divides the same way if the workload grows.</p></div>
           </article>
 
@@ -395,8 +407,8 @@ repeat until done or blocked</div>
             <div class="callout"><p><b>When understanding is worth the cost:</b> when the task will repeat, when a failure would be expensive, or when you must decide what to trust. <button class="concept-link button" type="button" data-go="{{num:starting-point}}">Open {{slide:starting-point}}</button> is about choosing where to begin.</p></div>
           </article>
 
-<article data-key="starting-point" class="slide" data-kicker="UNDERSTAND · CHOOSE A STARTING POINT" data-title="Start with one tool and one real task" data-subtitle="You do not need to buy every subscription, install every harness, or build a swarm on day one.">
-            <p class="lead">Harnesses are growing every day. Something at the frontier this year may be ordinary next year, and what ships today may be replaced before you finish reading. No single application is best at everything. The names below are examples of a kind of thing, not a ranking: read the left column, which is the part that stays true, and treat the middle column as a snapshot.</p>
+<article data-key="starting-point" class="slide" data-kicker="UNDERSTAND · CHOOSE A STARTING POINT" data-title="Start with one tool and one real task" data-subtitle="One tool and one real task are enough to begin. The rest can wait for a reason.">
+            <p class="lead">The previous slide set out three postures: delegate, understand, automate. If you are delegating a first task, the question is which tool to hand it to. Harnesses are growing every day. Something at the frontier this year may be ordinary next year, and what ships today may be replaced before you finish reading. No single application is best at everything. The names below are examples of a kind of thing, not a ranking: read the left column, which is the part that stays true, and treat the middle column as a snapshot.</p>
             <div class="table-wrap"><table><thead><tr><th>What you want</th><th>Options worth investigating</th><th>Why start there</th></tr></thead><tbody>
               <tr><td>A packaged desktop experience</td><td>ChatGPT desktop and similar provider apps</td><td>Less setup; useful for learning the workflow before changing components.</td></tr>
               <tr><td>A flexible harness with model choice</td><td>OpenCode</td><td>A useful place to explore separating the harness from the inference provider.</td></tr>
@@ -412,5 +424,5 @@ repeat until done or blocked</div>
               <div class="step-row box box--md"><span class="step-no">3</span><div><h3>Check the result yourself</h3><p>Compare proposed actions with actual changes. Learn where it was reliable and where it needed supervision.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">4</span><div><h3>Change one thing at a time</h3><p>Only then try a different harness, model, memory provider, or orchestration feature.</p></div></div>
             </div>
-            <div class="callout good"><p><b>Start small.</b> Understand the boundaries, and add complexity only when a real limitation gives you a reason. You now have enough to judge each option on the terms that matter to you.</p></div>
+            <div class="callout good"><p><b>You have enough to begin.</b> Pick one option for one task, and judge it on what it made possible and what it cost you. The Build track starts from the simplest working program.</p></div>
           </article>
