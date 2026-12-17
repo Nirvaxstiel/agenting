@@ -81,10 +81,11 @@
 .nav-item[aria-current="step"] .nav-desc { color: var(--on-accent-muted); }
 .mobile-nav { display: none; }
 .mobile-controls { display: none; }
-/* One scroll model: the column is a plain frame, the case bar sits pinned in
-   it, and the deck card is the only scroll container of the centre pane, so
-   its overlay thumb is drawn inside the card's own rounded border. */
-.deck-column { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
+/* One scroll model: the column is a plain frame that does not clip, so the case
+   bar's and deck card's hard shadows show on all four sides; the deck card is
+   the only scroll container of the centre pane, so its overlay thumb is drawn
+   inside the card's own square border. */
+.deck-column { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: visible; }
 .casebar { flex: none; margin-bottom: var(--s5); padding: var(--s5) var(--s5) var(--s4); }
 .casebar-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s5); }
 .case-title { display: flex; align-items: center; gap: var(--s3); min-width: 0; }
