@@ -3,20 +3,40 @@
    Nothing here reads layout or runs per frame; the reduced-motion block at the
    end turns all of it off. */
 
-/* Nav: the hover state wipes in from the left like the reference menu button,
-   and the active item indicator slides into place. */
-.nav-item::after { content: ""; position: absolute; inset: 0; z-index: 0; border-radius: inherit; background: var(--nav-hover); transform: scaleX(0); transform-origin: left center; transition: transform var(--dur-mid) var(--ease); }
-.nav-item:hover:not([aria-current="step"])::after { transform: scaleX(1); }
+/* One interaction model, declared once for every clickable element:
+   - rest: the component's own shell (a bordered .button, a ghost row, a
+     transparent nav line) supplies the surface and border;
+   - hover: the same left-fill wipe in --select-hover, the same 1px press
+     offset and 2px shadow, border --select-line, text --accent-dark;
+   - press: the same 2px offset and 1px shadow;
+   - focus: the same 2px accent ring at 2px offset.
+   Selected items (aria-current / aria-selected) keep a static --select surface
+   and skip the hover wipe, so hovering a neighbour never stacks two fills.
+   The wipe sits on ::after; the active nav rule stays on ::before. */
+.nav-item, .row, .button, .tool-button, .panel-card, .iface figcaption a, .brand {
+  position: relative; overflow: hidden; isolation: isolate;
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.nav-item::after, .row::after, .button::after, .tool-button::after, .panel-card::after, .iface figcaption a::after, .brand::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: var(--select-hover); transform: scaleX(0); transform-origin: left center;
+  transition: transform var(--dur-mid) var(--ease); pointer-events: none;
+}
+:is(.nav-item, .row, .button, .tool-button, .panel-card, .iface figcaption a, .brand):hover:where(:not([aria-current="step"]):not([aria-selected="true"]):not(:disabled))::after { transform: scaleX(1); }
+:is(.nav-item, .row, .button, .tool-button, .panel-card, .iface figcaption a, .brand):hover:where(:not([aria-current="step"]):not([aria-selected="true"]):not(:disabled)) {
+  transform: translate(1px,1px); box-shadow: var(--shadow-hard-press); border-color: var(--select-line); color: var(--accent-dark);
+}
+.control.primary::after { background: var(--accent); }
+.control.primary:hover { border-color: var(--accent-dark); color: var(--ink-inverse); }
+:is(.nav-item, .row, .button, .tool-button, .panel-card, .iface figcaption a, .brand):active:where(:not(:disabled)) { transform: translate(2px,2px); box-shadow: var(--shadow-hard-down); }
+:is(.nav-item, .row, .button, .tool-button, .panel-card, .iface figcaption a, .brand):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* The active nav indicator slides into place. */
 .nav-item[aria-current="step"]::before { animation: nav-indicator var(--dur-mid) var(--ease) both; }
 @keyframes nav-indicator {
   from { transform: scaleY(.2) translateY(-30%); opacity: 0; }
   to { transform: none; opacity: 1; }
 }
-
-/* Buttons: the hard offset shadow press, 1px on hover and 2px on press. */
-.control { transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
-.control:hover:not(:disabled) { transform: translate(1px,1px); box-shadow: var(--shadow-hard-press); }
-.control:active:not(:disabled) { transform: translate(2px,2px); box-shadow: var(--shadow-hard-down); }
 
 /* Slide change: a short entrance on the slide, then the head and callouts
    staggered by a few milliseconds; fill-mode both does not delay reading
@@ -56,10 +76,9 @@
   to { transform: scaleX(1); }
 }
 
-/* Inspector tabs and palette rows: the underline slides in from the left. */
-.inspector-tab, .cmdk-hit { position: relative; }
-.inspector-tab::after, .cmdk-hit::after { content: ""; position: absolute; left: var(--s3); right: var(--s3); bottom: 0; height: 2px; border-radius: var(--r-pill); background: var(--accent); transform: scaleX(0); transform-origin: left center; transition: transform var(--dur-mid) var(--ease); }
-.inspector-tab[aria-selected="true"]::after, .cmdk-hit[aria-selected="true"]::after { transform: scaleX(1); }
+/* Inspector tabs and palette rows share the selected surface from the tokens;
+   their hover wipe and focus ring come from the one interaction model above. */
+.inspector-tab { position: relative; }
 
 /* Command palette: fades and rises 3px on open. The close is instant because
    the backdrop is removed with [hidden] and the JS is out of scope here. */

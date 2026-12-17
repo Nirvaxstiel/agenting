@@ -11,8 +11,7 @@
 .cmdk-results { flex: 1; overflow: auto; padding: var(--s3); overscroll-behavior: contain; }
 
 .cmdk-hit { display: block; width: 100%; margin: .18rem 0; padding: var(--s4); text-align: left; }
-.cmdk-hit:hover { background: var(--surface-soft); }
-.cmdk-hit[aria-selected="true"] { border-color: var(--accent-line); background: var(--accent-soft); }
+.cmdk-hit[aria-selected="true"] { border-color: var(--select-line); background: var(--select); }
 .cmdk-hit-top { display: flex; align-items: center; gap: var(--s3); min-width: 0; }
 .cmdk-num { flex: none; padding: .05rem var(--s1); color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); }
 .cmdk-slide { flex: 1; overflow: hidden; color: var(--ink-2); font-size: var(--fs-md); font-weight: var(--weight-bold); text-overflow: ellipsis; white-space: nowrap; }

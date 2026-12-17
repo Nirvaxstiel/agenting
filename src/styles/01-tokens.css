@@ -19,7 +19,10 @@
      and on the dark ground (measured: light 13.8, 10.0, 7.2, 5.5; dark 17.1, 14.0,
      9.5, 7.0), step 5 is faint and decorative only (>= 3:1; light 3.8, dark 4.5).
      Colours keep their distinct roles: accent, warning, good, terminal,
-     code surfaces and syntax hues. */
+     code surfaces and syntax hues. Selection and hover share one green family:
+     --select (active nav, selected palette row and inspector tab, good callout,
+     focused code line), --select-hover (every clickable hover wipe), and
+     --select-line (their matching border). */
 
 /* Body face: Atkinson Hyperlegible Next, latin subset, variable weight 200..800,
    SIL Open Font License 1.1 (licence text in src/assets/fonts/OFL.txt). The url is
@@ -46,10 +49,11 @@
   --t-ink-1: #2a2519; --t-ink-2: #423b2b; --t-ink-3: #57503d; --t-ink-4: #6b624c; --t-ink-5: #867b62;
   --t-ink-inverse: #fdfbf6; --t-hint-glyph: #bdb08f;
   /* nav rail: the open group sits on a mid-ground warmed tint (visible against the
-    card, not a beige slab), a hovered item deepens one step, and the active item
-    keeps the accent tint with a left rule so it never becomes the darkest thing
-    on the rail */
-  --t-nav-tint: #f0e9d9; --t-nav-hover: #e6dcc5; --t-nav-active: #dfeae2;
+    card, not a beige slab). Selection and hover share one green family: --t-select
+    is the active/selected surface (nav active, palette row, selected tab, good
+    callout, focused code line), --t-select-hover is the quieter hover wipe and
+    --t-select-line is the single matching border. */
+  --t-nav-tint: #f0e9d9; --t-select: #dfeae2; --t-select-hover: #edf3ea; --t-select-line: #a6c1b6;
   /* NieR-inspired structure: warm ink hard offset shadow, a low-alpha scanline
     page texture and a geometric rule ornament under the slide head */
   --t-hard-ink: rgba(77,69,58,.55);
@@ -61,16 +65,15 @@
   /* lines: warm hairlines, eased to match the lifted paper; --line for hairlines and
      cards, --line-strong for interactive controls */
   --t-line: #e0d8c5; --t-line-strong: #bfb59b;
-  --t-accent-line: #a6c1b6; --t-callout-line: #c2d2c0; --t-warning-border: #e4cf9f; --t-good-border: #bfd2ac;
+  --t-warning-border: #e4cf9f;
   --t-warning-line: #a2711e; --t-good-line: #6d8f5c;
   /* accent: ink teal, muted against the paper */
-  --t-accent: #2f6b63; --t-accent-dark: #1f524b; --t-accent-soft: #e6ede0; --t-accent-muted: #4f6f65;
-  /* warning + good: amber and sage that sit on paper */
+  --t-accent: #2f6b63; --t-accent-dark: #1f524b; --t-accent-muted: #4f6f65;
+  /* warning: amber that sits on paper; the good callout shares --t-select */
   --t-warning-soft: #f5e9cf; --t-warning-ink: #5d4f30; --t-warning-ink-deep: #4d3d1c;
-  --t-good-soft: #e8efdc;
   /* code + terminal: warm code sheets, a dark ink terminal printed on them */
-  --t-code-bg: #f7f3e6; --t-code-hover: #efe9d8; --t-code-focus: #e9f0e2; --t-code-preview: #efeee0;
-  --t-link-hover: #edf2e5; --t-runbox-head: #f2eddd;
+  --t-code-bg: #f7f3e6; --t-code-hover: #efe9d8;
+  --t-runbox-head: #f2eddd;
   --t-terminal-bg: #221f17; --t-terminal-head: #2b271d; --t-terminal-line: #443c2c;
   --t-terminal-ink: #ece3cf; --t-terminal-head-ink: #b3a88c; --t-terminal-prompt: #e0b76a;
   --t-mark-bg: #f2dfa0; --t-mark-ink: #40330a;
@@ -87,20 +90,19 @@
   --bg: var(--t-bg); --surface: var(--t-surface); --surface-soft: var(--t-surface-soft); --surface-sunken: var(--t-surface-sunken);
   --ink-1: var(--t-ink-1); --ink-2: var(--t-ink-2); --ink-3: var(--t-ink-3); --ink-4: var(--t-ink-4); --ink-5: var(--t-ink-5);
   --ink-inverse: var(--t-ink-inverse); --hint-glyph: var(--t-hint-glyph);
-  --nav-tint: var(--t-nav-tint); --nav-hover: var(--t-nav-hover); --nav-active: var(--t-nav-active);
+  --nav-tint: var(--t-nav-tint);
+  --select: var(--t-select); --select-hover: var(--t-select-hover); --select-line: var(--t-select-line);
   --hard-ink: var(--t-hard-ink);
   --shadow-hard: var(--t-shadow-hard); --shadow-hard-press: var(--t-shadow-hard-press); --shadow-hard-down: var(--t-shadow-hard-down);
   --texture-line: var(--t-texture-line); --ornament: var(--t-ornament);
   --line: var(--t-line); --line-strong: var(--t-line-strong);
-  --accent-line: var(--t-accent-line); --callout-line: var(--t-callout-line);
-  --warning-border: var(--t-warning-border); --good-border: var(--t-good-border);
+  --warning-border: var(--t-warning-border);
   --warning-line: var(--t-warning-line); --good-line: var(--t-good-line);
   --shadow-card: var(--t-shadow-card); --shadow-pop: var(--t-shadow-pop);
-  --accent: var(--t-accent); --accent-dark: var(--t-accent-dark); --accent-soft: var(--t-accent-soft); --accent-muted: var(--t-accent-muted);
+  --accent: var(--t-accent); --accent-dark: var(--t-accent-dark); --accent-muted: var(--t-accent-muted);
   --warning-soft: var(--t-warning-soft); --warning-ink: var(--t-warning-ink); --warning-ink-deep: var(--t-warning-ink-deep);
-  --good-soft: var(--t-good-soft);
-  --code-bg: var(--t-code-bg); --code-hover: var(--t-code-hover); --code-focus: var(--t-code-focus); --code-preview: var(--t-code-preview);
-  --link-hover: var(--t-link-hover); --runbox-head: var(--t-runbox-head);
+  --code-bg: var(--t-code-bg); --code-hover: var(--t-code-hover);
+  --runbox-head: var(--t-runbox-head);
   --terminal-bg: var(--t-terminal-bg); --terminal-head: var(--t-terminal-head); --terminal-line: var(--t-terminal-line);
   --terminal-ink: var(--t-terminal-ink); --terminal-head-ink: var(--t-terminal-head-ink); --terminal-prompt: var(--t-terminal-prompt);
   --mark-bg: var(--t-mark-bg); --mark-ink: var(--t-mark-ink);
@@ -174,7 +176,7 @@
     --t-bg: #0a0e14; --t-surface: #0d1117; --t-surface-soft: #111a24; --t-surface-sunken: #070b10;
     --t-ink-1: #dff4ff; --t-ink-2: #b3e5fc; --t-ink-3: #94bccf; --t-ink-4: #7fa0b2; --t-ink-5: #5f7f8f;
     --t-ink-inverse: #04150e; --t-hint-glyph: #3f5666;
-    --t-nav-tint: #141f2c; --t-nav-hover: #1b2b3a; --t-nav-active: #083e30;
+    --t-nav-tint: #141f2c; --t-select: #083e30; --t-select-hover: #16312a; --t-select-line: #145a48;
     --t-hard-ink: rgba(0,255,159,.30);
     --t-shadow-hard: 3px 3px 0 var(--t-hard-ink);
     --t-shadow-hard-press: 2px 2px 0 var(--t-hard-ink);
@@ -182,13 +184,12 @@
     --t-texture-line: rgba(179,229,252,.03);
     --t-ornament: #0f6b52;
     --t-line: #1a2332; --t-line-strong: #2b3b52;
-    --t-accent-line: #145a48; --t-callout-line: #14483f; --t-warning-border: #5a4116; --t-good-border: #0f4a34;
+    --t-warning-border: #5a4116;
     --t-warning-line: #ffa726; --t-good-line: #00ff9f;
-    --t-accent: #00ff9f; --t-accent-dark: #5cffc0; --t-accent-soft: #083e30; --t-accent-muted: #7fd4b8;
+    --t-accent: #00ff9f; --t-accent-dark: #5cffc0; --t-accent-muted: #7fd4b8;
     --t-warning-soft: #2a1e0c; --t-warning-ink: #ffd28a; --t-warning-ink-deep: #ffe4b5;
-    --t-good-soft: #062e22;
-    --t-code-bg: #0b1118; --t-code-hover: #111a24; --t-code-focus: #0d2f2a; --t-code-preview: #0e2630;
-    --t-link-hover: #0e1c26; --t-runbox-head: #0e161f;
+    --t-code-bg: #0b1118; --t-code-hover: #111a24;
+    --t-runbox-head: #0e161f;
     --t-terminal-bg: #05090d; --t-terminal-head: #0a1218; --t-terminal-line: #123c31;
     --t-terminal-ink: #c8f7e6; --t-terminal-head-ink: #7eae9e; --t-terminal-prompt: #00ff9f;
     --t-mark-bg: #6b4a0a; --t-mark-ink: #ffd98a;
@@ -206,7 +207,7 @@
   --t-bg: #0a0e14; --t-surface: #0d1117; --t-surface-soft: #111a24; --t-surface-sunken: #070b10;
   --t-ink-1: #dff4ff; --t-ink-2: #b3e5fc; --t-ink-3: #94bccf; --t-ink-4: #7fa0b2; --t-ink-5: #5f7f8f;
   --t-ink-inverse: #04150e; --t-hint-glyph: #3f5666;
-  --t-nav-tint: #141f2c; --t-nav-hover: #1b2b3a; --t-nav-active: #083e30;
+  --t-nav-tint: #141f2c; --t-select: #083e30; --t-select-hover: #16312a; --t-select-line: #145a48;
   --t-hard-ink: rgba(0,255,159,.30);
   --t-shadow-hard: 3px 3px 0 var(--t-hard-ink);
   --t-shadow-hard-press: 2px 2px 0 var(--t-hard-ink);
@@ -214,13 +215,12 @@
   --t-texture-line: rgba(179,229,252,.03);
   --t-ornament: #0f6b52;
   --t-line: #1a2332; --t-line-strong: #2b3b52;
-  --t-accent-line: #145a48; --t-callout-line: #14483f; --t-warning-border: #5a4116; --t-good-border: #0f4a34;
+  --t-warning-border: #5a4116;
   --t-warning-line: #ffa726; --t-good-line: #00ff9f;
-  --t-accent: #00ff9f; --t-accent-dark: #5cffc0; --t-accent-soft: #083e30; --t-accent-muted: #7fd4b8;
+  --t-accent: #00ff9f; --t-accent-dark: #5cffc0; --t-accent-muted: #7fd4b8;
   --t-warning-soft: #2a1e0c; --t-warning-ink: #ffd28a; --t-warning-ink-deep: #ffe4b5;
-  --t-good-soft: #062e22;
-  --t-code-bg: #0b1118; --t-code-hover: #111a24; --t-code-focus: #0d2f2a; --t-code-preview: #0e2630;
-  --t-link-hover: #0e1c26; --t-runbox-head: #0e161f;
+  --t-code-bg: #0b1118; --t-code-hover: #111a24;
+  --t-runbox-head: #0e161f;
   --t-terminal-bg: #05090d; --t-terminal-head: #0a1218; --t-terminal-line: #123c31;
   --t-terminal-ink: #c8f7e6; --t-terminal-head-ink: #7eae9e; --t-terminal-prompt: #00ff9f;
   --t-mark-bg: #6b4a0a; --t-mark-ink: #ffd98a;
