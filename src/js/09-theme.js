@@ -1,14 +1,14 @@
-/* Theme: follows the operating system until the reader chooses, then remembers the choice.
-   Runs in <head> after the stylesheets so a stored choice and the theme-color meta
-   are set before first paint; the toggle buttons are wired when the DOM is ready. */
+/* Runs in <head> after the stylesheets so a stored choice and the theme-color
+   meta are set before first paint; the toggle buttons are wired when the DOM
+   is ready. */
 (() => {
-  const KEY = 'agenting-theme';
+  const STORAGE_KEY = 'agenting-theme';
   const root = document.documentElement;
   const media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
   function stored() {
     try {
-      const value = localStorage.getItem(KEY);
+      const value = localStorage.getItem(STORAGE_KEY);
       return value === 'dark' || value === 'light' ? value : null;
     } catch (error) {
       return null; /* storage can be blocked on file:// or in private modes */
@@ -26,8 +26,8 @@
     const theme = active();
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
-      if (bg) meta.setAttribute('content', bg);
+      const background = getComputedStyle(root).getPropertyValue('--bg').trim();
+      if (background) meta.setAttribute('content', background);
     }
     document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
       const dark = theme === 'dark';
@@ -40,7 +40,7 @@
 
   function toggle() {
     chosen = active() === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem(KEY, chosen); } catch (error) { /* the choice still holds for this page view */ }
+    try { localStorage.setItem(STORAGE_KEY, chosen); } catch (error) { /* the choice still holds for this page view */ }
     paint();
   }
 

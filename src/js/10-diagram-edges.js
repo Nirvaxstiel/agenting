@@ -1,229 +1,219 @@
-/* Diagram edges: draws SVG arrows as paths between HTML nodes.
-   Boxes stay real HTML (text wraps, is selectable, and takes its colours from
-   the CSS tokens). A .diagram[data-edges] declares its connections as
-   "from>to" pairs, with "a<>b" for a bidirectional pair, and each node carries
-   data-node="id". This module adds one absolutely positioned SVG layer, picks
-   the side of each box to leave from and enter, keeps the arrowhead tip a few
-   pixels from the target border, and redraws on resize, slide change and font
-   load. The arrow glyphs stay in the markup as the no-JS fallback and CSS hides
-   them once the diagram has this module's class. */
+/* A .diagram[data-edges] declares its connections as "from>to" pairs, with
+   "a<>b" for a bidirectional pair, and each node carries data-node="id". The
+   arrow glyphs stay in the markup as the no-JS fallback and CSS hides them
+   once the diagram has this module's class. */
 (() => {
-  const NS = 'http://www.w3.org/2000/svg';
-  const GAP = 3;      /* clearance between an arrow end and the box border */
-  const HEAD = 8;     /* arrowhead length */
-  const HALF = 4.2;   /* arrowhead half width */
-  const LANE = 7;     /* distance from the diagram inner edge to a routing lane */
-  const STEP = 4;     /* spacing between stacked lanes */
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const END_GAP = 3;
+  const HEAD_LENGTH = 8;
+  const HEAD_HALF_WIDTH = 4.2;
+  const LANE_INSET = 7;
+  const LANE_SPACING = 4;
 
-  const round = (v) => Math.round(v * 10) / 10;
+  const round = (value) => Math.round(value * 10) / 10;
 
-  function parse(list) {
+  function parseEdges(list) {
     const edges = [];
     String(list || '').split(',').forEach((part) => {
-      const m = part.trim().match(/^([\w-]+)(<>|>)([\w-]+)$/);
-      if (!m) return;
-      edges.push([m[1], m[3]]);
-      if (m[2] === '<>') edges.push([m[3], m[1]]);
+      const match = part.trim().match(/^([\w-]+)(<>|>)([\w-]+)$/);
+      if (!match) return;
+      edges.push([match[1], match[3]]);
+      if (match[2] === '<>') edges.push([match[3], match[1]]);
     });
     return edges;
   }
 
   function rectsOf(item, origin) {
-    const out = {};
-    item.nodes.forEach((el, id) => {
-      const r = el.getBoundingClientRect();
-      if (!r.width && !r.height) return;
-      const l = r.left - origin.x;
-      const t = r.top - origin.y;
-      const rr = r.right - origin.x;
-      const b = r.bottom - origin.y;
-      out[id] = { id, l, t, r: rr, b, cx: (l + rr) / 2, cy: (t + b) / 2 };
+    const rects = {};
+    item.nodes.forEach((element, id) => {
+      const box = element.getBoundingClientRect();
+      if (!box.width && !box.height) return;
+      const left = box.left - origin.x;
+      const top = box.top - origin.y;
+      const right = box.right - origin.x;
+      const bottom = box.bottom - origin.y;
+      rects[id] = { id, left, top, right, bottom, centerX: (left + right) / 2, centerY: (top + bottom) / 2 };
     });
-    return out;
+    return rects;
   }
 
-  /* Same visual row: leave and enter through the sides that face each other.
-     Otherwise the boxes sit on different rows: leave the bottom or top. */
-  function sides(a, b) {
-    const overlapY = Math.min(a.b, b.b) - Math.max(a.t, b.t);
-    const overlapX = Math.min(a.r, b.r) - Math.max(a.l, b.l);
-    const dx = b.cx - a.cx;
-    const dy = b.cy - a.cy;
+  function sides(fromRect, toRect) {
+    const overlapY = Math.min(fromRect.bottom, toRect.bottom) - Math.max(fromRect.top, toRect.top);
+    const overlapX = Math.min(fromRect.right, toRect.right) - Math.max(fromRect.left, toRect.left);
+    const dx = toRect.centerX - fromRect.centerX;
+    const dy = toRect.centerY - fromRect.centerY;
     if (overlapY > 0 && (overlapX <= 0 || Math.abs(dx) >= Math.abs(dy))) {
       return dx >= 0 ? ['right', 'left'] : ['left', 'right'];
     }
     return dy >= 0 ? ['bottom', 'top'] : ['top', 'bottom'];
   }
 
-  function anchor(r, side) {
-    if (side === 'right') return { x: r.r + GAP, y: r.cy, n: [1, 0] };
-    if (side === 'left') return { x: r.l - GAP, y: r.cy, n: [-1, 0] };
-    if (side === 'bottom') return { x: r.cx, y: r.b + GAP, n: [0, 1] };
-    return { x: r.cx, y: r.t - GAP, n: [0, -1] };
+  function anchor(rect, side) {
+    if (side === 'right') return { x: rect.right + END_GAP, y: rect.centerY, normal: [1, 0] };
+    if (side === 'left') return { x: rect.left - END_GAP, y: rect.centerY, normal: [-1, 0] };
+    if (side === 'bottom') return { x: rect.centerX, y: rect.bottom + END_GAP, normal: [0, 1] };
+    return { x: rect.centerX, y: rect.top - END_GAP, normal: [0, -1] };
   }
 
-  function sample(p0, c1, c2, p3) {
-    const out = [];
+  function sample(start, controlA, controlB, end) {
+    const points = [];
     for (let i = 0; i <= 16; i += 1) {
-      const t = i / 16;
-      const m = 1 - t;
-      out.push({
-        x: m * m * m * p0.x + 3 * m * m * t * c1.x + 3 * m * t * t * c2.x + t * t * t * p3.x,
-        y: m * m * m * p0.y + 3 * m * m * t * c1.y + 3 * m * t * t * c2.y + t * t * t * p3.y,
+      const step = i / 16;
+      const inverse = 1 - step;
+      points.push({
+        x: inverse * inverse * inverse * start.x + 3 * inverse * inverse * step * controlA.x + 3 * inverse * step * step * controlB.x + step * step * step * end.x,
+        y: inverse * inverse * inverse * start.y + 3 * inverse * inverse * step * controlA.y + 3 * inverse * step * step * controlB.y + step * step * step * end.y,
       });
     }
-    return out;
+    return points;
   }
 
-  function crossesBox(points, rects, skipA, skipB) {
+  function crossesBox(points, rects, skipFrom, skipTo) {
     for (const point of points) {
-      for (const r of Object.values(rects)) {
-        if (r.id === skipA || r.id === skipB) continue;
-        if (point.x > r.l + 0.5 && point.x < r.r - 0.5 && point.y > r.t + 0.5 && point.y < r.b - 0.5) return true;
+      for (const rect of Object.values(rects)) {
+        if (rect.id === skipFrom || rect.id === skipTo) continue;
+        if (point.x > rect.left + 0.5 && point.x < rect.right - 0.5 && point.y > rect.top + 0.5 && point.y < rect.bottom - 0.5) return true;
       }
     }
     return false;
   }
 
-  function headPoints(tip, ux, uy, E) {
-    const px = -uy;
-    const py = ux;
+  function headPoints(tip, unitX, unitY, base) {
+    const perpendicularX = -unitY;
+    const perpendicularY = unitX;
     return [
       [tip.x, tip.y],
-      [E.x + px * HALF, E.y + py * HALF],
-      [E.x - px * HALF, E.y - py * HALF],
-    ].map((p) => `${round(p[0])},${round(p[1])}`).join(' ');
+      [base.x + perpendicularX * HEAD_HALF_WIDTH, base.y + perpendicularY * HEAD_HALF_WIDTH],
+      [base.x - perpendicularX * HEAD_HALF_WIDTH, base.y - perpendicularY * HEAD_HALF_WIDTH],
+    ].map((point) => `${round(point[0])},${round(point[1])}`).join(' ');
   }
 
-  /* Straight or gently curved connection: cubic with tangents normal to the
-     box sides, so the curve meets each border square on. */
-  function direct(A, B, rects) {
-    const pair = sides(A, B);
-    const p0 = anchor(A, pair[0]);
-    const tip = anchor(B, pair[1]);
-    const n0 = p0.n;
-    const nB = tip.n;
-    const ux = -nB[0];
-    const uy = -nB[1];
-    const span = (tip.x - p0.x) * ux + (tip.y - p0.y) * uy;
-    if (span <= 1) return { d: '', pts: '', crosses: true };
-    const h = Math.min(HEAD, Math.max(3, span - 1));
-    const E = { x: tip.x - ux * h, y: tip.y - uy * h };
-    const k = Math.max(1, Math.min(36, (span - 2 * GAP - h) * 0.45));
-    const c1 = { x: p0.x + n0[0] * k, y: p0.y + n0[1] * k };
-    const c2 = { x: E.x + nB[0] * k, y: E.y + nB[1] * k };
-    const d = `M ${round(p0.x)} ${round(p0.y)} C ${round(c1.x)} ${round(c1.y)} ${round(c2.x)} ${round(c2.y)} ${round(E.x)} ${round(E.y)}`;
-    return { d, pts: headPoints(tip, ux, uy, E), crosses: crossesBox(sample(p0, c1, c2, E), rects, A.id, B.id) };
+  function direct(fromRect, toRect, rects) {
+    const pair = sides(fromRect, toRect);
+    const start = anchor(fromRect, pair[0]);
+    const tip = anchor(toRect, pair[1]);
+    const normalStart = start.normal;
+    const normalEnd = tip.normal;
+    const unitX = -normalEnd[0];
+    const unitY = -normalEnd[1];
+    const span = (tip.x - start.x) * unitX + (tip.y - start.y) * unitY;
+    if (span <= 1) return { pathData: '', arrowPoints: '', crosses: true };
+    const headLength = Math.min(HEAD_LENGTH, Math.max(3, span - 1));
+    const end = { x: tip.x - unitX * headLength, y: tip.y - unitY * headLength };
+    const bend = Math.max(1, Math.min(36, (span - 2 * END_GAP - headLength) * 0.45));
+    const controlA = { x: start.x + normalStart[0] * bend, y: start.y + normalStart[1] * bend };
+    const controlB = { x: end.x + normalEnd[0] * bend, y: end.y + normalEnd[1] * bend };
+    const pathData = `M ${round(start.x)} ${round(start.y)} C ${round(controlA.x)} ${round(controlA.y)} ${round(controlB.x)} ${round(controlB.y)} ${round(end.x)} ${round(end.y)}`;
+    return { pathData, arrowPoints: headPoints(tip, unitX, unitY, end), crosses: crossesBox(sample(start, controlA, controlB, end), rects, fromRect.id, toRect.id) };
   }
 
-  function hClear(x0, x1, y, rects, skipA, skipB) {
-    const lo = Math.min(x0, x1);
-    const hi = Math.max(x0, x1);
-    for (const r of Object.values(rects)) {
-      if (r.id === skipA || r.id === skipB) continue;
-      if (hi > r.l + 1 && lo < r.r - 1 && y > r.t + 0.5 && y < r.b - 0.5) return false;
+  function hClear(fromX, toX, y, rects, skipFrom, skipTo) {
+    const low = Math.min(fromX, toX);
+    const high = Math.max(fromX, toX);
+    for (const rect of Object.values(rects)) {
+      if (rect.id === skipFrom || rect.id === skipTo) continue;
+      if (high > rect.left + 1 && low < rect.right - 1 && y > rect.top + 0.5 && y < rect.bottom - 0.5) return false;
     }
     return true;
   }
 
-  function vClear(x, y0, y1, rects, skipA, skipB) {
-    const lo = Math.min(y0, y1);
-    const hi = Math.max(y0, y1);
-    for (const r of Object.values(rects)) {
-      if (r.id === skipA || r.id === skipB) continue;
-      if (x > r.l + 1 && x < r.r - 1 && hi > r.t + 1 && lo < r.b - 1) return false;
+  function vClear(x, fromY, toY, rects, skipFrom, skipTo) {
+    const low = Math.min(fromY, toY);
+    const high = Math.max(fromY, toY);
+    for (const rect of Object.values(rects)) {
+      if (rect.id === skipFrom || rect.id === skipTo) continue;
+      if (x > rect.left + 1 && x < rect.right - 1 && high > rect.top + 1 && low < rect.bottom - 1) return false;
     }
     return true;
   }
 
-  function roundedPath(pts, radius) {
-    let d = `M ${round(pts[0].x)} ${round(pts[0].y)}`;
-    for (let i = 1; i < pts.length - 1; i += 1) {
-      const a = pts[i - 1];
-      const b = pts[i];
-      const c = pts[i + 1];
-      const l1 = Math.hypot(b.x - a.x, b.y - a.y);
-      const l2 = Math.hypot(c.x - b.x, c.y - b.y);
-      if (!l1 || !l2) continue;
-      const r = Math.min(radius, l1 / 2, l2 / 2);
-      const p = { x: b.x - ((b.x - a.x) / l1) * r, y: b.y - ((b.y - a.y) / l1) * r };
-      const q = { x: b.x + ((c.x - b.x) / l2) * r, y: b.y + ((c.y - b.y) / l2) * r };
-      d += ` L ${round(p.x)} ${round(p.y)} Q ${round(b.x)} ${round(b.y)} ${round(q.x)} ${round(q.y)}`;
+  function roundedPath(points, radius) {
+    let pathData = `M ${round(points[0].x)} ${round(points[0].y)}`;
+    for (let i = 1; i < points.length - 1; i += 1) {
+      const previous = points[i - 1];
+      const current = points[i];
+      const next = points[i + 1];
+      const lengthIn = Math.hypot(current.x - previous.x, current.y - previous.y);
+      const lengthOut = Math.hypot(next.x - current.x, next.y - current.y);
+      if (!lengthIn || !lengthOut) continue;
+      const corner = Math.min(radius, lengthIn / 2, lengthOut / 2);
+      const bendStart = { x: current.x - ((current.x - previous.x) / lengthIn) * corner, y: current.y - ((current.y - previous.y) / lengthIn) * corner };
+      const bendEnd = { x: current.x + ((next.x - current.x) / lengthOut) * corner, y: current.y + ((next.y - current.y) / lengthOut) * corner };
+      pathData += ` L ${round(bendStart.x)} ${round(bendStart.y)} Q ${round(current.x)} ${round(current.y)} ${round(bendEnd.x)} ${round(bendEnd.y)}`;
     }
-    const last = pts[pts.length - 1];
-    return `${d} L ${round(last.x)} ${round(last.y)}`;
+    const last = points[points.length - 1];
+    return `${pathData} L ${round(last.x)} ${round(last.y)}`;
   }
 
-  /* Used only when the straight connection would pass through another box
-     (for example stacked branches on a phone): leave the source downward,
-     run down a lane inside the diagram padding, then enter the target side. */
-  function laneRoute(A, B, rects, laneX, side) {
-    const down = B.cy >= A.cy;
-    const sy = down ? A.b + GAP : A.t - GAP;
-    const sx = A.cx;
-    const ux = side === 'left' ? 1 : -1;
-    const edgeX = side === 'left' ? B.l : B.r;
-    const tip = { x: edgeX - ux * GAP, y: B.cy };
-    const E = { x: tip.x - ux * HEAD, y: B.cy };
-    if (!hClear(sx, laneX, sy, rects, A.id, B.id)) return null;
-    if (!vClear(laneX, sy, B.cy, rects, A.id, B.id)) return null;
-    if (!hClear(laneX, E.x, B.cy, rects, A.id, B.id)) return null;
-    if ((E.x - laneX) * ux < 2) return null;
-    const d = roundedPath([{ x: sx, y: sy }, { x: laneX, y: sy }, { x: laneX, y: B.cy }, { x: E.x, y: B.cy }], 6);
-    return { d, pts: headPoints(tip, ux, 0, E), crosses: false };
+  /* Used only when the straight connection would pass through another box:
+     leave downward, run down a lane inside the padding, then enter the target side. */
+  function laneRoute(fromRect, toRect, rects, laneX, side) {
+    const down = toRect.centerY >= fromRect.centerY;
+    const startY = down ? fromRect.bottom + END_GAP : fromRect.top - END_GAP;
+    const startX = fromRect.centerX;
+    const unitX = side === 'left' ? 1 : -1;
+    const edgeX = side === 'left' ? toRect.left : toRect.right;
+    const tip = { x: edgeX - unitX * END_GAP, y: toRect.centerY };
+    const end = { x: tip.x - unitX * HEAD_LENGTH, y: toRect.centerY };
+    if (!hClear(startX, laneX, startY, rects, fromRect.id, toRect.id)) return null;
+    if (!vClear(laneX, startY, toRect.centerY, rects, fromRect.id, toRect.id)) return null;
+    if (!hClear(laneX, end.x, toRect.centerY, rects, fromRect.id, toRect.id)) return null;
+    if ((end.x - laneX) * unitX < 2) return null;
+    const pathData = roundedPath([{ x: startX, y: startY }, { x: laneX, y: startY }, { x: laneX, y: toRect.centerY }, { x: end.x, y: toRect.centerY }], 6);
+    return { pathData, arrowPoints: headPoints(tip, unitX, 0, end), crosses: false };
   }
 
   function draw(item) {
-    const el = item.el;
-    const box = el.getBoundingClientRect();
+    const element = item.element;
+    const box = element.getBoundingClientRect();
     if (box.width < 4 || box.height < 4) return;
-    const origin = { x: box.left + el.clientLeft, y: box.top + el.clientTop };
+    const origin = { x: box.left + element.clientLeft, y: box.top + element.clientTop };
     const rects = rectsOf(item, origin);
     if (Object.keys(rects).length < item.nodes.size) return;
-    const width = el.clientWidth;
+    const width = element.clientWidth;
     const lanes = { left: 0, right: 0 };
     item.edges.forEach((pair, i) => {
-      const A = rects[pair[0]];
-      const B = rects[pair[1]];
-      if (!A || !B) return;
-      let geo = direct(A, B, rects);
-      if (geo.crosses) {
+      const fromRect = rects[pair[0]];
+      const toRect = rects[pair[1]];
+      if (!fromRect || !toRect) return;
+      let route = direct(fromRect, toRect, rects);
+      if (route.crosses) {
         const side = lanes.left <= lanes.right ? 'left' : 'right';
         const index = lanes[side];
         lanes[side] += 1;
-        const laneX = side === 'left' ? LANE + index * STEP : width - LANE - index * STEP;
-        const alt = laneRoute(A, B, rects, laneX, side);
-        if (alt) geo = alt;
+        const laneX = side === 'left' ? LANE_INSET + index * LANE_SPACING : width - LANE_INSET - index * LANE_SPACING;
+        const lane = laneRoute(fromRect, toRect, rects, laneX, side);
+        if (lane) route = lane;
       }
-      item.parts[i].path.setAttribute('d', geo.d);
-      item.parts[i].head.setAttribute('points', geo.pts);
+      item.parts[i].path.setAttribute('d', route.pathData);
+      item.parts[i].head.setAttribute('points', route.arrowPoints);
     });
     if (!item.drawn) {
       item.drawn = true;
-      el.classList.add('diagram--draw');
+      element.classList.add('diagram--draw');
     }
   }
 
-  function setup(el) {
-    const edges = parse(el.getAttribute('data-edges'));
+  function setup(element) {
+    const edges = parseEdges(element.getAttribute('data-edges'));
     if (!edges.length) return null;
     const nodes = new Map();
-    el.querySelectorAll('[data-node]').forEach((node) => nodes.set(node.getAttribute('data-node'), node));
+    element.querySelectorAll('[data-node]').forEach((node) => nodes.set(node.getAttribute('data-node'), node));
     if (edges.some((pair) => !nodes.has(pair[0]) || !nodes.has(pair[1]))) return null;
-    const svg = document.createElementNS(NS, 'svg');
+    const svg = document.createElementNS(SVG_NS, 'svg');
     svg.setAttribute('class', 'diagram-edge-layer');
     svg.setAttribute('aria-hidden', 'true');
     svg.setAttribute('focusable', 'false');
     const parts = edges.map(() => {
-      const path = document.createElementNS(NS, 'path');
+      const path = document.createElementNS(SVG_NS, 'path');
       path.setAttribute('pathLength', '1');
-      const head = document.createElementNS(NS, 'polygon');
+      const head = document.createElementNS(SVG_NS, 'polygon');
       svg.append(path, head);
       return { path, head };
     });
-    el.append(svg);
-    el.classList.add('diagram--edges');
-    return { el, nodes, edges, parts, drawn: false, frame: 0 };
+    element.append(svg);
+    element.classList.add('diagram--edges');
+    return { element, nodes, edges, parts, drawn: false, frame: 0 };
   }
 
   const items = [...document.querySelectorAll('.diagram[data-edges]')].map(setup).filter(Boolean);
@@ -245,7 +235,7 @@
 
   const found = new Map();
   items.forEach((item) => {
-    found.set(item.el, item);
+    found.set(item.element, item);
     item.nodes.forEach((node) => found.set(node, item));
   });
   if ('ResizeObserver' in window) {
@@ -258,7 +248,7 @@
       pending.forEach(schedule);
     });
     items.forEach((item) => {
-      observer.observe(item.el);
+      observer.observe(item.element);
       item.nodes.forEach((node) => observer.observe(node));
     });
   } else {

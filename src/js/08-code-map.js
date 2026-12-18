@@ -1,4 +1,3 @@
-/* Overview blocks: hovering a shaded block previews the lesson that builds it. */
 (() => {
   const slides = window.Deck.slides;
   /* Resolve the whole-program slide from its manifest key, never an index. */
@@ -9,10 +8,10 @@
   const text = document.getElementById('codeToastText');
   const code = slide.querySelector('.code');
   const lines = [...slide.querySelectorAll('.code-line[data-block]')];
-  const DEFAULT = text.textContent;
+  const defaultText = text.textContent;
 
-  function lesson(n) {
-    const target = slides[n];
+  function lesson(slideIndex) {
+    const target = slides[slideIndex];
     if (!target) return null;
     return {
       title: target.dataset.title || '',
@@ -27,11 +26,11 @@
   function show(block) {
     const first = lines.find((line) => line.dataset.block === block);
     if (!first) return;
-    const n = Number(first.dataset.go);
-    const target = lesson(n);
+    const slideIndex = Number(first.dataset.go);
+    const target = lesson(slideIndex);
     paint(block);
     toast.classList.add('is-open');
-    tag.textContent = 'Slide ' + window.Deck.pad(n);
+    tag.textContent = 'Slide ' + window.Deck.pad(slideIndex);
     text.replaceChildren();
     const strong = document.createElement('strong');
     strong.textContent = target ? target.title : '';
@@ -48,7 +47,7 @@
     paint(null);
     toast.classList.remove('is-open');
     tag.textContent = 'Preview';
-    text.textContent = DEFAULT;
+    text.textContent = defaultText;
   }
 
   code.addEventListener('mouseover', (event) => {

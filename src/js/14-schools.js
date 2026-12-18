@@ -1,13 +1,10 @@
-/* Delegation schools: window.DECK_SCHOOLS rendered as a chooser over the six
-   schools plus an All view, into the [data-schools-mount] slot on the
-   delegation slide. The chooser itself is js/11-chooser.js; this file only
-   knows what one school entry looks like. Without the registry or JavaScript
-   the article's static fallback stays in place. */
+/* window.DECK_SCHOOLS is strict JSON. Without the registry or JavaScript the
+   article's static fallback stays in place. */
 (() => {
-  const { el, richText } = window.DeckUi;
-  const data = window.DECK_SCHOOLS;
+  const { el: createElement, richText } = window.DeckUi;
+  const schools = window.DECK_SCHOOLS;
   const mount = document.querySelector('[data-schools-mount]');
-  if (!data || !mount) return;
+  if (!schools || !mount) return;
 
   const FIELDS = [
     ['split', 'How the work is split'],
@@ -17,33 +14,33 @@
   ];
 
   function schoolEntry(school) {
-    const entry = el('div', 'school-entry');
-    const head = el('div', 'guides-head');
-    head.append(el('h3', 'guides-name', school.fullName));
-    const line = el('p', 'school-line');
-    line.append(...richText(school.oneLine));
-    head.append(line);
+    const entry = createElement('div', 'school-entry');
+    const head = createElement('div', 'guides-head');
+    head.append(createElement('h3', 'guides-name', school.fullName));
+    const oneLineText = createElement('p', 'school-line');
+    oneLineText.append(...richText(school.oneLine));
+    head.append(oneLineText);
     entry.append(head);
 
-    const fields = el('dl', 'school-fields');
+    const fields = createElement('dl', 'school-fields');
     for (const [key, label] of FIELDS) {
-      const cell = el('div', 'school-field');
-      cell.append(el('dt', 'switch-cell-label', label));
-      const dd = el('dd');
-      const p = el('p');
-      p.append(...richText(school[key]));
-      dd.append(p);
-      cell.append(dd);
+      const cell = createElement('div', 'school-field');
+      cell.append(createElement('dt', 'switch-cell-label', label));
+      const value = createElement('dd');
+      const paragraph = createElement('p');
+      paragraph.append(...richText(school[key]));
+      value.append(paragraph);
+      cell.append(value);
       fields.append(cell);
     }
     entry.append(fields);
 
-    const example = el('p', 'school-example');
-    example.append(el('b', '', 'One example: '), ...richText(school.example));
+    const example = createElement('p', 'school-example');
+    example.append(createElement('b', '', 'One example: '), ...richText(school.example));
     entry.append(example);
 
-    const source = el('p', 'school-source caption');
-    const link = el('a', '', school.sourceLabel);
+    const source = createElement('p', 'school-source caption');
+    const link = createElement('a', '', school.sourceLabel);
     link.href = school.source;
     link.target = '_blank';
     link.rel = 'noopener';
@@ -54,7 +51,7 @@
   }
 
   const chooser = window.DeckChooser(mount, {
-    data,
+    data: schools,
     label: 'Delegation schools',
     rememberKey: 'agenting-delegation-schools',
     allLabel: 'All',
@@ -62,10 +59,9 @@
     renderEntry: schoolEntry
   });
   if (chooser) {
-    /* The registry's recommended flag sets the tab's title; add the visible
-       mark here so the shared chooser API stays unchanged. Derive the tab from
-       the registry rather than a fixed school id. */
-    const recommendedId = Object.keys(data).find((id) => data[id].recommended === true);
+    /* The shared chooser marks the recommended flag as the tab title; add the
+       visible mark here and derive the tab from the registry, not a fixed id. */
+    const recommendedId = Object.keys(schools).find((id) => schools[id].recommended === true);
     const preferred = recommendedId && [...mount.querySelectorAll('.chooser-tab')]
       .find((tab) => tab.dataset.choice === recommendedId);
     if (preferred) preferred.classList.add('is-preferred');
