@@ -1,10 +1,16 @@
 <article data-key="intro" data-tip="Defines what an agent is for this guide and shows seven interfaces that run the same ask, act and check loop." data-rail="Your AI subscription can do more" data-note="The problem we're solving" data-map="The problem we're solving" class="slide active" data-kicker="UNDERSTAND · START HERE" data-title="Your AI subscription can do more" data-subtitle="AI agents are everywhere. Understanding what you're actually using is still harder than it should be.">
-            <p class="lead">You want to try AI agents, but the entry point is confusing. People talk about {{ref:model|models}}, {{ref:harness|harnesses}}, {{ref:tools|tools}}, {{ref:context|memory}}, {{ref:protocol|MCP}} (a standard way to plug outside tools into an agent), {{ref:delegation|subagents}}, gateways, subscriptions, API keys, and swarms as though everyone already knows how the pieces fit together.</p>
+            <p class="lead">You want to try AI agents, but the entry point is confusing. People talk about these words as though everyone already knows how the pieces fit together:</p>
+            <div class="pill-row"><span class="pill box box--pill">{{ref:model|models}}</span><span class="pill box box--pill">{{ref:harness|harnesses}}</span><span class="pill box box--pill">{{ref:tools|tools}}</span><span class="pill box box--pill">{{ref:context|memory}}</span><span class="pill box box--pill">{{ref:protocol|MCP}}</span><span class="pill box box--pill">{{ref:delegation|subagents}}</span><span class="pill box box--pill">gateways</span><span class="pill box box--pill">subscriptions</span><span class="pill box box--pill">API keys</span><span class="pill box box--pill">swarms</span></div>
+            <p class="caption">MCP is a standard way to plug outside tools into an agent.</p>
             <div class="callout good" id="agent-definition">
               <h3>First, what do we mean by “agent”?</h3>
               <p><b>For this guide, an AI agent is a software system given an objective that uses a {{ref:model|model}} to help choose what to do, uses {{ref:tools|tools}} to act on its environment, observes the results, and decides what to do next.</b> It continues until the task is complete, blocked, stopped, or handed back to a person.</p>
               <p>It does not need consciousness or human-like independence; here, <b>agency</b> means the practical ability to pursue an objective through decisions and actions.</p>
-              <p>The loop of ask, act and check makes the system an agent. The app asks the model what to do next, acts on the answer, checks the result, and repeats until the work is done. The window is only where you talk. The software you install and type into is the <b>AI app</b>. The <b>harness</b> is the technical name for the same thing, used by people who build agents, so the two words are interchangeable. This guide says AI app for the software you open, and harness when it means the machinery inside that runs the loop.</p>
+            </div>
+            <p>The loop of ask, act and check makes the system an agent. The app asks the model what to do next, acts on the answer, checks the result, and repeats until the work is done. The window is only where you talk.</p>
+            <div class="two-col">
+              <div class="mini-card box box--md"><span class="tag">THE SOFTWARE YOU OPEN</span><h3>AI app</h3><p>The software you install and type into is the <b>AI app</b>. This guide says AI app for the software you open.</p></div>
+              <div class="mini-card box box--md"><span class="tag">THE MACHINERY INSIDE</span><h3>Harness</h3><p>The <b>harness</b> is the technical name for the same thing, used by people who build agents, so the two words are interchangeable. This guide says harness when it means the machinery inside that runs the loop.</p></div>
             </div>
             <div class="route-card">
               <span class="route-kicker">THE ROUTE</span>
@@ -21,7 +27,14 @@
               <button type="button" class="button route-begin" data-go="{{num:request}}">Begin the route <span aria-hidden="true">→</span></button>
             </div>
             <p>If you already read code, Build opens with the loop itself: {{ref:bare-bones|this is all an agent is}}, in about ten lines of Python.</p>
-            <p>This guide is for someone who wants one ordinary task done and is willing to learn the vocabulary. It assumes a computer you can install software on, an afternoon to read, and that you will check the result yourself. Understand names the parts in one folder, Build writes the loop, Run locally opens the model file, and The whole map ties them together; each track stands alone.</p>
+            <p>This guide is for someone who wants one ordinary task done and is willing to learn the vocabulary. It assumes a computer you can install software on, an afternoon to read, and that you will check the result yourself.</p>
+            <div class="table-wrap"><table><thead><tr><th>Track</th><th>What it does</th></tr></thead><tbody>
+              <tr><td>Understand</td><td>Names the parts in one folder.</td></tr>
+              <tr><td>Build</td><td>Writes the loop.</td></tr>
+              <tr><td>Run locally</td><td>Opens the model file.</td></tr>
+              <tr><td>The whole map</td><td>Ties them together.</td></tr>
+            </tbody></table></div>
+            <p class="caption">Each track stands alone.</p>
             <div class="callout good"><p><b>The question this guide answers:</b> what has to exist between a request from a person and a useful change in the world?</p></div>
             <div class="callout"><h3>Why the entry point is confusing</h3><p>You may already pay for an AI service, or have seen impressive work from a model while your own results were inconsistent. This guide separates those moving parts.</p></div>
             <h2>Seven places an agent can show up</h2>
@@ -105,9 +118,16 @@
           </article>
 
 <article data-key="first-run-install" data-tip="Steps through installing one AI app, opening a copy of the folder, and comparing the common options." data-rail="First run: install" data-note="Open a copy of the example folder" data-map="Install one harness" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Install one harness and open a folder" data-subtitle="The first run needs one AI app, one copy of a folder you can lose, and a window that shows both.">
-            <p class="lead">An AI app with a {{ref:harness|harness}} repeatedly calls the {{ref:model|model}} in the cloud. One call may not finish the task. The app sends the result back to the model and continues until the work is done. That repeat is the loop: ask the model, act on its answer, check the result, then ask again. Installing one is the only setup step this run asks: one AI app and one copy of the example folder from {{ref:request|your first agent task}}, with no configuration. In this example we use OpenCode: it has a desktop app and a free tier. The table below compares the options.</p>
+            <p class="lead">An AI app with a {{ref:harness|harness}} repeatedly calls the {{ref:model|model}} in the cloud. One call may not finish the task. The app sends the result back to the model and continues until the work is done.</p>
+            <div class="diagram cols-4">
+              <div class="diagram-row"><div class="diagram-box"><strong>Ask the model</strong><span>what to do next</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box emphasis"><strong>Act on the answer</strong><span>the app applies it</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box"><strong>Check the result</strong><span>what actually happened</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box"><strong>Ask again</strong><span>until the work is done</span></div></div>
+            </div>
+            <p>That repeat is the loop.</p>
+            <p>Installing one is the only setup step this run asks: one AI app and one copy of the example folder from {{ref:request|your first agent task}}, with no configuration.</p>
+            <p>In this example we use OpenCode: it has a desktop app and a free tier. The table below compares the options.</p>
             <h2>Which AI app?</h2>
-            <p>The names below are the ones whose current docs this guide could check. The list is not exhaustive. They are examples of a kind of thing, not a ranking: read the left column, which is the part that stays true, and treat the middle column as a snapshot as of December 2026. The guide has no benchmarks of its own, so it names kinds and leaves the comparison to your task.</p>
+            <p>The names below are the ones whose current docs this guide could check. The list is not exhaustive. They are examples of a kind of thing, not a ranking. The guide has no benchmarks of its own, so it names kinds and leaves the comparison to your task.</p>
+            <div class="callout"><p><b>How to read the table:</b> read the left column, which is the part that stays true, and treat the middle column as a snapshot as of December 2026.</p></div>
             <div class="table-wrap"><table><thead><tr><th>What you want</th><th>Options worth investigating</th><th>Why start there</th></tr></thead><tbody>
               <tr><td>A packaged desktop experience</td><td>ChatGPT desktop and similar provider apps</td><td>Less setup. Useful for learning the workflow before changing components.</td></tr>
               <tr><td>A flexible harness with model choice</td><td>OpenCode</td><td>A useful place to explore separating the harness from the inference {{ref:providers|provider}}, the company that runs the model.</td></tr>
@@ -117,7 +137,10 @@
             </tbody></table></div>
             <p class="muted small">These are starting points to investigate, not a guarantee of current plan features. Check each project's official documentation, supported authentication methods, permissions, and data policies before connecting sensitive work.</p>
             <h2>If you want to follow along</h2>
-            <p>The route follows one folder from start to finish. To follow it yourself, make a copy of a folder you can lose. The {{word:files}} example files from {{ref:request|your first agent task}} give you the same story, and any scratch folder with a few files in it works just as well: twelve files is not a rule. Never point a first run at your Downloads folder. The point is that nothing in the copy matters, so a wrong move costs nothing. Name it something obvious. This slide and the rest of the route call it the copy.</p>
+            <p>The route follows one folder from start to finish. To follow it yourself, make a copy of a folder you can lose.</p>
+            <p>The {{word:files}} example files from {{ref:request|your first agent task}} give you the same story, and any scratch folder with a few files in it works just as well: twelve files is not a rule.</p>
+            <div class="callout warning"><p><b>Never point a first run at your Downloads folder.</b> The point is that nothing in the copy matters, so a wrong move costs nothing.</p></div>
+            <p>Name it something obvious. This slide and the rest of the route call it the copy.</p>
             <h2>Install, launch, open</h2>
             <div class="guides" data-guides-mount>
               <div class="steps">
@@ -159,7 +182,14 @@
           </article>
 
 <article data-key="first-run-verify" data-tip="Walks through one tiny file change, reading its diff, and undoing it to prove the loop works." data-rail="First run: prove it works" data-note="One small change, read and undone" data-map="Prove it works" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Prove the first run with one small change" data-subtitle="Success is a change you can read and reverse, not a convincing reply.">
-            <p class="lead">The model is connected and your copy is open. Now give one tiny task that leaves a visible mark. The app reads the folder, proposes a change, and waits for you to approve it. You approve, it changes one file, and you read the diff. That is one turn of the {{ref:loop|loop}} the guide describes later in Build. This is not the full folder request yet. It only proves that the AI app can read your folder, propose an action, and change something under your review.</p>
+            <p class="lead">Three steps are done. One box is empty.</p>
+            <div class="criteria">
+              <div class="criterion box box--soft"><b>✓</b><span>One AI app is installed.</span></div>
+              <div class="criterion box box--soft"><b>✓</b><span>A model is connected.</span></div>
+              <div class="criterion box box--soft"><b>✓</b><span>Your copy is open.</span></div>
+              <div class="criterion box box--soft"><b>☐</b><span>Issue one tiny command.</span></div>
+            </div>
+            <p>Now give one tiny task that leaves a visible mark. The app reads the folder, proposes a change, and waits for you to approve it. You approve, it changes one file, and you read the diff. That is one turn of the {{ref:loop|loop}} the guide describes later in Build. This is not the full folder request yet. It only proves that the AI app can read your folder, propose an action, and change something under your review.</p>
             <h2>One tiny task</h2>
             <div class="callout"><p>“Create a file named hello.txt in this folder with one line of text, then tell me what you changed.” Any equally small task works, such as adding a line to an existing note in the copy.</p></div>
             <p>A diff for hello.txt looks like this:</p>
@@ -388,23 +418,28 @@
           </article>
 
 <article data-key="capabilities" data-tip="Groups extensions into instructions, access, and coordination, and lists what each one costs the agent." data-rail="Every capability has a cost" data-note="What gets added, and what it costs" class="slide" data-kicker="UNDERSTAND · CAPABILITIES" data-title="Every capability you add changes the context" data-subtitle="A capability can make the agent more useful and make its next decision harder.">
-            <p class="lead">A {{ref:harness|harness}} can be extended in three groups: instructions (custom rules and {{ref:protocol|skills}}, a reusable file of procedures), access ({{ref:tools|tools}} and MCP servers, which add actions and services), and coordination ({{ref:context|memory}}, retrieved documents, and {{ref:delegation|subagents}}, helpers the agent can start). Each one adds a <span class="kw">capability</span>. Each also adds text, rules and decisions for the harness to manage.</p>
+            <p class="lead">A {{ref:harness|harness}} can be extended in three groups. Each one adds a <span class="kw">capability</span>. Each also adds text, rules and decisions for the harness to manage.</p>
             <h2>What a capability adds</h2>
             <div class="three-col">
-              <div class="mini-card box box--md"><span class="tag">INSTRUCTIONS</span><h3>Custom instructions and skills</h3><p>Standing rules and procedures the agent may load for a task.</p></div>
-              <div class="mini-card box box--md"><span class="tag">ACCESS</span><h3>Tools, MCP servers, plugins</h3><p>New actions and services, each with its own interface and permissions.</p></div>
-              <div class="mini-card box box--md"><span class="tag">COORDINATION</span><h3>Memory, retrieval, subagents</h3><p>More information to read, more steps to track, more workers to connect.</p></div>
+              <div class="mini-card box box--md"><span class="tag">INSTRUCTIONS</span><h3>Custom instructions and skills</h3><p>Custom rules and {{ref:protocol|skills}}, a reusable file of procedures. Standing rules and procedures the agent may load for a task.</p></div>
+              <div class="mini-card box box--md"><span class="tag">ACCESS</span><h3>Tools, MCP servers, plugins</h3><p>{{ref:tools|Tools}} and MCP servers, which add new actions and services. Each has its own interface and permissions.</p></div>
+              <div class="mini-card box box--md"><span class="tag">COORDINATION</span><h3>Memory, retrieval, subagents</h3><p>{{ref:context|Memory}}, retrieved documents, and {{ref:delegation|subagents}}, helpers the agent can start. More information to read, more steps to track, more workers to connect.</p></div>
             </div>
             <h2>What it costs</h2>
-            <ul class="plain-list">
-              <li><b>Larger and noisier {{ref:context|context}}:</b> every extra rule competes for attention with what this task needs.</li>
-              <li><b>Duplicated or conflicting instructions:</b> two sources may say different things. Which one wins depends on position and the harness, not on intent.</li>
-              <li><b>Stale or irrelevant information:</b> a stored note or a retrieved document may have been right for another task.</li>
-              <li><b>Discovery and coordination overhead:</b> the agent, and you, must find, choose and sequence the right capability for each step.</li>
-              <li><b>More chances of unexpected behavior:</b> every new tool, plugin and instruction is another path not tested with the others.</li>
-            </ul>
+            <div class="table-wrap"><table><thead><tr><th>Cost</th><th>What happens</th></tr></thead><tbody>
+              <tr><td>Larger and noisier {{ref:context|context}}</td><td>Every extra rule competes for attention with what this task needs.</td></tr>
+              <tr><td>Duplicated or conflicting instructions</td><td>Two sources may say different things. Which one wins depends on position and the harness, not on intent.</td></tr>
+              <tr><td>Stale or irrelevant information</td><td>A stored note or a retrieved document may have been right for another task.</td></tr>
+              <tr><td>Discovery and coordination overhead</td><td>The agent, and you, must find, choose and sequence the right capability for each step.</td></tr>
+              <tr><td>More chances of unexpected behavior</td><td>Every new tool, plugin and instruction is another path not tested with the others.</td></tr>
+            </tbody></table></div>
             <h2>Available is not the same as loaded</h2>
-            <p>A capability can be available to the harness without being in every request. Some harnesses use a pattern called <span class="kw">progressive disclosure</span>: keep the name or description in context and load the full details only when the task needs them. Selective retrieval does the same for documents and memory: fetch the few items that match this request instead of everything that exists. Deliberate context management is the general discipline: decide what enters each call, what stays out, and what is written for later.</p>
+            <p>A capability can be available to the harness without being in every request.</p>
+            <div class="three-col">
+              <div class="mini-card box box--md"><span class="tag">A PATTERN</span><h3><span class="kw">Progressive disclosure</span></h3><p>Some harnesses use this pattern: keep the name or description in context and load the full details only when the task needs them.</p></div>
+              <div class="mini-card box box--md"><span class="tag">DOCUMENTS AND MEMORY</span><h3>Selective retrieval</h3><p>Fetch the few items that match this request instead of everything that exists.</p></div>
+              <div class="mini-card box box--md"><span class="tag">THE GENERAL DISCIPLINE</span><h3>Deliberate context management</h3><p>Decide what enters each call, what stays out, and what is written for later.</p></div>
+            </div>
             <div class="callout warning"><p><b>More capability is not a neutral choice.</b> An addition can improve one result and dilute the instructions that already worked. When behavior changes, remove the newest capability and test again.</p></div>
             <div class="callout good"><p><b>The question:</b> does this capability improve the result enough to justify the additional complexity? <button class="concept-link button" type="button" data-go="{{num:context-grows}}">Open {{slide:context-grows}}</button> shows the list growing.</p></div>
           </article>
