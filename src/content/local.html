@@ -144,7 +144,7 @@
           </article>
 
 <article data-key="generation" class="slide" data-kicker="RUN LOCALLY · GENERATION" data-title="One token at a time, or a whole image at once" data-subtitle="Text arrives piece by piece while an image is assembled over steps, and the two costs are counted in different units.">
-            <p class="lead">When you run a text model {{ref:run-local|locally}}, the unit you watch is the token: time and memory per token. An image {{ref:model|model}} works in a different unit, the {{ref:modalities|denoising step}}. Text streams out a token at a time, and each token is conditioned on everything before it. An image has no usable form until its denoising steps are nearly finished.</p>
+            <p class="lead">When you run a text model {{ref:run-local|locally}}, the unit you watch is the token: time and memory per token. An image {{ref:model|model}} works in a different unit, the {{ref:modalities|denoising step}}. Text streams out a token at a time, and each token is conditioned on everything before it. An image has no final form until its denoising steps are nearly finished; a preview of the intermediate result is not the output.</p>
             <h2>Text generation, one token at a time</h2>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">1</span><div><h3>The prompt is processed</h3><p>The whole prompt is read in one pass, building the state the model will use for every following token.</p></div></div>
@@ -154,11 +154,11 @@
             </div>
             <p>The first token can arrive quickly because only the prompt has to be processed. The rest arrive at a steady rate, so a longer answer takes longer in direct proportion to its length. Streaming makes the wait feel shorter because you read as it goes, but the total time still grows with the number of tokens. Feeding the growing answer back in is also why {{ref:context-grows|context length}} costs something: there is more state to carry with each token.</p>
             <h2>Diffusion image generation</h2>
-            <p>An image model starts with random noise and refines it over a fixed number of steps. Every step processes the whole image representation, so the work per step is roughly constant and relatively heavy. Nothing complete exists until the last steps, so there is no partial image to judge; only the intermediate noise is being shaped. After the final step the image is decoded and the result appears whole.</p>
+            <p>An image model starts with random noise and refines it over a fixed number of steps. Every step processes the whole image representation, so the work per step is roughly constant and relatively heavy. There is no final image until the last steps; a tool may show a preview of the intermediate result, but that is not the output. After the final step the image is decoded and the result appears whole.</p>
             <div class="table-wrap"><table><thead><tr><th></th><th>Text: tokens</th><th>Image: steps</th></tr></thead><tbody>
               <tr><td>What one unit produces</td><td>One token appended to the answer</td><td>One refinement pass over the whole image</td></tr>
               <tr><td>What determines the cost</td><td>Output length and context carried</td><td>Number of steps and image resolution</td></tr>
-              <tr><td>Time profile</td><td>Quick first token, then steady growth with length</td><td>Nothing complete early, then the whole result at the end</td></tr>
+              <tr><td>Time profile</td><td>Quick first token, then steady growth with length</td><td>No final image early (a preview may appear), then the whole result at the end</td></tr>
               <tr><td>What you watch</td><td>Text arriving piece by piece</td><td>A preview of the refinement, if the interface shows one</td></tr>
             </tbody></table></div>
             <h2>Steps and tokens are different units</h2>
