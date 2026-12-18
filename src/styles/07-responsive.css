@@ -40,7 +40,15 @@
       .deck-card > .inspector { margin: var(--s5) var(--s6) 0; }
       .slide-head { padding: var(--s7) var(--s6) var(--s6); }
       .slide-content { padding: var(--s6); }
-      .two-col, .three-col, .branch-grid, .switch-cols { grid-template-columns: 1fr; }
+      .two-col, .three-col, .branch-grid, .switch-cols, .school-fields { grid-template-columns: 1fr; }
+      /* The school comparison stacks into cards under 760px so every cell
+         stays visible without horizontal scrolling. */
+      .school-table-wrap { overflow-x: visible; border: 0; border-radius: 0; }
+      .school-table, .school-table tbody, .school-table tr, .school-table td { display: block; width: 100%; }
+      .school-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .school-table tr { margin-bottom: var(--s3); padding: var(--s4) var(--s5); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+      .school-table td { padding: var(--s2) 0; border-bottom: 0; }
+      .school-table td::before { content: attr(data-label); display: block; color: var(--marker-ink); font-size: var(--fs-xs); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-wide); text-shadow: var(--shadow-label); text-transform: uppercase; }
       .file-list { grid-template-columns: 1fr; }
       .criteria { grid-template-columns: 1fr; }
       .inspector { margin-top: var(--s5); }
