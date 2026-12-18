@@ -60,6 +60,7 @@
   let lastTrack = null;
   let focusAfterStep = false;
   let tabsWired = false;
+  let dockObserver = null;
 
   function navItem(item, withDesc) {
     const [go, label, desc] = item;
@@ -361,6 +362,11 @@
   selectPanel('related');
   if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', dockInspector);
   window.addEventListener('resize', dockInspector);
+  if (window.ResizeObserver) {
+    dockObserver = new ResizeObserver(dockInspector);
+    dockObserver.observe(document.documentElement);
+    dockObserver.observe(document.body);
+  }
   document.addEventListener('DOMContentLoaded', () => selectPanel(currentPanel));
   el.mobileNav.addEventListener('toggle', () => {
     if (!el.mobileNav.open) return;
