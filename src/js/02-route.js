@@ -82,7 +82,13 @@
       flashTarget(document.querySelector('#roadblockDetail .detail-box'), smooth);
       return;
     }
-    flashTarget(document.getElementById(anchor), smooth);
+    const target = document.getElementById(anchor);
+    const panel = target && target.closest('.chooser-panel');
+    if (panel && panel.hidden) {
+      const tab = document.getElementById(panel.getAttribute('aria-labelledby'));
+      if (tab) tab.click();
+    }
+    flashTarget(target, smooth);
   }
 
   function applyRoute(hash, smooth) {

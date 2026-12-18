@@ -119,6 +119,23 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .guides-look { margin: var(--s4) 0; }
 .guides-entry .callout { margin: var(--s5) 0; }
 .guides-source { margin: var(--s3) 0 0; }
+/* Delegation schools on the overview slide: equal weight for every school,
+   same surface and type, no hue per school and no warning colour for cost.
+   The preference gets one small signal: the caption above the chooser and a
+   quiet chip on the recommended tab. */
+.school-prefer { margin: var(--s4) 0 var(--s3); color: var(--accent-dark); font-weight: var(--weight-semibold); }
+.school-table-wrap { margin-top: var(--s3); }
+.school-table td:first-child { color: var(--ink-2); font-weight: var(--weight-semibold); }
+.school-entry + .school-entry { margin-top: var(--s8); padding-top: var(--s6); border-top: 1px solid var(--line); }
+.slide-content .school-line { margin: 0; color: var(--ink-2); font-size: var(--fs-lg); line-height: var(--leading-relaxed); }
+.school-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--s5); margin: var(--s5) 0; }
+.school-field { display: grid; gap: var(--s2); align-content: start; min-width: 0; }
+.school-field dd { margin: 0; min-width: 0; }
+.slide-content .school-field dd p { margin: 0; color: var(--ink-3); font-size: var(--fs-base); }
+.school-example { margin: var(--s4) 0; color: var(--ink-3); }
+.school-example b { color: var(--ink-2); }
+.school-source { margin: var(--s3) 0 0; }
+.chooser-tab.is-preferred::before { content: "preferred"; margin-right: var(--s1); padding: 0 var(--s1); border-radius: var(--r-xs); background: var(--select); color: var(--accent-dark); font-size: var(--fs-xs); font-weight: var(--weight-semibold); letter-spacing: normal; }
 /* Switch table on the settings slide: one box per switch, with the app route
    and the command line route side by side and the command strips underneath. */
 .switches-entry + .switches-entry { margin-top: var(--s8); padding-top: var(--s6); border-top: 1px solid var(--line); }

@@ -58,6 +58,10 @@ GUIDES = CONTENT / "install.data.js"
 GUIDE_OBJECT = re.compile(r"window\.DECK_GUIDES\s*=\s*(\{.*\})\s*;\s*$", re.S)
 SWITCHES = CONTENT / "switch.data.js"
 SWITCH_OBJECT = re.compile(r"window\.DECK_SWITCHES\s*=\s*(\{.*\})\s*;\s*$", re.S)
+SCHOOLS = CONTENT / "schools.data.js"
+SCHOOL_OBJECT = re.compile(r"window\.DECK_SCHOOLS\s*=\s*(\{.*\})\s*;\s*$", re.S)
+SCHOOL_FIELDS = ("name", "fullName", "oneLine", "split", "suits", "why", "cost", "example", "source", "sourceLabel")
+YEAR = re.compile(r"\b(?:19|20)\d{2}\b")
 # A shell command that stayed in prose instead of a step's commands list. The
 # installer words, not the bare verbs, so a sentence can still say "install".
 COMMANDISH = re.compile(
@@ -275,6 +279,52 @@ def load_switches():
     return data
 
 
+def load_schools():
+    """Load the delegation-schools registry and hold every entry to one contract.
+
+    Every school carries the same fields in the same order, a dated example and
+    an https source, so the fairness rule is mechanical. At most one school may
+    carry recommended: true.
+    """
+    if not SCHOOLS.exists():
+        return None
+    source = SCHOOLS.read_text(encoding="utf-8")
+    match = SCHOOL_OBJECT.search(source)
+    if not match:
+        raise BuildError("schools.data.js: expected window.DECK_SCHOOLS = { ... };")
+    try:
+        data = json.loads(match.group(1))
+    except json.JSONDecodeError as exc:
+        raise BuildError(f"schools.data.js is not valid JSON: {exc}")
+    if not isinstance(data, dict) or not data:
+        raise BuildError("schools.data.js: the registry must be a non-empty object")
+    recommended = []
+    for sid, school in data.items():
+        if not isinstance(school, dict):
+            raise BuildError(f"schools.data.js: school '{sid}' must be an object")
+        for field in SCHOOL_FIELDS:
+            value = school.get(field)
+            if not isinstance(value, str) or not value.strip():
+                raise BuildError(f"schools.data.js: school '{sid}' is missing {field}")
+            if "{{" in value or "}}" in value:
+                raise BuildError(f"schools.data.js: school '{sid}' field '{field}' must not carry a token")
+        if not school["source"].startswith("https://"):
+            raise BuildError(f"schools.data.js: school '{sid}' field 'source' must be an https URL")
+        if not YEAR.search(school["example"]):
+            raise BuildError(
+                f"schools.data.js: school '{sid}' field 'example' needs a date with a year (for example 'as of December 2026')"
+            )
+        if "recommended" in school:
+            if school["recommended"] is not True:
+                raise BuildError(f"schools.data.js: school '{sid}' field 'recommended' must be true when present")
+            recommended.append(sid)
+    if len(recommended) > 1:
+        raise BuildError(
+            "schools.data.js: 'recommended' may mark at most one school; found " + ", ".join(recommended)
+        )
+    return data
+
+
 def count_markup(articles, key, pattern, label):
     if key not in articles:
         raise BuildError(f"derived count '{label}': slide key '{key}' not found")
@@ -396,6 +446,7 @@ def main():
     counts = build_counts(base_counts, tracks, order, articles)
     load_guides()
     load_switches()
+    load_schools()
 
     slides_html = []
     refs_by_slide = {}
