@@ -1,11 +1,8 @@
-/* Overlay scrollbars for [data-scroller] panes. The native bar is hidden in CSS,
-   so the scroller reserves no width; one slim thumb is drawn inside the element
-   from scrollTop, scrollHeight and clientHeight. It appears on scroll, fades
-   after a second idle, and stays absent when the content fits. Pointer events
-   pass through, except on the visible thumb itself. */
+/* The native scrollbar is hidden in CSS, so the thumb is drawn here instead;
+   pointer events pass through, except on the thumb itself. */
 (() => {
-  const IDLE = 1000;
-  const PAD = 8;
+  const IDLE_MS = 1000;
+  const THUMB_INSET = 8;
   const MIN_THUMB = 28;
   const panes = new Map();
 
@@ -18,22 +15,22 @@
     rail.append(thumb);
     scroller.prepend(rail);
 
-    let idle = 0;
+    let idleTimer = 0;
 
     function draw() {
-      const view = scroller.clientHeight;
-      const content = scroller.scrollHeight;
-      if (content <= view + 1) {
+      const visibleHeight = scroller.clientHeight;
+      const contentHeight = scroller.scrollHeight;
+      if (contentHeight <= visibleHeight + 1) {
         rail.style.display = 'none';
         rail.classList.remove('is-active');
         return;
       }
       rail.style.display = '';
       const top = scroller.scrollTop;
-      const usable = Math.max(0, view - PAD * 2);
-      const thumbHeight = Math.min(usable, Math.max(MIN_THUMB, usable * view / content));
-      const travel = Math.max(1, content - view);
-      const thumbTop = PAD + (usable - thumbHeight) * (top / travel);
+      const usable = Math.max(0, visibleHeight - THUMB_INSET * 2);
+      const thumbHeight = Math.min(usable, Math.max(MIN_THUMB, usable * visibleHeight / contentHeight));
+      const travel = Math.max(1, contentHeight - visibleHeight);
+      const thumbTop = THUMB_INSET + (usable - thumbHeight) * (top / travel);
       rail.style.transform = `translateY(${top}px)`;
       thumb.style.height = `${Math.round(thumbHeight)}px`;
       thumb.style.transform = `translateY(${Math.round(thumbTop)}px)`;
@@ -42,22 +39,22 @@
     function wake() {
       draw();
       rail.classList.add('is-active');
-      window.clearTimeout(idle);
-      idle = window.setTimeout(() => rail.classList.remove('is-active'), IDLE);
+      window.clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(() => rail.classList.remove('is-active'), IDLE_MS);
     }
 
     scroller.addEventListener('scroll', wake, { passive: true });
 
-    const resize = new ResizeObserver(draw);
-    resize.observe(scroller);
+    const resizeObserver = new ResizeObserver(draw);
+    resizeObserver.observe(scroller);
     const watchChildren = () => {
       for (const child of scroller.children) {
-        if (child !== rail) resize.observe(child);
+        if (child !== rail) resizeObserver.observe(child);
       }
     };
     watchChildren();
 
-    const mutate = new MutationObserver((records) => {
+    const mutationObserver = new MutationObserver((records) => {
       /* A pane whose children are replaced wholesale (the rail nav) drops the
          thumb with them, so put it back before drawing. */
       if (!scroller.contains(rail)) scroller.prepend(rail);
@@ -65,7 +62,7 @@
       watchChildren();
       draw();
     });
-    mutate.observe(scroller, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+    mutationObserver.observe(scroller, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
 
     window.addEventListener('resize', draw);
 
@@ -74,8 +71,8 @@
   }
 
   const ready = () => {
-    document.querySelectorAll('[data-scroller]').forEach((el) => {
-      if (!panes.has(el)) create(el);
+    document.querySelectorAll('[data-scroller]').forEach((scroller) => {
+      if (!panes.has(scroller)) create(scroller);
     });
   };
 

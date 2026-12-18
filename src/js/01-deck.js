@@ -1,16 +1,14 @@
-/* Deck engine: slides, navigation rail, case bar, inspector panels.
-   Navigation enters through the router (window.Route.goTo), and the deck
-   defers keyboard input to the palette while it is open. */
+/* Navigation enters through the router (window.Route.goTo); the deck defers
+   keyboard input to the palette while it is open. */
 (() => {
   const slides = [...document.querySelectorAll('.slide')];
   const total = slides.length;
   const lastSlide = total - 1;
   const data = () => window.DECK_SLIDES || {};
   const refsData = () => window.DECK_REFS || {};
-  const trackOf = (n) => (slides[n] && slides[n].dataset.track) || 'atlas';
-  const trackConfig = (id) => (window.DECK_TRACKS || {})[id] || {};
-  /* Single home for track lookup; the palette delegates to this. */
-  const trackLabel = (n) => trackConfig(trackOf(n)).label || trackOf(n);
+  const trackOf = (slideNumber) => (slides[slideNumber] && slides[slideNumber].dataset.track) || 'atlas';
+  const trackConfig = (trackId) => (window.DECK_TRACKS || {})[trackId] || {};
+  const trackLabel = (slideNumber) => trackConfig(trackOf(slideNumber)).label || trackOf(slideNumber);
 
   /* Ref markers carry slide keys. These maps turn a key into the slide
      number and its short nav label once, at boot. */
@@ -25,17 +23,17 @@
       });
     });
   });
-  const slideKeyOf = (n) => (slides[n] && slides[n].dataset.key) || '';
-  const labelOfSlide = (n) => navLabelBySlide[n] || ((slides[n] || {}).dataset || {}).title || '';
+  const slideKeyOf = (slideNumber) => (slides[slideNumber] && slides[slideNumber].dataset.key) || '';
+  const labelOfSlide = (slideNumber) => navLabelBySlide[slideNumber] || ((slides[slideNumber] || {}).dataset || {}).title || '';
   const refsFor = (key) => refsData()[key] || [];
 
-  const $ = (id) => document.getElementById(id);
-  const el = {
-    title: $('slideTitle'), subtitle: $('slideSubtitle'), kicker: $('slideKicker'), count: $('slideCount'),
-    prev: $('prevBtn'), next: $('nextBtn'),
-    caseTitle: $('caseTitle'), caseNote: $('caseNote'), caseStatus: $('caseStatus'), phaseTrack: $('phaseTrack'), phaseCurrent: $('phaseCurrent'),
-    railGroups: $('railGroups'), mobileList: $('mobileNavList'), mobileNav: $('mobileNav'), mobileSummary: $('mobileNavSummary'),
-    related: $('relatedList'), roadblocks: $('roadblockList'), roadblockDetail: $('roadblockDetail'), stateList: $('stateList'),
+  const byId = (id) => document.getElementById(id);
+  const dom = {
+    title: byId('slideTitle'), subtitle: byId('slideSubtitle'), kicker: byId('slideKicker'), count: byId('slideCount'),
+    prev: byId('prevBtn'), next: byId('nextBtn'),
+    caseTitle: byId('caseTitle'), caseNote: byId('caseNote'), caseStatus: byId('caseStatus'), phaseTrack: byId('phaseTrack'), phaseCurrent: byId('phaseCurrent'),
+    railGroups: byId('railGroups'), mobileList: byId('mobileNavList'), mobileNav: byId('mobileNav'), mobileSummary: byId('mobileNavSummary'),
+    related: byId('relatedList'), roadblocks: byId('roadblockList'), roadblockDetail: byId('roadblockDetail'), stateList: byId('stateList'),
   };
 
   let current = 0;
@@ -44,13 +42,11 @@
     return String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
-  /* Two-digit slide numbers: one helper for the nav, the counter, the
-     inspector, the palette, the concept graph and the overview toast. */
-  const pad = (n) => String(n).padStart(2, '0');
+  const twoDigit = (slideNumber) => String(slideNumber).padStart(2, '0');
 
   const deckCard = document.querySelector('.deck-card');
   const shell = document.querySelector('.app-shell');
-  const railPane = $('railGroups');
+  const railPane = byId('railGroups');
   const inspector = document.querySelector('.inspector');
   const slideHead = document.querySelector('.slide-head');
   const tablist = document.querySelector('.inspector-tabs');
@@ -63,30 +59,30 @@
   let dockObserver = null;
 
   function navItem(item, withDesc) {
-    const [go, label, desc] = item;
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'nav-item row';
-    b.dataset.go = String(go);
-    const num = document.createElement('span');
-    num.className = 'nav-num';
-    num.textContent = pad(go);
-    const wrap = document.createElement('span');
-    wrap.className = 'nav-label';
-    wrap.textContent = label;
+    const [slideNumber, label, desc] = item;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'nav-item row';
+    button.dataset.go = String(slideNumber);
+    const numberBadge = document.createElement('span');
+    numberBadge.className = 'nav-num';
+    numberBadge.textContent = twoDigit(slideNumber);
+    const labelWrap = document.createElement('span');
+    labelWrap.className = 'nav-label';
+    labelWrap.textContent = label;
     if (withDesc && desc) {
-      const d = document.createElement('span');
-      d.className = 'nav-desc';
-      d.textContent = desc;
-      wrap.append(d);
+      const description = document.createElement('span');
+      description.className = 'nav-desc';
+      description.textContent = desc;
+      labelWrap.append(description);
     }
-    b.append(num, wrap);
-    return b;
+    button.append(numberBadge, labelWrap);
+    return button;
   }
 
   /* Render into both targets: the mobile list gets the same markup, not a clone. */
   function renderNav() {
-    [el.railGroups, el.mobileList].forEach((target) => {
+    [dom.railGroups, dom.mobileList].forEach((target) => {
       target.replaceChildren();
       (window.DECK_NAV || []).forEach((track) => {
         const head = document.createElement('div');
@@ -117,75 +113,74 @@
     });
   }
 
-  function renderCaseBar(n) {
-    const cfg = trackConfig(trackOf(n));
-    const info = data()[n] || {};
-    const status = (info.state && info.state[0] && info.state[0][1]) || '';
-    el.caseTitle.textContent = cfg.caseTitle || 'Running example';
-    el.caseNote.textContent = cfg.caseNote || '';
-    el.caseStatus.textContent = status;
-    el.phaseTrack.replaceChildren();
-    const active = (cfg.phaseForSlide || {})[n];
-    el.phaseCurrent.textContent = '';
-    (cfg.phases || []).forEach((phase, i) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'phase-step row';
-      b.dataset.go = String(phase.go);
-      b.setAttribute('aria-label', phase.label);
+  function renderCaseBar(slideNumber) {
+    const track = trackConfig(trackOf(slideNumber));
+    const slideInfo = data()[slideNumber] || {};
+    const status = (slideInfo.state && slideInfo.state[0] && slideInfo.state[0][1]) || '';
+    dom.caseTitle.textContent = track.caseTitle || 'Running example';
+    dom.caseNote.textContent = track.caseNote || '';
+    dom.caseStatus.textContent = status;
+    dom.phaseTrack.replaceChildren();
+    const active = (track.phaseForSlide || {})[slideNumber];
+    dom.phaseCurrent.textContent = '';
+    (track.phases || []).forEach((phase, i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'phase-step row';
+      button.dataset.go = String(phase.go);
+      button.setAttribute('aria-label', phase.label);
       const line = document.createElement('span');
       line.className = 'phase-line';
       const label = document.createElement('span');
       label.textContent = phase.label;
-      b.append(line, label);
-      b.classList.toggle('active', active === i);
-      b.classList.toggle('done', active !== undefined && active !== null && i < active);
+      button.append(line, label);
+      button.classList.toggle('active', active === i);
+      button.classList.toggle('done', active !== undefined && active !== null && i < active);
       /* The case bar is not a live region; mark the current step so
          assistive tech can still report progress through the phases. */
       if (active === i) {
-        b.setAttribute('aria-current', 'step');
-        el.phaseCurrent.textContent = phase.label;
+        button.setAttribute('aria-current', 'step');
+        dom.phaseCurrent.textContent = phase.label;
       } else {
-        b.removeAttribute('aria-current');
+        button.removeAttribute('aria-current');
       }
-      el.phaseTrack.append(b);
+      dom.phaseTrack.append(button);
     });
   }
 
   function emptyNote(text) {
-    const p = document.createElement('p');
-    p.className = 'panel-empty';
-    p.textContent = text;
-    return p;
+    const paragraph = document.createElement('p');
+    paragraph.className = 'panel-empty';
+    paragraph.textContent = text;
+    return paragraph;
   }
 
-  /* One renderer for the three inspector lists: clear, empty note or items. */
   function renderList(container, items, emptyText, build) {
     container.replaceChildren();
     if (!items.length) { container.append(emptyNote(emptyText)); return; }
     items.forEach((item, i) => container.append(build(item, i)));
   }
 
-  function renderRelated(n) {
-    const refs = refsFor(slideKeyOf(n));
-    renderList(el.related, refs, 'This slide names no other slide yet.', ([refKey, count]) => {
+  function renderRelated(slideNumber) {
+    const refs = refsFor(slideKeyOf(slideNumber));
+    renderList(dom.related, refs, 'This slide names no other slide yet.', ([refKey, count]) => {
       const slide = numberByKey[refKey];
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'panel-card box';
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'panel-card box';
       const strong = document.createElement('strong');
       strong.textContent = labelOfSlide(slide) || refKey;
       const span = document.createElement('span');
-      span.textContent = `Open slide ${pad(slide)}`;
-      b.append(strong, span);
+      span.textContent = `Open slide ${twoDigit(slide)}`;
+      button.append(strong, span);
       if (count > 1) {
         const mentions = document.createElement('span');
         mentions.className = 'caption';
         mentions.textContent = `${count} mentions`;
-        b.append(mentions);
+        button.append(mentions);
       }
-      b.addEventListener('click', () => window.Route.goTo(slide, null));
-      return b;
+      button.addEventListener('click', () => window.Route.goTo(slide, null));
+      return button;
     });
   }
 
@@ -195,37 +190,37 @@
     const item = ((data()[current] || {}).roadblocks || [])[index];
     if (!item) return;
     const [title, cause, response] = item;
-    el.roadblockDetail.replaceChildren();
+    dom.roadblockDetail.replaceChildren();
     const box = document.createElement('div');
     box.className = 'detail-box';
-    const h = document.createElement('h4');
-    h.textContent = title;
-    const p1 = document.createElement('p');
-    p1.innerHTML = '<b>Why it happens:</b> ' + escapeHtml(cause);
-    const p2 = document.createElement('p');
-    p2.innerHTML = '<b>Common response:</b> ' + escapeHtml(response);
-    box.append(h, p1, p2);
-    el.roadblockDetail.append(box);
+    const heading = document.createElement('h4');
+    heading.textContent = title;
+    const whyParagraph = document.createElement('p');
+    whyParagraph.innerHTML = '<b>Why it happens:</b> ' + escapeHtml(cause);
+    const responseParagraph = document.createElement('p');
+    responseParagraph.innerHTML = '<b>Common response:</b> ' + escapeHtml(response);
+    box.append(heading, whyParagraph, responseParagraph);
+    dom.roadblockDetail.append(box);
   }
 
-  function renderRoadblocks(n) {
-    el.roadblockDetail.replaceChildren();
-    renderList(el.roadblocks, (data()[n] || {}).roadblocks || [], 'No roadblocks recorded for this slide.', (item, i) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'panel-card box roadblock-card';
+  function renderRoadblocks(slideNumber) {
+    dom.roadblockDetail.replaceChildren();
+    renderList(dom.roadblocks, (data()[slideNumber] || {}).roadblocks || [], 'No roadblocks recorded for this slide.', (item, i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'panel-card box roadblock-card';
       const strong = document.createElement('strong');
       strong.textContent = item[0];
       const span = document.createElement('span');
       span.textContent = 'Open to see cause and common response';
-      b.append(strong, span);
-      b.addEventListener('click', () => openRoadblock(i));
-      return b;
+      button.append(strong, span);
+      button.addEventListener('click', () => openRoadblock(i));
+      return button;
     });
   }
 
-  function renderState(n) {
-    renderList(el.stateList, (data()[n] || {}).state || [], 'Nothing recorded yet for this slide.', ([label, value]) => {
+  function renderState(slideNumber) {
+    renderList(dom.stateList, (data()[slideNumber] || {}).state || [], 'Nothing recorded yet for this slide.', ([label, value]) => {
       const item = document.createElement('div');
       item.className = 'state-item box box--soft';
       const span = document.createElement('span');
@@ -253,15 +248,13 @@
       }
     } else {
       inspectorTabs.forEach((tab) => {
-        const on = tab.dataset.panel === valid;
-        tab.setAttribute('aria-selected', String(on));
-        tab.tabIndex = on ? 0 : -1;
+        const selected = tab.dataset.panel === valid;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
       });
     }
   }
 
-  /* Keep the active rail item and the mobile list item in view without
-     scrolling the page itself. */
   function revealInPane(pane, item) {
     if (!pane || !item || !pane.clientHeight || !item.getClientRects().length) return;
     const paneRect = pane.getBoundingClientRect();
@@ -271,15 +264,15 @@
   }
 
   function revealActiveNav() {
-    const railActive = el.railGroups && el.railGroups.querySelector('.nav-item[aria-current="step"]');
+    const railActive = dom.railGroups && dom.railGroups.querySelector('.nav-item[aria-current="step"]');
     revealInPane(railPane, railActive);
-    if (el.mobileList && el.mobileList.clientHeight) {
-      const mobileActive = el.mobileList.querySelector('.nav-item[aria-current="step"]');
+    if (dom.mobileList && dom.mobileList.clientHeight) {
+      const mobileActive = dom.mobileList.querySelector('.nav-item[aria-current="step"]');
       if (mobileActive) {
-        const listRect = el.mobileList.getBoundingClientRect();
+        const listRect = dom.mobileList.getBoundingClientRect();
         const itemRect = mobileActive.getBoundingClientRect();
-        const target = el.mobileList.scrollTop + (itemRect.top - listRect.top) - el.mobileList.clientHeight / 3;
-        el.mobileList.scrollTop = Math.max(0, target);
+        const target = dom.mobileList.scrollTop + (itemRect.top - listRect.top) - dom.mobileList.clientHeight / 3;
+        dom.mobileList.scrollTop = Math.max(0, target);
       }
     }
   }
@@ -299,30 +292,29 @@
     }
   }
 
-  /* Render one slide. The router owns navigation, history and scrolling:
-     every jump enters through Route.goTo, so this runs exactly once per
-     change and the memo is always captured before the DOM swap. */
-  function go(n) {
-    const next = Math.max(0, Math.min(lastSlide, Number(n)));
-    current = next;
+  /* The router owns navigation, history and scrolling: every jump enters
+     through Route.goTo, so this runs exactly once per change and the memo is
+     always captured before the DOM swap. */
+  function go(slideNumber) {
+    const targetSlide = Math.max(0, Math.min(lastSlide, Number(slideNumber)));
+    current = targetSlide;
     slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
     const slide = slides[current];
-    el.title.textContent = slide.dataset.title;
-    el.subtitle.textContent = slide.dataset.subtitle;
-    /* The kicker is "TRACK · GROUP": the group is a section label, not a
-       keyword, so it sits on its own plate (see .kicker-group). */
-    el.kicker.textContent = '';
+    dom.title.textContent = slide.dataset.title;
+    dom.subtitle.textContent = slide.dataset.subtitle;
+    /* The kicker is "TRACK · GROUP": the group is a section label, not a keyword, so it gets .kicker-group. */
+    dom.kicker.textContent = '';
     String(slide.dataset.kicker || '').split(' · ').forEach((part, i) => {
-      if (i) el.kicker.append(document.createTextNode(' · '));
+      if (i) dom.kicker.append(document.createTextNode(' · '));
       const span = document.createElement('span');
       span.className = i ? 'kicker-group' : 'kicker-track';
       span.textContent = part;
-      el.kicker.append(span);
+      dom.kicker.append(span);
     });
-    el.count.textContent = `Slide ${pad(current)} · ${total} slides`;
-    el.prev.disabled = current === 0;
-    el.next.disabled = current === lastSlide;
-    el.next.textContent = current === lastSlide ? 'You are at the end' : 'Next →';
+    dom.count.textContent = `Slide ${twoDigit(current)} · ${total} slides`;
+    dom.prev.disabled = current === 0;
+    dom.next.disabled = current === lastSlide;
+    dom.next.textContent = current === lastSlide ? 'You are at the end' : 'Next →';
     document.querySelectorAll('[data-step]').forEach((button) => {
       const delta = Number(button.dataset.step);
       if (delta < 0) button.disabled = current === 0;
@@ -346,7 +338,7 @@
     renderRoadblocks(current);
     renderState(current);
     selectPanel(currentPanel);
-    el.mobileSummary.textContent = `Your learning route · Slide ${pad(current)}: ${slide.dataset.title}`;
+    dom.mobileSummary.textContent = `Your learning route · Slide ${twoDigit(current)}: ${slide.dataset.title}`;
     if (deckCard) {
       /* Restart the head entrance for any slide: drop the class, force a
          reflow so the browser sees a new state, then re-add it. Reduced
@@ -357,7 +349,7 @@
     }
     if (focusAfterStep) {
       focusAfterStep = false;
-      el.title.focus({ preventScroll: true });
+      dom.title.focus({ preventScroll: true });
     }
   }
 
@@ -377,8 +369,8 @@
     dockObserver.observe(document.body);
   }
   document.addEventListener('DOMContentLoaded', () => selectPanel(currentPanel));
-  el.mobileNav.addEventListener('toggle', () => {
-    if (!el.mobileNav.open) return;
+  dom.mobileNav.addEventListener('toggle', () => {
+    if (!dom.mobileNav.open) return;
     revealActiveNav();
     window.requestAnimationFrame(revealActiveNav);
   });
@@ -388,15 +380,15 @@
     if (stepButton) { step(Number(stepButton.dataset.step)); return; }
     const navButton = event.target.closest('[data-go]');
     if (navButton) {
-      if (el.mobileList && el.mobileList.contains(navButton)) el.mobileNav.open = false;
+      if (dom.mobileList && dom.mobileList.contains(navButton)) dom.mobileNav.open = false;
       window.Route.goTo(Number(navButton.dataset.go), null);
       return;
     }
     const tab = event.target.closest('.inspector-tab');
     if (tab) selectPanel(tab.dataset.panel);
   });
-  el.prev.addEventListener('click', () => step(-1));
-  el.next.addEventListener('click', () => step(1));
+  dom.prev.addEventListener('click', () => step(-1));
+  dom.next.addEventListener('click', () => step(1));
   const skipLink = document.getElementById('skipLink');
   if (skipLink && deckCard) {
     skipLink.addEventListener('click', (event) => {
@@ -421,7 +413,7 @@
   });
 
   window.Deck = {
-    slides, go, selectPanel, escapeHtml, trackLabel, openRoadblock, pad,
+    slides, go, selectPanel, escapeHtml, trackLabel, openRoadblock, pad: twoDigit,
     refsFor, labelOfSlide, numberForKey: (key) => numberByKey[key],
     current: () => current,
   };
