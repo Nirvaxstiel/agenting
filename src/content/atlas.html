@@ -4,13 +4,13 @@
               <h3>First, what do we mean by “agent”?</h3>
               <p><b>For this guide, an AI agent is a software system given an objective that uses a {{ref:model|model}} to help choose what to do, uses {{ref:tools|tools}} to act on its environment, observes the results, and decides what to do next.</b> It continues until the task is complete, blocked, stopped, or handed back to a person.</p>
               <p>An agent does not need consciousness, desires, or human-like independence; here, <b>agency</b> means the practical ability to pursue an objective through decisions and actions.</p>
-              <p>The loop of ask, act and check makes the system an agent; the window is only where you talk to it.</p>
+              <p>The loop of ask, act and check makes the system an agent; the window is only where you talk.</p>
             </div>
             <p>Read the six slides in Start here, then follow the rail; the other tracks can wait. You do not need to memorize every term.</p>
             <div class="callout good"><p><b>The question this guide answers:</b> what has to exist between a request from a person and a useful change in the world?</p></div>
             <div class="callout"><h3>Why the entry point is confusing</h3><p>You may already pay for an AI service, or have seen impressive work from a model while your own results were inconsistent. This guide separates those moving parts.</p></div>
             <h2>Seven places an agent can show up</h2>
-            <p>Each of these can do the same job. They differ in where you type the request, where the work runs, and what you review afterwards. None of them is more an agent than another: an agent is a program with a loop in it, not a particular kind of window.</p>
+            <p>Each can do the same job; they differ in where you type, where the work runs, and what you review afterwards. None is more an agent than another: an agent is a program with a loop, not a particular kind of window.</p>
             <div class="iface-grid">
               <figure class="iface box box--md">
                 <pre class="iface-code" data-lang="python">while True:
@@ -19,15 +19,15 @@
     if decision["action"] == "done":
         break
     result = TOOLS[decision["action"]](**fields)</pre>
-                <figcaption><b>A script you run</b><span>A file, a loop and a model call. No window at all. Build takes this shape apart.</span><button class="concept-link button" type="button" data-go="{{num:whole-program}}">Open {{slide:whole-program}}</button></figcaption>
+                <figcaption><b>A script you run</b><span>A file, a loop and a model call. No window. Build takes this shape apart.</span><button class="concept-link button" type="button" data-go="{{num:whole-program}}">Open {{slide:whole-program}}</button></figcaption>
               </figure>
               <figure class="iface box box--md">
                 <img src="assets/interfaces/terminal-codex-cli.webp" alt="A terminal window running Codex CLI: a prompt, an inline diff of a Python file, a test run and a passing result." loading="lazy">
-                <figcaption><b>A terminal: Codex CLI</b><span>Prompt, diff (the lines added or removed) and output in one text stream. The work happens on your machine.</span><a href="https://github.com/openai/codex" target="_blank" rel="noopener">Source: openai/codex</a></figcaption>
+                <figcaption><b>A terminal: Codex CLI</b><span>Prompt, diff and output in one text stream. Work happens on your machine.</span><a href="https://github.com/openai/codex" target="_blank" rel="noopener">Source: openai/codex</a></figcaption>
               </figure>
               <figure class="iface box box--md">
                 <img src="assets/interfaces/editor-vscode-copilot.webp" alt="A VS Code window with a web app open in the integrated browser and a chat panel on the right showing an agent session with completed steps and one changed file." loading="lazy">
-                <figcaption><b>An editor panel: VS Code with Copilot</b><span>The agent sits in a panel beside your editor; changes arrive as a diff.</span><a href="https://code.visualstudio.com/docs/agents/quickstart" target="_blank" rel="noopener">Source: Microsoft docs</a></figcaption>
+                <figcaption><b>An editor panel: VS Code with Copilot</b><span>An agent panel beside your editor; changes arrive as a diff.</span><a href="https://code.visualstudio.com/docs/agents/quickstart" target="_blank" rel="noopener">Source: Microsoft docs</a></figcaption>
               </figure>
               <figure class="iface box box--md">
                 <img src="assets/interfaces/desktop-codex-app.webp" alt="A desktop application window with a sidebar of threads and a conversation pane showing a request and an agent reply." loading="lazy">
@@ -39,11 +39,11 @@
               </figure>
               <figure class="iface box box--md">
                 <img src="assets/interfaces/cloud-copilot-app.webp" alt="A desktop session and a phone showing the same agent session, with the phone saying it is connected to the session." loading="lazy">
-                <figcaption><b>A cloud session: GitHub Copilot app</b><span>The same <span class="kw">session</span> (one task the agent is working on) on desktop and phone: the work is not tied to the window in front of you.</span><a href="https://github.com/features/copilot" target="_blank" rel="noopener">Source: GitHub</a></figcaption>
+                <figcaption><b>A cloud session: GitHub Copilot app</b><span>The same <span class="kw">session</span> (one task the agent is working on) on desktop and phone: work is not tied to the window.</span><a href="https://github.com/features/copilot" target="_blank" rel="noopener">Source: GitHub</a></figcaption>
               </figure>
               <figure class="iface box box--md">
                 <img src="assets/interfaces/platform-github-issue.webp" alt="A GitHub issue page with a New session menu open, offering to start an agent session from the issue." loading="lazy">
-                <figcaption><b>A platform: a GitHub issue</b><span>A session started from a GitHub issue, where the project's files live. It runs against that project, not a folder on your laptop.</span><a href="https://github.com/features/copilot" target="_blank" rel="noopener">Source: GitHub</a></figcaption>
+                <figcaption><b>A platform: a GitHub issue</b><span>A session started from a GitHub issue. It runs against that project, not a folder on your laptop.</span><a href="https://github.com/features/copilot" target="_blank" rel="noopener">Source: GitHub</a></figcaption>
               </figure>
             </div>
             <p class="caption">Screenshots as of December 2026; interfaces change. All seven run the same loop defined above.</p>
@@ -61,7 +61,7 @@
               <div class="criterion box box--soft"><b>03</b><span>Recognize where context, memory, permissions, and orchestration fit.</span></div>
               <div class="criterion box box--soft"><b>04</b><span>Make a sensible choice about what to install, subscribe to, or connect.</span></div>
             </div>
-            <p>Each concept is linked to the others, and the running example will show why the pieces become necessary.</p>
+            <p>The running example shows why the pieces become necessary.</p>
             <div class="two-col">
               <div class="mini-card box box--md"><span class="tag">A NOTE ON EXPERIENCE</span><h3>You do not need to be a developer</h3><p>We use ordinary computer tasks first. Technical terms appear only when they help.</p></div>
               <div class="mini-card box box--md"><span class="tag">A NOTE ON NAVIGATION</span><h3>Follow the route or explore</h3><p>Use the topic folders to jump around. The right panel shows related ideas and roadblocks; the example stays visible.</p></div>
