@@ -85,7 +85,7 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .diagram-row.solo > :first-child { grid-column: 1 / -1; }
 .diagram-link > .arrow { grid-column: 1 / -1; justify-self: center; line-height: 1; }
 .diagram-link > .arrow.at-3 { grid-column: 5; }
-.diagram-fan { grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: .6rem; }
+.diagram-fan { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); column-gap: .6rem; }
 .diagram-fan > .arrow { justify-self: center; }
 .diagram .branch-grid { margin: 0; }
 .diagram-key { margin: var(--s3) 0 var(--s5); color: var(--ink-4); font-size: var(--fs-sm); }
@@ -190,7 +190,7 @@ td { color: var(--ink-3); }
 /* The in-prose jump button: one look for the code-block anchor (.script-ref)
    and the slide jump. Accent text on the shared .button shell. */
 .button--accent, .script-ref a { padding: var(--s1) var(--s4); color: var(--accent-dark); font-size: var(--fs-md); font-weight: var(--weight-bold); }
-.branch-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--s3); margin: var(--s6) 0; }
+.branch-grid { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: var(--s3); margin: var(--s6) 0; }
 .branch { padding: var(--s5); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
 .branch strong { display: block; margin-bottom: .2rem; font-size: var(--fs-lg); }
 

@@ -550,14 +550,20 @@ invoice_042.pdf</pre></div>
 <article data-key="protocol" data-tip="Explains why a published protocol like MCP lets one harness use many tool servers without new integration code." data-rail="Why a protocol exists" data-note="A published tool for a system you do not reach" class="slide" data-kicker="BUILD · WHY MCP EXISTS" data-title="Why a protocol exists at all" data-subtitle="A published tool already speaks to a system you do not reach directly.">
   <p class="lead">You could write a {{ref:tools|tool}} for your {{ref:services|cloud storage}}. You would first have to learn its authentication, its endpoints, its pagination (fetching results a page at a time), its error codes and its rate limits, and then keep it working when any of that changes. Someone who has already done that can publish the tool instead.</p>
   <p>A tool server is the connector's process: a small program that offers tools.</p>
-  <div class="diagram diagram-branch-row">
-    <div class="branch-source"><div class="diagram-box emphasis"><strong>{{ref:harness|Your harness}}</strong><span>one loop, one tool list</span></div></div>
-    <div class="branch-arrows"><span class="arrow">→</span><span class="arrow">→</span></div>
-    <div class="branch-rows">
-      <div class="branch-line"><div class="diagram-box"><strong>Tool server: files</strong><span>the published connector</span></div><span class="arrow">→</span><div class="diagram-box"><strong>Your cloud drive</strong><span>real documents</span></div></div>
-      <div class="branch-line"><div class="diagram-box"><strong>Tool server: calendar</strong><span>a different connector</span></div><span class="arrow">→</span><div class="diagram-box"><strong>Your calendar</strong><span>real events</span></div></div>
+  <div class="diagram">
+    <div class="diagram-row solo"><div class="diagram-box emphasis"><strong>{{ref:harness|Your harness}}</strong><span>one loop, one tool list</span></div></div>
+    <div class="diagram-row diagram-fan"><span class="arrow" aria-hidden="true">↙</span><span class="arrow" aria-hidden="true">↘</span></div>
+    <div class="branch-grid">
+      <div class="branch"><strong>Tool server: files</strong><span>the published connector</span></div>
+      <div class="branch"><strong>Tool server: calendar</strong><span>a different connector</span></div>
+    </div>
+    <div class="diagram-row diagram-fan"><span class="arrow" aria-hidden="true">↓</span><span class="arrow" aria-hidden="true">↓</span></div>
+    <div class="branch-grid">
+      <div class="branch"><strong>Your cloud drive</strong><span>real documents</span></div>
+      <div class="branch"><strong>Your calendar</strong><span>real events</span></div>
     </div>
   </div>
+
   <div class="callout"><h3>A protocol is a contract about shape, not a new capability</h3><p>Name, description, input schema, result. MCP, the Model Context Protocol, is one published standard for that contract. If every tool server describes itself that way, one harness can use all of them without new code for each. That is the entire benefit. The capability is the service; the protocol is only how it is announced.</p></div>
   <div class="two-col">
     <div class="mini-card box box--md"><span class="tag">WHAT THE PROTOCOL STANDARDIZES</span><h3>The boring, useful parts</h3><p>How a tool is described. How a call is made. How errors come back. How a client discovers what a server offers.</p></div>

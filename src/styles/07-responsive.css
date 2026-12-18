@@ -44,7 +44,8 @@
       .deck-card { min-height: 600px; }
       .slide-head { padding: var(--s7) var(--s6) var(--s6); }
       .slide-content { padding: var(--s6); }
-      .two-col, .three-col, .branch-grid, .switch-cols { grid-template-columns: 1fr; }
+      .two-col, .three-col, .switch-cols { grid-template-columns: 1fr; }
+      .branch-grid { grid-auto-flow: row; grid-template-columns: 1fr; }
       /* Every diagram reads top to bottom on a phone: one column, the fallback
          arrow glyphs turned to point down, and the from-2/from-3 column
          offsets removed. Edge diagrams hide the SVG layer in

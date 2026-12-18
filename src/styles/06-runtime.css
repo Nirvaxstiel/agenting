@@ -59,23 +59,9 @@
 }
 
 /* Diagram variants: one source fanning out to parallel branches, and a labelled return path. */
-.diagram-branch-row { display: grid; grid-template-columns: minmax(120px, .85fr) auto minmax(0, 1.9fr); align-items: center; gap: var(--s3); }
-.branch-source { display: flex; justify-content: center; }
-.branch-source .diagram-box { width: 100%; max-width: none; }
-.branch-arrows { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.4rem; }
-.branch-rows { display: grid; gap: .55rem; }
-.branch-line { display: flex; align-items: center; gap: .5rem; }
-.branch-line .diagram-box { flex: 1 1 0; min-width: 0; max-width: none; min-height: 70px; }
-.fan-arrows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin: .5rem 0; }
-.fan-arrows .arrow { text-align: center; }
-.branch-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .diagram-return { display: flex; align-items: center; justify-content: center; gap: .55rem; margin-top: var(--s4); padding: var(--s3) var(--s5); border: 1px dashed var(--line-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--ink-3); font-size: var(--fs-sm); line-height: 1.45; }
 .diagram-return .arrow { font-size: var(--fs-base); }
 .diagram-return b { color: var(--accent-dark); }
-@media (max-width: 760px) {
-  .diagram-branch-row { grid-template-columns: 1fr; }
-  .branch-arrows { flex-direction: row; gap: .6rem; }
-}
 
 /* Closing concept graph: nodes and edges in one SVG, selection highlights what it touches. */
 /* Panel and detail strip carry their own surface now that markup has no .box:
