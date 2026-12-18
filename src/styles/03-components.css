@@ -115,10 +115,17 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
    the .box--soft fill that the markup also carries. Measured light 7.28:1, dark
    12.51:1. */
 .slide-content .inline-code { background: var(--chip-bg); }
-/* Editorial keyword span (.kw): accent ink with a 2px amber marker underline,
-   no fill. Works inside h1/h2/h3, list items, table cells and callout paragraphs.
-   Accent-dark holds >= 7.1:1 light and >= 9.4:1 dark on every text ground. */
-.slide-content .kw { color: var(--accent-dark); font-weight: var(--weight-semibold); text-decoration: underline; text-decoration-color: var(--marker); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+/* Two keyword marks, separated at rest:
+   - .kw is editorial emphasis for a central term with no slide to point at:
+     accent-dark ink and semibold weight, no underline and no pointer, so it
+     reads as emphasised prose, not a control. Works inside h1/h2/h3, list
+     items, table cells and callout paragraphs. Accent-dark holds >= 7.1:1
+     light and >= 9.4:1 dark on every text ground.
+   - .kw.ref is a link to a slide. Only it carries the 2px amber --marker
+     underline; 09-motion.css adds the --hover wipe, accent colour and focus
+     ring on interaction. */
+.slide-content .kw { color: var(--accent-dark); font-weight: var(--weight-semibold); }
+.slide-content .kw.ref { text-decoration: underline; text-decoration-color: var(--marker); text-decoration-thickness: 2px; text-underline-offset: .2em; }
 .pill-row { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s4) 0; }
 .pill { display: inline-flex; align-items: center; gap: var(--s1); padding: var(--s1) var(--s3); color: var(--ink-3); font-size: var(--fs-xs); font-weight: var(--weight-semibold); }
 .pill.active { border-color: var(--select-line); background: var(--select); color: var(--accent-dark); }
