@@ -24,6 +24,7 @@
   <script src="js/09-theme.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#deckCard" id="skipLink">Skip to slide</a>
   <div class="app-shell">
     <nav class="side-nav card card--scroll" data-scroller aria-label="Guide navigation" id="desktopNav">
       <div class="rail-head">
@@ -59,19 +60,25 @@
       <div class="mobile-list" id="mobileNavList"></div>
     </details>
 
+    <div class="mobile-stepbar card card--bar" role="group" aria-label="Slide navigation">
+      <button class="control button" type="button" data-step="-1">← Previous</button>
+      <button class="control primary button" type="button" data-step="1">Next →</button>
+    </div>
+
     <main class="deck-column">
       <div class="casebar card card--bar">
         <div class="casebar-top">
           <div class="case-title"><strong id="caseTitle">Running example</strong><span id="caseNote"></span></div>
           <span class="case-status" id="caseStatus" aria-live="polite"></span>
         </div>
+        <div class="phase-current" id="phaseCurrent"></div>
         <div class="phase-track" id="phaseTrack"></div>
       </div>
 
-      <section class="deck-card card card--scroll" data-scroller aria-label="Slide">
+      <section class="deck-card card card--scroll" id="deckCard" tabindex="-1" data-scroller aria-label="Slide">
         <header class="slide-head">
           <div class="slide-meta"><span class="kicker" id="slideKicker"></span><span class="slide-count" id="slideCount"></span></div>
-          <h1 id="slideTitle"></h1>
+          <h1 id="slideTitle" tabindex="-1"></h1>
           <p class="slide-subtitle" id="slideSubtitle"></p>
         </header>
 

@@ -33,7 +33,7 @@
   const el = {
     title: $('slideTitle'), subtitle: $('slideSubtitle'), kicker: $('slideKicker'), count: $('slideCount'),
     prev: $('prevBtn'), next: $('nextBtn'),
-    caseTitle: $('caseTitle'), caseNote: $('caseNote'), caseStatus: $('caseStatus'), phaseTrack: $('phaseTrack'),
+    caseTitle: $('caseTitle'), caseNote: $('caseNote'), caseStatus: $('caseStatus'), phaseTrack: $('phaseTrack'), phaseCurrent: $('phaseCurrent'),
     railGroups: $('railGroups'), mobileList: $('mobileNavList'), mobileNav: $('mobileNav'), mobileSummary: $('mobileNavSummary'),
     related: $('relatedList'), roadblocks: $('roadblockList'), roadblockDetail: $('roadblockDetail'), stateList: $('stateList'),
   };
@@ -49,6 +49,17 @@
   const pad = (n) => String(n).padStart(2, '0');
 
   const deckCard = document.querySelector('.deck-card');
+  const shell = document.querySelector('.app-shell');
+  const railPane = $('desktopNav');
+  const inspector = document.querySelector('.inspector');
+  const slideHead = document.querySelector('.slide-head');
+  const tablist = document.querySelector('.inspector-tabs');
+  const inspectorTabs = [...document.querySelectorAll('.inspector-tab')];
+  const mobileQuery = window.matchMedia('(max-width: 760px)');
+  let currentPanel = 'related';
+  let lastTrack = null;
+  let focusAfterStep = false;
+  let tabsWired = false;
 
   function navItem(item, withDesc) {
     const [go, label, desc] = item;
@@ -89,7 +100,7 @@
         (track.groups || []).forEach((group) => {
           const details = document.createElement('details');
           details.className = 'nav-group';
-          details.open = true;
+          details.dataset.track = track.track;
           const summary = document.createElement('summary');
           summary.className = 'nav-group-label row';
           const glyph = document.createElement('span');
@@ -113,23 +124,29 @@
     el.caseNote.textContent = cfg.caseNote || '';
     el.caseStatus.textContent = status;
     el.phaseTrack.replaceChildren();
+    const active = (cfg.phaseForSlide || {})[n];
+    el.phaseCurrent.textContent = '';
     (cfg.phases || []).forEach((phase, i) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'phase-step row';
       b.dataset.go = String(phase.go);
+      b.setAttribute('aria-label', phase.label);
       const line = document.createElement('span');
       line.className = 'phase-line';
       const label = document.createElement('span');
       label.textContent = phase.label;
       b.append(line, label);
-      const active = (cfg.phaseForSlide || {})[n];
       b.classList.toggle('active', active === i);
       b.classList.toggle('done', active !== undefined && active !== null && i < active);
       /* The case bar is not a live region; mark the current step so
          assistive tech can still report progress through the phases. */
-      if (active === i) b.setAttribute('aria-current', 'step');
-      else b.removeAttribute('aria-current');
+      if (active === i) {
+        b.setAttribute('aria-current', 'step');
+        el.phaseCurrent.textContent = phase.label;
+      } else {
+        b.removeAttribute('aria-current');
+      }
       el.phaseTrack.append(b);
     });
   }
@@ -220,8 +237,65 @@
   }
 
   function selectPanel(name) {
-    document.querySelectorAll('.inspector-tab').forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.panel === name)));
-    document.querySelectorAll('.panel-view').forEach((panel) => panel.classList.toggle('active', panel.id === `panel-${name}`));
+    const valid = inspectorTabs.some((tab) => tab.dataset.panel === name) ? name : 'related';
+    currentPanel = valid;
+    document.querySelectorAll('.panel-view').forEach((panel) => panel.classList.toggle('active', panel.id === `panel-${valid}`));
+    if (window.DeckTabs) {
+      window.DeckTabs.sync(inspectorTabs, (tab) => tab.dataset.panel, valid);
+      if (!tabsWired && tablist) {
+        tabsWired = true;
+        window.DeckTabs.wire(tablist, {
+          valueOf: (tab) => tab.dataset.panel,
+          getSelected: () => currentPanel,
+          select: (value) => selectPanel(value),
+        });
+      }
+    } else {
+      inspectorTabs.forEach((tab) => {
+        const on = tab.dataset.panel === valid;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+      });
+    }
+  }
+
+  /* Keep the active rail item and the mobile list item in view without
+     scrolling the page itself. */
+  function revealInPane(pane, item) {
+    if (!pane || !item || !pane.clientHeight || !item.getClientRects().length) return;
+    const paneRect = pane.getBoundingClientRect();
+    const itemRect = item.getBoundingClientRect();
+    if (itemRect.top < paneRect.top) pane.scrollTop -= (paneRect.top - itemRect.top) + 12;
+    else if (itemRect.bottom > paneRect.bottom) pane.scrollTop += (itemRect.bottom - paneRect.bottom) + 12;
+  }
+
+  function revealActiveNav() {
+    const railActive = el.railGroups && el.railGroups.querySelector('.nav-item[aria-current="step"]');
+    revealInPane(railPane, railActive);
+    if (el.mobileList && el.mobileList.clientHeight) {
+      const mobileActive = el.mobileList.querySelector('.nav-item[aria-current="step"]');
+      if (mobileActive) {
+        const listRect = el.mobileList.getBoundingClientRect();
+        const itemRect = mobileActive.getBoundingClientRect();
+        const target = el.mobileList.scrollTop + (itemRect.top - listRect.top) - el.mobileList.clientHeight / 3;
+        el.mobileList.scrollTop = Math.max(0, target);
+      }
+    }
+  }
+
+  function setGroupOpen(activeTrack) {
+    document.querySelectorAll('.nav-group').forEach((group) => { group.open = group.dataset.track === activeTrack; });
+  }
+
+  /* Below 760px the inspector sits directly after the slide head so the
+     reader meets Related, Roadblocks and State before the long body. */
+  function dockInspector() {
+    if (!inspector) return;
+    if (mobileQuery.matches) {
+      if (slideHead && slideHead.nextElementSibling !== inspector) slideHead.after(inspector);
+    } else if (inspector.parentElement !== shell) {
+      shell.append(inspector);
+    }
   }
 
   /* Render one slide. The router owns navigation, history and scrolling:
@@ -235,19 +309,33 @@
     el.title.textContent = slide.dataset.title;
     el.subtitle.textContent = slide.dataset.subtitle;
     el.kicker.textContent = slide.dataset.kicker;
-    el.count.textContent = `${pad(current)} / ${pad(lastSlide)}`;
+    el.count.textContent = `Slide ${pad(current)} · ${total} slides`;
     el.prev.disabled = current === 0;
     el.next.disabled = current === lastSlide;
     el.next.textContent = current === lastSlide ? 'You are at the end' : 'Next →';
+    document.querySelectorAll('[data-step]').forEach((button) => {
+      const delta = Number(button.dataset.step);
+      if (delta < 0) button.disabled = current === 0;
+      else {
+        button.disabled = current === lastSlide;
+        button.textContent = current === lastSlide ? 'You are at the end' : 'Next →';
+      }
+    });
     document.querySelectorAll('.nav-item').forEach((button) => {
       if (Number(button.dataset.go) === current) button.setAttribute('aria-current', 'step');
       else button.removeAttribute('aria-current');
     });
+    const activeTrack = trackOf(current);
+    if (activeTrack !== lastTrack) {
+      lastTrack = activeTrack;
+      setGroupOpen(activeTrack);
+    }
+    revealActiveNav();
     renderCaseBar(current);
     renderRelated(current);
     renderRoadblocks(current);
     renderState(current);
-    selectPanel('related');
+    selectPanel(currentPanel);
     el.mobileSummary.textContent = `Your learning route · Slide ${pad(current)}: ${slide.dataset.title}`;
     if (deckCard) {
       /* Restart the head entrance for any slide: drop the class, force a
@@ -257,19 +345,50 @@
       void deckCard.offsetWidth;
       deckCard.classList.add('is-entering');
     }
-    if (el.mobileNav.open) el.mobileNav.open = false;
+    if (focusAfterStep) {
+      focusAfterStep = false;
+      el.title.focus({ preventScroll: true });
+    }
+  }
+
+  function step(delta) {
+    focusAfterStep = true;
+    window.Route.goTo(current + delta, null);
   }
 
   renderNav();
+  dockInspector();
+  selectPanel('related');
+  if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', dockInspector);
+  window.addEventListener('resize', dockInspector);
+  document.addEventListener('DOMContentLoaded', () => selectPanel(currentPanel));
+  el.mobileNav.addEventListener('toggle', () => {
+    if (!el.mobileNav.open) return;
+    revealActiveNav();
+    window.requestAnimationFrame(revealActiveNav);
+  });
 
   document.addEventListener('click', (event) => {
+    const stepButton = event.target.closest('[data-step]');
+    if (stepButton) { step(Number(stepButton.dataset.step)); return; }
     const navButton = event.target.closest('[data-go]');
-    if (navButton) { window.Route.goTo(Number(navButton.dataset.go), null); return; }
+    if (navButton) {
+      if (el.mobileList && el.mobileList.contains(navButton)) el.mobileNav.open = false;
+      window.Route.goTo(Number(navButton.dataset.go), null);
+      return;
+    }
     const tab = event.target.closest('.inspector-tab');
     if (tab) selectPanel(tab.dataset.panel);
   });
-  el.prev.addEventListener('click', () => window.Route.goTo(current - 1, null));
-  el.next.addEventListener('click', () => window.Route.goTo(current + 1, null));
+  el.prev.addEventListener('click', () => step(-1));
+  el.next.addEventListener('click', () => step(1));
+  const skipLink = document.getElementById('skipLink');
+  if (skipLink && deckCard) {
+    skipLink.addEventListener('click', (event) => {
+      event.preventDefault();
+      deckCard.focus();
+    });
+  }
   document.addEventListener('keydown', (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     /* The palette is a modal above the deck: its keys belong to it, not

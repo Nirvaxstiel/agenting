@@ -1,5 +1,8 @@
 /* App shell: rail, case bar, deck frame, inspector, controls. */
 
+.skip-link { position: fixed; left: var(--s6); top: -4rem; z-index: 100; padding: var(--s3) var(--s5); border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-1); font-size: var(--fs-md); font-weight: var(--weight-bold); text-decoration: none; box-shadow: var(--shadow-hard); }
+.skip-link:focus { top: var(--s6); outline: 2px solid var(--accent); outline-offset: 2px; }
+
 .brand { display: inline-flex; align-items: center; gap: var(--s4); color: var(--ink-1); text-decoration: none; font-size: var(--fs-md); font-weight: var(--weight-bold); white-space: nowrap; }
 .brand-mark { display: grid; place-items: center; width: 29px; height: 29px; color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); }
 .tool-button { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: var(--s2) var(--s4); border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); font-size: var(--fs-md); line-height: 1; color: var(--ink-1); text-decoration: none; font-weight: var(--weight-semibold); cursor: pointer; }
@@ -81,6 +84,7 @@
 .nav-item[aria-current="step"] .nav-desc { color: var(--on-accent-muted); }
 .mobile-nav { display: none; }
 .mobile-controls { display: none; }
+.mobile-stepbar { display: none; }
 /* One scroll model: the column is a plain frame that does not clip, so the case
    bar's and deck card's hard shadows show on all four sides; the deck card is
    the only scroll container of the centre pane, so its overlay thumb is drawn
@@ -92,6 +96,7 @@
 .case-title strong { font-size: var(--fs-md); white-space: nowrap; }
 .case-title span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .case-status { flex: none; color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wider); text-shadow: var(--shadow-label); text-transform: uppercase; }
+.phase-current { display: none; }
 .phase-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: var(--s1); margin-top: var(--s4); }
 .phase-step { display: grid; gap: var(--s1); padding: 0; }
 .phase-line { height: 4px; border-radius: var(--r-pill); background: var(--line); }
@@ -104,6 +109,7 @@
 .phase-step.active span:last-child { color: var(--marker-ink); }
 .phase-step.active span:last-child::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: .3rem; background: var(--marker); vertical-align: .04em; }
 .deck-card { flex: 1 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; overflow-anchor: none; }
+.deck-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* Double rule under the head: the 50px geometric bar band (--rule-bars: a 10px
    bar then two 4px sub-bars) above a hairline, both pinned to the bottom edge.
    The head stays transparent so the card's own surface and corner ticks show. */
@@ -116,6 +122,7 @@
 /* Sentence case stays; the title gets a short underline rule instead of the
    pen's uppercase display face. */
 .slide-head h1 { max-width: 850px; margin: 0; font-size: var(--fs-display); line-height: 1.08; letter-spacing: var(--tracking-display); }
+.slide-head h1:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
 .slide-head h1::after { content: ""; display: block; width: 4.5rem; height: 3px; margin-top: var(--s5); border-radius: var(--r-pill); background: var(--accent); }
 .slide-subtitle { max-width: 830px; margin: var(--s5) 0 0; color: var(--ink-3); font-size: var(--fs-base); }
 .slide-content { min-height: 390px; padding: clamp(1.25rem,3vw,2.6rem); }
@@ -157,10 +164,10 @@
    lifted. */
 .inspector { min-height: 0; max-height: calc(100dvh - 2rem); overflow: hidden; display: flex; flex-direction: column; align-self: start; height: auto; }
 .inspector-head { flex: none; padding: var(--s6) var(--s6) var(--s5); border-bottom: 1px solid var(--line); }
-.inspector-tabs { flex: none; display: grid; grid-template-columns: repeat(3,1fr); gap: var(--s1); padding: var(--s3); border-bottom: 1px solid var(--line); background: var(--surface-soft); }
+.inspector-tabs { flex: none; display: grid; grid-template-columns: repeat(3,1fr); gap: var(--s1); padding: var(--s3) var(--s6); border-bottom: 1px solid var(--line); background: var(--surface-soft); }
 .inspector-tab { padding: var(--s3) var(--s1); color: var(--ink-4); font-size: var(--fs-md); font-weight: var(--weight-bold); }
 .inspector-tab[aria-selected="true"] { border-color: var(--select-line); background: var(--select); color: var(--accent-dark); }
-.inspector-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: var(--s5); }
+.inspector-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: var(--s5) var(--s6); }
 .panel-view { display: none; }
 .panel-view.active { display: block; }
 .panel-intro { margin: 0 0 var(--s5); }
