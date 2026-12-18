@@ -5,7 +5,7 @@
               <p><b>For this guide, an AI agent is a software system given an objective that uses a {{ref:model|model}} to help choose what to do, uses {{ref:tools|tools}} to act on its environment, observes the results, and decides what to do next.</b> It continues until the task is complete, blocked, stopped, or handed back to a person.</p>
               <p>It does not need consciousness or human-like independence; here, <b>agency</b> means the practical ability to pursue an objective through decisions and actions.</p>
             </div>
-            <p>The loop of ask, act and check makes the system an agent. The app asks the model what to do next, acts on the answer, checks the result, and repeats until the work is done. The window is only where you talk.</p>
+            <p>The loop of ask, act and check makes the system an agent. The window is only where you talk.</p>
             <div class="two-col">
               <div class="mini-card box box--md"><span class="tag">THE SOFTWARE YOU OPEN</span><h3>AI app</h3><p>The software you install and type into is the <b>AI app</b>. This guide says AI app for the software you open.</p></div>
               <div class="mini-card box box--md"><span class="tag">THE MACHINERY INSIDE</span><h3>Harness</h3><p>The <b>harness</b> is the technical name for the same thing, used by people who build agents, so the two words are interchangeable. This guide says harness when it means the machinery inside that runs the loop.</p></div>
@@ -34,7 +34,6 @@
             </tbody></table></div>
             <p class="caption">Each track stands alone.</p>
             <div class="callout good"><p><b>The question this guide answers:</b> what has to exist between a request from a person and a useful change in the world?</p></div>
-            <div class="callout"><h3>Why the entry point is confusing</h3><p>You may already pay for an AI service, or have seen impressive work from a model while your own results were inconsistent. This guide separates those moving parts.</p></div>
             <h2>Seven places an agent can show up</h2>
             <p>Each can do the same job; they differ in where you type, where the work runs, and what you review afterwards. None is more an agent than another: an agent is a program with a loop, not a kind of window.</p>
             <div class="iface-grid">
@@ -73,7 +72,6 @@
               </figure>
             </div>
             <p class="caption">Screenshots as of December 2026. All seven run the same loop defined above.</p>
-            <p><b>How this guide uses these words:</b> these definitions apply throughout; where a term is disputed, this guide describes the responsibility rather than arguing over the label.</p>
             <h2>What you should get out of it</h2>
             <div class="criteria">
               <div class="criterion box box--soft"><b>01</b><span>Understand what an AI model does, and what it does not do.</span></div>
@@ -122,9 +120,9 @@
             </div>
             <p>That repeat is the loop.</p>
             <p>Installing one is the only setup step this run asks: one AI app and one copy of the example folder from {{ref:request|your first agent task}}, with no configuration.</p>
-            <p>In this example we use OpenCode: it has a desktop app and a free tier. The table below compares the options.</p>
+            <p>In this example we use OpenCode: it has a desktop app and a free tier.</p>
             <h2>Which AI app?</h2>
-            <p>The names below are the ones whose current docs this guide could check. The list is not exhaustive. They are examples of a kind of thing, not a ranking. The guide has no benchmarks of its own, so it names kinds and leaves the comparison to your task.</p>
+            <p>The names below are the ones whose current docs this guide could check. The list is not exhaustive. They are examples of a kind of thing, not a ranking.</p>
             <div class="callout"><p><b>How to read the table:</b> read the left column, which is the part that stays true, and treat the middle column as a snapshot as of December 2026.</p></div>
             <div class="table-wrap"><table><thead><tr><th>What you want</th><th>Options worth investigating</th><th>Why start there</th></tr></thead><tbody>
               <tr><td>A packaged desktop experience</td><td>ChatGPT desktop and similar provider apps</td><td>Less setup. Useful for learning the workflow before changing components.</td></tr>
@@ -133,12 +131,13 @@
               <tr><td>A lean, highly configurable runtime</td><td>Pi</td><td>More control and flexibility. Expects more familiarity with the moving parts.</td></tr>
               <tr><td>A more persistent, extensible assistant</td><td>Hermes, OpenClaw, OpenHands</td><td>Worth investigating when you want longer-lived workflows, integrations, or broader {{ref:delegation|orchestration}}.</td></tr>
             </tbody></table></div>
-            <p class="muted small">These are starting points to investigate, not a guarantee of current plan features. Check each project's official documentation, supported authentication methods, permissions, and data policies before connecting sensitive work.</p>
+            <p class="muted small">These are starting points to investigate, not a guarantee of current plan features.</p>
             <h2>If you want to follow along</h2>
-            <p>The route follows one folder from start to finish. To follow it yourself, make a copy of a folder you can lose.</p>
-            <p>The {{word:files}} example files from {{ref:request|your first agent task}} give you the same story, and any scratch folder with a few files in it works just as well: twelve files is not a rule.</p>
+            <div class="steps">
+              <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Make a copy of a folder you can lose</h3><p>The route follows one folder from start to finish. The {{word:files}} example files from {{ref:request|your first agent task}} give you the same story, and any scratch folder with a few files in it works just as well: twelve files is not a rule.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Name it the copy</h3><p>Name it something obvious. This slide and the rest of the route call it the copy.</p></div></div>
+            </div>
             <div class="callout warning"><p><b>Never point a first run at your Downloads folder.</b> The point is that nothing in the copy matters, so a wrong move costs nothing.</p></div>
-            <p>Name it something obvious. This slide and the rest of the route call it the copy.</p>
             <h2>Install, launch, open</h2>
             <div class="guides" data-guides-mount>
               <div class="steps">
@@ -215,7 +214,7 @@
 
 <article data-key="first-run-settings" data-tip="Shows four settings to find before starting: approvals, allow and deny lists, the model picker, and visible steps." data-rail="First run: set the switches" data-note="Approvals, lists, model picker, visible steps" data-map="Set the switches" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Set the switches before you follow along" data-subtitle="A few settings decide what the agent may change and how much you can see while it works.">
             <p class="lead">The app now answers and changes files. Before following the rest of the guide, find four settings. Defaults differ by version and installation, so locate each one by what it does.</p>
-            <p>The table below gives the app route and the command line route for each of the five example {{ref:harness|harnesses}}. The docs link under each box is the authority when a label has moved. The OpenCode desktop app's own labels are not documented: its docs cover the terminal, the config files and the Console Policies page. Pick your harness, or choose All to compare.</p>
+            <p>The table below gives the app route and the command line route for each of the five example {{ref:harness|harnesses}}. Pick your harness, or choose All to compare.</p>
             <div data-switches-mount>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Approvals before writes</h3><p>Keep the app asking before it creates, moves, or deletes a file. Automatic approval is reasonable only for a folder you can lose, such as the copy. Notice when the prompt stops appearing.</p></div></div>
@@ -405,7 +404,6 @@
             </ul>
             <p>The surrounding AI app decides what gets supplied. It chooses which history, notes or retrieved items enter the next request, and the model sees only that selection. Products differ in what they offer and what they call it.</p>
             <div class="callout warning"><p><b>Persistence is not truth.</b> A stored note can be stale, incomplete, irrelevant or wrong. A summary can lose the detail that mattered. Retrieval is a guess about relevance, so the model receives what was kept and retrieved, not a record of what happened.</p></div>
-            <div class="callout"><p><b>Months later:</b> an agent that organized a project months ago only remembers what was persisted and retrieved. Those decisions are in the request only if something wrote them down and something fetched them back. Nothing in the model carries them.</p></div>
             <h2>Retrieval should match the problem</h2>
             <p>Sometimes a filename search or a plain text search with a {{ref:tool-basics|tool}} such as <code class="inline-code box box--xs box--soft">grep</code> is enough. For code, a search that understands structure can find matches. Full-text search, databases, or a retrieval method that matches on meaning may help when the information is harder to locate.</p>
             <p>Retrieval-augmented generation (RAG) is one useful pattern: retrieve relevant information and supply it to the model. It is not a mandatory layer for every AI app.</p>

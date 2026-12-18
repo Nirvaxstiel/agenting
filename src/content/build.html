@@ -440,7 +440,6 @@ invoice_042.pdf</pre></div>
     <tr><td><code class="inline-code box box--xs box--soft">move a.pdf Invoices\</code></td><td><code class="inline-code box box--xs box--soft">mv a.pdf Invoices/</code></td><td>Moves a file into a folder.</td><td>Drag and drop.</td></tr>
     <tr><td><code class="inline-code box box--xs box--soft">copy a.pdf b.pdf</code></td><td><code class="inline-code box box--xs box--soft">cp a.pdf b.pdf</code></td><td>Copies a file.</td><td>Copy, paste.</td></tr>
   </tbody></table></div>
-  <div class="callout"><h3>Both vocabularies on one machine</h3><p>If you would rather use the Unix names on Windows, Microsoft ships them. Coreutils for Windows is a preview package, installed with <code class="inline-code box box--xs box--soft">winget install Microsoft.Coreutils</code>, that adds <code class="inline-code box box--xs box--soft">ls</code>, <code class="inline-code box box--xs box--soft">cat</code>, <code class="inline-code box box--xs box--soft">grep</code>, <code class="inline-code box box--xs box--soft">find</code> and the rest to PowerShell.</p><p>Some names collide with PowerShell's own aliases, so which one runs depends on your shell and your PATH. The project documents the conflicts. It is a convenience, not a requirement, and nothing in this guide needs it. <a href="https://learn.microsoft.com/en-us/windows/core-utils/overview" target="_blank" rel="noopener">Coreutils for Windows overview</a>.</p></div>
   <p>These are the same operations. The difference is the input device: a mouse points at a window, a <span class="kw">command line</span> writes a name. People who work in it every day say a command line is faster and more predictable for repetitive work. That is not the reason it matters here.</p>
   <div class="callout"><h3>Why a model ends up at the command line</h3><p>A {{ref:model|model}} produces text. If it is going to act, the action has to be something text can address: a program name with arguments, a function call, a URL. A command line is the thinnest interface of that kind that already exists on every machine. It is not that the command line is better than your mouse. It is that a mouse is not something text can hold.</p></div>
   <h2>Computer use changes the input, not the loop</h2>
@@ -453,7 +452,7 @@ invoice_042.pdf</pre></div>
     <div class="mini-card box box--md"><span class="tag">WHAT THE COMMAND LINE IS GOOD FOR HERE</span><h3>One call per action</h3><p>Easy to log, easy to allow-list, easy to run with limited permissions, cheap per step.</p></div>
     <div class="mini-card box box--md"><span class="tag">WHAT IT IS NOT</span><h3>Safe by default</h3><p><code class="inline-code box box--xs box--soft">rm -rf</code> deletes files with no confirmation, and an agent that can run commands can make that mistake. A {{ref:safeguards|permission layer}} is not optional if the tool can delete.</p></div>
   </div>
-  <div class="callout warning"><p><b>The commands differ by system.</b> On Windows the classic shells use <code class="inline-code box box--xs box--soft">dir</code>, <code class="inline-code box box--xs box--soft">copy</code>, <code class="inline-code box box--xs box--soft">move</code> and <code class="inline-code box box--xs box--soft">mkdir</code>. In PowerShell, <code class="inline-code box box--xs box--soft">ls</code> works as an alias. If a command "is not found", that is the usual reason.</p></div>
+  <div class="callout warning"><p><b>The commands differ by system.</b> In PowerShell, <code class="inline-code box box--xs box--soft">ls</code> works as an alias. If a command "is not found", that is the usual reason.</p></div>
   <div class="callout good"><p>You can learn the {{ref:loop|loop}} in an afternoon, and the fundamentals do not expire when a product changes its interface. That is a cheaper thing to own than fluency in one vendor's buttons.</p></div>
 </article>
 
@@ -573,7 +572,7 @@ invoice_042.pdf</pre></div>
   <p>A skill is a reusable package of {{ref:where-text-goes|instructions}} and procedures, plus optional scripts and reference files. It adds no {{ref:model|model}}, no agent and no tool. It changes how an existing agent approaches a class of task.</p>
   <p>Skills are usually written in Markdown, plain text that people and models both read: a <code class="inline-code box box--xs box--soft">SKILL.md</code> file with a name, a short description and the instructions, and optional scripts or reference files beside it. An agent finds them by convention, for example a folder such as <code class="inline-code box box--xs box--soft">skills/&lt;name&gt;/</code>, filenames the harness reads, or a text search with a tool like <code class="inline-code box box--xs box--soft">grep</code>.</p>
   <p>Loading is staged using {{ref:capabilities|progressive disclosure}}.</p>
-  <p>A skill is not a smaller agent. It carries task knowledge; the agent is the system that pursues the objective. The format is also a convention, not a universal standard: products name and arrange these things differently, using words such as plugins, commands or custom instructions.</p>
+  <p>A skill is not a smaller agent. It carries task knowledge; the agent is the system that pursues the objective.</p>
   <div class="callout warning"><p><b>A skill is text supplied in context.</b> Instructions you did not write are still untrusted input, and a skill that ships scripts asks you to trust code. A script is still a resource the harness has to permit and run, so the layers on {{slide:safeguards}} apply.</p></div>
   <div class="callout good"><p><b>Nothing in the loop changed.</b> The {{ref:loop|loop}} from {{slide:loop}} runs whichever tool is in its list, and {{slide:services}} shows why every tool has the same shape.</p></div>
   <p>A <span class="kw">project file</span> such as CLAUDE.md or AGENTS.md is a plain text file the project leaves for the agent to read before it starts.</p>
@@ -594,7 +593,7 @@ invoice_042.pdf</pre></div>
     <tr><td>Retrieved documents</td><td>A user turn, from the search or retrieval step</td><td>Your program</td></tr>
   </tbody></table></div>
   <p>Products name and arrange these differently. The list keeps the same shape.</p>
-  <div class="callout warning"><p><b>Instructions you did not write are still input text.</b> A file from a project, a skill installed from a repository, a search result and a tool listing all sit in the same list as your own words. The roles label who wrote a message; they do not make its text trusted. {{Slide:tool-result}} made the same point about tool results.</p></div>
+  <div class="callout warning"><p><b>The roles label who wrote a message; they do not make its text trusted.</b> {{Slide:tool-result}} made the same point about tool results.</p></div>
   <div class="callout good"><p><b>The {{ref:context-grows|whole list}} goes to the model on every call.</b></p></div>
 </article>
 
