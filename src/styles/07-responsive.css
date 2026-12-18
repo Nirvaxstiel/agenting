@@ -16,9 +16,11 @@
       .inspector-body { max-height: 330px; }
     }
 @media (max-width: 760px) {
-      .app-shell { display: block; height: auto; overflow: visible; padding: var(--s4); }
+      .app-shell { display: block; height: auto; overflow: visible; padding: var(--s4) var(--s4) 5rem; }
       .side-nav { display: none; }
       .mobile-controls { display: flex; align-items: center; gap: var(--s3); margin-bottom: var(--s4); padding: var(--s3) var(--s4); }
+      .mobile-stepbar { display: flex; gap: var(--s3); position: fixed; left: var(--s4); right: var(--s4); bottom: var(--s4); z-index: 30; padding: var(--s3); }
+      .mobile-stepbar .control { flex: 1; min-height: 44px; }
       .mobile-controls .brand { flex: 1; min-width: 0; overflow: hidden; }
       .mobile-controls .brand > span:last-child { overflow: hidden; text-overflow: ellipsis; }
       .mobile-controls .history-controls { flex: none; }
@@ -29,7 +31,13 @@
       .mobile-nav .nav-item { display: grid; }
       .casebar { margin-bottom: var(--s4); }
       .case-title span { display: none; }
+      .phase-step { min-height: 44px; align-content: start; }
+      .phase-step span:last-child { display: none; }
+      .phase-current { display: block; margin-top: var(--s3); color: var(--marker-ink); font-size: var(--fs-sm); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
+      .phase-current:empty { display: none; }
+      .phase-current::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: .3rem; background: var(--marker); vertical-align: .04em; }
       .deck-card { min-height: 600px; }
+      .deck-card > .inspector { margin: var(--s5) var(--s6) 0; }
       .slide-head { padding: var(--s7) var(--s6) var(--s6); }
       .slide-content { padding: var(--s6); }
       .two-col, .three-col, .branch-grid, .switch-cols { grid-template-columns: 1fr; }
@@ -38,7 +46,8 @@
       .inspector { margin-top: var(--s5); }
       .inspector-body { max-height: none; }
       .nav-controls .caption { display: none; }
-      .control { min-height: 42px; }
+      .tool-button, .chooser-tab, .control, .phase-step, .inspector-tab { min-height: 44px; }
+      .tool-button.icon { min-width: 44px; }
     }
 /* The reduced-motion off-switch lives in 09-motion.css, which loads after this
    file and turns every animation and transition off outright. */

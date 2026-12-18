@@ -37,7 +37,7 @@
     const g = make('g', { class: 'concept-node', tabindex: '0', role: 'button', 'aria-label': node.label + ': ' + node.sub });
     g.dataset.id = node.id;
     g.append(make('rect', {
-      x: node.x - BOX_W / 2, y: node.y - BOX_H / 2, width: BOX_W, height: BOX_H, rx: 12,
+      x: node.x - BOX_W / 2, y: node.y - BOX_H / 2, width: BOX_W, height: BOX_H, rx: 0,
     }));
     const title = make('text', { class: 'n-title', x: node.x, y: node.y - 4 });
     title.textContent = node.label;
