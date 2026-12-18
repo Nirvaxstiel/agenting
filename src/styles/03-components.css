@@ -138,6 +138,11 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .pill { display: inline-flex; align-items: center; gap: var(--s1); padding: var(--s1) var(--s3); color: var(--ink-3); font-size: var(--fs-xs); font-weight: var(--weight-semibold); }
 .pill.active { border-color: var(--select-line); background: var(--select); color: var(--accent-dark); }
 .pill.fallback { border-color: var(--warning-border); background: var(--warning-soft); color: var(--warning-ink); }
+/* A pill inside a sentence keeps the label look but gives up its vertical
+   padding: the padding box would clear the 22.5px line box and open a gap
+   above and below that line. The inherited line-height already pads the
+   caps inside the border. */
+.pill.inline { padding-block: 0; }
 /* Install guide chooser: a tablist over the harness registry in
    content/install.data.js. Tabs use the pill geometry with the ghost button
    shell; the selected tab takes the shared --select surface, and the hover
