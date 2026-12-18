@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-slim
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - run: python3 tools/build.py
       - run: python3 tools/lint.py
       - run: cp dist/agenting.html dist/index.html

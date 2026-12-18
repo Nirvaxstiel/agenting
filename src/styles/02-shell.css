@@ -178,6 +178,20 @@
 .inspector-tab { padding: var(--s3) var(--s1); color: var(--ink-4); font-size: var(--fs-md); font-weight: var(--weight-bold); }
 .inspector-tab[aria-selected="true"] { border-color: var(--select-line); background: var(--select); color: var(--accent-dark); }
 .inspector-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: var(--s5) var(--s6); }
+/* The right column stacks the inspector and the update check: the column
+   stretches to the shell row, the inspector hugs its content, and the check
+   pins to the bottom of whatever space the inspector leaves. */
+.inspector-column { display: flex; flex-direction: column; gap: var(--s6); min-height: 0; min-width: 0; }
+.inspector-column > .inspector { flex: 0 1 auto; }
+.update-check { flex: none; margin-top: auto; padding: var(--s5) var(--s6); }
+.update-title { display: flex; align-items: center; gap: var(--s4); margin: 0 0 var(--s4); color: var(--ink-1); font-size: var(--fs-md); }
+.update-dot { flex: none; width: 8px; height: 8px; background: var(--marker); }
+.update-note { margin: 0 0 var(--s5); color: var(--ink-3); font-size: var(--fs-sm); }
+.update-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4); }
+.update-log { min-width: 0; }
+.update-log summary { cursor: pointer; color: var(--ink-3); font-size: var(--fs-sm); font-weight: var(--weight-bold); }
+.update-log ul { margin: var(--s4) 0 0; padding-left: var(--s5); max-height: 9rem; overflow: auto; color: var(--ink-3); font-size: var(--fs-sm); }
+.update-log li { margin: 0 0 var(--s2); }
 .panel-view { display: none; }
 .panel-view.active { display: block; }
 .panel-intro { margin: 0 0 var(--s5); }

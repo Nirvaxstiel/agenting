@@ -48,6 +48,7 @@
   const shell = document.querySelector('.app-shell');
   const railPane = byId('railGroups');
   const inspector = document.querySelector('.inspector');
+  const inspectorHome = document.querySelector('.inspector-column') || shell;
   const slideHead = document.querySelector('.slide-head');
   const tablist = document.querySelector('.inspector-tabs');
   const inspectorTabs = [...document.querySelectorAll('.inspector-tab')];
@@ -295,8 +296,8 @@
     if (!inspector) return;
     if (mobileQuery.matches) {
       if (slideHead && slideHead.nextElementSibling !== inspector) slideHead.after(inspector);
-    } else if (inspector.parentElement !== shell) {
-      shell.append(inspector);
+    } else if (inspector.parentElement !== inspectorHome) {
+      inspectorHome.append(inspector);
     }
   }
 

@@ -93,7 +93,8 @@
       </section>
     </main>
 
-    <aside class="inspector card" aria-label="Contextual information">
+    <div class="inspector-column">
+      <aside class="inspector card" aria-label="Contextual information">
       <div class="inspector-head"><strong>Explore this point</strong><span class="caption">Related ideas, roadblocks, and the current state.</span></div>
       <div class="inspector-tabs" role="tablist" aria-label="Inspector panels">
         <button class="inspector-tab button button--ghost" role="tab" id="tab-related" aria-controls="panel-related" data-panel="related" aria-selected="true">Related</button>
@@ -105,7 +106,16 @@
         <section class="panel-view" id="panel-roadblocks" role="tabpanel" aria-labelledby="tab-roadblocks"><p class="panel-intro">Common things that interrupt this part of the work. Open one to see a cause and a practical response.</p><div id="roadblockList"></div><div id="roadblockDetail" aria-live="polite"></div></section>
         <section class="panel-view" id="panel-state" role="tabpanel" aria-labelledby="tab-state"><p class="panel-intro">What exists at this point in the example. This changes as the story progresses.</p><div class="state-list" id="stateList"></div></section>
       </div>
-    </aside>
+      </aside>
+      <section class="update-check card" id="updateCheck" aria-live="polite" hidden>
+        <p class="update-title"><span class="update-dot" aria-hidden="true"></span><strong id="updateCount"></strong></p>
+        <p class="update-note">You opened this page before they landed. Refresh to read the latest.</p>
+        <div class="update-actions">
+          <button class="button primary update-refresh" id="updateRefresh" type="button">Refresh</button>
+          <details class="update-log"><summary>What changed</summary><ul id="updateList"></ul></details>
+        </div>
+      </section>
+    </div>
   </div>
 
   <div class="cmdk-backdrop" id="cmdk" hidden>
@@ -135,6 +145,7 @@
   <script src="content/schools.data.js"></script>
   <script src="content/map.data.js"></script>
   <script src="content/map.graph.js"></script>
+  <!--@build-->
   <!--@refs-->
   <script src="js/00-scroll.js"></script>
   <script src="js/01-deck.js"></script>
@@ -150,6 +161,7 @@
   <script src="js/13-switches.js"></script>
   <script src="js/14-schools.js"></script>
   <script src="js/15-link-tip.js"></script>
+  <script src="js/16-update-check.js"></script>
   <script src="js/06-boot.js"></script>
 </body>
 </html>

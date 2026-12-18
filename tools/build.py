@@ -7,6 +7,7 @@ from html import escape as escape_html
 import base64
 import json
 import re
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -15,6 +16,8 @@ CONTENT = SRC / "content"
 MANIFEST = CONTENT / "slides.json"
 COUNTS = CONTENT / "counts.json"
 OUT = ROOT / "dist" / "agenting.html"
+VERSION = ROOT / "dist" / "version.json"
+LOG_DEPTH = 30
 INCLUDE = re.compile(r"<!--@include:([^>]+?)-->")
 LINK = re.compile(r'<link rel="stylesheet" href="([^"]+)">')
 SCRIPT = re.compile(r'<script src="([^"]+)"></script>')
@@ -462,6 +465,23 @@ def resolve_js(text, indexes, counts, where):
     return resolve_text(text, indexes, counts, where)
 
 
+def git_log(commit_count):
+    """The last commits that changed the page, newest first, or None outside a checkout."""
+    try:
+        done = subprocess.run(
+            ["git", "log", f"-{commit_count}", "--pretty=format:%h%x1f%s", "--", "src", "tools"],
+            cwd=ROOT, capture_output=True, text=True, check=True,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    entries = []
+    for line in done.stdout.splitlines():
+        sha, sep, subject = line.partition("\x1f")
+        if sep:
+            entries.append({"sha": sha, "subject": subject})
+    return entries or None
+
+
 def main():
     tracks, order = load_manifest()
     base_counts = load_counts()
@@ -522,6 +542,13 @@ def main():
         raise BuildError("index.html: <!--@slides--> marker not found")
     if "<!--@refs-->" not in html:
         raise BuildError("index.html: <!--@refs--> marker not found")
+    if "<!--@build-->" not in html:
+        raise BuildError("index.html: <!--@build--> marker not found")
+    stamp = git_log(LOG_DEPTH)
+    build_block = ""
+    if stamp:
+        build_block = "<script>\nwindow.DECK_BUILD = " + json.dumps({"sha": stamp[0]["sha"]}) + ";\n</script>"
+    html = html.replace("<!--@build-->", build_block)
     html = html.replace("<!--@refs-->", refs_block)
     html = html.replace("<!--@slides-->", "\n".join(slides_html))
     html = resolve_html(html, indexes, counts, "index.html")
@@ -545,7 +572,11 @@ def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT, "w", encoding="utf-8", newline="") as output_file:
         output_file.write(html)
+    version = {"sha": stamp[0]["sha"] if stamp else None, "log": stamp or []}
+    with open(VERSION, "w", encoding="utf-8", newline="") as version_file:
+        version_file.write(json.dumps(version) + "\n")
     print(f"{OUT.name}: {len(html):,} bytes, {len(order)} slides -> {OUT}")
+    print(f"{VERSION.name}: {len(version['log'])} commits, head {version['sha'] or 'no git stamp'}")
     for key, _, _ in order:
         ref_counts = refs_by_slide[key]
         print(f"refs: {key}: {len(ref_counts)} distinct, {sum(ref_counts.values())} mentions")
