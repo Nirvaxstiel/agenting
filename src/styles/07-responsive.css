@@ -60,7 +60,7 @@
       .criteria { grid-template-columns: 1fr; }
       .inspector { margin-top: var(--s5); }
       .inspector-body { max-height: none; }
-      .nav-controls .caption { display: none; }
+      .nav-controls { display: none; }
       .tool-button, .chooser-tab, .control, .phase-step, .inspector-tab { min-height: 44px; }
       .tool-button.icon { min-width: 44px; }
     }
