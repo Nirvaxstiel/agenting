@@ -67,4 +67,57 @@
   document.querySelectorAll('.code[data-lang="python"] .code-text, [data-lang="python"]:not(.code), .iface-code').forEach((el) => {
     el.innerHTML = highlight(el.textContent);
   });
+
+  /* JSON and Python-literal output in the run boxes: keys, strings, numbers and
+     the three literals get the syntax hues so a result reads like data rather
+     than like a paragraph. */
+  function highlightData(src) {
+    let out = '';
+    let i = 0;
+    while (i < src.length) {
+      const ch = src[i];
+      if (ch === '"' || ch === "'") {
+        let j = i + 1;
+        while (j < src.length) {
+          if (src[j] === '\\') { j += 2; continue; }
+          if (src[j] === ch) { j += 1; break; }
+          j += 1;
+        }
+        const text = src.slice(i, j);
+        let k = j;
+        while (k < src.length && src[k] === ' ') k += 1;
+        out += '<span class="' + (src[k] === ':' ? 'tok-kw' : 'tok-str') + '">' + esc(text) + '</span>';
+        i = j;
+        continue;
+      }
+      if (isDigit(ch) || (ch === '-' && isDigit(src[i + 1] || ''))) {
+        let j = i + 1;
+        while (j < src.length && (isDigit(src[j]) || src[j] === '.')) j += 1;
+        out += '<span class="tok-num">' + esc(src.slice(i, j)) + '</span>';
+        i = j;
+        continue;
+      }
+      if (isWord(ch)) {
+        let j = i;
+        while (j < src.length && isWord(src[j])) j += 1;
+        const word = src.slice(i, j);
+        const literal = ['true', 'false', 'null', 'True', 'False', 'None'].indexOf(word) !== -1;
+        out += literal ? '<span class="tok-const">' + esc(word) + '</span>' : esc(word);
+        i = j;
+        continue;
+      }
+      if ('{}[]:,'.indexOf(ch) !== -1) {
+        out += '<span class="tok-com">' + esc(ch) + '</span>';
+        i += 1;
+        continue;
+      }
+      out += esc(ch);
+      i += 1;
+    }
+    return out;
+  }
+
+  document.querySelectorAll('[data-lang="data"]').forEach((el) => {
+    el.innerHTML = highlightData(el.textContent);
+  });
 })();

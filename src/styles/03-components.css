@@ -86,6 +86,26 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .diagram-box.emphasis { border: 1px solid var(--accent); background: var(--select); }
 .arrow { color: var(--ink-5); font-size: var(--fs-lg); font-weight: var(--weight-bold); }
 .codebox { overflow-x: auto; margin: var(--s5) 0; padding: var(--s6) var(--s6); color: var(--ink-2); font: var(--fs-md)/var(--leading-relaxed) var(--mono); white-space: pre; }
+/* A diff: removed lines on the danger family, added lines on the good (select)
+   family, each with a sign, the line, and an inlay hint that says what the
+   line means. Hints take ink-3, the faintest step that clears 4.5:1 on both
+   surfaces. */
+.codebox.diff { display: grid; gap: 2px; padding: var(--s5) var(--s5); white-space: normal; }
+.diff-line { display: flex; align-items: baseline; gap: var(--s3); padding: .08rem var(--s4) .08rem var(--s3); border-left: 3px solid transparent; }
+.diff-sign { flex: none; width: 1ch; font-weight: var(--weight-bold); }
+.diff-text { flex: none; white-space: pre-wrap; overflow-wrap: anywhere; }
+.diff-hint { color: var(--ink-3); font: italic var(--fs-sm)/var(--leading-normal) var(--sans); }
+.diff-del { border-left-color: var(--danger-line); background: var(--danger-soft); }
+.diff-del .diff-sign, .diff-del .diff-text { color: var(--danger-ink); }
+.diff-add { border-left-color: var(--good-line); background: var(--select); }
+.diff-add .diff-sign, .diff-add .diff-text { color: var(--accent-dark); }
+/* The execution loop as a numbered ladder: mono lines, an accent step number,
+   and the return step set off by a dashed rule with the loop glyph. */
+.loop-steps { display: grid; gap: var(--s2); margin: var(--s5) 0; padding: var(--s5) var(--s6); list-style: none; color: var(--ink-2); font: var(--fs-md)/var(--leading-relaxed) var(--mono); }
+.loop-steps li { display: grid; grid-template-columns: 1.4rem 1fr; align-items: baseline; gap: var(--s3); }
+.loop-no { color: var(--accent); font-weight: var(--weight-bold); }
+.loop-return { margin-top: var(--s2); padding-top: var(--s2); border-top: 1px dashed var(--line-strong); }
+.loop-return .loop-no { color: var(--marker); }
 .inline-code { padding: .08rem var(--s1); color: var(--accent-dark); font: var(--fs-md) var(--mono); }
 /* Inline code reads as a keyword chip: accent ink on the warm tint, overriding
    the .box--soft fill that the markup also carries. Measured light 7.28:1, dark

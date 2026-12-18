@@ -143,7 +143,7 @@ done</pre></div>
     <div class="code-line"><span class="code-text">data = json.loads(response.read())</span><span class="code-note">Turn the reply text back into fields.</span></div>
     <div class="code-line"><span class="code-text">text = data["choices"][0]["message"]["content"]</span><span class="code-note">The model's answer is nested inside the reply. Dig it out by name.</span></div>
   </div>
-  <div class="runbox box box--md box--sunken"><div class="runbox-head"><span>What comes back</span><span>scripted</span></div><pre class="runbox-body">{
+  <div class="runbox box box--md box--sunken"><div class="runbox-head"><span>What comes back</span><span>scripted</span></div><pre class="runbox-body" data-lang="data">{
   "choices": [
     { "message": { "role": "assistant",
                    "content": "1. invoices\n2. photographs\n3. spreadsheets" } }
@@ -201,7 +201,7 @@ except json.JSONDecodeError:
     decision = None</span><span class="code-note">Try to read it as JSON. If it is not JSON, keep going with <b>None</b> instead of crashing.</span></div>
     <div class="code-line"><span class="code-text">print(decision)</span><span class="code-note">Now a dictionary you can look things up in: <b>decision["action"]</b>.</span></div>
   </div>
-  <div class="runbox box box--md box--sunken"><div class="runbox-head"><span>Two runs, two outcomes</span><span>scripted</span></div><pre class="runbox-body">{'action': 'move', 'file': 'invoice_042.pdf', 'to': 'Invoices'}
+  <div class="runbox box box--md box--sunken"><div class="runbox-head"><span>Two runs, two outcomes</span><span>scripted</span></div><pre class="runbox-body" data-lang="data">{'action': 'move', 'file': 'invoice_042.pdf', 'to': 'Invoices'}
 
 None</pre></div>
   <p>The second run is the one that matters. The {{ref:model|model}} answered with a polite sentence instead of the JSON it was asked for. The program did not crash; it got <code class="inline-code box box--xs box--soft">None</code> and can now decide what to do: ask again, skip the file, or stop and report.</p>
@@ -252,7 +252,7 @@ else:
     <div class="code-line"><span class="code-text">    return {"ok": True, "moved": file, "to": to}</span><span class="code-note">Hand a value back to whoever called it. This is the tool result.</span></div>
     <div class="code-line"><span class="code-text">print(move_file("invoice_042.pdf", "Invoices"))</span><span class="code-note">Call it and print what comes back.</span></div>
   </div>
-  <div class="runbox box box--md box--sunken"><div class="runbox-head"><span>What you see</span><span>scripted</span></div><pre class="runbox-body">{'ok': True, 'moved': 'invoice_042.pdf', 'to': 'Invoices'}</pre></div>
+  <div class="runbox box box--md box--sunken"><div class="runbox-head"><span>What you see</span><span>scripted</span></div><pre class="runbox-body" data-lang="data">{'ok': True, 'moved': 'invoice_042.pdf', 'to': 'Invoices'}</pre></div>
   <h2>Why pretend first</h2>
   <div class="three-col">
     <div class="mini-card box box--md"><span class="tag">IT IS SAFE</span><h3>Nothing can break</h3><p>A mock cannot delete or overwrite. You can run the loop as often as you like while you learn its shape.</p></div>
@@ -288,7 +288,7 @@ else:
     <div class="code-line"><span class="code-text">MESSAGES.append({"role": "user", "content": json.dumps(result)})</span><span class="code-note">Add the result as the next message. JSON turns the dictionary back into text.</span></div>
     <div class="code-line"><span class="code-text">reply = ask_model(MESSAGES)</span><span class="code-note">The next request sends the {{ref:context-grows|whole list again}}, not just the new line.</span></div>
   </div>
-  <div class="runbox box box--md box--sunken"><div class="runbox-head"><span>What the second request contains</span><span>scripted</span></div><pre class="runbox-body">[
+  <div class="runbox box box--md box--sunken"><div class="runbox-head"><span>What the second request contains</span><span>scripted</span></div><pre class="runbox-body" data-lang="data">[
   {"role": "user",      "content": "Organize these files. Reply with JSON only."},
   {"role": "assistant", "content": "{\"action\": \"list\"}"},
   {"role": "user",      "content": "{\"files\": [\"invoice_042.pdf\", \"IMG_0821.jpg\"]}"}

@@ -142,8 +142,10 @@
             <h2>One tiny task</h2>
             <div class="callout"><p>“Create a file named hello.txt in this folder with one line of text, then tell me what you changed.” Any equally small task works, such as adding a line to an existing note in the copy.</p></div>
             <p>A diff for hello.txt looks like this:</p>
-            <div class="codebox box box--md box--code">- Hello
-+ Hello from the first run</div>
+            <div class="codebox box box--md box--code diff">
+              <div class="diff-line diff-del"><span class="diff-sign">-</span><span class="diff-text">Hello</span><span class="diff-hint">the line the file has now</span></div>
+              <div class="diff-line diff-add"><span class="diff-sign">+</span><span class="diff-text">Hello from the first run</span><span class="diff-hint">the line after the change</span></div>
+            </div>
             <h2>Read the change</h2>
             <p>A diff shows the lines a change adds or removes. Read it before accepting anything: the path is inside your copy, the content is what you asked for, and no other file moved. The same spine appears later in the guide as {{ref:review|review before action}} and {{ref:execute|executing and verifying}}.</p>
             <h2>Undo it</h2>
@@ -297,14 +299,16 @@
               <div class="diagram-row from-3"><div class="diagram-box" data-node="result"><strong>Tool result</strong><span>Success or error</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box emphasis" data-node="verify"><strong>Verify state</strong><span>Check actual destination</span></div></div>
             </div>
             <h2>The execution {{ref:loop|loop}}</h2>
-            <div class="codebox box box--md box--code">prepare context
-ask model for next step
-validate proposed action
-check permission and policy
-run the tool if allowed
-record the result
-update task state
-repeat until done or blocked</div>
+            <ol class="loop-steps box box--md box--code" aria-label="The execution loop, in order">
+              <li><span class="loop-no">1</span><span>prepare context</span></li>
+              <li><span class="loop-no">2</span><span>ask model for next step</span></li>
+              <li><span class="loop-no">3</span><span>validate proposed action</span></li>
+              <li><span class="loop-no">4</span><span>check permission and policy</span></li>
+              <li><span class="loop-no">5</span><span>run the tool if allowed</span></li>
+              <li><span class="loop-no">6</span><span>record the result</span></li>
+              <li><span class="loop-no">7</span><span>update task state</span></li>
+              <li class="loop-return"><span class="loop-no" aria-hidden="true">&#8635;</span><span>repeat until done or blocked</span></li>
+            </ol>
             <p>A harness is a control loop: it keeps coordinating model responses and tool results until the task reaches a stopping condition.</p>
             <div class="callout good"><h3>Illustrative outcome</h3><p><b>{{word:likely-moves}} files moved · {{word:left-for-review}} files left untouched for review · 0 files deleted.</b></p><p>The harness then lists the folders created, the files moved, any failed operation, and the reason the remaining files were not changed.</p></div>
           </article>
