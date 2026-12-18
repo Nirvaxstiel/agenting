@@ -1,42 +1,7 @@
 #!/usr/bin/env python3
-"""Inline the split source into one transferable HTML file.
-
-Source layout:
-  src/index.html       shell with <!--@slides--> and <link> / <script src> tags
-  src/styles/*.css     tokens, shell, components, palette, responsive, tracks, runtime
-  src/js/*.js          engine, router, palette, boot
-  src/content/*        per-track markup fragments and data objects
-  src/content/slides.json  the slide manifest: track order, groups and slide keys
-  src/assets/*         images and the woff2 body font, base64-inlined into data URIs
-
-The manifest defines the document structure. Each <article> carries data-key; the
-build assigns data-slide (the article's zero-based index in manifest order) and
-data-track (the manifest track id), and emits the articles in manifest order.
-A slide's names live on its own <article>: data-rail (the short label in the rail
-and the mobile list), data-note (the one-line note under it) and data-map (the
-label in the whole-map index, defaulting to data-rail). window.DECK_NAV and the
-whole-map index list are generated from the manifest plus those labels, so order
-lives in slides.json only: <!--@index--> inside an article marks where the index
-is inserted, and no nav list is kept by hand.
-Cross-references are written as keys in the source and resolved to numbers here:
-  {{slide:key}}   -> "slide 24"   (prose)
-  {{Slide:key}}   -> "Slide 24"   (prose, sentence start)
-  {{num:key}}     -> "24"         (attributes; in JS a quoted "{{num:key}}" becomes 24)
-  {{pad:key}}     -> "00"         (zero-padded two-digit label)
-  {{ref:key|text}} -> an inline keyword link to the slide, registered as a ref
-                     for the current article (DECK_REFS drives the Related panel)
-
-Counts live in src/content/counts.json, except derived ones: track:<id> and
-slides come from the manifest, script-lines, loop-lines and safeguard-layers are
-counted from the markup. Prose spells them out with:
-  {{word:<name>}}       -> "twelve"
-  {{Word:<name>}}       -> "Twelve"  (sentence start)
-  {{num:<name>}}        -> "12"
-  {{word:track:<id>}}   -> "eighteen"
-  {{word:slides}}       -> "43"
-
-Run:  python tools/build.py   ->   dist/agenting.html
-"""
+"""Inline src/index.html, src/styles/*.css, src/js/*.js, src/content/*.html and
+src/assets/* into dist/agenting.html. Fails on unknown keys, invalid data
+registries and unresolved tokens."""
 from pathlib import Path
 from html import escape as escape_html
 import base64
@@ -100,8 +65,8 @@ def inline_font(match):
     return 'url("data:font/woff2;base64,' + encoded + '")'
 
 
-def read(rel):
-    path = SRC / rel.strip()
+def read_source(relative_path):
+    path = SRC / relative_path.strip()
     return path.read_text(encoding="utf-8") if path.exists() else ""
 
 
@@ -109,32 +74,32 @@ def load_manifest():
     if not MANIFEST.exists():
         raise BuildError(f"missing manifest: {MANIFEST}")
     try:
-        data = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
         raise BuildError(f"slides.json is not valid JSON: {exc}")
-    tracks = data.get("tracks")
+    tracks = manifest.get("tracks")
     if not isinstance(tracks, list) or not tracks:
         raise BuildError("slides.json: 'tracks' must be a non-empty list")
     order = []
-    seen = set()
+    seen_keys = set()
     track_ids = set()
     for track in tracks:
-        tid = track.get("id")
+        track_id = track.get("id")
         source = track.get("source")
         groups = track.get("groups")
-        if not tid or not source or not isinstance(groups, list):
+        if not track_id or not source or not isinstance(groups, list):
             raise BuildError("slides.json: each track needs id, source and groups")
-        if tid in track_ids:
-            raise BuildError(f"slides.json: duplicate track id '{tid}'")
-        track_ids.add(tid)
+        if track_id in track_ids:
+            raise BuildError(f"slides.json: duplicate track id '{track_id}'")
+        track_ids.add(track_id)
         if not (CONTENT / source).exists():
-            raise BuildError(f"slides.json: source file '{source}' for track '{tid}' not found")
+            raise BuildError(f"slides.json: source file '{source}' for track '{track_id}' not found")
         for group in groups:
             for key in group.get("slides", []):
-                if key in seen:
+                if key in seen_keys:
                     raise BuildError(f"slides.json: slide key '{key}' repeats")
-                seen.add(key)
-                order.append((key, tid, source))
+                seen_keys.add(key)
+                order.append((key, track_id, source))
     if not order:
         raise BuildError("slides.json: no slides declared")
     return tracks, order
@@ -149,15 +114,15 @@ TENS = ("", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eight
 DERIVED = ("slides", "script-lines", "loop-lines", "safeguard-layers")
 
 
-def number_to_words(n):
-    if isinstance(n, bool) or not isinstance(n, int) or n < 0 or n > 999:
-        raise BuildError(f"count {n!r} is outside the spelling range 0..999")
-    if n < 20:
-        return ONES[n]
-    if n < 100:
-        tens, ones = divmod(n, 10)
+def number_to_words(number):
+    if isinstance(number, bool) or not isinstance(number, int) or number < 0 or number > 999:
+        raise BuildError(f"count {number!r} is outside the spelling range 0..999")
+    if number < 20:
+        return ONES[number]
+    if number < 100:
+        tens, ones = divmod(number, 10)
         return TENS[tens] + ("-" + ONES[ones] if ones else "")
-    hundreds, rest = divmod(n, 100)
+    hundreds, rest = divmod(number, 100)
     words = ONES[hundreds] + " hundred"
     if rest:
         words += " " + number_to_words(rest)
@@ -168,13 +133,13 @@ def load_counts():
     if not COUNTS.exists():
         raise BuildError(f"missing counts file: {COUNTS}")
     try:
-        data = json.loads(COUNTS.read_text(encoding="utf-8"))
+        raw_counts = json.loads(COUNTS.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
         raise BuildError(f"counts.json is not valid JSON: {exc}")
-    if not isinstance(data, dict) or not data:
+    if not isinstance(raw_counts, dict) or not raw_counts:
         raise BuildError("counts.json must be a non-empty object of name: number")
     counts = {}
-    for name, value in data.items():
+    for name, value in raw_counts.items():
         if not re.fullmatch(r"[A-Za-z0-9_-]+", name):
             raise BuildError(f"counts.json: bad count name '{name}'")
         if isinstance(value, bool) or not isinstance(value, int) or value < 0:
@@ -186,44 +151,38 @@ def load_counts():
 
 
 def load_guides():
-    """Load the install-guide registry and keep shell commands out of prose.
-
-    The registry stays strict JSON inside its assignment so this can read it. A
-    command belongs in a step's commands list, where the renderer prints it as
-    a code line; one that leaks into the step text or a caption fails the build.
-    """
     if not GUIDES.exists():
         return None
-    source = GUIDES.read_text(encoding="utf-8")
-    match = GUIDE_OBJECT.search(source)
+    source_text = GUIDES.read_text(encoding="utf-8")
+    match = GUIDE_OBJECT.search(source_text)
     if not match:
         raise BuildError("install.data.js: expected window.DECK_GUIDES = { ... };")
     try:
-        data = json.loads(match.group(1))
+        guides = json.loads(match.group(1))
     except json.JSONDecodeError as exc:
         raise BuildError(f"install.data.js is not valid JSON: {exc}")
-    for gid, guide in data.items():
+    for guide_id, guide in guides.items():
         steps = guide.get("steps")
         if not isinstance(steps, list) or not steps:
-            raise BuildError(f"install.data.js: guide '{gid}' has no steps")
+            raise BuildError(f"install.data.js: guide '{guide_id}' has no steps")
         for field in ("platform", "lookFor", "caveat"):
-            leaked = COMMANDISH.search(guide.get(field, ""))
-            if leaked:
+            command_match = COMMANDISH.search(guide.get(field, ""))
+            if command_match:
                 raise BuildError(
-                    f"install.data.js: guide '{gid}': '{leaked.group(0)}' is a shell command in {field}; move it to a step's commands"
+                    f"install.data.js: guide '{guide_id}': '{command_match.group(0)}' is a shell command in {field}; move it to a step's commands"
                 )
         for field in ("website", "stepsPage"):
             if not str(guide.get(field, "")).startswith("https://"):
-                raise BuildError(f"install.data.js: guide '{gid}' needs a {field} https link")
+                raise BuildError(f"install.data.js: guide '{guide_id}' needs a {field} https link")
         for index, step in enumerate(steps, 1):
-            where = f"install.data.js: guide '{gid}' step {index}"
+            where = f"install.data.js: guide '{guide_id}' step {index}"
             for field in ("label", "text"):
                 if not isinstance(step.get(field), str) or not step[field].strip():
                     raise BuildError(f"{where}: missing {field}")
-                leaked = COMMANDISH.search(step[field])
-                if leaked:
+                command_match = COMMANDISH.search(step[field])
+                if command_match:
                     raise BuildError(
-                        f"{where}: '{leaked.group(0)}' is a shell command in {field}; move it to commands"
+                        f"{where}: '{command_match.group(0)}' is a shell command in {field}; move it to commands"
                     )
             for item in step.get("commands", []):
                 if not (
@@ -233,41 +192,35 @@ def load_guides():
                     and item[1].strip()
                 ):
                     raise BuildError(f"{where}: each command must be [when, command] with a non-empty command")
-    return data
+    return guides
 
 
 def load_switches():
-    """Load the per-harness switch table and keep commands out of its prose.
-
-    Same contract as the install guides: a shell command belongs in a commands
-    list keyed by the side that runs it, and every switch names the page its
-    text came from.
-    """
     if not SWITCHES.exists():
         return None
-    source = SWITCHES.read_text(encoding="utf-8")
-    match = SWITCH_OBJECT.search(source)
+    source_text = SWITCHES.read_text(encoding="utf-8")
+    match = SWITCH_OBJECT.search(source_text)
     if not match:
         raise BuildError("switch.data.js: expected window.DECK_SWITCHES = { ... };")
     try:
-        data = json.loads(match.group(1))
+        switches_data = json.loads(match.group(1))
     except json.JSONDecodeError as exc:
         raise BuildError(f"switch.data.js is not valid JSON: {exc}")
-    for hid, harness in data.items():
+    for harness_id, harness in switches_data.items():
         switches = harness.get("switches")
         if not isinstance(switches, list) or not switches:
-            raise BuildError(f"switch.data.js: harness '{hid}' has no switches")
+            raise BuildError(f"switch.data.js: harness '{harness_id}' has no switches")
         for index, item in enumerate(switches, 1):
-            where = f"switch.data.js: harness '{hid}' switch {index}"
+            where = f"switch.data.js: harness '{harness_id}' switch {index}"
             if not isinstance(item.get("name"), str) or not item["name"].strip():
                 raise BuildError(f"{where}: missing name")
             if not any(isinstance(item.get(side), str) and item[side].strip() for side in ("ui", "cli")):
                 raise BuildError(f"{where}: needs ui, cli or both")
             for field in ("name", "question", "ui", "cli"):
-                leaked = COMMANDISH.search(item.get(field) or "")
-                if leaked:
+                command_match = COMMANDISH.search(item.get(field) or "")
+                if command_match:
                     raise BuildError(
-                        f"{where}: '{leaked.group(0)}' is a shell command in {field}; move it to commands"
+                        f"{where}: '{command_match.group(0)}' is a shell command in {field}; move it to commands"
                     )
             for side, lines in (item.get("commands") or {}).items():
                 if side not in ("ui", "cli"):
@@ -282,71 +235,61 @@ def load_switches():
                         raise BuildError(f"{where}: each {side} command must be [when, command]")
             if not str(item.get("source", "")).startswith("http"):
                 raise BuildError(f"{where}: a source URL is required")
-    return data
+    return switches_data
 
 
 def load_schools():
-    """Load the delegation-schools registry and hold every entry to one contract.
-
-    Every school carries the same fields in the same order, a dated example and
-    an https source, so the fairness rule is mechanical. At most one school may
-    carry recommended: true.
-    """
     if not SCHOOLS.exists():
         return None
-    source = SCHOOLS.read_text(encoding="utf-8")
-    match = SCHOOL_OBJECT.search(source)
+    source_text = SCHOOLS.read_text(encoding="utf-8")
+    match = SCHOOL_OBJECT.search(source_text)
     if not match:
         raise BuildError("schools.data.js: expected window.DECK_SCHOOLS = { ... };")
     try:
-        data = json.loads(match.group(1))
+        schools = json.loads(match.group(1))
     except json.JSONDecodeError as exc:
         raise BuildError(f"schools.data.js is not valid JSON: {exc}")
-    if not isinstance(data, dict) or not data:
+    if not isinstance(schools, dict) or not schools:
         raise BuildError("schools.data.js: the registry must be a non-empty object")
     recommended = []
-    for sid, school in data.items():
+    for school_id, school in schools.items():
         if not isinstance(school, dict):
-            raise BuildError(f"schools.data.js: school '{sid}' must be an object")
+            raise BuildError(f"schools.data.js: school '{school_id}' must be an object")
         unknown = [key for key in school if key not in set(SCHOOL_FIELDS) | {"recommended"}]
         if unknown:
-            raise BuildError(f"schools.data.js: school '{sid}' has unknown field(s): {', '.join(unknown)}")
+            raise BuildError(f"schools.data.js: school '{school_id}' has unknown field(s): {', '.join(unknown)}")
         expected = list(SCHOOL_FIELDS)
         if "recommended" in school:
             expected.insert(1, "recommended")
         if list(school.keys()) != expected:
-            raise BuildError(f"schools.data.js: school '{sid}' fields must be in the order {', '.join(expected)}")
+            raise BuildError(f"schools.data.js: school '{school_id}' fields must be in the order {', '.join(expected)}")
         for field in SCHOOL_FIELDS:
             value = school.get(field)
             if not isinstance(value, str) or not value.strip():
-                raise BuildError(f"schools.data.js: school '{sid}' is missing {field}")
+                raise BuildError(f"schools.data.js: school '{school_id}' is missing {field}")
             if "{{" in value or "}}" in value:
-                raise BuildError(f"schools.data.js: school '{sid}' field '{field}' must not carry a token")
+                raise BuildError(f"schools.data.js: school '{school_id}' field '{field}' must not carry a token")
         if not school["source"].startswith("https://"):
-            raise BuildError(f"schools.data.js: school '{sid}' field 'source' must be an https URL")
+            raise BuildError(f"schools.data.js: school '{school_id}' field 'source' must be an https URL")
         if not YEAR.search(school["example"]):
             raise BuildError(
-                f"schools.data.js: school '{sid}' field 'example' needs a date with a year (for example 'as of December 2026')"
+                f"schools.data.js: school '{school_id}' field 'example' needs a date with a year (for example 'as of December 2026')"
             )
         if "recommended" in school:
             if school["recommended"] is not True:
-                raise BuildError(f"schools.data.js: school '{sid}' field 'recommended' must be true when present")
-            recommended.append(sid)
+                raise BuildError(f"schools.data.js: school '{school_id}' field 'recommended' must be true when present")
+            recommended.append(school_id)
     if len(recommended) > 1:
         raise BuildError(
             "schools.data.js: 'recommended' may mark at most one school; found " + ", ".join(recommended)
         )
-    return data
+    return schools
 
 
 def load_labels(articles, indexes, counts):
-    """Read the per-slide names from the article element itself.
-
-    data-rail is the short label in the rail and the mobile list, data-note the
-    one-line note under it, data-map the label in the whole-map index (defaults
-    to data-rail). Names live on the slide's own article so the manifest stays
-    order only and the nav and the index are derived from it.
-    """
+    """Each <article> names itself with data-rail (short rail label), data-note
+    (one-line note under it) and data-map (whole-map index label, defaulting
+    to data-rail)."""
     labels = {}
     for key, article in articles.items():
         head = article.split(">", 1)[0]
@@ -364,12 +307,12 @@ def load_labels(articles, indexes, counts):
             "note": resolve_text(values["note"], indexes, counts, where),
             "map": resolve_text(values["map"] or values["rail"], indexes, counts, where),
         }
-    seen = {}
+    seen_slugs = {}
     for key, value in labels.items():
         slug = value["rail"].strip().lower()
-        if slug in seen:
-            raise BuildError(f"slides '{seen[slug]}' and '{key}' share the rail label '{value['rail']}'")
-        seen[slug] = key
+        if slug in seen_slugs:
+            raise BuildError(f"slides '{seen_slugs[slug]}' and '{key}' share the rail label '{value['rail']}'")
+        seen_slugs[slug] = key
     return labels
 
 
@@ -381,38 +324,36 @@ def track_note(track, indexes, counts, field="note"):
 
 
 def render_index(tracks, labels, indexes, counts):
-    """The whole-map list, generated from the manifest and the article labels."""
-    out = []
+    lines = []
     for track in tracks:
-        out.append(f"  <h2>{escape_html(track['label'], quote=False)}</h2>")
-        out.append(f'  <p class="muted small">{track_note(track, indexes, counts, "indexNote")}</p>')
+        lines.append(f"  <h2>{escape_html(track['label'], quote=False)}</h2>")
+        lines.append(f'  <p class="muted small">{track_note(track, indexes, counts, "indexNote")}</p>')
         for group in track["groups"]:
-            out.append(f'    <p class="kicker"><span class="kicker-group">{escape_html(group["name"], quote=False)}</span></p>')
-            out.append('    <div class="concept-links">')
+            lines.append(f'    <p class="kicker"><span class="kicker-group">{escape_html(group["name"], quote=False)}</span></p>')
+            lines.append('    <div class="concept-links">')
             for key in group["slides"]:
-                out.append(
+                lines.append(
                     f'      <button class="concept-link button" type="button" data-go="{indexes[key]}">'
                     f'{escape_html(labels[key]["map"], quote=False)}</button>'
                 )
-            out.append("    </div>")
-    return "\n".join(out)
+            lines.append("    </div>")
+    return "\n".join(lines)
 
 
 def nav_js(tracks, labels, indexes, counts):
-    """window.DECK_NAV, the rail and mobile nav, generated from the manifest."""
-    out = []
+    track_entries = []
     for track in tracks:
         groups = []
         for group in track["groups"]:
             items = [[indexes[key], labels[key]["rail"], labels[key]["note"]] for key in group["slides"]]
             groups.append({"name": group["name"], "items": items})
-        out.append({
+        track_entries.append({
             "track": track["id"],
             "label": track["label"],
             "note": track_note(track, indexes, counts),
             "groups": groups,
         })
-    return "window.DECK_NAV = " + json.dumps(out, ensure_ascii=False, indent=2) + ";"
+    return "window.DECK_NAV = " + json.dumps(track_entries, ensure_ascii=False, indent=2) + ";"
 
 
 def count_markup(articles, key, pattern, label):
@@ -421,11 +362,11 @@ def count_markup(articles, key, pattern, label):
     return len(re.findall(pattern, articles[key]))
 
 
-def build_counts(base, tracks, order, articles):
-    counts = dict(base)
+def build_counts(base_counts, tracks, order, articles):
+    counts = dict(base_counts)
     counts["slides"] = len(order)
     for track in tracks:
-        counts[f"track:{track['id']}"] = sum(1 for _, tid, _ in order if tid == track["id"])
+        counts[f"track:{track['id']}"] = sum(1 for _, track_id, _ in order if track_id == track["id"])
     counts["script-lines"] = count_markup(
         articles, "whole-program", r'<div class="code-line[\s"]', "script-lines"
     )
@@ -447,26 +388,26 @@ def resolve_count(name, counts, where):
 
 
 def collect_articles(source, track_id):
-    text = read(f"content/{source}")
+    text = read_source(f"content/{source}")
     articles = {}
     seen = 0
     for match in ARTICLE.finditer(text):
         seen += 1
         attrs = match.group(1)
-        km = re.search(r'\bdata-key="([^"]*)"', attrs)
-        if not km or not km.group(1):
+        key_match = re.search(r'\bdata-key="([^"]*)"', attrs)
+        if not key_match or not key_match.group(1):
             raise BuildError(f"{source}: article {seen} has no data-key")
-        key = km.group(1)
+        key = key_match.group(1)
         if key in articles:
             raise BuildError(f"{source}: slide key '{key}' repeats")
-        clean = re.sub(r'\s+data-(?:slide|track)="[^"]*"', "", attrs)
-        body = "<article" + clean + ">" + match.group(2) + "</article>"
+        cleaned_attrs = re.sub(r'\s+data-(?:slide|track)="[^"]*"', "", attrs)
+        body = "<article" + cleaned_attrs + ">" + match.group(2) + "</article>"
         articles[key] = body
     return articles
 
 
 def resolve_text(text, indexes, counts, where):
-    def repl(match):
+    def replace_token(match):
         kind, key = match.group(1), match.group(2)
         if kind == "word":
             return number_to_words(resolve_count(key, counts, where))
@@ -476,15 +417,15 @@ def resolve_text(text, indexes, counts, where):
             return str(resolve_count(key, counts, where))
         if key not in indexes:
             raise BuildError(f"{where}: unknown slide key '{key}'")
-        n = indexes[key]
+        number = indexes[key]
         if kind == "num":
-            return str(n)
+            return str(number)
         if kind == "pad":
-            return f"{n:02d}"
+            return f"{number:02d}"
         if kind == "slide":
-            return f"slide {n}"
-        return f"Slide {n}"
-    return TOKEN.sub(repl, text)
+            return f"slide {number}"
+        return f"Slide {number}"
+    return TOKEN.sub(replace_token, text)
 
 
 def resolve_html(text, indexes, counts, where, refs=None):
@@ -492,10 +433,10 @@ def resolve_html(text, indexes, counts, where, refs=None):
         key, label = match.group(1), match.group(2)
         if key not in indexes:
             raise BuildError(f"{where}: unknown slide key '{key}' in ref token")
-        n = indexes[key]
+        number = indexes[key]
         if refs is not None:
             refs[key] = refs.get(key, 0) + 1
-        return f'<a class="kw ref" data-go="{n}" href="#slide-{n}">{escape_html(label, quote=False)}</a>'
+        return f'<a class="kw ref" data-go="{number}" href="#slide-{number}">{escape_html(label, quote=False)}</a>'
     text = REF.sub(ref_repl, text)
     return resolve_text(text, indexes, counts, where)
 
@@ -525,13 +466,13 @@ def main():
 
     articles = {}
     for track in tracks:
-        found = collect_articles(track["source"], track["id"])
-        for key in found:
+        found_articles = collect_articles(track["source"], track["id"])
+        for key in found_articles:
             if key in articles:
                 raise BuildError(f"{track['source']}: slide key '{key}' repeats")
             if key not in indexes:
                 raise BuildError(f"{track['source']}: article key '{key}' is not in slides.json")
-        articles.update(found)
+        articles.update(found_articles)
 
     counts = build_counts(base_counts, tracks, order, articles)
     load_guides()
@@ -549,9 +490,9 @@ def main():
         attrs = re.sub(r'\s+data-(?:slide|track|rail|note|map)="[^"]*"', "", attrs)
         tag = f'{attrs} data-slide="{i}" data-track="{track_id}">'
         article = tag + body
-        refs = {}
-        slides_html.append(resolve_html(article, indexes, counts, source, refs))
-        refs_by_slide[key] = refs
+        ref_counts = {}
+        slides_html.append(resolve_html(article, indexes, counts, source, ref_counts))
+        refs_by_slide[key] = ref_counts
 
     empty_refs = [key for key, _, _ in order if not refs_by_slide.get(key)]
     if empty_refs:
@@ -565,7 +506,7 @@ def main():
 
     refs_js = ["window.DECK_REFS = {"]
     for key, _, _ in order:
-        items = ", ".join(f'["{k}", {v}]' for k, v in refs_by_slide[key].items())
+        items = ", ".join(f'["{ref_key}", {ref_count}]' for ref_key, ref_count in refs_by_slide[key].items())
         refs_js.append(f'  "{key}": [{items}],')
     refs_js.append("};")
     refs_block = (
@@ -573,7 +514,7 @@ def main():
         + nav_js(tracks, labels, indexes, counts) + "\n</script>"
     )
 
-    html = read("index.html")
+    html = read_source("index.html")
     if "<!--@slides-->" not in html:
         raise BuildError("index.html: <!--@slides--> marker not found")
     if "<!--@refs-->" not in html:
@@ -581,10 +522,10 @@ def main():
     html = html.replace("<!--@refs-->", refs_block)
     html = html.replace("<!--@slides-->", "\n".join(slides_html))
     html = resolve_html(html, indexes, counts, "index.html")
-    html = INCLUDE.sub(lambda m: read(m.group(1)), html)
-    html = LINK.sub(lambda m: "<style>\n" + read(m.group(1)) + "\n</style>", html)
+    html = INCLUDE.sub(lambda match: read_source(match.group(1)), html)
+    html = LINK.sub(lambda match: "<style>\n" + read_source(match.group(1)) + "\n</style>", html)
     html = SCRIPT.sub(
-        lambda m: "<script>\n" + resolve_js(read(m.group(1)), indexes, counts, m.group(1)) + "\n</script>",
+        lambda match: "<script>\n" + resolve_js(read_source(match.group(1)), indexes, counts, match.group(1)) + "\n</script>",
         html,
     )
     html = IMAGE.sub(inline_image, html)
@@ -599,12 +540,12 @@ def main():
         raise BuildError("unresolved slide or count token in output")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    with open(OUT, "w", encoding="utf-8", newline="") as fh:
-        fh.write(html)
+    with open(OUT, "w", encoding="utf-8", newline="") as output_file:
+        output_file.write(html)
     print(f"{OUT.name}: {len(html):,} bytes, {len(order)} slides -> {OUT}")
     for key, _, _ in order:
-        refs = refs_by_slide[key]
-        print(f"refs: {key}: {len(refs)} distinct, {sum(refs.values())} mentions")
+        ref_counts = refs_by_slide[key]
+        print(f"refs: {key}: {len(ref_counts)} distinct, {sum(ref_counts.values())} mentions")
 
 
 if __name__ == "__main__":
