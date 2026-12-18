@@ -58,6 +58,9 @@
     watchChildren();
 
     const mutate = new MutationObserver((records) => {
+      /* A pane whose children are replaced wholesale (the rail nav) drops the
+         thumb with them, so put it back before drawing. */
+      if (!scroller.contains(rail)) scroller.prepend(rail);
       if (records.every((record) => record.target === rail)) return;
       watchChildren();
       draw();

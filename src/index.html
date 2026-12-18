@@ -26,7 +26,7 @@
 <body>
   <a class="skip-link" href="#deckCard" id="skipLink">Skip to slide</a>
   <div class="app-shell">
-    <nav class="side-nav card card--scroll" data-scroller aria-label="Guide navigation" id="desktopNav">
+    <nav class="side-nav card" aria-label="Guide navigation" id="desktopNav">
       <div class="rail-head">
         <a class="brand" href="#slide-{{num:intro}}" aria-label="Your AI Subscription Can Do More, start">
           <span class="brand-mark box">AI</span><span>Your AI Subscription Can Do More</span>
@@ -40,7 +40,7 @@
           <button class="tool-button icon theme-toggle" id="themeToggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-glyph" aria-hidden="true">☀</span></button>
         </div>
       </div>
-      <div class="rail-groups" id="railGroups"></div>
+      <div class="rail-groups" id="railGroups" data-scroller></div>
     </nav>
 
     <div class="mobile-controls card" aria-label="Guide controls">

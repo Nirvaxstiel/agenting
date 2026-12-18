@@ -50,7 +50,7 @@
 
   const deckCard = document.querySelector('.deck-card');
   const shell = document.querySelector('.app-shell');
-  const railPane = $('desktopNav');
+  const railPane = $('railGroups');
   const inspector = document.querySelector('.inspector');
   const slideHead = document.querySelector('.slide-head');
   const tablist = document.querySelector('.inspector-tabs');

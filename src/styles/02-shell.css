@@ -45,8 +45,8 @@
 /* One row primitive: the transparent interactive lines of the rail and case bar.
    A row is not a button: no shell, no shell hover, just a clickable line. */
 .row { border: 0; background: transparent; text-align: left; cursor: pointer; }
-.side-nav { display: flex; flex-direction: column; min-height: 0; padding: var(--s6) var(--s5) var(--s6); }
-.rail-head { position: sticky; top: 0; z-index: 3; padding: var(--s1) var(--s1) var(--s5); border-bottom: 1px solid var(--line); background: var(--surface); }
+.side-nav { display: flex; flex-direction: column; min-height: 0; padding: var(--s6) var(--s5) var(--s6); overflow: hidden; }
+.rail-head { padding: var(--s1) var(--s1) var(--s5); border-bottom: 1px solid var(--line); }
 .rail-head .brand { margin-bottom: var(--s5); white-space: normal; line-height: var(--leading-tight); }
 .rail-head .brand > span:last-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .rail-actions { display: flex; align-items: center; gap: var(--s1); flex-wrap: wrap; min-width: 0; }
@@ -55,7 +55,7 @@
 .rail-actions .history-controls { gap: var(--s1); }
 .search-glyph { flex: none; line-height: 1; }
 .search-label { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.rail-groups { min-height: 0; }
+.rail-groups { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .nav-head { padding: var(--s1) var(--s3) var(--s6); border-bottom: 1px solid var(--line); }
 .nav-head strong, .inspector-head strong { display: block; font-size: var(--fs-md); }
 .nav-group { margin-top: var(--s3); padding: var(--s1) .15rem var(--s2); border-radius: var(--r-md); }
@@ -118,8 +118,10 @@
 .slide-meta { display: flex; align-items: center; justify-content: space-between; gap: var(--s5); margin-bottom: var(--s5); }
 .kicker { color: var(--accent); font-size: var(--fs-xs); font-weight: var(--weight-heavy); letter-spacing: var(--tracking-wider); text-shadow: var(--shadow-label); text-transform: uppercase; }
 /* A kicker reads "TRACK · GROUP". The group is a section label, not a keyword:
-   it sits on its own plate so a reader can tell a section from a page. */
-.kicker-group { color: var(--ink-2); background: var(--nav-tint); border: 1px solid var(--line-strong); border-bottom-width: 2px; padding: .08em .5em; letter-spacing: var(--tracking-wide); text-shadow: none; }
+   the track name stays in the accent at bold, the group name is heavier, in
+   full ink, on a tinted plate with an accent floor line. */
+.kicker-track { font-weight: var(--weight-bold); }
+.kicker-group { color: var(--ink-1); font-weight: var(--weight-heavy); background: var(--nav-tint); border-bottom: 2px solid var(--accent); padding: .1em .5em .16em; letter-spacing: var(--tracking-wide); text-shadow: none; }
 .slide-count, .loop-demo-head span { color: var(--ink-4); font: var(--weight-bold) var(--fs-xs) var(--mono); }
 .slide-count { letter-spacing: var(--tracking-wider); text-shadow: var(--shadow-label); text-transform: uppercase; }
 /* Sentence case stays; the title gets a short underline rule instead of the
