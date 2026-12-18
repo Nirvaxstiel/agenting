@@ -63,8 +63,11 @@
   });
   if (chooser) {
     /* The registry's recommended flag sets the tab's title; add the visible
-       mark here so the shared chooser API stays unchanged. */
-    const preferred = mount.querySelector('.chooser-tab[data-choice="subagents"]');
+       mark here so the shared chooser API stays unchanged. Derive the tab from
+       the registry rather than a fixed school id. */
+    const recommendedId = Object.keys(data).find((id) => data[id].recommended === true);
+    const preferred = recommendedId && [...mount.querySelectorAll('.chooser-tab')]
+      .find((tab) => tab.dataset.choice === recommendedId);
     if (preferred) preferred.classList.add('is-preferred');
     window.Schools = chooser;
   }
