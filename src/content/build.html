@@ -231,7 +231,7 @@ def move_file(file, to):
 else:
     print("unknown action, refusing:", wanted)</span><span class="code-note">The allow-list. Only names you defined can pass.</span></div>
   </div>
-  <div class="diagram">
+  <div class="diagram cols-4">
     <div class="diagram-row"><div class="diagram-box"><strong>Reply text</strong><span>a string</span></div><span class="arrow">→</span><div class="diagram-box"><strong>Parse</strong><span>fields</span></div><span class="arrow">→</span><div class="diagram-box emphasis"><strong>Allow-list</strong><span>is this a tool I wrote?</span></div><span class="arrow">→</span><div class="diagram-box"><strong>Tool</strong><span>a function call</span></div></div>
   </div>
   <div class="callout"><h3>An allow-list limits what the model can request</h3><p>A {{ref:model|model}} can ask for anything it can phrase. It cannot make your program do anything that is not already in that <span class="kw">dictionary</span>. The set of things your agent can do is the set of functions you wrote, decided by you before the conversation started.</p></div>

@@ -41,6 +41,10 @@
       .slide-head { padding: var(--s7) var(--s6) var(--s6); }
       .slide-content { padding: var(--s6); }
       .two-col, .three-col, .branch-grid, .switch-cols, .school-fields { grid-template-columns: 1fr; }
+      /* A four-step chain has no room for four columns on a phone: it stacks
+         into one column and the arrow turns to point down. */
+      .diagram.cols-4 { --diagram-cols: minmax(0, 1fr); }
+      .diagram.cols-4 .arrow { display: block; transform: rotate(90deg); }
       /* The school comparison stacks into cards under 760px so every cell
          stays visible without horizontal scrolling. */
       .school-table-wrap { overflow-x: visible; border: 0; border-radius: 0; }

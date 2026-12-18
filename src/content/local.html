@@ -54,7 +54,7 @@
             <p>The first output is 5 times 1 plus 6 times 2. The second is 5 times 3 plus 6 times 4. Change one weight and both outputs change. In a real model the vectors are thousands of numbers long, the matrices hold millions or billions of weights, and a single {{ref:generation|generated token}} passes through dozens of layers.</p>
             <h2>The same operation, a huge number of times</h2>
             <p>There is no separate machinery for grammar, facts, or reasoning. The arithmetic is the process, and the “meaning” is encoded in the weights. That is what makes the computation uniform: the same kind of multiply-and-add is issued again and again. A graphics processor helps because it contains many small units that perform these multiplications at the same time. It also helps because each generated token requires reading the weights from memory, so the rate at which that memory can be read is often the practical limit.</p>
-            <div class="diagram">
+            <div class="diagram cols-4">
               <div class="diagram-row">
                 <div class="diagram-box"><strong>Text</strong><span>tokens and identifiers</span></div>
                 <span class="arrow">→</span>
@@ -169,7 +169,7 @@
 <article data-key="audio" data-rail="Speech and voice" data-note="Audio models" class="slide" data-kicker="RUN LOCALLY · AUDIO" data-title="Speech and voice models" data-subtitle="Speech-to-text and text-to-speech are separate models, and voice input brings a recording of a person into the system.">
             <p class="lead">A voice interface is usually a <span class="kw">pipeline</span> of two speech models, with a language {{ref:model|model}} between them. Understanding the order explains where the errors come from and what leaves your machine.</p>
             <p>Running speech {{ref:run-local|locally}} makes that pipeline literal: each stage is a separate file to download, and all of them have to fit in memory. A few newer speech models are end-to-end: one model takes audio in and returns audio out, with no separate stages. The pipeline below is the common local arrangement, and the one that shows where each error comes from.</p>
-            <div class="diagram">
+            <div class="diagram cols-4">
               <div class="diagram-row">
                 <div class="diagram-box"><strong>Microphone</strong><span>audio recording</span></div>
                 <span class="arrow">→</span>
