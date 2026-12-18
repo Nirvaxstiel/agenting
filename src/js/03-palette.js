@@ -1,4 +1,3 @@
-/* Command palette (Ctrl/⌘ K): indexes every passage of every slide, previews matches, jumps to them. */
 (() => {
   const slides = window.Deck.slides;
   const slideData = () => window.DECK_SLIDES || {};
@@ -34,25 +33,25 @@
       addEntry({ slide: slideIndex, anchor: null, kind: 'slide', weight: KINDS.slide.weight,
         text: `${label} ${slide.dataset.title}: ${slide.dataset.subtitle}` });
       let blockNo = 0;
-      slide.querySelectorAll(BLOCK_SELECTOR).forEach((el) => {
-        if (el.parentElement && el.parentElement.closest(BLOCK_SELECTOR)) return;
-        const text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      slide.querySelectorAll(BLOCK_SELECTOR).forEach((block) => {
+        if (block.parentElement && block.parentElement.closest(BLOCK_SELECTOR)) return;
+        const text = (block.textContent || '').replace(/\s+/g, ' ').trim();
         if (text.length < 3) return;
-        const id = el.id || `s${slideIndex}-b${blockNo}`;
-        el.id = id;
+        const id = block.id || `s${slideIndex}-b${blockNo}`;
+        block.id = id;
         blockNo += 1;
-        const tag = el.tagName.toLowerCase();
-        const cls = BLOCK_KINDS.find((c) => el.classList.contains(c)) || tag;
-        const meta = KINDS[cls];
-        addEntry({ slide: slideIndex, anchor: id, kind: meta ? meta.label : cls, weight: meta ? meta.weight : 30, text });
+        const tag = block.tagName.toLowerCase();
+        const blockKind = BLOCK_KINDS.find((kind) => block.classList.contains(kind)) || tag;
+        const kindMeta = KINDS[blockKind];
+        addEntry({ slide: slideIndex, anchor: id, kind: kindMeta ? kindMeta.label : blockKind, weight: kindMeta ? kindMeta.weight : 30, text });
       });
     });
 
     const seenConcepts = new Set();
     Object.keys(slideData()).forEach((key) => {
       const slideIndex = Number(key);
-      const info = slideData()[key] || {};
-      (info.roadblocks || []).forEach((item, itemIndex) => {
+      const slideInfo = slideData()[key] || {};
+      (slideInfo.roadblocks || []).forEach((item, itemIndex) => {
         addEntry({ slide: slideIndex, anchor: `rb-${slideIndex}-${itemIndex}`, kind: 'roadblock', weight: KINDS.roadblock.weight,
           text: `${item[0]}: ${item[1]} ${item[2]}` });
       });
@@ -70,23 +69,23 @@
   }
 
   const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const tokenize = (query) => query.toLowerCase().split(/\s+/).map((t) => t.trim()).filter(Boolean);
+  const tokenize = (query) => query.toLowerCase().split(/\s+/).map((token) => token.trim()).filter(Boolean);
 
   function countOccurrences(haystack, needle) {
     let count = 0;
     let from = 0;
     while (true) {
-      const at = haystack.indexOf(needle, from);
-      if (at === -1) break;
+      const position = haystack.indexOf(needle, from);
+      if (position === -1) break;
       count += 1;
-      from = at + needle.length;
+      from = position + needle.length;
     }
     return count;
   }
 
   function runSearch(tokens, requireAll) {
     const phrase = tokens.join(' ');
-    const found = [];
+    const matches = [];
     for (const entry of index) {
       const text = entry.lower;
       let occurrences = 0;
@@ -103,10 +102,10 @@
       let score = entry.weight + occurrences * 14 + wordStarts * 45;
       if (tokens.length > 1 && text.includes(phrase)) score += 140;
       if (!requireAll) score = Math.round(score * (matched / tokens.length));
-      found.push({ entry, score, occurrences });
+      matches.push({ entry, score, occurrences });
     }
-    found.sort((a, b) => b.score - a.score || a.entry.slide - b.entry.slide || b.entry.weight - a.entry.weight);
-    return found;
+    matches.sort((left, right) => right.score - left.score || left.entry.slide - right.entry.slide || right.entry.weight - left.entry.weight);
+    return matches;
   }
 
   function buildSnippets(text, tokens) {
@@ -115,13 +114,13 @@
     for (const token of tokens) {
       let from = 0;
       while (true) {
-        const at = lower.indexOf(token, from);
-        if (at === -1) break;
-        spans.push([at, at + token.length]);
-        from = at + token.length;
+        const position = lower.indexOf(token, from);
+        if (position === -1) break;
+        spans.push([position, position + token.length]);
+        from = position + token.length;
       }
     }
-    spans.sort((a, b) => a[0] - b[0]);
+    spans.sort((left, right) => left[0] - right[0]);
     const clusters = [];
     for (const span of spans) {
       const last = clusters[clusters.length - 1];
@@ -138,17 +137,17 @@
   function highlightSnippet(snippet, tokens) {
     /* Match the tokens against the raw text, then escape only the output:
        matching escaped text would let a query like "lt" split an entity. */
-    const pattern = [...tokens].sort((a, b) => b.length - a.length).map(escapeRegex).join('|');
-    const re = pattern ? new RegExp('(' + pattern + ')', 'gi') : null;
+    const pattern = [...tokens].sort((left, right) => right.length - left.length).map(escapeRegex).join('|');
+    const tokenPattern = pattern ? new RegExp('(' + pattern + ')', 'gi') : null;
     let html = '';
-    let at = 0;
+    let position = 0;
     let match;
-    while (re && (match = re.exec(snippet.text)) !== null) {
-      html += window.Deck.escapeHtml(snippet.text.slice(at, match.index));
+    while (tokenPattern && (match = tokenPattern.exec(snippet.text)) !== null) {
+      html += window.Deck.escapeHtml(snippet.text.slice(position, match.index));
       html += '<mark>' + window.Deck.escapeHtml(match[0]) + '</mark>';
-      at = match.index + match[0].length;
+      position = match.index + match[0].length;
     }
-    html += window.Deck.escapeHtml(snippet.text.slice(at));
+    html += window.Deck.escapeHtml(snippet.text.slice(position));
     return (snippet.lead ? '… ' : '') + html + (snippet.tail ? ' …' : '');
   }
 
@@ -232,28 +231,28 @@
       button.id = `cmdk-opt-${i}`;
       button.setAttribute('aria-selected', String(i === selected));
 
-      const top = document.createElement('span');
-      top.className = 'cmdk-hit-top';
-      const num = document.createElement('span');
-      num.className = 'cmdk-num box box--xs';
-      num.textContent = window.Deck.pad(entry.slide);
-      const track = document.createElement('span');
-      track.className = 'cmdk-track';
-      track.textContent = trackLabel(entry.slide);
+      const header = document.createElement('span');
+      header.className = 'cmdk-hit-top';
+      const numberBadge = document.createElement('span');
+      numberBadge.className = 'cmdk-num box box--xs';
+      numberBadge.textContent = window.Deck.pad(entry.slide);
+      const trackName = document.createElement('span');
+      trackName.className = 'cmdk-track';
+      trackName.textContent = trackLabel(entry.slide);
       const title = document.createElement('span');
       title.className = 'cmdk-slide';
       title.textContent = entry.title || slides[entry.slide].dataset.title;
       const kind = document.createElement('span');
       kind.className = 'cmdk-kind';
       kind.textContent = entry.kind;
-      top.append(num, track, title, kind);
+      header.append(numberBadge, trackName, title, kind);
       if (result.occurrences > 1) {
         const count = document.createElement('span');
         count.className = 'cmdk-count';
         count.textContent = `${result.occurrences}×`;
-        top.append(count);
+        header.append(count);
       }
-      button.append(top);
+      button.append(header);
 
       const snippets = entry.kind === 'slide'
         ? [{ text: slides[entry.slide].dataset.subtitle, lead: false, tail: false }]
@@ -300,8 +299,8 @@
     updateSelection();
   }
 
-  function pick(i) {
-    const result = results[i];
+  function pick(resultIndex) {
+    const result = results[resultIndex];
     if (!result) return;
     close();
     window.Route.goTo(result.entry.slide, result.entry.anchor || null);
@@ -340,11 +339,9 @@
   });
 
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
-  document.querySelectorAll('.cmdk-key').forEach((el) => { el.textContent = isMac ? '⌘K' : 'Ctrl K'; });
+  document.querySelectorAll('.cmdk-key').forEach((hint) => { hint.textContent = isMac ? '⌘K' : 'Ctrl K'; });
 
   palette.hidden = true;
   input.setAttribute('aria-expanded', 'false');
-  /* open is the entry point; isOpen lets the deck know a modal is up.
-     close/toggle/refresh stay module-private. */
   window.Palette = { open, isOpen };
 })();

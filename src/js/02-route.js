@@ -1,4 +1,4 @@
-/* Routing and history. Every jump becomes a history entry; an anchor addresses a passage. */
+/* Every jump becomes a history entry; an anchor addresses a passage. */
 (() => {
   const scrollMemo = new Map();
   let appliedHash = null;
@@ -6,23 +6,23 @@
   const routeFor = (slide, anchor) => `#slide-${slide}${anchor ? '~' + anchor : ''}`;
   const normalize = (hash) => hash || routeFor(0);
   const trail = [normalize(location.hash)];
-  let at = 0;
+  let cursor = 0;
 
   function syncHistoryButtons() {
     document.querySelectorAll('[data-history]').forEach((button) => {
-      button.disabled = button.dataset.history === 'back' ? at === 0 : at >= trail.length - 1;
+      button.disabled = button.dataset.history === 'back' ? cursor === 0 : cursor >= trail.length - 1;
     });
   }
 
   function noteHistory(hash) {
     const next = normalize(hash);
-    if (next === trail[at]) return;
-    if (at > 0 && trail[at - 1] === next) at -= 1;
-    else if (at < trail.length - 1 && trail[at + 1] === next) at += 1;
+    if (next === trail[cursor]) return;
+    if (cursor > 0 && trail[cursor - 1] === next) cursor -= 1;
+    else if (cursor < trail.length - 1 && trail[cursor + 1] === next) cursor += 1;
     else {
-      trail.splice(at + 1);
+      trail.splice(cursor + 1);
       trail.push(next);
-      at = trail.length - 1;
+      cursor = trail.length - 1;
     }
     syncHistoryButtons();
   }
@@ -51,22 +51,22 @@
     return { slide: Number(match[1]), anchor: match[2] ? decodeURIComponent(match[2]) : null };
   }
 
-  function flashTarget(el, smooth) {
-    if (!el) return;
+  function flashTarget(element, smooth) {
+    if (!element) return;
     const scroller = getScroller();
     const styled = scroller || document.documentElement;
     if (smooth === false) {
       const previous = styled.style.scrollBehavior;
       styled.style.scrollBehavior = 'auto';
-      el.scrollIntoView({ block: 'center' });
+      element.scrollIntoView({ block: 'center' });
       styled.style.scrollBehavior = previous;
     } else {
-      el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      element.scrollIntoView({ block: 'center', behavior: 'smooth' });
     }
-    el.classList.remove('search-hit');
-    void el.offsetWidth;
-    el.classList.add('search-hit');
-    window.setTimeout(() => el.classList.remove('search-hit'), 2900);
+    element.classList.remove('search-hit');
+    void element.offsetWidth;
+    element.classList.add('search-hit');
+    window.setTimeout(() => element.classList.remove('search-hit'), 2900);
   }
 
   function applyAnchor(anchor, smooth) {
@@ -116,7 +116,5 @@
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   syncHistoryButtons();
 
-  /* goTo and boot are the public surface; routeFor/parseHash/applyRoute stay
-     module-private. */
   window.Route = { goTo, boot: () => applyRoute(location.hash, false) };
 })();

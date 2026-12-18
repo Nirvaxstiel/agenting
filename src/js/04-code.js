@@ -1,123 +1,118 @@
-/* Python syntax highlighting for .code-text elements. Runs once at boot. */
 (() => {
   const KEYWORDS = new Set(['and', 'as', 'assert', 'async', 'await', 'break', 'class', 'continue', 'def', 'del', 'elif', 'else', 'except', 'finally', 'for', 'from', 'global', 'if', 'import', 'in', 'is', 'lambda', 'nonlocal', 'not', 'or', 'pass', 'raise', 'return', 'try', 'while', 'with', 'yield']);
   const CONSTS = new Set(['True', 'False', 'None']);
-  /* One escape helper for the app: the deck engine owns it. */
-  const esc = window.Deck.escapeHtml;
+  const escapeHtml = window.Deck.escapeHtml;
   const isDigit = (c) => c >= '0' && c <= '9';
   const isWord = (c) => (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c === '_' || isDigit(c);
 
-  function highlight(src) {
-    let out = '';
+  function highlight(source) {
+    let html = '';
     let i = 0;
-    while (i < src.length) {
-      const ch = src[i];
+    while (i < source.length) {
+      const ch = source[i];
       if (ch === '#') {
-        let j = src.indexOf('\n', i);
-        if (j === -1) j = src.length;
-        out += '<span class="tok-com">' + esc(src.slice(i, j)) + '</span>';
-        i = j;
+        let end = source.indexOf('\n', i);
+        if (end === -1) end = source.length;
+        html += '<span class="tok-com">' + escapeHtml(source.slice(i, end)) + '</span>';
+        i = end;
         continue;
       }
       if (ch === '"' || ch === "'") {
-        const quote = src.slice(i, i + 3) === ch + ch + ch ? ch + ch + ch : ch;
-        let j = i + quote.length;
-        while (j < src.length) {
-          if (src[j] === '\\') { j += 2; continue; }
-          if (src.slice(j, j + quote.length) === quote) { j += quote.length; break; }
-          j += 1;
+        const quote = source.slice(i, i + 3) === ch + ch + ch ? ch + ch + ch : ch;
+        let end = i + quote.length;
+        while (end < source.length) {
+          if (source[end] === '\\') { end += 2; continue; }
+          if (source.slice(end, end + quote.length) === quote) { end += quote.length; break; }
+          end += 1;
         }
-        out += '<span class="tok-str">' + esc(src.slice(i, j)) + '</span>';
-        i = j;
+        html += '<span class="tok-str">' + escapeHtml(source.slice(i, end)) + '</span>';
+        i = end;
         continue;
       }
       if (isDigit(ch)) {
-        let j = i;
-        while (j < src.length && (isDigit(src[j]) || src[j] === '.')) j += 1;
-        out += '<span class="tok-num">' + esc(src.slice(i, j)) + '</span>';
-        i = j;
+        let end = i;
+        while (end < source.length && (isDigit(source[end]) || source[end] === '.')) end += 1;
+        html += '<span class="tok-num">' + escapeHtml(source.slice(i, end)) + '</span>';
+        i = end;
         continue;
       }
       if (isWord(ch)) {
-        let j = i;
-        while (j < src.length && isWord(src[j])) j += 1;
-        const word = src.slice(i, j);
-        let k = j;
-        while (k < src.length && src[k] === ' ') k += 1;
-        let cls = '';
-        if (KEYWORDS.has(word)) cls = 'tok-kw';
-        else if (CONSTS.has(word)) cls = 'tok-const';
-        else if (src[k] === '(') cls = 'tok-call';
-        out += cls ? '<span class="' + cls + '">' + esc(word) + '</span>' : esc(word);
-        i = j;
+        let end = i;
+        while (end < source.length && isWord(source[end])) end += 1;
+        const word = source.slice(i, end);
+        let next = end;
+        while (next < source.length && source[next] === ' ') next += 1;
+        let tokenClass = '';
+        if (KEYWORDS.has(word)) tokenClass = 'tok-kw';
+        else if (CONSTS.has(word)) tokenClass = 'tok-const';
+        else if (source[next] === '(') tokenClass = 'tok-call';
+        html += tokenClass ? '<span class="' + tokenClass + '">' + escapeHtml(word) + '</span>' : escapeHtml(word);
+        i = end;
         continue;
       }
-      out += esc(ch);
+      html += escapeHtml(ch);
       i += 1;
     }
-    return out;
+    return html;
   }
 
   /* Python blocks: the code-line spans inside a .code[data-lang="python"] block,
      any element carrying data-lang="python" itself (the intro script preview),
      and the .iface-code preview. Other iface figures stay images, and the
      pseudo-code .codebox lines are not Python so they are never selected.
-     Every slice goes through esc() before a span is opened, so the source text
-     can never inject markup. */
-  document.querySelectorAll('.code[data-lang="python"] .code-text, [data-lang="python"]:not(.code), .iface-code').forEach((el) => {
-    el.innerHTML = highlight(el.textContent);
+     Every slice goes through escapeHtml before a span is opened, so the source
+     text can never inject markup. */
+  document.querySelectorAll('.code[data-lang="python"] .code-text, [data-lang="python"]:not(.code), .iface-code').forEach((element) => {
+    element.innerHTML = highlight(element.textContent);
   });
 
-  /* JSON and Python-literal output in the run boxes: keys, strings, numbers and
-     the three literals get the syntax hues so a result reads like data rather
-     than like a paragraph. */
-  function highlightData(src) {
-    let out = '';
+  function highlightData(source) {
+    let html = '';
     let i = 0;
-    while (i < src.length) {
-      const ch = src[i];
+    while (i < source.length) {
+      const ch = source[i];
       if (ch === '"' || ch === "'") {
-        let j = i + 1;
-        while (j < src.length) {
-          if (src[j] === '\\') { j += 2; continue; }
-          if (src[j] === ch) { j += 1; break; }
-          j += 1;
+        let end = i + 1;
+        while (end < source.length) {
+          if (source[end] === '\\') { end += 2; continue; }
+          if (source[end] === ch) { end += 1; break; }
+          end += 1;
         }
-        const text = src.slice(i, j);
-        let k = j;
-        while (k < src.length && src[k] === ' ') k += 1;
-        out += '<span class="' + (src[k] === ':' ? 'tok-kw' : 'tok-str') + '">' + esc(text) + '</span>';
-        i = j;
+        const text = source.slice(i, end);
+        let next = end;
+        while (next < source.length && source[next] === ' ') next += 1;
+        html += '<span class="' + (source[next] === ':' ? 'tok-kw' : 'tok-str') + '">' + escapeHtml(text) + '</span>';
+        i = end;
         continue;
       }
-      if (isDigit(ch) || (ch === '-' && isDigit(src[i + 1] || ''))) {
-        let j = i + 1;
-        while (j < src.length && (isDigit(src[j]) || src[j] === '.')) j += 1;
-        out += '<span class="tok-num">' + esc(src.slice(i, j)) + '</span>';
-        i = j;
+      if (isDigit(ch) || (ch === '-' && isDigit(source[i + 1] || ''))) {
+        let end = i + 1;
+        while (end < source.length && (isDigit(source[end]) || source[end] === '.')) end += 1;
+        html += '<span class="tok-num">' + escapeHtml(source.slice(i, end)) + '</span>';
+        i = end;
         continue;
       }
       if (isWord(ch)) {
-        let j = i;
-        while (j < src.length && isWord(src[j])) j += 1;
-        const word = src.slice(i, j);
+        let end = i;
+        while (end < source.length && isWord(source[end])) end += 1;
+        const word = source.slice(i, end);
         const literal = ['true', 'false', 'null', 'True', 'False', 'None'].indexOf(word) !== -1;
-        out += literal ? '<span class="tok-const">' + esc(word) + '</span>' : esc(word);
-        i = j;
+        html += literal ? '<span class="tok-const">' + escapeHtml(word) + '</span>' : escapeHtml(word);
+        i = end;
         continue;
       }
       if ('{}[]:,'.indexOf(ch) !== -1) {
-        out += '<span class="tok-com">' + esc(ch) + '</span>';
+        html += '<span class="tok-com">' + escapeHtml(ch) + '</span>';
         i += 1;
         continue;
       }
-      out += esc(ch);
+      html += escapeHtml(ch);
       i += 1;
     }
-    return out;
+    return html;
   }
 
-  document.querySelectorAll('[data-lang="data"]').forEach((el) => {
-    el.innerHTML = highlightData(el.textContent);
+  document.querySelectorAll('[data-lang="data"]').forEach((element) => {
+    element.innerHTML = highlightData(element.textContent);
   });
 })();
