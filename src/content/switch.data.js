@@ -90,8 +90,8 @@ window.DECK_SWITCHES = {
   },
   "copilot": {
     "id": "copilot",
-    "name": "GitHub Copilot CLI",
-    "scope": "Copilot CLI and the Copilot app. Agent mode inside an editor keeps its own approval setting.",
+    "name": "GitHub Copilot",
+    "scope": "The Copilot app and the Copilot CLI. Agent mode inside an editor keeps its own approval setting.",
     "date": "as of December 2026",
     "docs": "https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/configure-copilot-cli",
     "setup": "https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli",
@@ -132,7 +132,7 @@ window.DECK_SWITCHES = {
   "codex": {
     "id": "codex",
     "name": "OpenAI Codex",
-    "scope": "Codex CLI and the Codex app; Codex is also a mode in the ChatGPT desktop app.",
+    "scope": "The Codex CLI and the Codex view in the ChatGPT desktop app.",
     "date": "as of December 2026",
     "docs": "https://learn.chatgpt.com/docs/agent-approvals-security",
     "setup": "https://developers.openai.com/codex",
