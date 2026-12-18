@@ -31,6 +31,36 @@ window.DeckUi = {
   }
 };
 
+/* One roving-tabindex and arrow/Home/End behaviour for every tablist in the
+   guide: the inspector panels and the chooser tabs share this logic. */
+window.DeckTabs = {
+  sync(tabs, valueOf, selectedValue) {
+    tabs.forEach((tab) => {
+      const on = valueOf(tab) === selectedValue;
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+    });
+  },
+  wire(tablist, options) {
+    tablist.addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+      const at = tabs.findIndex((tab) => options.valueOf(tab) === options.getSelected());
+      if (at < 0) return;
+      let next = null;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = tabs[(at + 1) % tabs.length];
+      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = tabs[(at - 1 + tabs.length) % tabs.length];
+      else if (event.key === 'Home') next = tabs[0];
+      else if (event.key === 'End') next = tabs[tabs.length - 1];
+      if (!next) return;
+      event.preventDefault();
+      event.stopPropagation();
+      options.select(options.valueOf(next));
+      next.focus();
+    });
+  }
+};
+
 /* One tab chooser over a registry: a tablist, one panel per entry, an optional
    All panel, the chosen tab remembered like the theme, arrow keys, Home and End
    moving between tabs, one panel visible at a time. The install guides and the
@@ -108,12 +138,8 @@ window.DeckChooser = function createChooser(mount, options) {
 
   function select(value, moveFocus) {
     const id = value === ALL || ids.includes(value) ? value : DEFAULT;
-    order.forEach((key) => {
-      const active = key === id;
-      tabs[key].setAttribute('aria-selected', String(active));
-      tabs[key].tabIndex = active ? 0 : -1;
-      panels[key].hidden = !active;
-    });
+    window.DeckTabs.sync(order.map((key) => tabs[key]), (tab) => tab.dataset.choice, id);
+    order.forEach((key) => { panels[key].hidden = key !== id; });
     selected = id;
     remember(id);
     if (moveFocus) tabs[id].focus();
@@ -124,17 +150,10 @@ window.DeckChooser = function createChooser(mount, options) {
     if (tab) select(tab.dataset.choice, false);
   });
 
-  tablist.addEventListener('keydown', (event) => {
-    const at = order.indexOf(selected);
-    let next = null;
-    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = order[(at + 1) % order.length];
-    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = order[(at - 1 + order.length) % order.length];
-    else if (event.key === 'Home') next = order[0];
-    else if (event.key === 'End') next = order[order.length - 1];
-    if (!next) return;
-    event.preventDefault();
-    event.stopPropagation();
-    select(next, true);
+  window.DeckTabs.wire(tablist, {
+    valueOf: (tab) => tab.dataset.choice,
+    getSelected: () => selected,
+    select: (value) => select(value, false),
   });
 
   mount.replaceChildren(widget);
