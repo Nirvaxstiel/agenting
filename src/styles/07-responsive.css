@@ -41,6 +41,8 @@
       .slide-head { padding: var(--s7) var(--s6) var(--s6); }
       .slide-content { padding: var(--s6); }
       .two-col, .three-col, .branch-grid, .switch-cols, .school-fields { grid-template-columns: 1fr; }
+      .route-row { grid-template-columns: 34px minmax(0,1fr); }
+      .route-state { grid-column: 2; }
       /* The school comparison stacks into cards under 760px so every cell
          stays visible without horizontal scrolling. */
       .school-table-wrap { overflow-x: visible; border: 0; border-radius: 0; }
