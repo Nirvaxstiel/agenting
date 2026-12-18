@@ -1,4 +1,4 @@
-/* Install guides as data: one entry per harness, rendered by js/11-guides.js
+/* Install guides as data: one entry per harness, rendered by js/12-guides.js
    into the guide chooser on the first-run-install slide.
    The object is strict JSON on purpose so tools/build.py can load it and
    reject a shell command that leaks into prose: every command line lives in a
