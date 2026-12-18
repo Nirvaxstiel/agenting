@@ -19,6 +19,7 @@
 .code-line.diff-add .code-text { color: var(--accent-dark); }
 .code-line.diff-del .code-note, .code-line.diff-add .code-note { color: var(--ink-3); }
 .code-text { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink-2); tab-size: 4; }
+.code pre.code-text { margin: 0; white-space: pre; overflow-x: auto; }
 .code-note { display: inline-block; max-width: 100%; margin-left: var(--s7); color: var(--ink-5); font: italic var(--fs-sm)/var(--leading-normal) var(--sans); }
 .code-note::before { content: "\2190  "; color: var(--hint-glyph); font-style: normal; }
 .code-note b { color: var(--ink-4); font-style: normal; font-weight: var(--weight-bold); }
@@ -34,12 +35,9 @@
 .tok-const { color: var(--tok-const); }
 .tok-com { color: var(--tok-com); font-style: italic; }
 .runbox { margin: var(--s6) 0; overflow: hidden; }
-.runbox-head { display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s2) var(--s5); border-bottom: 1px solid var(--line); background: var(--runbox-head); color: var(--ink-4); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
+.window-head { display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s2) var(--s5); border-bottom: 1px solid var(--line); background: var(--runbox-head); color: var(--ink-4); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
 .runbox-body { margin: 0; padding: var(--s5) var(--s5); color: var(--ink-2); font: var(--fs-md)/var(--leading-relaxed) var(--mono); white-space: pre-wrap; }
-.terminal { margin: var(--s6) 0; border: 1px solid var(--terminal-line); border-radius: var(--r-md); overflow: hidden; background: var(--terminal-bg); }
-.terminal-head { display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s2) var(--s5); border-bottom: 1px solid var(--terminal-line); background: var(--terminal-head); color: var(--terminal-head-ink); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
-.terminal-body { margin: 0; padding: var(--s5) var(--s5); color: var(--terminal-ink); font: var(--fs-md)/var(--leading-relaxed) var(--mono); white-space: pre-wrap; }
-.terminal-body .prompt { color: var(--terminal-prompt); }
+.runbox-body .prompt { color: var(--accent-dark); }
 .loop-demo { margin: var(--s6) 0; padding: var(--s6); }
 .loop-demo-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); margin-bottom: var(--s5); }
 .loop-demo-head strong, .concept-head strong { font-size: var(--fs-md); }

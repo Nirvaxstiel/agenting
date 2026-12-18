@@ -85,21 +85,21 @@
 <article data-key="request" data-tip="Sets out the messy folder task and the four acceptance checks that define a good outcome." data-rail="Your first agent task" data-note="Organize a messy folder" class="slide" data-kicker="UNDERSTAND · THE REQUEST" data-title="Your first agent task: organize a messy folder" data-subtitle="A folder you already want sorted, with no software terms until the task needs one.">
             <p class="lead">Your Downloads folder has become a dumping ground. There are invoices, photographs, receipts, spreadsheets, notes, scans, and files with names that tell you almost nothing. You want it organized, but doing it manually is tedious.</p>
             <div class="file-window box box--md">
-              <div class="file-window-head"><span>Downloads</span><span>{{word:files}} example files · before</span></div>
-              <div class="file-list">
-                <div class="file-row"><span class="file-kind box box--xs box--soft">PDF</span><span>invoice_042.pdf</span></div>
-                <div class="file-row"><span class="file-kind box box--xs box--soft">JPG</span><span>IMG_2024_0821.jpg</span></div>
-                <div class="file-row"><span class="file-kind box box--xs box--soft">PDF</span><span>scan_0007.pdf</span></div>
-                <div class="file-row"><span class="file-kind box box--xs box--soft">DOC</span><span>meeting-notes.docx</span></div>
-                <div class="file-row"><span class="file-kind box box--xs box--soft">PNG</span><span>receipt_9382.png</span></div>
-                <div class="file-row"><span class="file-kind box box--xs box--soft">XLS</span><span>budget-final-v3.xlsx</span></div>
-                <div class="file-row"><span class="file-kind box box--xs box--soft">PDF</span><span>contract-draft.pdf</span></div>
-                <div class="file-row"><span class="file-kind box box--xs box--soft">JPG</span><span>IMG_2024_0902.jpg</span></div>
-                <div class="file-row"><span class="file-kind box box--xs box--soft">TXT</span><span>notes.txt</span></div>
-                <div class="file-row"><span class="file-kind box box--xs box--soft">PDF</span><span>statement_May.pdf</span></div>
-                <div class="file-row"><span class="file-kind box box--xs box--soft">BIN</span><span>unknown.bin</span></div>
-                <div class="file-row"><span class="file-kind box box--xs box--soft">PDF</span><span>duplicate_invoice.pdf</span></div>
-              </div>
+              <div class="window-head"><span>Downloads</span><span>{{word:files}} example files · before</span></div>
+              <div class="table-wrap file-table"><table><tbody>
+                <tr><td><span class="file-kind box box--xs box--soft">PDF</span></td><td>invoice_042.pdf</td></tr>
+                <tr><td><span class="file-kind box box--xs box--soft">JPG</span></td><td>IMG_2024_0821.jpg</td></tr>
+                <tr><td><span class="file-kind box box--xs box--soft">PDF</span></td><td>scan_0007.pdf</td></tr>
+                <tr><td><span class="file-kind box box--xs box--soft">DOC</span></td><td>meeting-notes.docx</td></tr>
+                <tr><td><span class="file-kind box box--xs box--soft">PNG</span></td><td>receipt_9382.png</td></tr>
+                <tr><td><span class="file-kind box box--xs box--soft">XLS</span></td><td>budget-final-v3.xlsx</td></tr>
+                <tr><td><span class="file-kind box box--xs box--soft">PDF</span></td><td>contract-draft.pdf</td></tr>
+                <tr><td><span class="file-kind box box--xs box--soft">JPG</span></td><td>IMG_2024_0902.jpg</td></tr>
+                <tr><td><span class="file-kind box box--xs box--soft">TXT</span></td><td>notes.txt</td></tr>
+                <tr><td><span class="file-kind box box--xs box--soft">PDF</span></td><td>statement_May.pdf</td></tr>
+                <tr><td><span class="file-kind box box--xs box--soft">BIN</span></td><td>unknown.bin</td></tr>
+                <tr><td><span class="file-kind box box--xs box--soft">PDF</span></td><td>duplicate_invoice.pdf</td></tr>
+              </tbody></table></div>
             </div>
             <h2>What you ask the {{ref:harness|AI app}} to do</h2>
             <div class="callout"><p>“Please organize the files in this folder. Group invoices, receipts, images, spreadsheets, and documents into suitable folders. Use clearer names when the purpose is obvious. Do not delete anything. Leave uncertain files untouched and show me what needs {{ref:review|review}}.”</p></div>
@@ -190,7 +190,7 @@
             <h2>One tiny task</h2>
             <div class="callout"><p>“Create a file named hello.txt in this folder with one line of text, then tell me what you changed.” Any equally small task works, such as adding a line to an existing note in the copy.</p></div>
             <p>A diff for hello.txt looks like this:</p>
-            <div class="codebox box box--md box--code diff">
+            <div class="code diff">
               <div class="diff-line diff-del"><span class="diff-sign">-</span><span class="diff-text">Hello</span><span class="diff-hint">the line the file has now</span></div>
               <div class="diff-line diff-add"><span class="diff-sign">+</span><span class="diff-text">Hello from the first run</span><span class="diff-hint">the line after the change</span></div>
             </div>
@@ -370,16 +370,16 @@
               <div class="diagram-row from-3"><div class="diagram-box" data-node="result"><strong>Tool result</strong><span>Success or error</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box emphasis" data-node="verify"><strong>Verify state</strong><span>Check actual destination</span></div></div>
             </div>
             <h2>The execution {{ref:loop|loop}}</h2>
-            <ol class="loop-steps box box--md box--code" aria-label="The execution loop, in order">
-              <li><span class="loop-no">1</span><span>prepare context</span></li>
-              <li><span class="loop-no">2</span><span>ask model for next step</span></li>
-              <li><span class="loop-no">3</span><span>validate proposed action</span></li>
-              <li><span class="loop-no">4</span><span>check permission and policy</span></li>
-              <li><span class="loop-no">5</span><span>run the tool if allowed</span></li>
-              <li><span class="loop-no">6</span><span>record the result</span></li>
-              <li><span class="loop-no">7</span><span>update task state</span></li>
-              <li class="loop-return"><span class="loop-no" aria-hidden="true">&#8635;</span><span>repeat until done or blocked</span></li>
-            </ol>
+            <div class="code" role="list" aria-label="The execution loop, in order">
+              <div class="code-line" role="listitem"><span class="code-text">1  prepare context</span></div>
+              <div class="code-line" role="listitem"><span class="code-text">2  ask model for next step</span></div>
+              <div class="code-line" role="listitem"><span class="code-text">3  validate proposed action</span></div>
+              <div class="code-line" role="listitem"><span class="code-text">4  check permission and policy</span></div>
+              <div class="code-line" role="listitem"><span class="code-text">5  run the tool if allowed</span></div>
+              <div class="code-line" role="listitem"><span class="code-text">6  record the result</span></div>
+              <div class="code-line" role="listitem"><span class="code-text">7  update task state</span></div>
+              <div class="code-line" role="listitem"><span class="code-text">↻  repeat until done or blocked</span></div>
+            </div>
             <div class="callout good"><h3>Illustrative outcome</h3><p><b>{{word:likely-moves}} files moved · {{word:left-for-review}} files left untouched for review · 0 files deleted.</b> {{word:likely-moves}} is the count of files whose category was clear and whose destination passed validation; the other {{word:left-for-review}} are the ones from the review table that no rule could settle.</p><p>The harness then lists the folders created, the files moved, any failed operation, and the reason the remaining files were not changed.</p></div>
           </article>
 

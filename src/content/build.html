@@ -1,6 +1,6 @@
 <article data-key="bare-bones" data-tip="Strips an agent to a loop and its stored state, and explains why that pair can pause, resume, and stop." data-rail="The bare bones" data-note="What an agent is, with nothing added" class="slide" data-kicker="BUILD · THE BARE BONES" data-title="This is all an agent is" data-subtitle="A loop, the state it carries, and the layers every product adds around it.">
   <p class="lead">Strip an agent to its bare bones and two things remain: a loop that asks a {{ref:model|model}} what to do next, and the state it keeps between turns. That is the whole of it. Every product in this market starts from something this small.</p>
-  <pre class="codebox box box--md box--code" data-lang="python">STATE = {"messages": MESSAGES, "step": 0}
+  <div class="code" data-lang="python"><pre class="code-text">STATE = {"messages": MESSAGES, "step": 0}
 
 while STATE["step"] < 10:                          # a limit, so it can stop
     reply = ask_model(STATE["messages"])           # 1. ask the model
@@ -10,7 +10,7 @@ while STATE["step"] < 10:                          # a limit, so it can stop
     if decision["action"] in TOOLS:                # 4. a permission check
         STATE["messages"].append(run_tool(decision))   # 5. act, then remember
     save_state(STATE)                              # 6. state that survives a restart
-    STATE["step"] += 1</pre>
+    STATE["step"] += 1</pre></div>
   <p>The loop asks, reads the proposal, checks it against a list of permitted actions, runs one and writes the result back into the state. Then it goes round again, with a limit so that it can stop. Nothing in those lines knows about folders, approvals or memory. Those are layers.</p>
   <h2>A loop with stored state is a state machine</h2>
   <p>State is what survives between turns: the messages so far, the plan, what has been done and how the run ends. Because it is written down, the loop can pause for an approval or a restart and resume where it stopped. With named steps and stored state, the loop is a state machine. What makes it intelligent is the model on the other side of the call.</p>
@@ -103,7 +103,7 @@ while STATE["step"] < 10:                          # a limit, so it can stop
     <div class="code-line"><span class="code-text">name = "Downloads"</span><span class="code-note">Keep the text in a name. The name is a label that points at a value.</span></div>
     <div class="code-line"><span class="code-text">print("Looking at", name)</span><span class="code-note">Display two things, separated by a comma.</span></div>
   </div>
-  <div class="runbox box box--md box--sunken"><div class="runbox-head"><span>What you see</span><span>scripted</span></div><pre class="runbox-body">Hello, folder
+  <div class="runbox box box--md box--sunken"><div class="window-head"><span>What you see</span><span>scripted</span></div><pre class="runbox-body">Hello, folder
 Looking at Downloads</pre></div>
   <h2>Why this is the right place to start</h2>
   <p>Every concept later in this guide is made of these lines. A {{ref:call|model call}} is a line that sends text somewhere and puts the answer in a name. A {{ref:tools|tool}} is a named block of lines. A {{ref:loop|loop}} is a block that runs more than once.</p>
@@ -134,7 +134,7 @@ Looking at Downloads</pre></div>
     <div class="code-line"><span class="code-text">    print("found:", name)</span><span class="code-note">This line is inside the loop because it is indented under the colon.</span></div>
     <div class="code-line"><span class="code-text">print("done")</span><span class="code-note">Not indented, so it runs once, after the loop has finished.</span></div>
   </div>
-  <div class="runbox box box--md box--sunken"><div class="runbox-head"><span>What you see</span><span>scripted</span></div><pre class="runbox-body">found: invoice_042.pdf
+  <div class="runbox box box--md box--sunken"><div class="window-head"><span>What you see</span><span>scripted</span></div><pre class="runbox-body">found: invoice_042.pdf
 found: IMG_0821.jpg
 found: notes.txt
 done</pre></div>
@@ -175,7 +175,7 @@ done</pre></div>
     <div class="code-line"><span class="code-text">data = json.loads(response.read())</span><span class="code-note">Turn the reply text back into fields.</span></div>
     <div class="code-line"><span class="code-text">text = data["choices"][0]["message"]["content"]</span><span class="code-note">The model's answer is nested inside the reply. Dig it out by name.</span></div>
   </div>
-  <div class="runbox box box--md box--sunken"><div class="runbox-head"><span>What comes back</span><span>scripted</span></div><pre class="runbox-body" data-lang="data">{
+  <div class="runbox box box--md box--sunken"><div class="window-head"><span>What comes back</span><span>scripted</span></div><pre class="runbox-body" data-lang="data">{
   "choices": [
     { "message": { "role": "assistant",
                    "content": "1. invoices\n2. photographs\n3. spreadsheets" } }
@@ -210,7 +210,7 @@ done</pre></div>
     <tr><td>A JSON object, as written out below.</td><td>Fields with names.</td><td>Parse it, {{ref:tool-request|check the action is allowed}}, then call something. That is the next two slides.</td></tr>
     <tr><td>“I have moved invoice_042.pdf to Invoices.”</td><td>A claim in the past tense.</td><td>{{ref:execute|Verification}}. The model may be describing an action it has no ability to perform.</td></tr>
   </tbody></table></div>
-  <div class="runbox box box--md box--sunken"><div class="runbox-head"><span>The same reply as fields</span><span>one reply</span></div><pre class="runbox-body" data-lang="data"># the reply as fields
+  <div class="runbox box box--md box--sunken"><div class="window-head"><span>The same reply as fields</span><span>one reply</span></div><pre class="runbox-body" data-lang="data"># the reply as fields
 {
   &quot;action&quot;: &quot;move&quot;,
   &quot;file&quot;: &quot;invoice_042.pdf&quot;,
@@ -239,7 +239,7 @@ except json.JSONDecodeError:
     decision = None</span><span class="code-note">Try to read it as JSON. If it is not JSON, keep going with <b>None</b> instead of crashing.</span></div>
     <div class="code-line"><span class="code-text">print(decision)</span><span class="code-note">Now a dictionary you can look things up in: <b>decision["action"]</b>.</span></div>
   </div>
-  <div class="runbox box box--md box--sunken"><div class="runbox-head"><span>Two runs, two outcomes</span><span>scripted</span></div><pre class="runbox-body" data-lang="data">{'action': 'move', 'file': 'invoice_042.pdf', 'to': 'Invoices'}
+  <div class="runbox box box--md box--sunken"><div class="window-head"><span>Two runs, two outcomes</span><span>scripted</span></div><pre class="runbox-body" data-lang="data">{'action': 'move', 'file': 'invoice_042.pdf', 'to': 'Invoices'}
 
 None</pre></div>
   <p>The second run is the one that matters. The {{ref:model|model}} answered with a polite sentence instead of the <span class="kw">JSON</span> it was asked for. The program did not crash; it got <code class="inline-code box box--xs box--soft">None</code> and can now decide what to do: ask again, skip the file, or stop and report.</p>
@@ -290,7 +290,7 @@ else:
     <div class="code-line"><span class="code-text">    return {"ok": True, "moved": file, "to": to}</span><span class="code-note">Hand a value back to whoever called it. This is the tool result.</span></div>
     <div class="code-line"><span class="code-text">print(move_file("invoice_042.pdf", "Invoices"))</span><span class="code-note">Call it and print what comes back.</span></div>
   </div>
-  <div class="runbox box box--md box--sunken"><div class="runbox-head"><span>What you see</span><span>scripted</span></div><pre class="runbox-body" data-lang="data">{'ok': True, 'moved': 'invoice_042.pdf', 'to': 'Invoices'}</pre></div>
+  <div class="runbox box box--md box--sunken"><div class="window-head"><span>What you see</span><span>scripted</span></div><pre class="runbox-body" data-lang="data">{'ok': True, 'moved': 'invoice_042.pdf', 'to': 'Invoices'}</pre></div>
   <h2>Why pretend first</h2>
   <div class="three-col">
     <div class="mini-card box box--md"><span class="tag">IT IS SAFE</span><h3>Nothing can break</h3><p>A mock cannot delete or overwrite. You can run the loop as often as you like while you learn its shape.</p></div>
@@ -330,7 +330,7 @@ else:
     <div class="code-line"><span class="code-text">MESSAGES.append({"role": "user", "content": json.dumps(result)})</span><span class="code-note">Add the result as the next message. JSON turns the dictionary back into text.</span></div>
     <div class="code-line"><span class="code-text">reply = ask_model(MESSAGES)</span><span class="code-note">The next request sends the {{ref:context-grows|whole list again}}, not just the new line.</span></div>
   </div>
-  <div class="runbox box box--md box--sunken"><div class="runbox-head"><span>What the second request contains</span><span>scripted</span></div><pre class="runbox-body" data-lang="data">[
+  <div class="runbox box box--md box--sunken"><div class="window-head"><span>What the second request contains</span><span>scripted</span></div><pre class="runbox-body" data-lang="data">[
   {"role": "user",      "content": "Organize these files. Reply with JSON only."},
   {"role": "assistant", "content": "{\"action\": \"list\"}"},
   {"role": "user",      "content": "{\"files\": [\"invoice_042.pdf\", \"IMG_0821.jpg\"]}"}
@@ -434,7 +434,7 @@ else:
 
 <article data-key="tool-basics" data-tip="Matches command-line programs to file manager actions, with Windows and macOS names side by side." data-rail="What a tool is" data-note="Command line and mouse" class="slide" data-kicker="BUILD · TOOLS AND THE COMMAND LINE" data-title="What a tool really is" data-subtitle="A command-line program is the same operation you click through in a window. For a model, text is the one thing it can work with directly.">
   <p class="lead">Before another API, meet the four commands that do what a file manager does. They are the plainest example of a tool: a named program, with <span class="kw">arguments</span>, that prints a result.</p>
-  <div class="terminal"><div class="terminal-head"><span>Command prompt</span><span>the Downloads folder</span></div><pre class="terminal-body"><span class="prompt">C:\Users\you\Downloads&gt; dir</span>
+  <div class="runbox box box--md box--sunken"><div class="window-head"><span>Command prompt</span><span>the Downloads folder</span></div><pre class="runbox-body"><span class="prompt">C:\Users\you\Downloads&gt; dir</span>
 invoice_042.pdf   IMG_0821.jpg   notes.txt   budget.xlsx
 <span class="prompt">C:\Users\you\Downloads&gt; mkdir Invoices</span>
 <span class="prompt">C:\Users\you\Downloads&gt; move invoice_042.pdf Invoices\</span>
@@ -617,7 +617,7 @@ invoice_042.pdf</pre></div>
     <div class="code-line"><span class="code-text">    MESSAGES.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: reply})</span><span class="code-note">One more message.</span></div>
     <div class="code-line"><span class="code-text">    MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: json.dumps(result)})</span><span class="code-note">Two more. The list never shrinks.</span></div>
   </div>
-  <div class="runbox box box--md box--sunken"><div class="runbox-head"><span>What each request contains</span><span>scripted</span></div><pre class="runbox-body">turn 0   1 message    the request
+  <div class="runbox box box--md box--sunken"><div class="window-head"><span>What each request contains</span><span>scripted</span></div><pre class="runbox-body">turn 0   1 message    the request
 turn 1   3 messages   + reply, + result
 turn 2   5 messages   + reply, + result
 turn 3   7 messages   + reply, + result

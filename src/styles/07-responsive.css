@@ -90,7 +90,6 @@
       .school-table tr { margin-bottom: var(--s3); padding: var(--s4) var(--s5); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
       .school-table td { padding: var(--s2) 0; border-bottom: 0; }
       .school-table td::before { content: attr(data-label); display: block; color: var(--marker-ink); font-size: var(--fs-xs); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-wide); text-shadow: var(--shadow-label); text-transform: uppercase; }
-      .file-list { grid-template-columns: 1fr; }
       .inspector { margin-top: var(--s5); }
       .inspector-body { max-height: none; }
       .nav-controls { display: none; }

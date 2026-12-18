@@ -3,15 +3,14 @@
   const slideData = () => window.DECK_SLIDES || {};
   const trackLabel = (n) => window.Deck.trackLabel(n);
 
-  const BLOCK_SELECTOR = 'h2, h3, p, li, td, th, .criterion, .diagram-box, .branch, .file-row, .pill, .codebox, .code-line, .loop-stage, .n-title, .n-sub';
+  const BLOCK_SELECTOR = 'h2, h3, p, li, td, th, .step-row, .diagram-box, .branch, .pill, .code-line, .loop-stage, .n-title, .n-sub';
   /* One table per searchable kind: label and match weight. slide, roadblock
      and concept are added directly; the rest are block classes in each slide. */
   const KINDS = {
     slide: { weight: 150 }, roadblock: { weight: 95 }, concept: { label: 'concept', weight: 110 },
     h2: { label: 'section', weight: 80 }, h3: { label: 'heading', weight: 70 }, p: { label: 'paragraph', weight: 40 },
     li: { label: 'list item', weight: 35 }, td: { label: 'table cell', weight: 35 }, th: { label: 'table header', weight: 35 },
-    criterion: { label: 'criterion', weight: 35 }, 'diagram-box': { label: 'diagram', weight: 35 }, branch: { label: 'branch', weight: 35 },
-    'file-row': { label: 'file', weight: 25 }, pill: { label: 'label', weight: 20 }, codebox: { label: 'loop', weight: 40 },
+    'step-row': { label: 'step', weight: 35 }, 'diagram-box': { label: 'diagram', weight: 35 }, branch: { label: 'branch', weight: 35 },
     'code-line': { label: 'code', weight: 30 }, 'loop-stage': { label: 'loop step', weight: 40 },
     'n-title': { label: 'concept', weight: 70 }, 'n-sub': { label: 'concept note', weight: 35 },
   };

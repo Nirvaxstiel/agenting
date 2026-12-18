@@ -3,7 +3,7 @@
    Design language (one system, four rules):
    - Radius: square corners, from the YoRHa reference (no border-radius anywhere):
      --r-lg / --r-md / --r-sm are 0 (cards, boxes, panels, callouts, buttons, nav
-     items, controls, tables, concept panels, code blocks, runbox, terminal, palette,
+     items, controls, tables, concept panels, code blocks, runbox, palette,
      inspector cards, diagram boxes); --r-xs is 2px, kept only for small inline
      chips (kbd, inline code, counts, marks); --r-pill stays only for genuinely round
      or bar-shaped parts (scrollbar thumb, the 3px nav indicator bar, the phase and
@@ -30,7 +30,7 @@
    - Ink: --ink-1..--ink-5, dark to light. Steps 1-4 pass 4.5:1 on the paper ground
      and on the dark ground (measured: light 13.8, 10.0, 7.2, 5.5; dark 17.1, 14.0,
      9.5, 7.0), step 5 is faint and decorative only (>= 3:1; light 3.8, dark 4.5).
-     Colours keep their distinct roles: accent, warning, good, danger, terminal,
+     Colours keep their distinct roles: accent, warning, good, danger,
      code surfaces and syntax hues. The functional contract: danger marks what is
      rejected, failed, prohibited or a stop; warning (amber) marks caution, pending
      review or something unresolved; good (green) marks what is permitted or
@@ -109,12 +109,10 @@
      fill with deep crimson ink (8.22 on the fill). */
   --t-danger-line: #b02a4a; --t-danger-border: #e0b6c0;
   --t-danger-soft: #f6e3e6; --t-danger-ink: #7d1b32; --t-danger-ink-deep: #5f1226;
-  /* code + terminal: warm code sheets, a dark ink terminal printed on them; the
-     focused code line takes the select tint here and a deeper teal in dark */
+  /* code: warm code sheets; the focused code line takes the select tint here
+     and a deeper teal in dark */
   --t-code-bg: #f7f3e6; --t-code-hover: #efe9d8; --t-code-focus: #dfeae2;
   --t-runbox-head: #f2eddd;
-  --t-terminal-bg: #221f17; --t-terminal-head: #2b271d; --t-terminal-line: #443c2c;
-  --t-terminal-ink: #ece3cf; --t-terminal-head-ink: #b3a88c; --t-terminal-prompt: #e0b76a;
   --t-mark-bg: #f2dfa0; --t-mark-ink: #40330a;
   --t-glass-surface: rgba(253,251,246,.96); --t-toast-bg: rgba(253,251,246,.97);
   --t-backdrop: rgba(42,36,22,.38);
@@ -160,8 +158,6 @@
   --danger-soft: var(--t-danger-soft); --danger-ink: var(--t-danger-ink); --danger-ink-deep: var(--t-danger-ink-deep);
   --code-bg: var(--t-code-bg); --code-hover: var(--t-code-hover); --code-focus: var(--t-code-focus);
   --runbox-head: var(--t-runbox-head);
-  --terminal-bg: var(--t-terminal-bg); --terminal-head: var(--t-terminal-head); --terminal-line: var(--t-terminal-line);
-  --terminal-ink: var(--t-terminal-ink); --terminal-head-ink: var(--t-terminal-head-ink); --terminal-prompt: var(--t-terminal-prompt);
   --mark-bg: var(--t-mark-bg); --mark-ink: var(--t-mark-ink);
   --glass-surface: var(--t-glass-surface); --toast-bg: var(--t-toast-bg); --backdrop: var(--t-backdrop);
   --tok-kw: var(--t-tok-kw); --tok-const: var(--t-tok-const); --tok-str: var(--t-tok-str); --tok-num: var(--t-tok-num);
@@ -227,9 +223,8 @@
    #b3e5fc, neon green accent #00ff9f, teal selection #083e30, with cyan, amber,
    pink and magenta carrying info, warning, danger and syntax). Both are
    inspirations, not copies, and carry the same token set. In dark the accent
-   brightens for links, the primary button flips to dark ink on neon green, the
-   terminal is a near-black teal block distinct from the blue-black code
-   surfaces, and the amber mark becomes a deep amber chip. The nav rail tints
+   brightens for links, the primary button flips to dark ink on neon green, and
+   the amber mark becomes a deep amber chip. The nav rail tints
    flip with the surfaces: the open group sits on a faint tint close to the card,
    hover is a neutral blue-grey step (not green), and the active item sits on the
    reverse-video slab. Syntax hues follow the same split. Dark takes the Ghost in
@@ -279,8 +274,6 @@
     --t-danger-soft: #2b0a17; --t-danger-ink: #ff9ab8; --t-danger-ink-deep: #ffc2d6;
     --t-code-bg: #0b1118; --t-code-hover: #111a24; --t-code-focus: #031a13;
     --t-runbox-head: #0e161f;
-    --t-terminal-bg: #05090d; --t-terminal-head: #0a1218; --t-terminal-line: #123c31;
-    --t-terminal-ink: #c8f7e6; --t-terminal-head-ink: #7eae9e; --t-terminal-prompt: #00ff9f;
     --t-mark-bg: #6b4a0a; --t-mark-ink: #ffd98a;
     --t-glass-surface: rgba(13,17,23,.94); --t-toast-bg: rgba(10,14,20,.97);
     --t-backdrop: rgba(3,6,10,.72);
@@ -330,8 +323,6 @@
   --t-danger-soft: #2b0a17; --t-danger-ink: #ff9ab8; --t-danger-ink-deep: #ffc2d6;
   --t-code-bg: #0b1118; --t-code-hover: #111a24; --t-code-focus: #031a13;
   --t-runbox-head: #0e161f;
-  --t-terminal-bg: #05090d; --t-terminal-head: #0a1218; --t-terminal-line: #123c31;
-  --t-terminal-ink: #c8f7e6; --t-terminal-head-ink: #7eae9e; --t-terminal-prompt: #00ff9f;
   --t-mark-bg: #6b4a0a; --t-mark-ink: #ffd98a;
   --t-glass-surface: rgba(13,17,23,.94); --t-toast-bg: rgba(10,14,20,.97);
   --t-backdrop: rgba(3,6,10,.72);

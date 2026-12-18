@@ -22,7 +22,7 @@ LITERAL_SLIDE = re.compile(r"\b[Ss]lides?\s+\d{1,2}\b")
 REGISTRY = re.compile(r"window\.DECK_[A-Z]+\s*=\s*(\{.*\})\s*;\s*$", re.S)
 
 
-SKIP_CLASSES = {"codebox", "runbox", "code-text", "code-note", "loop-steps"}
+SKIP_CLASSES = {"runbox", "code-text", "code-note"}
 VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
 

@@ -18,8 +18,8 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
    padding on one side only and make two boxes with the same padding read
    differently. The first and last child of every box loses its outer margin,
    whatever element it is. */
-.callout > :first-child, .mini-card > :first-child, .step-row > :first-child, .switch-row > :first-child, .route-card > :first-child, .branch > :first-child, .diagram-box > :first-child, .codebox > :first-child, .loop-steps > :first-child { margin-top: 0; }
-.callout > :last-child, .mini-card > :last-child, .step-row > :last-child, .switch-row > :last-child, .route-card > :last-child, .branch > :last-child, .diagram-box > :last-child, .codebox > :last-child, .loop-steps > :last-child { margin-bottom: 0; }
+.callout > :first-child, .mini-card > :first-child, .step-row > :first-child, .switch-row > :first-child, .route-card > :first-child, .branch > :first-child, .diagram-box > :first-child { margin-top: 0; }
+.callout > :last-child, .mini-card > :last-child, .step-row > :last-child, .switch-row > :last-child, .route-card > :last-child, .branch > :last-child, .diagram-box > :last-child { margin-bottom: 0; }
 .callout { margin: var(--s6) 0; padding: var(--s6) var(--s6); border: 1px solid var(--select-line); border-left-color: var(--accent); border-radius: var(--r-md); background: var(--select); }
 .warning { position: relative; border-color: var(--warning-border); border-left-color: var(--marker); background: var(--warning-soft); }
 /* Amber status marker at the top-right corner of a warning block, inside the
@@ -61,11 +61,12 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 /* An inline token inside a step: a command name, a slash command, a key. */
 .step-code { padding: .05em .3em; border: 1px solid var(--line); background: var(--surface-sunken); color: var(--accent-dark); font: var(--fs-md) var(--mono); }
 .file-window { overflow: hidden; }
-.file-window-head { display: flex; justify-content: space-between; gap: var(--s5); padding: var(--s4) var(--s5); border-bottom: 1px solid var(--line); background: var(--surface-soft); font-size: var(--fs-md); font-weight: var(--weight-bold); }
-.file-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 var(--s6); padding: var(--s3) var(--s5) var(--s4); }
-.file-row { display: flex; align-items: center; gap: var(--s3); min-width: 0; padding: var(--s2) 0; border-bottom: 1px solid var(--line); color: var(--ink-2); font: var(--fs-sm) var(--mono); }
-.file-kind { flex: none; display: grid; place-items: center; width: 22px; height: 22px; color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); }
-.file-row span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-window .table-wrap { margin: 0; border: 0; border-radius: 0; }
+.file-window table { width: 100%; border-collapse: collapse; }
+.file-window td { padding: var(--s2) var(--s5); border-bottom: 1px solid var(--line); color: var(--ink-2); font: var(--fs-sm) var(--mono); }
+.file-window tr:last-child td { border-bottom: 0; }
+.file-window td:first-child { width: 1%; white-space: nowrap; }
+.file-kind { display: inline-grid; place-items: center; min-width: 2.6rem; height: 22px; padding: 0 var(--s2); color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); }
 /* A checkbox drawn in the theme rather than a text glyph: square, 2px accent
    border, no pointer target. The tick is a stroke that breaks the top edge of
    the box on purpose. */
@@ -92,12 +93,11 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .diagram-box strong { font-size: var(--fs-md); }
 .diagram-box.emphasis { border: 1px solid var(--accent); background: var(--select); }
 .arrow { color: var(--ink-5); font-size: var(--fs-lg); font-weight: var(--weight-bold); }
-.codebox { overflow-x: auto; margin: var(--s6) 0; padding: var(--s6) var(--s6); color: var(--ink-2); font: var(--fs-md)/var(--leading-relaxed) var(--mono); white-space: pre; }
 /* A diff: removed lines on the danger family, added lines on the good (select)
    family, each with a sign, the line, and an inlay hint that says what the
    line means. Hints take ink-3, the faintest step that clears 4.5:1 on both
    surfaces. */
-.codebox.diff { display: grid; gap: 2px; padding: var(--s6) var(--s6); white-space: normal; }
+.code.diff { display: grid; gap: 2px; }
 .diff-line { display: flex; align-items: baseline; gap: var(--s3); padding: .08rem var(--s4) .08rem var(--s3); border-left: 3px solid transparent; }
 .diff-sign { flex: none; width: 1ch; font-weight: var(--weight-bold); }
 .diff-text { flex: none; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -108,11 +108,6 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .diff-add .diff-sign, .diff-add .diff-text { color: var(--accent-dark); }
 /* The execution loop as a numbered ladder: mono lines, an accent step number,
    and the return step set off by a dashed rule with the loop glyph. */
-.loop-steps { display: grid; gap: var(--s2); margin: var(--s6) 0; padding: var(--s6) var(--s6); list-style: none; color: var(--ink-2); font: var(--fs-md)/var(--leading-relaxed) var(--mono); }
-.loop-steps li { display: grid; grid-template-columns: 1.4rem 1fr; align-items: baseline; gap: var(--s3); }
-.loop-no { color: var(--accent); font-weight: var(--weight-bold); }
-.loop-return { margin-top: var(--s2); padding-top: var(--s2); border-top: 1px dashed var(--line-strong); }
-.loop-return .loop-no { color: var(--marker); }
 .inline-code { padding: .08rem var(--s1); color: var(--accent-dark); font: var(--fs-md) var(--mono); }
 /* Inline code reads as a keyword chip: accent ink on the warm tint, overriding
    the .box--soft fill that the markup also carries. Measured light 7.28:1, dark

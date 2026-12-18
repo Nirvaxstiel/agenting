@@ -57,9 +57,9 @@
             </div>
             <h2>A small worked example</h2>
             <p>Matrix multiplication takes a list of numbers and produces another list, where each output is a weighted sum of the inputs. Here a two-number vector meets a two-by-two weight matrix:</p>
-            <div class="codebox box box--md box--code">input vector      weights (2 x 2)       output
+            <div class="code"><pre class="code-text">input vector      weights (2 x 2)       output
 [ 5 ]             [ 1  2 ]              [ 1*5 + 2*6 ]     [ 17 ]
-[ 6 ]      x      [ 3  4 ]     =        [ 3*5 + 4*6 ]  =  [ 39 ]</div>
+[ 6 ]      x      [ 3  4 ]     =        [ 3*5 + 4*6 ]  =  [ 39 ]</pre></div>
             <p>The first output is 5 times 1 plus 6 times 2. The second is 5 times 3 plus 6 times 4. Change one weight and both outputs change. In a real model the vectors are thousands of numbers long, the matrices hold millions or billions of weights, and a single {{ref:generation|generated token}} passes through dozens of layers.</p>
             <h2>The same operation, a huge number of times</h2>
             <p>There is no separate machinery for grammar, facts, or reasoning. The arithmetic is the process, and the “meaning” is encoded in the weights. That is what makes the computation uniform: the same kind of multiply-and-add is issued again and again. A graphics processor helps because it contains many small units that perform these multiplications at the same time. It also helps because each generated token requires reading the weights from memory, so the rate at which that memory can be read is often the practical limit.</p>
