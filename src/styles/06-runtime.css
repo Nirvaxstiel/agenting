@@ -5,6 +5,11 @@
 .code-line { display: block; padding: .06rem var(--s3) .06rem var(--s2); border-radius: var(--r-xs); font: var(--fs-md)/var(--leading-relaxed) var(--mono); }
 .code-line:hover { background: var(--code-hover); }
 .code-line.is-focus { background: var(--code-focus); box-shadow: inset 2px 0 0 var(--accent); }
+/* A refused return: the line is the boundary the code just enforced, so it takes
+   the danger fill and bar with the whole line in the danger ink. */
+.code-line.refused { background: var(--danger-soft); box-shadow: inset 3px 0 0 var(--danger-line); }
+.code-line.refused:hover { background: var(--danger-soft); }
+.code-line.refused .code-text, .code-line.refused .code-text span { color: var(--danger-ink); }
 .code-text { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink-2); tab-size: 4; }
 .code-note { display: inline-block; max-width: 100%; margin-left: var(--s7); color: var(--ink-5); font: italic var(--fs-sm)/var(--leading-normal) var(--sans); }
 .code-note::before { content: "\2190  "; color: var(--hint-glyph); font-style: normal; }

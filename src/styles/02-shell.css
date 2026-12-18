@@ -174,7 +174,7 @@
 .panel-card { width: 100%; display: block; margin: var(--s3) 0; padding: var(--s4) var(--s5); text-align: left; cursor: pointer; }
 .panel-card strong { display: block; margin-bottom: .16rem; color: var(--ink-2); font-size: var(--fs-md); }
 .panel-card span { display: block; line-height: var(--leading-normal); }
-.roadblock-card { border-left-color: var(--warning-line); }
+.roadblock-card { border-left-color: var(--danger-line); }
 .detail-box { position: relative; margin-top: var(--s4); padding: var(--s5); border: 1px solid var(--warning-border); border-radius: var(--r-sm); background: var(--warning-soft); box-shadow: var(--shadow-nested); }
 .detail-box::after { content: ""; position: absolute; top: 6px; right: 6px; width: 7px; height: 7px; background: var(--marker); }
 .detail-box h4 { margin: 0 0 var(--s1); font-size: var(--fs-md); }

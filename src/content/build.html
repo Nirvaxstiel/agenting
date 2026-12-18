@@ -267,11 +267,11 @@ else:
     <div class="code-line"><span class="code-text">def move_file(file, to):</span><span class="code-note">Same name, same inputs as the mock.</span></div>
     <div class="code-line"><span class="code-text">    target = (BASE / to / file).resolve()</span><span class="code-note"><b>New:</b> turn the destination into one full path before checking it.</span></div>
     <div class="code-line"><span class="code-text">    if file not in LISTED:</span><span class="code-note"><b>New:</b> refuse a filename that was never listed.</span></div>
-    <div class="code-line"><span class="code-text">        return {"ok": False, "error": "not a listed file"}</span></div>
+    <div class="code-line refused"><span class="code-text">        return {"ok": False, "error": "not a listed file"}</span></div>
     <div class="code-line"><span class="code-text">    if BASE.resolve() not in target.parents:</span><span class="code-note"><b>New:</b> refuse a destination that resolves outside the base folder.</span></div>
-    <div class="code-line"><span class="code-text">        return {"ok": False, "error": "outside the base folder"}</span></div>
+    <div class="code-line refused"><span class="code-text">        return {"ok": False, "error": "outside the base folder"}</span></div>
     <div class="code-line"><span class="code-text">    if target.exists():</span><span class="code-note">Refuse to overwrite.</span></div>
-    <div class="code-line"><span class="code-text">        return {"ok": False, "error": "destination exists"}</span></div>
+    <div class="code-line refused"><span class="code-text">        return {"ok": False, "error": "destination exists"}</span></div>
     <div class="code-line"><span class="code-text">    shutil.move(BASE / file, target)</span><span class="code-note">Check first, then act.</span></div>
     <div class="code-line"><span class="code-text">    return {"ok": True, "moved": file, "to": to}</span><span class="code-note">The result shape is unchanged, so the loop cannot tell the difference.</span></div>
   </div>
@@ -419,7 +419,7 @@ invoice_042.pdf</pre></div>
     <div class="mini-card box box--md"><span class="tag">WHAT THE MODEL SEES</span><h3>A list of tool descriptions</h3><p>Names, what each does, and what inputs it takes. It chooses from that list. It never sees your token.</p></div>
     <div class="mini-card box box--md"><span class="tag">WHAT THE CONNECTOR HOLDS</span><h3>The credential</h3><p>A token, an OAuth grant, a client secret. Whoever holds it can do what it allows.</p></div>
   </div>
-  <div class="callout warning"><p><b>The {{ref:providers|token}} is the authority.</b> A token scoped to one folder can read one folder. A token scoped to an entire account can read an entire account. Scope it as narrowly as the task needs, and if the connector asks for read access you do not need, that is the moment to stop and read why.</p></div>
+  <div class="callout stop"><p><b>The {{ref:providers|token}} is the authority.</b> A token scoped to one folder can read one folder. A token scoped to an entire account can read an entire account. Scope it as narrowly as the task needs, and if the connector asks for read access you do not need, that is the moment to stop and read why.</p></div>
   <div class="callout"><p><b>The shape is unchanged.</b> A {{ref:mock-tool|mock tool}}, a {{ref:tool-basics|command-line tool}}, a real filesystem tool and a published connector are all functions with a name, an input and a result. The loop from {{slide:loop}} does not know which one it called.</p></div>
 </article>
 

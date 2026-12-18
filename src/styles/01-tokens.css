@@ -25,13 +25,17 @@
      dashed 40px grid (--grid-line) on the page behind the scanline. Amber
      --marker / --marker-ink mark the current phase and warnings.
    - Border: 1px --line for separators, hairlines and cards; 1px --line-strong for
-     interactive controls. The 3px accent bar on callouts and the 3px warning bar on
+     interactive controls. The 3px accent bar on callouts and the 3px danger bar on
      roadblock cards are the only heavier edges, declared once in 03-components.css.
    - Ink: --ink-1..--ink-5, dark to light. Steps 1-4 pass 4.5:1 on the paper ground
      and on the dark ground (measured: light 13.8, 10.0, 7.2, 5.5; dark 17.1, 14.0,
      9.5, 7.0), step 5 is faint and decorative only (>= 3:1; light 3.8, dark 4.5).
-     Colours keep their distinct roles: accent, warning, good, terminal,
-     code surfaces and syntax hues. Selection and hover are separate families:
+     Colours keep their distinct roles: accent, warning, good, danger, terminal,
+     code surfaces and syntax hues. The functional contract: danger marks what is
+     rejected, failed, prohibited or a stop; warning (amber) marks caution, pending
+     review or something unresolved; good (green) marks what is permitted or
+     verified; accent is identity and normal activity. Danger is a scarce signal,
+     never a generic warning colour. Selection and hover are separate families:
      --select (active nav, selected palette row and inspector tab, good callout,
      focused code line) with --select-line as its green border; --hover is a neutral
      tan (light) or blue-grey (dark) hover wipe; --nav-tint is a faint group ground.
@@ -94,6 +98,12 @@
   --t-accent: #2f6b63; --t-accent-dark: #1f524b; --t-accent-muted: #4f6f65;
   /* warning: amber that sits on paper; the good callout shares --t-select */
   --t-warning-soft: #f5e9cf; --t-warning-ink: #5d4f30; --t-warning-ink-deep: #4d3d1c;
+  /* danger: the consequential boundary - rejected, failed, prohibited, stop.
+     Light keeps the paper base and takes the crimson the syntax palette already
+     uses for keywords (5.77 on the code sheet, 6.20 on surface), on a pale rose
+     fill with deep crimson ink (8.22 on the fill). */
+  --t-danger-line: #b02a4a; --t-danger-border: #e0b6c0;
+  --t-danger-soft: #f6e3e6; --t-danger-ink: #7d1b32; --t-danger-ink-deep: #5f1226;
   /* code + terminal: warm code sheets, a dark ink terminal printed on them; the
      focused code line takes the select tint here and a deeper teal in dark */
   --t-code-bg: #f7f3e6; --t-code-hover: #efe9d8; --t-code-focus: #dfeae2;
@@ -138,6 +148,8 @@
   --shadow-card: var(--t-shadow-card); --shadow-pop: var(--t-shadow-pop);
   --accent: var(--t-accent); --accent-dark: var(--t-accent-dark); --accent-muted: var(--t-accent-muted);
   --warning-soft: var(--t-warning-soft); --warning-ink: var(--t-warning-ink); --warning-ink-deep: var(--t-warning-ink-deep);
+  --danger-line: var(--t-danger-line); --danger-border: var(--t-danger-border);
+  --danger-soft: var(--t-danger-soft); --danger-ink: var(--t-danger-ink); --danger-ink-deep: var(--t-danger-ink-deep);
   --code-bg: var(--t-code-bg); --code-hover: var(--t-code-hover); --code-focus: var(--t-code-focus);
   --runbox-head: var(--t-runbox-head);
   --terminal-bg: var(--t-terminal-bg); --terminal-head: var(--t-terminal-head); --terminal-line: var(--t-terminal-line);
@@ -248,6 +260,11 @@
     --t-warning-line: #ffa726; --t-good-line: #00ff9f;
     --t-accent: #00ff9f; --t-accent-dark: #5cffc0; --t-accent-muted: #7fd4b8;
     --t-warning-soft: #2a1e0c; --t-warning-ink: #ffd28a; --t-warning-ink-deep: #ffe4b5;
+    /* danger: pulse pink #ff0066, the theme's keyword colour (4.92 on the code
+       sheet, 4.91 on surface, 5.01 on the page), on a deep maroon fill with
+       rose ink (9.12 / 12.03 on the fill). */
+    --t-danger-line: #ff0066; --t-danger-border: #5c1633;
+    --t-danger-soft: #2b0a17; --t-danger-ink: #ff9ab8; --t-danger-ink-deep: #ffc2d6;
     --t-code-bg: #0b1118; --t-code-hover: #111a24; --t-code-focus: #031a13;
     --t-runbox-head: #0e161f;
     --t-terminal-bg: #05090d; --t-terminal-head: #0a1218; --t-terminal-line: #123c31;
@@ -294,6 +311,8 @@
   --t-warning-line: #ffa726; --t-good-line: #00ff9f;
   --t-accent: #00ff9f; --t-accent-dark: #5cffc0; --t-accent-muted: #7fd4b8;
   --t-warning-soft: #2a1e0c; --t-warning-ink: #ffd28a; --t-warning-ink-deep: #ffe4b5;
+  --t-danger-line: #ff0066; --t-danger-border: #5c1633;
+  --t-danger-soft: #2b0a17; --t-danger-ink: #ff9ab8; --t-danger-ink-deep: #ffc2d6;
   --t-code-bg: #0b1118; --t-code-hover: #111a24; --t-code-focus: #031a13;
   --t-runbox-head: #0e161f;
   --t-terminal-bg: #05090d; --t-terminal-head: #0a1218; --t-terminal-line: #123c31;
