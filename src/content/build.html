@@ -1,3 +1,34 @@
+<article data-key="bare-bones" data-rail="The bare bones" data-note="What an agent is, with nothing added" class="slide" data-kicker="BUILD · THE BARE BONES" data-title="This is all an agent is" data-subtitle="A loop, the state it carries, and the layers every product adds around it.">
+  <p class="lead">Strip an agent to its bare bones and two things remain: a loop that asks a {{ref:model|model}} what to do next, and the state it keeps between turns. That is the whole of it. Every product in this market starts from something this small.</p>
+  <pre class="codebox box box--md box--code" data-lang="python">STATE = {"messages": MESSAGES, "step": 0}
+
+while STATE["step"] < 10:                          # a limit, so it can stop
+    reply = ask_model(STATE["messages"])           # 1. ask the model
+    decision = json.loads(reply)                   # 2. read what it proposes
+    if decision["action"] == "done":               # 3. a stopping condition
+        break
+    if decision["action"] in TOOLS:                # 4. a permission check
+        STATE["messages"].append(run_tool(decision))   # 5. act, then remember
+    save_state(STATE)                              # 6. state that survives a restart
+    STATE["step"] += 1</pre>
+  <p>The loop asks, reads the proposal, checks it against a list of permitted actions, runs one and writes the result back into the state. Then it goes round again, with a limit so that it can stop. Nothing in those lines knows about folders, approvals or memory. Those are layers.</p>
+  <h2>A loop with stored state is a state machine</h2>
+  <p>State is what survives between turns: the messages so far, the plan, what has been done and how the run ends. Because it is written down, the loop can pause for an approval or a restart and resume where it stopped. With named steps and stored state, the loop is a state machine. What makes it intelligent is the model on the other side of the call.</p>
+  <p>Permission checks, retries, logs, scheduling, memory and model choice are the jobs an operating system does for programs. Some teams describe an agent harness as a small operating system for the model. The comparison is a map of the jobs. The code above is one dictionary and one loop.</p>
+  <h2>What a headline calls it, and the layer it is</h2>
+  <div class="table-wrap"><table><thead><tr><th>In a headline</th><th>The layer doing the work</th><th>Covered in</th></tr></thead><tbody>
+    <tr><td>Tools, plugins, integrations, MCP</td><td>Functions the loop may call. The loop checks each name against the allow-list and runs it.</td><td>{{Slide:tools}}, {{Slide:protocol}}</td></tr>
+    <tr><td>A corpus or a knowledge base</td><td>Text chosen and placed in the context before a call.</td><td>{{Slide:context}}</td></tr>
+    <tr><td>Long context, context management</td><td>A rule for what stays in the message list and what is dropped.</td><td>{{Slide:context-grows}}</td></tr>
+    <tr><td>Memory</td><td>State that outlives one request, retrieved when it matters.</td><td>{{Slide:context}}</td></tr>
+    <tr><td>Reasoning or thinking mode</td><td>More tokens before the answer. A setting on the same loop.</td><td>{{Slide:reasoning-effort}}</td></tr>
+    <tr><td>Guardrails, approvals, sandboxes</td><td>Checks and limits before an action runs.</td><td>{{Slide:safeguards}}</td></tr>
+    <tr><td>Multi-agent, orchestration, swarms</td><td>Several loops, with a rule for which one owns the result.</td><td>{{Slide:delegation}}</td></tr>
+    <tr><td>Model routing, a gateway</td><td>Which model answers this call.</td><td>{{Slide:model-routing}}</td></tr>
+  </tbody></table></div>
+  <div class="callout good"><p><b>Hold the loop in mind when you read a product page.</b> Ask which layer of it the feature changes, and who checks an action before it reaches your files. The names change. The loop does not.</p></div>
+</article>
+
 <article data-key="whole-program" data-rail="The whole program" data-note="Read the script before the pieces" class="slide" data-kicker="BUILD · THE WHOLE PROGRAM" data-title="The whole program, before the pieces" data-subtitle="{{Word:script-lines}} lines that call a model, run a tool and loop. The shape comes first; every part is then built on its own.">
   <p class="lead">This is the finished <span class="kw">script</span>. You are not expected to understand every line yet. This track needs no app from the First run. You only need Python, which {{slide:hello}} shows you how to install.</p>
   <p>It is a lesson script: the provider address is a placeholder and the file tool is a mock, so it shows the whole shape without an account or a real folder. Read it for the shape: three <span class="kw">functions</span> at the top, a list of {{ref:tools|tools}}, and a {{ref:loop|loop}} at the bottom that asks, decides, acts and reports. Nothing in this track is required to use an agent. Everything from Understand stands on its own if you stop here.</p>

@@ -15,9 +15,9 @@ Three routes through one page, plus a map at the end. Take one, take all of them
 
 - **Understand** (slides 00 to 24). One Downloads folder, twelve files, followed from request to
   verified result, with a first run in between.
-- **Build** (slides 25 to 47). The whole script first, then from `print` to a working loop in
-  Python, then a capstone that ties the pieces together.
-- **Run locally** (slides 48 to 56). What the weights are, what quantization costs, and what
+- **Build** (slides 25 to 48). The bare bones of a loop first, then the whole script, then from
+  `print` to a working loop in Python, then a capstone that ties the pieces together.
+- **Run locally** (slides 49 to 57). What the weights are, what quantization costs, and what
   changes when the model runs on your machine.
-- **The whole map** (slide 57). The closing view: how the pieces connect, every slide as a
+- **The whole map** (slide 58). The closing view: how the pieces connect, every slide as a
   clickable index, and a closing choice that is yours to make.

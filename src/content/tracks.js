@@ -58,7 +58,7 @@ window.DECK_TRACKS = {
     "phases": [
       {
         "label": "OVERVIEW",
-        "go": "{{num:whole-program}}"
+        "go": "{{num:bare-bones}}"
       },
       {
         "label": "PROGRAM",
@@ -116,7 +116,8 @@ window.DECK_TRACKS = {
       "{{num:version-control-storage}}": 8,
       "{{num:worktrees}}": 8,
       "{{num:combined-demo}}": 8,
-      "{{num:whole-program}}": 0
+      "{{num:whole-program}}": 0,
+      "{{num:bare-bones}}": 0
     }
   },
   "local": {

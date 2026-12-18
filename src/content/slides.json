@@ -19,7 +19,7 @@
       "note": "From a print statement to a working loop, across {{word:track:build}} slides.",
       "source": "build.html",
       "groups": [
-        { "name": "From zero to a loop", "slides": ["whole-program", "hello", "for-loop", "call", "text", "parsing", "tool-request", "version-control", "mock-tool", "tool-result", "loop"] },
+        { "name": "From zero to a loop", "slides": ["bare-bones", "whole-program", "hello", "for-loop", "call", "text", "parsing", "tool-request", "version-control", "mock-tool", "tool-result", "loop"] },
         { "name": "Beyond the loop", "slides": ["folder-loop", "tool-basics", "services", "data-edges", "safeguards", "protocol", "where-text-goes", "instructions-to-software", "context-grows"] },
         { "name": "Git and parallel work", "slides": ["version-control-storage", "worktrees"] },
         { "name": "Put it together", "slides": ["combined-demo"] }
