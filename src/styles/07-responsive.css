@@ -91,7 +91,6 @@
       .school-table td { padding: var(--s2) 0; border-bottom: 0; }
       .school-table td::before { content: attr(data-label); display: block; color: var(--marker-ink); font-size: var(--fs-xs); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-wide); text-shadow: var(--shadow-label); text-transform: uppercase; }
       .file-list { grid-template-columns: 1fr; }
-      .criteria { grid-template-columns: 1fr; }
       .inspector { margin-top: var(--s5); }
       .inspector-body { max-height: none; }
       .nav-controls { display: none; }
@@ -108,7 +107,7 @@
 /* Only the wide desktop column is justified, and hyphenation keeps the word
    gaps even: a narrower column stretches a line into rivers. */
 @media (min-width: 1121px) {
-  .slide-content p:not(.two-col *, .three-col *, .mini-card *, .iface-grid *, .branch-grid *, .route-card *, .criteria *, .steps *, .guides *, .table-wrap *),
-  .slide-content li:not(.two-col *, .three-col *, .mini-card *, .iface-grid *, .branch-grid *, .route-card *, .criteria *, .steps *, .guides *) { text-align: justify; hyphens: auto; hyphenate-limit-chars: 7 4 3; }
+  .slide-content p:not(.two-col *, .three-col *, .mini-card *, .iface-grid *, .branch-grid *, .route-card *, .steps *, .guides *, .table-wrap *),
+  .slide-content li:not(.two-col *, .three-col *, .mini-card *, .iface-grid *, .branch-grid *, .route-card *, .steps *, .guides *) { text-align: justify; hyphens: auto; hyphenate-limit-chars: 7 4 3; }
 }
 

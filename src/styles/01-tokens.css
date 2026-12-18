@@ -13,7 +13,7 @@
      on the page (rail, deck card, inspector, casebar, mobile nav and controls)
      and on the resting nav controls. Tier 2: --shadow-nested (2px 2px 0 at the
      softer --hard-ink-soft alpha) on blocks nested inside a card (mini-card,
-     step row, criterion, panel card, state item, callout, table, diagram,
+     step row, panel card, state item, callout, table, diagram,
      code block, branch, interface figure, palette row). Tier 3: the press/down
      steps of the hard shadow (--shadow-hard-press 2px, --shadow-hard-down 1px) on buttons.
      True overlays (command palette, code toast) keep the soft ladder: --shadow-card

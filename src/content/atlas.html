@@ -73,11 +73,11 @@
             </div>
             <p class="caption">Screenshots as of December 2026. All seven run the same loop defined above.</p>
             <h2>What you should get out of it</h2>
-            <div class="criteria">
-              <div class="criterion box box--soft"><b>01</b><span>Understand what an AI model does, and what it does not do.</span></div>
-              <div class="criterion box box--soft"><b>02</b><span>Understand the AI app that connects a model to tools and real work.</span></div>
-              <div class="criterion box box--soft"><b>03</b><span>Recognize where context, memory, permissions, and {{ref:delegation|orchestration}} fit.</span></div>
-              <div class="criterion box box--soft"><b>04</b><span>Make a sensible choice about what to install, subscribe to, or connect.</span></div>
+            <div class="steps">
+              <div class="step-row box box--md"><span class="step-no">01</span><div><p>Understand what an AI model does, and what it does not do.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">02</span><div><p>Understand the AI app that connects a model to tools and real work.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">03</span><div><p>Recognize where context, memory, permissions, and {{ref:delegation|orchestration}} fit.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">04</span><div><p>Make a sensible choice about what to install, subscribe to, or connect.</p></div></div>
             </div>
             <p>The running example shows why the pieces become necessary. You do not need to be a developer: ordinary computer tasks come first, and technical terms appear only when they help.</p>
           </article>
@@ -104,11 +104,11 @@
             <h2>What you ask the {{ref:harness|AI app}} to do</h2>
             <div class="callout"><p>“Please organize the files in this folder. Group invoices, receipts, images, spreadsheets, and documents into suitable folders. Use clearer names when the purpose is obvious. Do not delete anything. Leave uncertain files untouched and show me what needs {{ref:review|review}}.”</p></div>
             <h2>Define success before starting</h2>
-            <div class="criteria">
-              <div class="criterion box box--soft"><b>✓</b><span>Files are grouped into sensible folders.</span></div>
-              <div class="criterion box box--soft"><b>✓</b><span>Uncertain files are left alone.</span></div>
-              <div class="criterion box box--soft"><b>✓</b><span>Nothing is deleted or silently overwritten.</span></div>
-              <div class="criterion box box--soft"><b>✓</b><span>You receive a report of what changed.</span></div>
+            <div class="steps">
+              <div class="step-row box box--md"><span class="step-no">✓</span><div><p>Files are grouped into sensible folders.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">✓</span><div><p>Uncertain files are left alone.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">✓</span><div><p>Nothing is deleted or silently overwritten.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">✓</span><div><p>You receive a report of what changed.</p></div></div>
             </div>
             <p class="caption">This is a teaching example. The filenames and eventual outcome are illustrative. No files on your computer are accessed or changed by this page. To try the task yourself, the first run starts with {{ref:first-run-install|installing one harness on a copy of this folder}}.</p>
           </article>
@@ -180,11 +180,11 @@
 
 <article data-key="first-run-verify" data-tip="Walks through one tiny file change, reading its diff, and undoing it to prove the loop works." data-rail="First run: prove it works" data-note="One small change, read and undone" data-map="Prove it works" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Prove the first run with one small change" data-subtitle="Success is a change you can read and reverse, not a convincing reply.">
             <p class="lead">Three steps are done. One box is empty.</p>
-            <div class="criteria">
-              <div class="criterion box box--soft"><b class="tick tick--done" aria-hidden="true"></b><span>One AI app is installed.</span></div>
-              <div class="criterion box box--soft"><b class="tick tick--done" aria-hidden="true"></b><span>A model is connected.</span></div>
-              <div class="criterion box box--soft"><b class="tick tick--done" aria-hidden="true"></b><span>Your copy is open.</span></div>
-              <div class="criterion box box--soft"><b class="tick" aria-hidden="true"></b><span>Issue one tiny command.</span></div>
+            <div class="steps">
+              <div class="step-row box box--md"><span class="tick tick--done" aria-hidden="true"></span><div><p>One AI app is installed.</p></div></div>
+              <div class="step-row box box--md"><span class="tick tick--done" aria-hidden="true"></span><div><p>A model is connected.</p></div></div>
+              <div class="step-row box box--md"><span class="tick tick--done" aria-hidden="true"></span><div><p>Your copy is open.</p></div></div>
+              <div class="step-row box box--md"><span class="tick" aria-hidden="true"></span><div><p>Issue one tiny command.</p></div></div>
             </div>
             <p>Now give one tiny task that leaves a visible mark. The app reads the folder, proposes a change, and waits for you to approve it. You approve, it changes one file, and you read the diff. That is one turn of the {{ref:loop|loop}} the guide describes later in Build. This is not the full folder request yet. It only proves that the AI app can read your folder, propose an action, and change something under your review.</p>
             <h2>One tiny task</h2>
@@ -205,10 +205,10 @@
             <h2>Undo it</h2>
             <p>Reverse the change: delete the new file, or remove the added line. Do it in the app if it offers that. If the app has no <span class="kw">undo</span>, use your file manager. The copy makes mistakes free. Then confirm the folder is back the way it was. A change you can read and reverse is the whole success condition. Prose describing the work is not.</p>
             <div class="callout warning"><p><b>If the app cannot see the folder, the permission is the cause.</b> Check that the copied folder was selected and that the operating system granted access when it asked. Grant only that folder. Do not widen access to the whole computer to make the message disappear.</p></div>
-            <div class="criteria">
-              <div class="criterion box box--soft"><b>✓</b><span>The change appears in a diff you can read.</span></div>
-              <div class="criterion box box--soft"><b>✓</b><span>The changed path sits inside the copy.</span></div>
-              <div class="criterion box box--soft"><b>✓</b><span>Undo restores the folder.</span></div>
+            <div class="steps">
+              <div class="step-row box box--md"><span class="step-no">✓</span><div><p>The change appears in a diff you can read.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">✓</span><div><p>The changed path sits inside the copy.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">✓</span><div><p>Undo restores the folder.</p></div></div>
             </div>
           </article>
 

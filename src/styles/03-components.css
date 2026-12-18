@@ -18,8 +18,8 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
    padding on one side only and make two boxes with the same padding read
    differently. The first and last child of every box loses its outer margin,
    whatever element it is. */
-.callout > :first-child, .mini-card > :first-child, .step-row > :first-child, .criterion > :first-child, .switch-row > :first-child, .route-card > :first-child, .branch > :first-child, .diagram-box > :first-child, .codebox > :first-child, .loop-steps > :first-child { margin-top: 0; }
-.callout > :last-child, .mini-card > :last-child, .step-row > :last-child, .criterion > :last-child, .switch-row > :last-child, .route-card > :last-child, .branch > :last-child, .diagram-box > :last-child, .codebox > :last-child, .loop-steps > :last-child { margin-bottom: 0; }
+.callout > :first-child, .mini-card > :first-child, .step-row > :first-child, .switch-row > :first-child, .route-card > :first-child, .branch > :first-child, .diagram-box > :first-child, .codebox > :first-child, .loop-steps > :first-child { margin-top: 0; }
+.callout > :last-child, .mini-card > :last-child, .step-row > :last-child, .switch-row > :last-child, .route-card > :last-child, .branch > :last-child, .diagram-box > :last-child, .codebox > :last-child, .loop-steps > :last-child { margin-bottom: 0; }
 .callout { margin: var(--s6) 0; padding: var(--s6) var(--s6); border: 1px solid var(--select-line); border-left-color: var(--accent); border-radius: var(--r-md); background: var(--select); }
 .warning { position: relative; border-color: var(--warning-border); border-left-color: var(--marker); background: var(--warning-soft); }
 /* Amber status marker at the top-right corner of a warning block, inside the
@@ -66,14 +66,11 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .file-row { display: flex; align-items: center; gap: var(--s3); min-width: 0; padding: var(--s2) 0; border-bottom: 1px solid var(--line); color: var(--ink-2); font: var(--fs-sm) var(--mono); }
 .file-kind { flex: none; display: grid; place-items: center; width: 22px; height: 22px; color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); }
 .file-row span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.criteria { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--s3); margin: var(--s6) 0; }
-.criterion { display: flex; gap: var(--s3); align-items: start; padding: var(--s5) var(--s6); color: var(--ink-3); font-size: var(--fs-base); }
-.criterion b { color: var(--accent-dark); }
 /* A checkbox drawn in the theme rather than a text glyph: square, 2px accent
    border, no pointer target. The tick is a stroke that breaks the top edge of
    the box on purpose. */
-.criterion .tick { position: relative; display: inline-block; flex: none; width: .95em; height: .95em; margin-top: .32em; border: 2px solid var(--accent-dark); background: var(--surface); font-size: inherit; line-height: 1; pointer-events: none; user-select: none; }
-.criterion .tick--done::after { content: ""; position: absolute; left: .28em; top: -.3em; width: .46em; height: .92em; border-right: 3px solid var(--accent-dark); border-bottom: 3px solid var(--accent-dark); transform: rotate(38deg); }
+.step-row .tick { position: relative; display: inline-block; flex: none; width: .95em; height: .95em; margin-top: .32em; border: 2px solid var(--accent-dark); background: var(--surface); font-size: inherit; line-height: 1; pointer-events: none; user-select: none; }
+.step-row .tick--done::after { content: ""; position: absolute; left: .28em; top: -.3em; width: .46em; height: .92em; border-right: 3px solid var(--accent-dark); border-bottom: 3px solid var(--accent-dark); transform: rotate(38deg); }
 .diagram { --diagram-cols: minmax(0,1fr) 1.6rem minmax(0,1fr) 1.6rem minmax(0,1fr); display: grid; grid-template-columns: minmax(0,1fr); gap: .55rem; margin: var(--s6) 0; padding: var(--s6); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-soft); }
 .diagram.cols-2 { --diagram-cols: minmax(0,1fr) 1.6rem minmax(0,1fr); }
 .diagram.cols-4 { --diagram-cols: minmax(0,1fr) 1.6rem minmax(0,1fr) 1.6rem minmax(0,1fr) 1.6rem minmax(0,1fr); }

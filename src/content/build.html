@@ -117,12 +117,12 @@ Looking at Downloads</pre></div>
   <p>To run the lines above yourself, install Python from python.org. Download the official Windows installer, run it, and tick the box that adds Python to your PATH on the first screen. Then open a terminal and check the version with <code class="inline-code box box--xs box--soft">python --version</code>.</p>
   <p class="caption">If the command is not recognized, run the installer again and choose the PATH option. Package managers such as WinGet, Scoop or Chocolatey can also install Python; python.org is the source the Python project documents. Any command you find in a tutorial is still worth reading before you run it.</p>
   <h2>What you should be able to do now</h2>
-  <div class="criteria">
-    <div class="criterion box box--soft"><b>01</b><span>Predict the output of a three-line program before running it.</span></div>
-    <div class="criterion box box--soft"><b>02</b><span>Say what a name is and what it holds.</span></div>
-    <div class="criterion box box--soft"><b>03</b><span>Explain why the order of the lines matters.</span></div>
-    <div class="criterion box box--soft"><b>04</b><span>Name the thing that runs the lines.</span></div>
-  </div>
+  <div class="steps">
+              <div class="step-row box box--md"><span class="step-no">01</span><div><p>Predict the output of a three-line program before running it.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">02</span><div><p>Say what a name is and what it holds.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">03</span><div><p>Explain why the order of the lines matters.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">04</span><div><p>Name the thing that runs the lines.</p></div></div>
+            </div>
 </article>
 
 <article data-key="for-loop" data-tip="Explains how one loop repeats a block for each item, and how Python uses indentation to mark that block." data-rail="A for loop" data-note="Repeating a block" class="slide" data-kicker="BUILD · LOOPS" data-title="A for loop: doing the same thing to every item" data-subtitle="A loop repeats one block for every item in a list. An agent loop is the same shape with more parts inside it.">
@@ -186,12 +186,12 @@ done</pre></div>
   <div class="callout"><h3>The setup lines</h3><p>Lines 1 to 5 of the whole script are the setup. <code class="inline-code box box--xs box--soft">import os</code> brings in the module that reads the environment. <code class="inline-code box box--xs box--soft">API_KEY = os.environ["API_KEY"]</code> takes the secret from an <span class="kw">environment variable</span>, so the key is never written in a file you share. The key comes from your provider's account page. <code class="inline-code box box--xs box--soft">MODEL = "some-model-name"</code> names the model once, at the top. <code class="inline-code box box--xs box--soft">MESSAGES</code> is the starting conversation: one user message holding your instruction. The request above reads the {{ref:model|model}} name and the key from there.</p></div>
   <div class="callout"><h3>The shape repeats, the details differ</h3><p>Most {{ref:providers|provider}} chat APIs have this shape: a POST, a body with the model and the messages, an auth header, and a JSON reply. The auth header, the field names and the nesting differ between providers, and some add a version header or put the key in the URL. Once you have read one, you can read the others by looking for the same parts.</p></div>
   <div class="callout warning"><p><b>The address and key above are placeholders.</b> Nothing on this page sends a request anywhere, and the replies shown are scripted so the lesson works without an account. When you do run it, the key goes in an environment variable, not in the file you share.</p></div>
-  <div class="criteria">
-    <div class="criterion box box--soft"><b>01</b><span>Name the three parts of an HTTP request and where the model name lives.</span></div>
-    <div class="criterion box box--soft"><b>02</b><span>Say what the key identifies and why it is not part of the program.</span></div>
-    <div class="criterion box box--soft"><b>03</b><span>Find the model's text inside the reply structure.</span></div>
-    <div class="criterion box box--soft"><b>04</b><span>Describe what leaves your machine when this line runs.</span></div>
-  </div>
+  <div class="steps">
+              <div class="step-row box box--md"><span class="step-no">01</span><div><p>Name the three parts of an HTTP request and where the model name lives.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">02</span><div><p>Say what the key identifies and why it is not part of the program.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">03</span><div><p>Find the model's text inside the reply structure.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">04</span><div><p>Describe what leaves your machine when this line runs.</p></div></div>
+            </div>
 </article>
 
 <article data-key="text" data-tip="Shows that the reply is a string in a variable and that printing it does not move or change anything." data-rail="Text is not an action" data-note="What the reply can and cannot do" class="slide" data-kicker="BUILD · TEXT IS THE OUTPUT" data-title="The model returns text, not actions" data-subtitle="The reply is a string. It is not a file move, a folder, or a permission. Nothing has happened yet.">
@@ -207,9 +207,15 @@ done</pre></div>
   <h2>Three replies that look alike and are not</h2>
   <div class="table-wrap"><table><thead><tr><th>What the reply says</th><th>What it is</th><th>What it takes to act on it</th></tr></thead><tbody>
     <tr><td>“Move invoice_042.pdf into Invoices.”</td><td>A sentence.</td><td>You would have to {{ref:parsing|parse}} the filename and folder out of prose, then call something.</td></tr>
-    <tr><td><code class="inline-code box box--xs box--soft">{"action":"move","file":"invoice_042.pdf","to":"Invoices"}</code></td><td>Fields with names.</td><td>Parse it, {{ref:tool-request|check the action is allowed}}, then call something. That is the next two slides.</td></tr>
+    <tr><td>A JSON object, as written out below.</td><td>Fields with names.</td><td>Parse it, {{ref:tool-request|check the action is allowed}}, then call something. That is the next two slides.</td></tr>
     <tr><td>“I have moved invoice_042.pdf to Invoices.”</td><td>A claim in the past tense.</td><td>{{ref:execute|Verification}}. The model may be describing an action it has no ability to perform.</td></tr>
   </tbody></table></div>
+  <div class="runbox box box--md box--sunken"><div class="runbox-head"><span>The same reply as fields</span><span>one reply</span></div><pre class="runbox-body" data-lang="data"># the reply as fields
+{
+  &quot;action&quot;: &quot;move&quot;,
+  &quot;file&quot;: &quot;invoice_042.pdf&quot;,
+  &quot;to&quot;: &quot;Invoices&quot;
+}</pre></div>
   <div class="callout"><h3>The division of labor</h3><p><b>The model proposes. Your {{ref:harness|program}} decides. Your program acts.</b> Every later improvement in this guide is a change to the middle and last parts, not to the model.</p></div>
   <div class="two-col">
     <div class="mini-card box box--md"><span class="tag">WHAT THE TEXT CAN BE</span><h3>Anything expressible</h3><p>A sentence, a list, a JSON object written as characters, a plan, an apology, a confident wrong answer.</p></div>
@@ -533,12 +539,12 @@ invoice_042.pdf</pre></div>
     <tr><td>Human gate</td><td>Anything irreversible you chose to flag</td><td>A human can approve the wrong thing at the end of a long day</td></tr>
   </tbody></table></div>
   <div class="callout"><h3>Intermediaries add a layer, and are one too</h3><p>Some {{ref:providers|providers}} and {{ref:model-routing|routing services}} let you define request-level rules: block certain patterns, strip personal data, restrict which upstream provider handles a request, cap spend. Use them where they fit. They are not a substitute for the layers above, and any intermediary is another party in the {{ref:data-edges|data path}}, so know what it logs.</p></div>
-  <div class="criteria">
-    <div class="criterion box box--soft"><b>01</b><span>Pick one layer and say which mistake in the folder example it would have caught.</span></div>
-    <div class="criterion box box--soft"><b>02</b><span>Name a layer that is only a few lines of code.</span></div>
-    <div class="criterion box box--soft"><b>03</b><span>Explain why <span class="kw">redaction</span> is a mitigation and not a guarantee.</span></div>
-    <div class="criterion box box--soft"><b>04</b><span>Say what an intermediary sees that a direct call would not.</span></div>
-  </div>
+  <div class="steps">
+              <div class="step-row box box--md"><span class="step-no">01</span><div><p>Pick one layer and say which mistake in the folder example it would have caught.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">02</span><div><p>Name a layer that is only a few lines of code.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">03</span><div><p>Explain why <span class="kw">redaction</span> is a mitigation and not a guarantee.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">04</span><div><p>Say what an intermediary sees that a direct call would not.</p></div></div>
+            </div>
 </article>
 
 <article data-key="protocol" data-tip="Explains why a published protocol like MCP lets one harness use many tool servers without new integration code." data-rail="Why a protocol exists" data-note="A published tool for a system you do not reach" class="slide" data-kicker="BUILD · WHY MCP EXISTS" data-title="Why a protocol exists at all" data-subtitle="A published tool already speaks to a system you do not reach directly.">
