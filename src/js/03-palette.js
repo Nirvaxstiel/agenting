@@ -329,12 +329,6 @@
 
   /* Desktop and mobile markup duplicate the rail controls; one listener serves both. */
   document.addEventListener('click', (event) => {
-    const historyButton = event.target.closest('[data-history]');
-    if (historyButton) {
-      if (historyButton.dataset.history === 'back') history.back();
-      else history.forward();
-      return;
-    }
     if (event.target.closest('[data-search-open]')) open();
   });
 

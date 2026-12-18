@@ -8,7 +8,6 @@
       .rail-actions { gap: var(--s2); }
       .rail-actions .search-open { gap: var(--s1); padding: var(--s2) var(--s2); }
       .rail-actions .search-open .cmdk-key { display: none; }
-      .history-controls { gap: var(--s1); }
       .tool-button.icon { min-width: 26px; padding: var(--s2) var(--s2); }
       .deck-column { display: block; overflow: visible; }
       .deck-card { flex: none; overflow: visible; overscroll-behavior: auto; }
@@ -24,7 +23,6 @@
       .mobile-stepbar .control { flex: 1; min-height: 44px; }
       .mobile-controls .brand { flex: 1; min-width: 0; overflow: hidden; }
       .mobile-controls .brand > span:last-child { overflow: hidden; text-overflow: ellipsis; }
-      .mobile-controls .history-controls { flex: none; }
       .mobile-controls .search-open { flex: none; }
       .mobile-nav { display: block; margin-bottom: var(--s4); overflow: hidden; }
       .mobile-nav summary { padding: var(--s5) var(--s5); color: var(--accent-dark); font-size: var(--fs-md); font-weight: var(--weight-bold); }
@@ -71,3 +69,9 @@
       .cmdk { max-height: 86vh; }
       .cmdk-foot span:last-child { display: none; }
     }
+/* Above the mobile breakpoint the column is wide enough for word-processor
+   justification; below it, long lines space too loosely. */
+@media (min-width: 761px) {
+  .slide-content p, .slide-content li { text-align: justify; }
+}
+

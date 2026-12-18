@@ -4,29 +4,6 @@
   let appliedHash = null;
 
   const routeFor = (slide, anchor) => `#slide-${slide}${anchor ? '~' + anchor : ''}`;
-  const normalize = (hash) => hash || routeFor(0);
-  const trail = [normalize(location.hash)];
-  let cursor = 0;
-
-  function syncHistoryButtons() {
-    document.querySelectorAll('[data-history]').forEach((button) => {
-      button.disabled = button.dataset.history === 'back' ? cursor === 0 : cursor >= trail.length - 1;
-    });
-  }
-
-  function noteHistory(hash) {
-    const next = normalize(hash);
-    if (next === trail[cursor]) return;
-    if (cursor > 0 && trail[cursor - 1] === next) cursor -= 1;
-    else if (cursor < trail.length - 1 && trail[cursor + 1] === next) cursor += 1;
-    else {
-      trail.splice(cursor + 1);
-      trail.push(next);
-      cursor = trail.length - 1;
-    }
-    syncHistoryButtons();
-  }
-
   /* The deck card owns the centre scroll above 1120px; below that the page scrolls. */
   function getScroller() {
     const card = document.querySelector('.deck-card');
@@ -92,7 +69,6 @@
   }
 
   function applyRoute(hash, smooth) {
-    noteHistory(hash);
     const { slide, anchor } = parseHash(hash);
     if (appliedHash !== null && appliedHash !== hash) {
       /* Deck.go has not run yet, so this is still the outgoing slide's
@@ -114,7 +90,6 @@
 
   window.addEventListener('hashchange', () => applyRoute(location.hash, true));
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  syncHistoryButtons();
 
   window.Route = { goTo, boot: () => applyRoute(location.hash, false) };
 })();

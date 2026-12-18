@@ -208,7 +208,6 @@
 <article data-key="model" data-rail="What a model does" data-note="And what it cannot do alone" class="slide" data-kicker="UNDERSTAND · THE MODEL" data-title="What the model does, and what it cannot do alone" data-subtitle="The model can interpret the request and propose actions. It does not automatically have access to your computer.">
             <p class="lead">A language <span class="kw">model</span> receives information and produces a response. That response might be an explanation, a {{ref:classify|classification}}, a {{ref:plan|plan}}, or a request to use a {{ref:tools|tool}}.</p>
             <div class="diagram" data-edges="request>model,model>response"><div class="diagram-row"><div class="diagram-box" data-node="request"><strong>Your request</strong><span>“Organize these files”</span></div><span class="arrow">→</span><div class="diagram-box emphasis" data-node="model"><strong>Model</strong><span>Interprets and proposes</span></div><span class="arrow">→</span><div class="diagram-box" data-node="response"><strong>Response</strong><span>Text or structured action request</span></div></div></div>
-            <p>Think of the model as a capable adviser who can inspect information you provide and suggest what to do. It may be very good at recognizing that a document looks like an invoice. But a response containing the words “move this file” does not move anything by itself.</p>
             <div class="two-col">
               <div class="mini-card box box--md"><span class="tag">THE MODEL CAN</span><h3>Interpret and propose</h3><p>Understand the request, reason about supplied information, classify a document, draft a plan, or request a tool action.</p></div>
               <div class="mini-card box box--md"><span class="tag">THE MODEL DOES NOT AUTOMATICALLY</span><h3>Control your computer</h3><p>Read your Downloads folder, create directories, move files, or enforce local {{ref:review|permissions}} unless an {{ref:harness|AI app}} provides those capabilities.</p></div>
@@ -278,7 +277,8 @@
             </div>
             <h2>A small decision model can return a bounded answer</h2>
             <p>Instead of asking for an essay, the AI app can ask a <span class="kw">classifier</span> to choose from allowed categories:</p>
-            <div class="pill-row"><span class="pill box box--pill active">INVOICE</span><span class="pill box box--pill active">RECEIPT</span><span class="pill box box--pill active">IMAGE</span><span class="pill box box--pill active">DOCUMENT</span><span class="pill box box--pill active">SPREADSHEET</span><span class="pill box box--pill">REVIEW</span></div>
+            <div class="pill-row"><span class="pill box box--pill active">INVOICE</span><span class="pill box box--pill active">RECEIPT</span><span class="pill box box--pill active">IMAGE</span><span class="pill box box--pill active">DOCUMENT</span><span class="pill box box--pill active">SPREADSHEET</span><span class="pill box box--pill fallback">REVIEW</span></div>
+            <p class="caption">REVIEW is the fallback answer: the classifier may return it, and the file then waits for a person.</p>
             <p>The {{ref:harness|harness}} can then {{ref:model-routing|route}} each result through ordinary application code. A fixed set of labels makes the response easier to validate and use.</p>
             <div class="callout warning"><p><b>A constrained answer is not a guaranteed correct answer.</b> The model can still choose the wrong category. Confidence scores can help prioritize review, but they are not proof. Keep ambiguous files in a {{ref:review|review}} queue rather than forcing a guess.</p></div>
             <h2>Illustrative result</h2>
@@ -300,17 +300,18 @@
               <div class="diagram-row diagram-link"><span class="arrow" aria-hidden="true">↓</span></div>
               <div class="diagram-row solo"><div class="diagram-box" data-node="execute"><strong>Execute and verify</strong><span>Approved operations only</span></div></div>
             </div>
+            <p class="diagram-key"><span class="arrow" aria-hidden="true">↓</span> reads <b>depends on</b>: the box at the tail must finish before the box at the head starts.</p>
             <h2>This dependency map is a DAG</h2>
-            <p>A <span class="kw">directed acyclic graph (DAG)</span> is a way to represent tasks and their prerequisites. An arrow means one task depends on another. Independent branches can be considered or executed separately. A cycle would mean the plan depends on itself, so the {{ref:harness|harness}} should reject or repair that graph before {{ref:execute|execution}}.</p>
+            <p>A <span class="kw">directed acyclic graph (DAG)</span> is a way to represent tasks and their prerequisites. Independent branches can be considered or executed separately. A cycle would mean the plan depends on itself, so the {{ref:harness|harness}} should reject or repair that graph before {{ref:execute|execution}}.</p>
             <div class="two-col">
               <div class="mini-card box box--md"><span class="tag">PLANNING MODEL</span><h3>Draft the work</h3><p>A capable {{ref:model|model}} can turn the request into tasks, dependencies, and completion conditions.</p></div>
               <div class="mini-card box box--md"><span class="tag">DECISION MODEL</span><h3>Help choose a branch</h3><p>A smaller {{ref:classify|classifier}} can select a known route, rank likely causes, or identify which branch deserves attention first.</p></div>
             </div>
             <div class="callout"><p><b>Best case:</b> the available evidence points clearly to one useful path. <b>Worst case:</b> several plausible branches need to be checked. The graph makes the options visible; it does not guarantee that the first choice is correct.</p></div>
-            <p class="muted small">The graph is a plan, not permission. The next step is to validate it and decide what the user must {{ref:review|approve}}.</p>
+            <div class="callout warning"><p><b>The graph is a plan, not permission.</b> The next step is to validate it and decide what the user must {{ref:review|approve}}.</p></div>
           </article>
 
-<article data-key="review" data-rail="Review before action" data-note="Permissions and guardrails" class="slide" data-kicker="UNDERSTAND · REVIEW" data-title="A plan is not permission to act" data-subtitle="The harness must enforce the user's boundaries even when a model proposes something else.">
+<article data-key="review" data-rail="Review before action" data-note="Permissions and guardrails" class="slide" data-kicker="UNDERSTAND · REVIEW" data-title="Access control decides what the app may do" data-subtitle="The harness must enforce the user's boundaries even when a model proposes something else.">
             <p class="lead">Before file operations begin, the {{ref:harness|harness}} can show a <span class="kw">preview</span>: which folders will be created, which files will move, which names will change, and which files will be left alone.</p>
             <div class="two-col">
               <div class="mini-card box box--md allowed"><span class="tag">ALLOWED</span><h3>Within the request</h3><p>Create destination folders, move clearly classified files, and report proposed renames after validation.</p></div>
@@ -347,8 +348,7 @@
               <li><span class="loop-no">7</span><span>update task state</span></li>
               <li class="loop-return"><span class="loop-no" aria-hidden="true">&#8635;</span><span>repeat until done or blocked</span></li>
             </ol>
-            <p>A harness is a control loop: it keeps coordinating model responses and tool results until the task reaches a {{ref:loop|stopping condition}}.</p>
-            <div class="callout good"><h3>Illustrative outcome</h3><p><b>{{word:likely-moves}} files moved · {{word:left-for-review}} files left untouched for review · 0 files deleted.</b></p><p>The harness then lists the folders created, the files moved, any failed operation, and the reason the remaining files were not changed.</p></div>
+            <div class="callout good"><h3>Illustrative outcome</h3><p><b>{{word:likely-moves}} files moved · {{word:left-for-review}} files left untouched for review · 0 files deleted.</b> {{word:likely-moves}} is the count of files whose category was clear and whose destination passed validation; the other {{word:left-for-review}} are the ones from the review table that no rule could settle.</p><p>The harness then lists the folders created, the files moved, any failed operation, and the reason the remaining files were not changed.</p></div>
           </article>
 
 <article data-key="obstacles" data-rail="When things go wrong" data-note="Common roadblocks" class="slide" data-kicker="UNDERSTAND · ROADBLOCKS" data-title="The normal path has interruptions" data-subtitle="A useful system is not one where nothing goes wrong. It is one that notices, explains, and recovers safely.">

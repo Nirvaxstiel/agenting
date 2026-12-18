@@ -98,6 +98,11 @@
   --t-accent: #2f6b63; --t-accent-dark: #1f524b; --t-accent-muted: #4f6f65;
   /* warning: amber that sits on paper; the good callout shares --t-select */
   --t-warning-soft: #f5e9cf; --t-warning-ink: #5d4f30; --t-warning-ink-deep: #4d3d1c;
+  /* good: permitted or allowed. The same four-part shape as the danger family
+     (border, soft fill, ink, deep ink) so allowed and refused read as a pair;
+     ink 6.64 and deep ink 9.40 on the soft fill. */
+  --t-good-border: #b9cfae; --t-good-soft: #e7f0e1;
+  --t-good-ink: #3d5a30; --t-good-ink-deep: #2c4222;
   /* danger: the consequential boundary - rejected, failed, prohibited, stop.
      Light keeps the paper base and takes the crimson the syntax palette already
      uses for keywords (5.77 on the code sheet, 6.20 on surface), on a pale rose
@@ -146,6 +151,8 @@
   --line: var(--t-line); --line-strong: var(--t-line-strong);
   --warning-border: var(--t-warning-border);
   --warning-line: var(--t-warning-line); --good-line: var(--t-good-line);
+  --good-border: var(--t-good-border); --good-soft: var(--t-good-soft);
+  --good-ink: var(--t-good-ink); --good-ink-deep: var(--t-good-ink-deep);
   --shadow-card: var(--t-shadow-card); --shadow-pop: var(--t-shadow-pop);
   --accent: var(--t-accent); --accent-dark: var(--t-accent-dark); --accent-muted: var(--t-accent-muted);
   --warning-soft: var(--t-warning-soft); --warning-ink: var(--t-warning-ink); --warning-ink-deep: var(--t-warning-ink-deep);
@@ -262,6 +269,9 @@
     --t-warning-line: #ffa726; --t-good-line: #00ff9f;
     --t-accent: #00ff9f; --t-accent-dark: #5cffc0; --t-accent-muted: #7fd4b8;
     --t-warning-soft: #2a1e0c; --t-warning-ink: #ffd28a; --t-warning-ink-deep: #ffe4b5;
+    /* good: dark good ink 11.98 and deep ink 14.89 on the deep green fill. */
+    --t-good-border: #1d5c44; --t-good-soft: #08251b;
+    --t-good-ink: #8ff0c8; --t-good-ink-deep: #d2ffe9;
     /* danger: pulse pink #ff0066, the theme's keyword colour (4.92 on the code
        sheet, 4.91 on surface, 5.01 on the page), on a deep maroon fill with
        rose ink (9.12 / 12.03 on the fill). */
@@ -313,6 +323,9 @@
   --t-warning-line: #ffa726; --t-good-line: #00ff9f;
   --t-accent: #00ff9f; --t-accent-dark: #5cffc0; --t-accent-muted: #7fd4b8;
   --t-warning-soft: #2a1e0c; --t-warning-ink: #ffd28a; --t-warning-ink-deep: #ffe4b5;
+  /* good: dark good ink 11.98 and deep ink 14.89 on the deep green fill. */
+  --t-good-border: #1d5c44; --t-good-soft: #08251b;
+  --t-good-ink: #8ff0c8; --t-good-ink-deep: #d2ffe9;
   --t-danger-line: #ff0066; --t-danger-border: #5c1633;
   --t-danger-soft: #2b0a17; --t-danger-ink: #ff9ab8; --t-danger-ink-deep: #ffc2d6;
   --t-code-bg: #0b1118; --t-code-hover: #111a24; --t-code-focus: #031a13;

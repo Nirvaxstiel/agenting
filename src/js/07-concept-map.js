@@ -63,7 +63,7 @@
     text.append(strong, document.createTextNode(node.note));
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'control primary button';
+    button.className = 'concept-link button';
     button.dataset.go = String(node.slide);
     button.textContent = 'Open slide ' + window.Deck.pad(node.slide);
     detail.append(text, button);
