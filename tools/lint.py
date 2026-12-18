@@ -21,7 +21,7 @@ Warnings (reported, never fail):
 Run:  python tools/lint.py            summary and the worst offenders
       python tools/lint.py --words    every slide's word count
 """
-from html import unescape
+from html.parser import HTMLParser
 from pathlib import Path
 import json
 import re
@@ -36,24 +36,55 @@ TOKENS_CSS = "01-tokens.css"
 
 WORD_MIN, WORD_MAX = 250, 350
 ARTICLE = re.compile(r"<article\b([^>]*)>(.*?)</article>", re.S)
-HEX_COLOUR = re.compile(r"#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(")
+HEX_COLOUR = re.compile(r"(?<!&)#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(")
 LITERAL_SLIDE = re.compile(r"\b[Ss]lides?\s+\d{1,2}\b")
 REGISTRY = re.compile(r"window\.DECK_[A-Z]+\s*=\s*(\{.*\})\s*;\s*$", re.S)
 
 
-def strip_prose(body):
-    """Visible words of an article: no tags, no comments, a token counts as one.
+SKIP_CLASSES = {"codebox", "runbox", "code-text", "code-note", "loop-steps"}
+VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
-    Code strips (code-text and code-note spans, pre blocks) are lines of code,
-    not prose, so they are left out of the 250-350 word budget.
+
+class ProseExtractor(HTMLParser):
+    """Visible prose of an article: text outside the code and output blocks.
+
+    Code strips (code-text and code-note spans, pre blocks, codebox and runbox
+    blocks, the loop ladder) are lines of code or output, not prose, so they are
+    left out of the 250-350 word budget. A {{...}} token counts as one word.
     """
-    body = re.sub(r'<span class="code-(?:text|note)">.*?</span>', " ", body, flags=re.S)
-    body = re.sub(r"<pre\b.*?</pre>", " ", body, flags=re.S)
-    body = re.sub(r"<!--.*?-->", " ", body, flags=re.S)
-    body = re.sub(r"<[^>]+>", " ", body)
-    body = unescape(body)
-    body = re.sub(r"\{\{[^{}]*\}\}", " X ", body)
-    return re.findall(r"[A-Za-z0-9][A-Za-z0-9'\u2019\-]*", body)
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.skip = 0
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        if self.skip:
+            if tag not in VOID_TAGS:
+                self.skip += 1
+            return
+        classes = set(dict(attrs).get("class", "").split())
+        if tag in ("pre", "script", "style") or classes & SKIP_CLASSES:
+            self.skip = 1
+
+    def handle_startendtag(self, tag, attrs):
+        pass
+
+    def handle_endtag(self, tag):
+        if self.skip and tag not in VOID_TAGS:
+            self.skip -= 1
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.parts.append(data)
+
+
+def strip_prose(body):
+    parser = ProseExtractor()
+    parser.feed(body)
+    parser.close()
+    text = re.sub(r"\{\{[^{}]*\}\}", " X ", " ".join(parser.parts))
+    return re.findall(r"[A-Za-z0-9][A-Za-z0-9'\u2019\-]*", text)
 
 
 def article_files():
