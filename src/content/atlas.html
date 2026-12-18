@@ -1,9 +1,9 @@
 <article data-key="intro" data-rail="Your AI subscription can do more" data-note="The problem we're solving" data-map="The problem we're solving" class="slide active" data-kicker="UNDERSTAND · START HERE" data-title="Your AI subscription can do more" data-subtitle="AI agents are everywhere. Understanding what you're actually using is still harder than it should be.">
-            <p class="lead">You want to try AI agents, but the entry point is confusing. People talk about {{ref:model|models}}, {{ref:harness|harnesses}}, {{ref:tools|tools}}, {{ref:context|memory}}, {{ref:protocol|MCP}} (a standard way to plug outside tools into an agent), agents, {{ref:delegation|subagents}} (helpers the agent can start), gateways, subscriptions, API keys, and swarms as though everyone already knows how the pieces fit together.</p>
+            <p class="lead">You want to try AI agents, but the entry point is confusing. People talk about {{ref:model|models}}, {{ref:harness|harnesses}}, {{ref:tools|tools}}, {{ref:context|memory}}, {{ref:protocol|MCP}} (a standard way to plug outside tools into an agent), {{ref:delegation|subagents}}, gateways, subscriptions, API keys, and swarms as though everyone already knows how the pieces fit together.</p>
             <div class="callout good" id="agent-definition">
               <h3>First, what do we mean by “agent”?</h3>
               <p><b>For this guide, an AI agent is a software system given an objective that uses a {{ref:model|model}} to help choose what to do, uses {{ref:tools|tools}} to act on its environment, observes the results, and decides what to do next.</b> It continues until the task is complete, blocked, stopped, or handed back to a person.</p>
-              <p>An agent does not need consciousness, desires, or human-like independence; here, <b>agency</b> means the practical ability to pursue an objective through decisions and actions.</p>
+              <p>It does not need consciousness or human-like independence; here, <b>agency</b> means the practical ability to pursue an objective through decisions and actions.</p>
               <p>The loop of ask, act and check makes the system an agent; the window is only where you talk.</p>
             </div>
             <div class="route-card">
@@ -20,11 +20,11 @@
               </ol>
               <button type="button" class="button route-begin" data-go="{{num:request}}">Begin the route <span aria-hidden="true">→</span></button>
             </div>
-            <p>This guide is for someone who wants one ordinary task done and is willing to learn the vocabulary. It assumes a computer you can install software on, an afternoon to read, and that you will read the diff and check the result yourself. Understand names the parts in one folder, Build writes the loop, Run locally opens the model file, The whole map ties them; each track stands alone, the whole route takes an afternoon and the Build track about an hour.</p>
+            <p>This guide is for someone who wants one ordinary task done and is willing to learn the vocabulary. It assumes a computer you can install software on, an afternoon to read, and that you will check the result yourself. Understand names the parts in one folder, Build writes the loop, Run locally opens the model file, and The whole map ties them together; each track stands alone.</p>
             <div class="callout good"><p><b>The question this guide answers:</b> what has to exist between a request from a person and a useful change in the world?</p></div>
             <div class="callout"><h3>Why the entry point is confusing</h3><p>You may already pay for an AI service, or have seen impressive work from a model while your own results were inconsistent. This guide separates those moving parts.</p></div>
             <h2>Seven places an agent can show up</h2>
-            <p>Each can do the same job; they differ in where you type, where the work runs, and what you review afterwards. None is more an agent than another: an agent is a program with a loop, not a particular kind of window.</p>
+            <p>Each can do the same job; they differ in where you type, where the work runs, and what you review afterwards. None is more an agent than another: an agent is a program with a loop, not a kind of window.</p>
             <div class="iface-grid">
               <figure class="iface box box--md">
                 <pre class="iface-code" data-lang="python">while True:
@@ -60,8 +60,8 @@
                 <figcaption><b>A platform: a GitHub issue</b><span>A session started from a GitHub issue. It runs against that project, not a folder on your laptop.</span><a href="https://github.com/features/copilot" target="_blank" rel="noopener">Source: GitHub</a></figcaption>
               </figure>
             </div>
-            <p class="caption">Screenshots as of December 2026; interfaces change. All seven run the same loop defined above.</p>
-            <p><b>How this guide uses these words:</b> these definitions apply throughout the guide; other projects may use the words differently, so where a term is disputed this guide describes the responsibility rather than arguing over the label.</p>
+            <p class="caption">Screenshots as of December 2026. All seven run the same loop defined above.</p>
+            <p><b>How this guide uses these words:</b> these definitions apply throughout; where a term is disputed, this guide describes the responsibility rather than arguing over the label.</p>
             <h2>What you should get out of it</h2>
             <div class="criteria">
               <div class="criterion box box--soft"><b>01</b><span>Understand what an AI model does, and what it does not do.</span></div>
@@ -69,7 +69,7 @@
               <div class="criterion box box--soft"><b>03</b><span>Recognize where context, memory, permissions, and orchestration fit.</span></div>
               <div class="criterion box box--soft"><b>04</b><span>Make a sensible choice about what to install, subscribe to, or connect.</span></div>
             </div>
-            <p>The running example shows why the pieces become necessary. You do not need to be a developer: the guide uses ordinary computer tasks first and introduces technical terms only when they help.</p>
+            <p>The running example shows why the pieces become necessary. You do not need to be a developer: ordinary computer tasks come first, and technical terms appear only when they help.</p>
           </article>
 
 <article data-key="request" data-rail="A familiar task" data-note="Organize a messy folder" class="slide" data-kicker="UNDERSTAND · THE REQUEST" data-title="A familiar task: organize a messy folder" data-subtitle="A folder you already want sorted, with no software terms until the task needs one.">
