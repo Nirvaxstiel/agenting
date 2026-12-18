@@ -17,7 +17,7 @@ window.DECK_GUIDES = {
     "steps": [
       {
         "label": "Install the desktop app",
-        "text": "Download it from opencode.ai/desktop, or via a package manager.",
+        "text": "Download it from opencode.ai/desktop, or via a package manager. The desktop app and the terminal are both clients of an OpenCode server, which owns sessions, tools and permissions; the app starts its own local server by default and can connect to the shared one instead.",
         "commands": [["macOS, Homebrew", "brew install --cask opencode-desktop"]]
       },
       {
@@ -30,7 +30,7 @@ window.DECK_GUIDES = {
       },
       {
         "label": "Or use the command line",
-        "text": "The terminal interface is a second front end: same folder, same configuration, so it does not replace the app. As of December 2026 no command opens the desktop app from a terminal.",
+        "text": "The terminal interface is a second client: same folder, same configuration, so it does not replace the app. As of December 2026 no command opens the desktop app from a terminal.",
         "commands": [
           ["macOS, Linux", "curl -fsSL https://opencode.ai/v2/install | bash"],
           ["macOS, Homebrew", "brew install anomalyco/tap/opencode-v2"],
@@ -51,7 +51,7 @@ window.DECK_GUIDES = {
     "steps": [
       {
         "label": "Install the Claude desktop app",
-        "text": "Claude Code lives inside the Claude desktop app, under the Code tab in the sidebar. Download the macOS or Windows installer from the desktop quickstart; Linux is in beta through the distribution packages listed there. No Node.js and no command line tool are needed."
+        "text": "Claude Code lives inside the Claude desktop app, under the Code tab in the sidebar. Download the macOS or Windows installer from the desktop quickstart; Linux is in beta through the distribution packages listed there. No Node.js and no command line tool are needed. The Code tab runs the same Claude Code engine as the command line, with a graphical interface, and a session started in one can be continued in the other."
       },
       {
         "label": "Open the Code tab and sign in",
@@ -89,17 +89,21 @@ window.DECK_GUIDES = {
   },
   "copilot": {
     "id": "copilot",
-    "name": "GitHub Copilot CLI",
-    "platform": "Agent mode inside VS Code, Visual Studio, JetBrains, Eclipse and Xcode, with no separate desktop app, plus a command line tool that needs Node.js 22 or newer for the package manager install.",
+    "name": "GitHub Copilot",
+    "platform": "Desktop app for macOS, Windows and Linux, agent mode inside VS Code, Visual Studio, JetBrains, Eclipse and Xcode, plus a command line tool that needs Node.js 22 or newer for the package manager install.",
     "date": "as of December 2026",
     "steps": [
       {
-        "label": "Use agent mode in your editor if you prefer a window",
-        "text": "There is no standalone desktop app. Agent mode lives inside VS Code, Visual Studio, JetBrains, Eclipse and Xcode, and the Free plan includes it. Add the extension from your editor's own marketplace."
+        "label": "Install the GitHub Copilot app",
+        "text": "Download the GitHub Copilot app for macOS, Windows or Linux. Every Copilot plan includes it, and Git must be installed. Agent mode also lives inside VS Code, Visual Studio, JetBrains, Eclipse and Xcode, through each editor's own marketplace."
+      },
+      {
+        "label": "Sign in and open the copy",
+        "text": "Sign in with GitHub, choose a plan or your own model provider, then connect the copied folder. The app is built on GitHub Copilot CLI, so the app and the terminal share one runtime."
       },
       {
         "label": "Or use the command line",
-        "text": "This product is a command line tool first. Pick the package manager that matches your system.",
+        "text": "The Copilot CLI is the terminal front end. Pick the package manager that matches your system.",
         "commands": [
           ["Any, Node.js 22 or newer", "npm install -g @github/copilot"],
           ["Windows, winget", "winget install GitHub.Copilot"],
@@ -117,20 +121,20 @@ window.DECK_GUIDES = {
         "text": "Ask something about the folder. `/model` switches models, and `Shift+Tab` cycles ask and execute, plan and Autopilot modes."
       }
     ],
-    "lookFor": "On the command line: a trust-folder prompt on first run, a `/login` prompt if you are not signed in, then an interactive prompt.",
-    "caveat": "Copilot Free includes the CLI and agent mode with limits: 2,000 completions and limited chat and agent usage. Interactions consume GitHub AI Credits, and an organization policy can disable the CLI.",
-    "website": "https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli",
+    "lookFor": "In the app: a GitHub sign-in prompt, then a prompt to connect a repository or local folder. On the command line: a trust-folder prompt on first run, a `/login` prompt if you are not signed in, then an interactive prompt.",
+    "caveat": "Copilot Free includes the app, the CLI and agent mode with limits: 2,000 completions and limited chat and agent usage. Interactions consume GitHub AI Credits, and an organization policy can disable the CLI or, separately, the app.",
+    "website": "https://docs.github.com/en/copilot/get-started/quickstart-copilot-app",
     "stepsPage": "https://docs.github.com/en/copilot/get-started/cli-quickstart"
   },
   "codex": {
     "id": "codex",
     "name": "OpenAI Codex",
-    "platform": "Desktop app for macOS and Windows, and a Codex mode inside the ChatGPT desktop app, plus a command line tool for macOS, Linux and Windows.",
+    "platform": "Desktop app for macOS and Windows as the Codex view in the ChatGPT desktop app, plus a command line tool for macOS, Linux and Windows.",
     "date": "as of December 2026",
     "steps": [
       {
         "label": "Install the Codex desktop app",
-        "text": "The Codex app launched on macOS in February 2026 and on Windows in March 2026. Codex is also a mode inside the ChatGPT desktop app, so a ChatGPT app already installed may carry it."
+        "text": "Install the ChatGPT desktop app and choose Codex in the product selector. The old Codex app updates into it, existing Codex chats and projects carry over, and it runs on macOS and Windows."
       },
       {
         "label": "Open the copy and sign in",
@@ -153,7 +157,7 @@ window.DECK_GUIDES = {
       },
       {
         "label": "Open the desktop app from the terminal",
-        "text": "The command line and the app are the same agent behind two windows, and both can be open at once. From the copy, this launches the Codex app; a free account gets Codex in the desktop app only.",
+        "text": "The command line and the desktop app run the same Codex engine and share saved sessions, so a session started in one can be continued in the other; a session cannot run in both at once. From the copy, this opens the ChatGPT desktop app: on macOS it opens the folder, and on Windows it prints the path to open. A free account gets Codex in the desktop app only.",
         "commands": [["The copy, macOS and Windows", "codex app"]]
       }
     ],
@@ -200,7 +204,7 @@ window.DECK_GUIDES = {
       },
       {
         "label": "Open the app or the browser workspace from the terminal",
-        "text": "The CLI, the desktop app and the browser workspace are the same agent: same configuration, same keys, same sessions. Installing one does not exclude the others, and either command opens the workspace the desktop app shows.",
+        "text": "The CLI, the desktop app and the browser workspace are the same agent behind one gateway: same configuration, same keys, same sessions. A session started in one can be resumed in another, and installing one does not exclude the others; either command opens the workspace the desktop app shows.",
         "commands": [["Any, desktop app", "hermes desktop"], ["Any, browser tab", "hermes webapp"]]
       }
     ],
