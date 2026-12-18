@@ -31,7 +31,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "I do not want to use a terminal",
-    "You do not need a terminal for every first experiment. Many applications provide a desktop interface.",
+    "You do not need a terminal for every first experiment. Many AI apps provide a desktop interface.",
     "Start with a desktop workflow. Learn command-line basics separately when a tool or task genuinely needs them."
    ]
   ]
@@ -129,13 +129,13 @@ Object.assign(window.DECK_SLIDES, {
   "roadblocks": [
    [
     "The first message fails with an error",
-    "A free model may be rate limited, unavailable in your region, or tied to one application; a key may be missing or out of credit.",
+    "A free model may be rate limited, unavailable in your region, or tied to one app; a key may be missing or out of credit.",
     "Try another model in the picker, check the provider sign-in inside the app, or use a gateway key. Read the error before changing settings."
    ],
    [
     "The same free model is refused in another harness",
-    "An application's free allowance can be tied to that application; another client receives an access error even with a key.",
-    "Treat entitlements as per application and per model. Use a supported sign-in or a key issued for programmatic use."
+    "A free allowance can be tied to one AI app. Another client receives an access error even with a key.",
+    "Treat entitlements as per app and per model. Use a supported sign-in or a key issued for programmatic use."
    ],
    [
     "I am not sure what happens to the files I send",
@@ -253,7 +253,7 @@ Object.assign(window.DECK_SLIDES, {
    [
     "The model says it did something, but nothing changed",
     "A response can describe an action without the model having access to a tool that performs it.",
-    "Check whether the application has a connected tool and whether the tool was actually invoked. Verify the resulting state."
+    "Check whether the AI app has a connected tool and whether the tool was actually invoked. Verify the resulting state."
    ]
   ]
  },
