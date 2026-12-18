@@ -18,7 +18,7 @@
                 <li><button type="button" class="route-row row" data-go="{{num:intro}}" aria-current="step"><span class="route-num" aria-hidden="true">{{pad:intro}}</span><span class="route-title">Your AI subscription can do more</span><span class="route-state">You are here</span></button></li>
                 <li><button type="button" class="route-row row" data-go="{{num:request}}"><span class="route-num" aria-hidden="true">{{pad:request}}</span><span class="route-title">Your first agent task: organize a messy folder</span></button></li>
                 <li><button type="button" class="route-row row" data-go="{{num:first-run-install}}"><span class="route-num" aria-hidden="true">{{pad:first-run-install}}</span><span class="route-title">Install one harness and open a folder</span></button></li>
-                <li><button type="button" class="route-row row" data-go="{{num:first-run-access}}"><span class="route-num" aria-hidden="true">{{pad:first-run-access}}</span><span class="route-title">Connect a model without buying a second subscription</span></button></li>
+                <li><button type="button" class="route-row row" data-go="{{num:first-run-access}}"><span class="route-num" aria-hidden="true">{{pad:first-run-access}}</span><span class="route-title">Connect a model</span></button></li>
                 <li><button type="button" class="route-row row" data-go="{{num:first-run-verify}}"><span class="route-num" aria-hidden="true">{{pad:first-run-verify}}</span><span class="route-title">Prove the first run with one small change</span></button></li>
                 <li><button type="button" class="route-row row" data-go="{{num:first-run-settings}}"><span class="route-num" aria-hidden="true">{{pad:first-run-settings}}</span><span class="route-title">Set the switches before you follow along</span></button></li>
               </ol>
@@ -157,7 +157,7 @@
             <p>The empty conversation needs someone to answer: {{ref:first-run-access|connect a model}}.</p>
           </article>
 
-<article data-key="first-run-access" data-tip="Compares three ways to connect a model, from a free tier to a gateway key, and what to read in the data policy." data-rail="First run: connect a model" data-note="A free offering, an existing account, or a gateway key" data-map="Connect a model" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Connect a model without buying a second subscription" data-subtitle="Three routes reach a model. Which one fits depends on what you already pay for and what the model's data policy allows.">
+<article data-key="first-run-access" data-tip="Compares three ways to connect a model, from a free tier to a gateway key, and what to read in the data policy." data-rail="First run: connect a model" data-note="A free offering, an existing account, or a gateway key" data-map="Connect a model" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Connect a model" data-subtitle="Three routes reach a model. Which one fits depends on what you already pay for and what the model's data policy allows.">
             <p class="lead">{{ref:first-run-install|The app you installed}} typically prompts you to connect a provider the first time you open it. Follow those instructions. Usually that means a browser sign-in: the app opens a page, you log in or approve the request, and the app then lists the models you can use. That is the same whether you use OpenCode, OpenAI, Anthropic, Nous, OpenRouter or whatever you already pay for.</p>
             <p>A provider is the company that runs the model. A key is a long password the app sends so the company can bill the account. An <span class="kw">API</span> is the service the key opens. On the provider's website you create a key in its account settings. It looks like a long random string.</p>
             <div class="three-col">
@@ -182,10 +182,10 @@
 <article data-key="first-run-verify" data-tip="Walks through one tiny file change, reading its diff, and undoing it to prove the loop works." data-rail="First run: prove it works" data-note="One small change, read and undone" data-map="Prove it works" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Prove the first run with one small change" data-subtitle="Success is a change you can read and reverse, not a convincing reply.">
             <p class="lead">Three steps are done. One box is empty.</p>
             <div class="criteria">
-              <div class="criterion box box--soft"><b>✓</b><span>One AI app is installed.</span></div>
-              <div class="criterion box box--soft"><b>✓</b><span>A model is connected.</span></div>
-              <div class="criterion box box--soft"><b>✓</b><span>Your copy is open.</span></div>
-              <div class="criterion box box--soft"><b>☐</b><span>Issue one tiny command.</span></div>
+              <div class="criterion box box--soft"><b class="tick" aria-hidden="true">✓</b><span>One AI app is installed.</span></div>
+              <div class="criterion box box--soft"><b class="tick" aria-hidden="true">✓</b><span>A model is connected.</span></div>
+              <div class="criterion box box--soft"><b class="tick" aria-hidden="true">✓</b><span>Your copy is open.</span></div>
+              <div class="criterion box box--soft"><b class="tick" aria-hidden="true"></b><span>Issue one tiny command.</span></div>
             </div>
             <p>Now give one tiny task that leaves a visible mark. The app reads the folder, proposes a change, and waits for you to approve it. You approve, it changes one file, and you read the diff. That is one turn of the {{ref:loop|loop}} the guide describes later in Build. This is not the full folder request yet. It only proves that the AI app can read your folder, propose an action, and change something under your review.</p>
             <h2>One tiny task</h2>

@@ -71,6 +71,9 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .criteria { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--s3); margin: var(--s6) 0; }
 .criterion { display: flex; gap: var(--s3); align-items: start; padding: var(--s5) var(--s6); color: var(--ink-3); font-size: var(--fs-base); }
 .criterion b { color: var(--accent-dark); }
+/* A checkbox drawn in the theme rather than a text glyph: square, 2px accent
+   border, no pointer target. A done item carries the tick inside the same box. */
+.criterion .tick { display: inline-grid; place-items: center; flex: none; width: 1.05em; height: 1.05em; margin-top: .12em; border: 2px solid var(--accent-dark); background: var(--surface); font-size: .95em; line-height: 1; pointer-events: none; user-select: none; }
 .diagram { --diagram-cols: minmax(0,1fr) 1.6rem minmax(0,1fr) 1.6rem minmax(0,1fr); display: grid; grid-template-columns: minmax(0,1fr); gap: .55rem; margin: var(--s6) 0; padding: var(--s6); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-soft); }
 .diagram.cols-2 { --diagram-cols: minmax(0,1fr) 1.6rem minmax(0,1fr); }
 .diagram.cols-4 { --diagram-cols: minmax(0,1fr) 1.6rem minmax(0,1fr) 1.6rem minmax(0,1fr) 1.6rem minmax(0,1fr); }
