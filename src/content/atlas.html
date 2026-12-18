@@ -412,7 +412,7 @@
                 <tr><td data-label="School">Subagents</td><td data-label="Best when">Side tasks that would flood the main chat.</td><td data-label="Main cost">More tokens; no inherited history; write conflicts.</td></tr>
                 <tr><td data-label="School">Orchestrator and verifier</td><td data-label="Best when">Subtasks unknown in advance, such as research.</td><td data-label="Main cost">15x chat tokens in research; a bottleneck coordinator.</td></tr>
                 <tr><td data-label="School">Agent teams</td><td data-label="Best when">Parallel exploration with one owner per area.</td><td data-label="Main cost">Significantly more tokens; experimental; no worktree isolation.</td></tr>
-                <tr><td data-label="School">Worktree fan-out</td><td data-label="Best when">One change split across files, reviewed as diffs.</td><td data-label="Main cost">A checkout per worktree; merge conflicts; review load.</td></tr>
+                <tr><td data-label="School">Worktree fan-out</td><td data-label="Best when">Several workstreams in one repository, one checkout per agent.</td><td data-label="Main cost">A checkout per worktree; merge conflicts; review load.</td></tr>
                 <tr><td data-label="School">Frameworks and crews</td><td data-label="Best when">Fixed pipelines such as report drafting.</td><td data-label="Main cost">Many model calls; MAST measured 41% to 86.7% failure across seven frameworks.</td></tr>
                 <tr><td data-label="School">Org charts and SOPs</td><td data-label="Best when">Auditable, human-legible responsibility.</td><td data-label="Main cost">Role-play adds little; employee framing lowered errors caught.</td></tr>
               </tbody>
