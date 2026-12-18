@@ -124,21 +124,21 @@
 
 <article data-key="first-run-access" data-rail="First run: connect a model" data-note="A free catalog, an existing account, or a gateway key" data-map="Connect a model" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Connect a model without buying a second subscription" data-subtitle="Three routes reach a model. Which one fits depends on what you already pay for and what the model's data policy allows.">
             <p class="lead">{{ref:first-run-install|The app you installed}} typically prompts you to connect a provider the first time you open it. Follow those instructions. Usually that means a browser sign-in: the app opens a page, you log in or approve the request, and the app then lists the models you can use. That is the same whether you use OpenCode, OpenAI, Anthropic, Nous, OpenRouter or whatever you already pay for.</p>
-            <p>A provider is the company that runs the model. A key is a long password the app sends so the company can bill the account; an API is the service the key opens. On the provider's website you create a key in its account settings; it looks like a long random string.</p>
+            <p>A provider is the company that runs the model. A key is a long password the app sends so the company can bill the account; an <span class="kw">API</span> is the service the key opens. On the provider's website you create a key in its account settings; it looks like a long random string.</p>
             <div class="three-col">
               <div class="mini-card box box--md"><span class="tag">NO SUBSCRIPTION, NO KEY</span><h3>Use the app's own catalog</h3><p>The app may list free models it supplies itself. Availability, limits and region depend on the catalog and can change. Enough for this run on the copy.</p></div>
-              <div class="mini-card box box--md"><span class="tag">AN ACCOUNT YOU ALREADY PAY FOR</span><h3>Connect it if the app supports it</h3><p>If you already pay for a provider, connect that account instead of buying anything. What a subscription grants is set by the provider's terms, not the app.</p></div>
+              <div class="mini-card box box--md"><span class="tag">AN ACCOUNT YOU ALREADY PAY FOR</span><h3>Connect it if the app supports it</h3><p>If you already pay for a provider, connect that account instead of buying anything. What a {{ref:subscription-economics|subscription}} grants is set by the provider's terms, not the app.</p></div>
               <div class="mini-card box box--md"><span class="tag">MORE FLEXIBILITY</span><h3>Use a gateway key</h3><p>A gateway account forwards requests to model providers and bills for the calls. OpenRouter is one example of the kind. Keys are billed per use.</p></div>
             </div>
             <div class="callout"><p><b>No account anywhere yet?</b> With no account, take the first route; it is enough for this run. Find a free service you can trust, get an account, and go from there. The example app, OpenCode, is a reasonable first stop as of December 2026: <a href="https://opencode.ai/docs/models/">its model catalog</a>, a <a href="https://opencode.ai/docs/console/models/">Console page where some models are marked Free for a limited time</a>, and <a href="https://opencode.ai/docs/console/go/">Go at $10 a month</a>. Most providers follow the same browser sign-in the app just asked for.</p></div>
             <div class="callout warning"><p><b>The pattern behind all three:</b> what you pay for is tied to one app and a list of models; a consumer subscription is not automatically a key that another app can use. One provider's terms as of December 2026 tie its free models to its own app; in that arrangement another harness may be refused even with a key. The exact error varies: 403 is one case; 401 or a plain plan error are others. Check your own provider's terms. {{ref:providers|Providers and entitlements}} covers the boundary.</p></div>
             <h2>Check the data policy before anything private</h2>
-            <p>Every route sends the request, and whatever the harness includes with it, to a model provider. Before pointing a model at anything private, read that model's data policy: who processes requests, whether inputs are retained, and what else they are used for. Where the policy is unclear, keep confidential material out of the folder; the copy from the previous slide holds harmless files for this reason. {{ref:data-edges|What leaves your machine}} lists what a call carries. A model never touches your files; a program you installed does, under permissions you set, on a copy you can lose.</p>
+            <p>Every route sends the request, and whatever the {{ref:harness|harness}} includes with it, to a model provider. Before pointing a model at anything private, read that model's data policy: who processes requests, whether inputs are retained, and what else they are used for. Where the policy is unclear, keep confidential material out of the folder; the copy from the previous slide holds harmless files for this reason. {{ref:data-edges|What leaves your machine}} lists what a call carries. A model never touches your files; a program you installed does, under {{ref:review|permissions}} you set, on a copy you can lose.</p>
             <div class="callout good"><p><b>Expected result:</b> the app shows the connected model and accepts one short message without error.</p></div>
           </article>
 
 <article data-key="first-run-verify" data-rail="First run: prove it works" data-note="One small change, read and undone" data-map="Prove it works" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Prove the first run with one small change" data-subtitle="Success is a change you can read and reverse, not a convincing reply.">
-            <p class="lead">The model is connected and the copied folder is open. Now give one tiny task that leaves a visible mark, and check that the loop closes. This is not the full folder request yet; it only proves that the application can read your folder, propose an action, and change something under your review.</p>
+            <p class="lead">The model is connected and the copied folder is open. Now give one tiny task that leaves a visible mark, and check that the {{ref:loop|loop}} closes. This is not the full folder request yet; it only proves that the application can read your folder, propose an action, and change something under your review.</p>
             <h2>One tiny task</h2>
             <div class="callout"><p>“Create a file named hello.txt in this folder with one line of text, then tell me what you changed.” Any equally small task works, such as adding a line to an existing note in the copy.</p></div>
             <p>A diff for hello.txt looks like this:</p>
@@ -147,9 +147,9 @@
               <div class="diff-line diff-add"><span class="diff-sign">+</span><span class="diff-text">Hello from the first run</span><span class="diff-hint">the line after the change</span></div>
             </div>
             <h2>Read the change</h2>
-            <p>A diff shows the lines a change adds or removes. Read it before accepting anything: the path is inside your copy, the content is what you asked for, and no other file moved. The same spine appears later in the guide as {{ref:review|review before action}} and {{ref:execute|executing and verifying}}.</p>
+            <p>A <span class="kw">diff</span> shows the lines a change adds or removes. Read it before accepting anything: the path is inside your copy, the content is what you asked for, and no other file moved. The same spine appears later in the guide as {{ref:review|review before action}} and {{ref:execute|executing and verifying}}.</p>
             <h2>Undo it</h2>
-            <p>Reverse the change: delete the new file, or remove the added line. Do it in the app if it offers that. If the app has no undo, use your file manager; the copy makes mistakes free. Then confirm the folder is back the way it was. A change you can read and reverse is the whole success condition; prose describing the work is not.</p>
+            <p>Reverse the change: delete the new file, or remove the added line. Do it in the app if it offers that. If the app has no <span class="kw">undo</span>, use your file manager; the copy makes mistakes free. Then confirm the folder is back the way it was. A change you can read and reverse is the whole success condition; prose describing the work is not.</p>
             <div class="callout warning"><p><b>If the app cannot see the folder, the permission is the cause.</b> Check that the copied folder was selected and that the operating system granted access when it asked. Grant only that folder. Do not widen access to the whole computer to make the message disappear.</p></div>
             <div class="criteria">
               <div class="criterion box box--soft"><b>✓</b><span>The change appears in a diff you can read.</span></div>
@@ -159,7 +159,7 @@
           </article>
 
 <article data-key="first-run-settings" data-rail="First run: set the switches" data-note="Approvals, lists, model picker, visible steps" data-map="Set the switches" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Set the switches before you follow along" data-subtitle="A few settings decide what the agent may change and how much you can see while it works.">
-            <p class="lead">The app now answers and changes files. Before following the rest of the guide, find four settings. Defaults differ by version and installation, so locate each one by what it does. The table below gives the app route and the command line route for each of the five example harnesses; the docs link under each box is the authority when a label has moved. The OpenCode desktop app's own labels are not documented: its docs cover the terminal, the config files and the Console Policies page. Pick your harness, or choose All to compare.</p>
+            <p class="lead">The app now answers and changes files. Before following the rest of the guide, find four settings. Defaults differ by version and installation, so locate each one by what it does. The table below gives the app route and the command line route for each of the five example {{ref:harness|harnesses}}; the docs link under each box is the authority when a label has moved. The OpenCode desktop app's own labels are not documented: its docs cover the terminal, the config files and the Console Policies page. Pick your harness, or choose All to compare.</p>
             <div data-switches-mount>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Approvals before writes</h3><p>Keep the app asking before it creates, moves, or deletes a file. Automatic approval is reasonable only for a folder you can lose, such as the copy. Notice when the prompt stops appearing.</p></div></div>
@@ -168,7 +168,7 @@
               <div class="step-row box box--md"><span class="step-no">4</span><div><h3>Reasoning and tool steps</h3><p>Turn on reasoning blocks and visible tool calls. Reasoning is the model's intermediate text; tool steps show what was read or run. Both expose part of the {{ref:context|context}} the harness assembled, though not all of it.</p></div></div>
             </div>
             </div>
-            <div class="callout good"><p><b>Expected result:</b> a write asks for approval, the deny list blocks something when you test it (ask the app to delete a scratch file in the copy and watch it refuse), the picker shows your connected model, and the app shows reasoning or tool steps.</p></div>
+            <div class="callout good"><p><b>Expected result:</b> a write asks for {{ref:review|approval}}, the deny list blocks something when you test it (ask the app to delete a scratch file in the copy and watch it refuse), the picker shows your connected {{ref:model|model}}, and the app shows {{ref:reasoning-effort|reasoning}} or tool steps.</p></div>
             <p>The rest of the guide runs on the same folder. Keep the copy open and follow along with it; when a slide describes a task or a change, try it there. The next slides explain what the app did when you ran that first small change.</p>
           </article>
 
@@ -178,7 +178,7 @@
             <p>Think of the model as a capable adviser who can inspect information you provide and suggest what to do. It may be very good at recognizing that a document looks like an invoice. But a response containing the words “move this file” does not move anything by itself.</p>
             <div class="two-col">
               <div class="mini-card box box--md"><span class="tag">THE MODEL CAN</span><h3>Interpret and propose</h3><p>Understand the request, reason about supplied information, classify a document, draft a plan, or request a tool action.</p></div>
-              <div class="mini-card box box--md"><span class="tag">THE MODEL DOES NOT AUTOMATICALLY</span><h3>Control your computer</h3><p>Read your Downloads folder, create directories, move files, or enforce local permissions unless an {{ref:harness|application}} provides those capabilities.</p></div>
+              <div class="mini-card box box--md"><span class="tag">THE MODEL DOES NOT AUTOMATICALLY</span><h3>Control your computer</h3><p>Read your Downloads folder, create directories, move files, or enforce local {{ref:review|permissions}} unless an {{ref:harness|application}} provides those capabilities.</p></div>
             </div>
             <div class="callout warning"><p><b>Important distinction:</b> a model can describe an action without having performed it. Always distinguish a proposed action, an attempted action, and a {{ref:execute|verified result}}.</p></div>
           </article>
@@ -203,14 +203,14 @@
           </article>
 
 <article data-key="tools" data-rail="Tools and access" data-note="How software reaches your files" class="slide" data-kicker="UNDERSTAND · TOOLS AND ACCESS" data-title="Tools are how the application interacts with the world" data-subtitle="A tool is a capability exposed through an interface. The harness decides when and how to call it.">
-            <p class="lead">For the folder task, the application needs capabilities such as listing files, reading selected content, creating folders, moving files, and checking the result. Those capabilities are exposed as <span class="kw">tools</span>.</p>
+            <p class="lead">For the folder task, the application needs {{ref:capabilities|capabilities}} such as listing files, reading selected content, creating folders, moving files, and checking the result. Those capabilities are exposed as <span class="kw">tools</span>.</p>
             <div class="three-col">
               <div class="mini-card box box--md"><span class="tag">READ</span><h3>List and inspect</h3><p>Find filenames, file types, sizes, and selected contents.</p></div>
               <div class="mini-card box box--md"><span class="tag">PREPARE</span><h3>Create folders</h3><p>Make destinations such as Invoices, Images, and Receipts.</p></div>
               <div class="mini-card box box--md"><span class="tag">CHANGE</span><h3>Move or rename</h3><p>Perform approved file operations and report their results.</p></div>
             </div>
             <h2>A tool is an interface, not magic</h2>
-            <p>A filesystem tool might call an operating-system API. A browser tool might use browser automation. A calendar tool might call a web API. The {{ref:model|model}} does not need to understand the operating system's internal implementation; it needs a clear description of the available capability.</p>
+            <p>A filesystem tool might call an operating-system <span class="kw">API</span>. A browser tool might use browser automation. A calendar tool might call a web API. The {{ref:model|model}} does not need to understand the operating system's internal implementation; it needs a clear description of the available capability.</p>
             <div class="diagram" data-edges="harness>interface,interface>os"><div class="diagram-row"><div class="diagram-box emphasis" data-node="harness"><strong>{{ref:harness|Harness}}</strong><span>Chooses a tool call</span></div><span class="arrow">→</span><div class="diagram-box" data-node="interface"><strong>Tool interface</strong><span>Defined inputs and outputs</span></div><span class="arrow">→</span><div class="diagram-box" data-node="os"><strong>Operating system</strong><span>Performs the operation</span></div></div></div>
             <h2>Access is a separate question</h2>
             <p>Having a tool available does not mean it should have unrestricted access. The user may grant access to one folder, require {{ref:review|confirmation}} before moving files, or prohibit deletion entirely.</p>
@@ -218,7 +218,7 @@
           </article>
 
 <article data-key="inspect" data-rail="Inspect and understand" data-note="Context and file contents" class="slide" data-kicker="UNDERSTAND · INSPECTION" data-title="First inspect the folder; don't send everything blindly" data-subtitle="The application needs enough information to make useful decisions, but not every file needs to be read in full.">
-            <p class="lead">The first sensible operation is an inventory. The {{ref:harness|harness}} asks a filesystem {{ref:tools|tool}} for filenames, file types, sizes, and other basic metadata. That creates a map of what is present before anything changes.</p>
+            <p class="lead">The first sensible operation is an <span class="kw">inventory</span>. The {{ref:harness|harness}} asks a filesystem {{ref:tools|tool}} for filenames, file types, sizes, and other basic <span class="kw">metadata</span>. That creates a map of what is present before anything changes.</p>
             <div class="diagram" data-edges="folder>inventory,inventory>next"><div class="diagram-row"><div class="diagram-box" data-node="folder"><strong>Folder</strong><span>{{word:files}} files</span></div><span class="arrow">→</span><div class="diagram-box emphasis" data-node="inventory"><strong>Inventory</strong><span>Name · type · size · date</span></div><span class="arrow">→</span><div class="diagram-box" data-node="next"><strong>Next step</strong><span>Choose what needs inspection</span></div></div></div>
             <h2>Different files need different treatment</h2>
             <div class="table-wrap"><table><thead><tr><th>File</th><th>What we can learn cheaply</th><th>Possible next step</th></tr></thead><tbody>
@@ -235,11 +235,11 @@
 <article data-key="classify" data-rail="Classify and decide" data-note="Rules, models, and uncertainty" class="slide" data-kicker="UNDERSTAND · CLASSIFICATION" data-title="Classify what you can; keep uncertainty visible" data-subtitle="An ordinary rule settles obvious facts; a model earns its place only where meaning has to be inferred.">
             <p class="lead">A file extension is often enough to identify a broad type. A {{ref:model|model}} becomes useful when the application needs to infer meaning: is this PDF an invoice, a contract, a statement, or something else?</p>
             <div class="two-col">
-              <div class="mini-card box box--md"><span class="tag">DETERMINISTIC CODE</span><h3>Use rules for known facts</h3><p>Deterministic means the same input always gives the same output, with no judgement involved. A <code class="inline-code box box--xs box--soft">.jpg</code> file is an image format. A file's size can be read directly. No language model is needed for those checks.</p></div>
+              <div class="mini-card box box--md"><span class="tag">DETERMINISTIC CODE</span><h3>Use rules for known facts</h3><p><span class="kw">Deterministic</span> means the same input always gives the same output, with no judgement involved. A <code class="inline-code box box--xs box--soft">.jpg</code> file is an image format. A file's size can be read directly. No language model is needed for those checks.</p></div>
               <div class="mini-card box box--md"><span class="tag">MODEL-BASED INTERPRETATION</span><h3>Use a {{ref:model|model}} for meaning</h3><p>Document text may indicate that a PDF is an invoice or that a scanned page is a receipt.</p></div>
             </div>
             <h2>A small decision model can return a bounded answer</h2>
-            <p>Instead of asking for an essay, the application can ask a classifier to choose from allowed categories:</p>
+            <p>Instead of asking for an essay, the application can ask a <span class="kw">classifier</span> to choose from allowed categories:</p>
             <div class="pill-row"><span class="pill box box--pill active">INVOICE</span><span class="pill box box--pill active">RECEIPT</span><span class="pill box box--pill active">IMAGE</span><span class="pill box box--pill active">DOCUMENT</span><span class="pill box box--pill active">SPREADSHEET</span><span class="pill box box--pill">REVIEW</span></div>
             <p>The {{ref:harness|harness}} can then {{ref:model-routing|route}} each result through ordinary application code. A fixed set of labels makes the response easier to validate and use.</p>
             <div class="callout warning"><p><b>A constrained answer is not a guaranteed correct answer.</b> The model can still choose the wrong category. Confidence scores can help prioritize review, but they are not proof. Keep ambiguous files in a {{ref:review|review}} queue rather than forcing a guess.</p></div>
@@ -263,20 +263,20 @@
               <div class="diagram-row solo"><div class="diagram-box" data-node="execute"><strong>Execute and verify</strong><span>Approved operations only</span></div></div>
             </div>
             <h2>This dependency map is a DAG</h2>
-            <p>A directed acyclic graph (DAG) is a way to represent tasks and their prerequisites. An arrow means one task depends on another. Independent branches can be considered or executed separately. A cycle would mean the plan depends on itself, so the {{ref:harness|harness}} should reject or repair that graph before {{ref:execute|execution}}.</p>
+            <p>A <span class="kw">directed acyclic graph (DAG)</span> is a way to represent tasks and their prerequisites. An arrow means one task depends on another. Independent branches can be considered or executed separately. A cycle would mean the plan depends on itself, so the {{ref:harness|harness}} should reject or repair that graph before {{ref:execute|execution}}.</p>
             <div class="two-col">
               <div class="mini-card box box--md"><span class="tag">PLANNING MODEL</span><h3>Draft the work</h3><p>A capable {{ref:model|model}} can turn the request into tasks, dependencies, and completion conditions.</p></div>
-              <div class="mini-card box box--md"><span class="tag">DECISION MODEL</span><h3>Help choose a branch</h3><p>A smaller classifier can select a known route, rank likely causes, or identify which branch deserves attention first.</p></div>
+              <div class="mini-card box box--md"><span class="tag">DECISION MODEL</span><h3>Help choose a branch</h3><p>A smaller <span class="kw">classifier</span> can select a known route, rank likely causes, or identify which branch deserves attention first.</p></div>
             </div>
             <div class="callout"><p><b>Best case:</b> the available evidence points clearly to one useful path. <b>Worst case:</b> several plausible branches need to be checked. The graph makes the options visible; it does not guarantee that the first choice is correct.</p></div>
             <p class="muted small">The graph is a plan, not permission. The next step is to validate it and decide what the user must {{ref:review|approve}}.</p>
           </article>
 
 <article data-key="review" data-rail="Review before action" data-note="Permissions and guardrails" class="slide" data-kicker="UNDERSTAND · REVIEW" data-title="A plan is not permission to act" data-subtitle="The harness must enforce the user's boundaries even when a model proposes something else.">
-            <p class="lead">Before file operations begin, the {{ref:harness|harness}} can show a preview: which folders will be created, which files will move, which names will change, and which files will be left alone.</p>
+            <p class="lead">Before file operations begin, the {{ref:harness|harness}} can show a <span class="kw">preview</span>: which folders will be created, which files will move, which names will change, and which files will be left alone.</p>
             <div class="two-col">
               <div class="mini-card box box--md allowed"><span class="tag">ALLOWED</span><h3>Within the request</h3><p>Create destination folders, move clearly classified files, and report proposed renames after validation.</p></div>
-              <div class="mini-card box box--md stop"><span class="tag">NOT ALLOWED</span><h3>Outside the request</h3><p>Delete files, overwrite existing files, or make uncertain changes without additional approval.</p></div>
+              <div class="mini-card box box--md stop"><span class="tag">NOT ALLOWED</span><h3>Outside the request</h3><p>Delete files, overwrite existing files, or make uncertain changes without additional <span class="kw">approval</span>.</p></div>
             </div>
             <h2>Use deterministic checks</h2>
             <div class="steps">
@@ -292,7 +292,7 @@
 <article data-key="execute" data-rail="Execute and verify" data-note="The loop in real life" class="slide" data-kicker="UNDERSTAND · EXECUTION AND VERIFICATION" data-title="Now the harness performs the approved work" data-subtitle="Tool calls change the real folder. Their results update the task state; verification checks what actually happened.">
             <p class="lead">Once the {{ref:plan|plan}} passes validation and any required {{ref:review|approval}} is received, the {{ref:harness|harness}} starts invoking the filesystem {{ref:tools|tools}}. It does not trust the {{ref:model|model}}'s statement that the job is complete.</p>
             <div class="callout good"><p><b>Try it in your copy:</b> paste the request from {{slide:request}} into the app and compare what it does with the six slides above.</p></div>
-            <p>Verification means inspecting the resulting folder or checking tool results, not just asking the model whether it thinks the job succeeded.</p>
+            <p>Verification means inspecting the resulting folder or checking {{ref:tool-result|tool results}}, not just asking the model whether it thinks the job succeeded.</p>
             <div class="diagram cols-4" data-edges="propose>checks,checks>runs,runs>result,result>verify">
               <div class="diagram-row"><div class="diagram-box" data-node="propose"><strong>Model proposes</strong><span>Move file A to Invoices</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box emphasis" data-node="checks"><strong>Harness checks</strong><span>Path · permission · collision</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box" data-node="runs"><strong>Tool runs</strong><span>Operating system changes file</span></div></div>
               <div class="diagram-row diagram-link"><span class="arrow at-3" aria-hidden="true">↓</span></div>
@@ -309,19 +309,19 @@
               <li><span class="loop-no">7</span><span>update task state</span></li>
               <li class="loop-return"><span class="loop-no" aria-hidden="true">&#8635;</span><span>repeat until done or blocked</span></li>
             </ol>
-            <p>A harness is a control loop: it keeps coordinating model responses and tool results until the task reaches a stopping condition.</p>
+            <p>A harness is a control loop: it keeps coordinating model responses and tool results until the task reaches a <span class="kw">stopping condition</span>.</p>
             <div class="callout good"><h3>Illustrative outcome</h3><p><b>{{word:likely-moves}} files moved · {{word:left-for-review}} files left untouched for review · 0 files deleted.</b></p><p>The harness then lists the folders created, the files moved, any failed operation, and the reason the remaining files were not changed.</p></div>
           </article>
 
 <article data-key="obstacles" data-rail="When things go wrong" data-note="Common roadblocks" class="slide" data-kicker="UNDERSTAND · ROADBLOCKS" data-title="The normal path has interruptions" data-subtitle="A useful system is not one where nothing goes wrong. It is one that notices, explains, and recovers safely.">
             <p class="lead">Real workflows encounter mundane problems: {{ref:review|access denied}}, a file is open in another application, a document is unreadable, a destination already exists, or the process stops halfway through.</p>
-            <p>These are not side issues. They are part of the system's job. Open a roadblock in the right panel to see what it looks like, why it happens, and a common way to handle it.</p>
+            <p>These are not side issues. They are part of the system's job. Open a <span class="kw">roadblock</span> in the right panel to see what it looks like, why it happens, and a common way to handle it.</p>
             <div class="three-col">
               <div class="mini-card box box--md"><span class="tag">ACCESS</span><h3>“I can't see that folder.”</h3><p>Check selected path and granted permissions.</p></div>
               <div class="mini-card box box--md"><span class="tag">INPUT</span><h3>“I can't read this scan.”</h3><p>Leave it for review or use an appropriate extraction method.</p></div>
               <div class="mini-card box box--md"><span class="tag">EXECUTION</span><h3>“That file is already there.”</h3><p>Check for a conflict; do not silently overwrite.</p></div>
             </div>
-            <div class="callout warning"><p>Do not respond to an error by running a command you cannot explain, wherever it came from, or by granting an application access to the entire computer. Understand what failed and grant only the access needed.</p></div>
+            <div class="callout warning"><p>Do not respond to an error by running a {{ref:tool-basics|command}} you cannot explain, wherever it came from, or by granting an application access to the entire computer. Understand what failed and grant only the access needed.</p></div>
             <h2>Recovery should preserve state</h2>
             <p>If eight files were moved before the ninth operation failed, the {{ref:harness|application}} should report those eight completed operations and the one failure. It should {{ref:inspect|inspect}} the current folder before retrying. It must not assume that restarting means starting from zero.</p>
           </article>
@@ -333,7 +333,7 @@
               <div class="mini-card box box--md"><span class="tag">MEMORY</span><h3>Information kept for later</h3><p>Preferences, project facts, prior decisions, or records that a memory system can retrieve when useful.</p></div>
             </div>
             <h2>How an application remembers</h2>
-            <p>Memory is a set of mechanisms, not one feature. An application can use any of them:</p>
+            <p><span class="kw">Memory</span> is a set of mechanisms, not one feature. An application can use any of them:</p>
             <ul class="plain-list">
               <li><b>Conversation history:</b> messages from the current run, kept in the list and sent again with each call.</li>
               <li><b>A summary written earlier:</b> a shorter note that stands in for turns which no longer fit.</li>
@@ -355,7 +355,7 @@
           </article>
 
 <article data-key="capabilities" data-rail="Every capability has a cost" data-note="What gets added, and what it costs" class="slide" data-kicker="UNDERSTAND · CAPABILITIES" data-title="Every capability you add changes the context" data-subtitle="A capability can make the agent more useful and make its next decision harder.">
-            <p class="lead">A {{ref:harness|harness}} can be extended in three groups: instructions (custom rules and {{ref:protocol|skills}}, a reusable file of procedures), access ({{ref:tools|tools}} and MCP servers, which add actions and services), and coordination ({{ref:context|memory}}, retrieved documents, and {{ref:delegation|subagents}}, helpers the agent can start). Each one adds a capability. Each also adds text, rules and decisions for the harness to manage.</p>
+            <p class="lead">A {{ref:harness|harness}} can be extended in three groups: instructions (custom rules and {{ref:protocol|skills}}, a reusable file of procedures), access ({{ref:tools|tools}} and MCP servers, which add actions and services), and coordination ({{ref:context|memory}}, retrieved documents, and {{ref:delegation|subagents}}, helpers the agent can start). Each one adds a <span class="kw">capability</span>. Each also adds text, rules and decisions for the harness to manage.</p>
             <h2>What a capability adds</h2>
             <div class="three-col">
               <div class="mini-card box box--md"><span class="tag">INSTRUCTIONS</span><h3>Custom instructions and skills</h3><p>Standing rules and procedures the agent may load for a task.</p></div>
@@ -371,13 +371,13 @@
               <li><b>More chances of unexpected behavior:</b> every new tool, plugin and instruction is another path not tested with the others.</li>
             </ul>
             <h2>Available is not the same as loaded</h2>
-            <p>A capability can be available to the harness without being in every request. Some harnesses use a pattern called progressive disclosure: keep the name or description in context and load the full details only when the task needs them. Selective retrieval does the same for documents and memory: fetch the few items that match this request instead of everything that exists. Deliberate context management is the general discipline: decide what enters each call, what stays out, and what is written for later.</p>
+            <p>A capability can be available to the harness without being in every request. Some harnesses use a pattern called <span class="kw">progressive disclosure</span>: keep the name or description in context and load the full details only when the task needs them. Selective retrieval does the same for documents and memory: fetch the few items that match this request instead of everything that exists. Deliberate context management is the general discipline: decide what enters each call, what stays out, and what is written for later.</p>
             <div class="callout warning"><p><b>More capability is not a neutral choice.</b> An addition can improve one result and dilute the instructions that already worked. When behavior changes, remove the newest capability and test again.</p></div>
             <div class="callout good"><p><b>The question:</b> does this capability improve the result enough to justify the additional complexity? <button class="concept-link button" type="button" data-go="{{num:context-grows}}">Open {{slide:context-grows}}</button> shows the list growing.</p></div>
           </article>
 
 <article data-key="providers" data-rail="Models, providers, money" data-note="Subscriptions and API access" class="slide" data-kicker="UNDERSTAND · PROVIDERS AND ECONOMICS" data-title="The model, provider, harness, and bill are separate choices" data-subtitle="An application, a model, and the service that hosts the model are not the same product.">
-            <p class="lead">A {{ref:harness|harness}} sends a request to a {{ref:model|model}} endpoint and gets back an inference response: the output the model computes from the input, without changing the model. That endpoint may be operated by the model vendor, a cloud platform, an aggregator, or a {{ref:run-local|local service}} on your own machine. A gateway or aggregator is a service in the middle that forwards requests to a model provider and may handle billing.</p>
+            <p class="lead">A {{ref:harness|harness}} sends a request to a {{ref:model|model}} endpoint and gets back an <span class="kw">inference response</span>: the output the model computes from the input, without changing the model. That endpoint may be operated by the model vendor, a cloud platform, an aggregator, or a {{ref:run-local|local service}} on your own machine. A <span class="kw">gateway</span> or aggregator is a service in the middle that forwards requests to a model provider and may handle billing.</p>
             <div class="diagram" data-edges="harness>gateway,gateway>model"><div class="diagram-row"><div class="diagram-box" data-node="harness"><strong>Your harness</strong><span>Application and tools</span></div><span class="arrow">→</span><div class="diagram-box emphasis" data-node="gateway"><strong>Provider or gateway</strong><span>Authentication · routing · billing</span></div><span class="arrow">→</span><div class="diagram-box" data-node="model"><strong>Model</strong><span>Inference response</span></div></div></div>
             <h2>Already paying for a provider?</h2>
             <p>You may be able to use an existing subscription or identity with another client, but the provider has to support that connection. Common arrangements include:</p>
@@ -433,7 +433,7 @@
 <article data-key="model-capability" data-rail="Judging what a model can do" data-note="Context, benchmarks, cost per task" class="slide" data-kicker="UNDERSTAND · MODEL CAPABILITY" data-title="Judge a model by the cost of a finished task" data-subtitle="A headline score is a starting point. Your own task decides whether a model is good enough.">
             <p class="lead">Every provider advertises a strongest model. The useful question is narrower: what does one finished task cost, at the quality your work needs?</p>
             <h2>The window you can really use</h2>
-            <p>An advertised {{ref:context|context window}} is a ceiling, not a guarantee. In several public evaluations accuracy falls as the input grows, even on simple tasks, and further when the input carries irrelevant material; one 2025 paper calls the usable span the effective context window, which can fall far below the advertised maximum (<a href="https://doi.org/10.48550/arxiv.2509.21361" target="_blank" rel="noopener">Maximum Effective Context Window</a>). Treat the usable window as smaller than the headline and split long work.</p>
+            <p>An advertised {{ref:context|context window}} is a ceiling, not a guarantee. In several public evaluations accuracy falls as the input grows, even on simple tasks, and further when the input carries irrelevant material; one 2025 paper calls the usable span the <span class="kw">effective context window</span>, which can fall far below the advertised maximum (<a href="https://doi.org/10.48550/arxiv.2509.21361" target="_blank" rel="noopener">Maximum Effective Context Window</a>). Treat the usable window as smaller than the headline and split long work.</p>
             <h2>Where the comparison numbers come from</h2>
             <div class="table-wrap"><table><thead><tr><th>Source</th><th>What it measures</th><th>What to remember</th></tr></thead><tbody>
               <tr><td><a href="https://artificialanalysis.ai/" target="_blank" rel="noopener">Artificial Analysis</a></td><td>A composite intelligence index, cost per task and time per task. Cost per task includes reasoning tokens.</td><td>Compare scores only within one index version.</td></tr>
@@ -441,7 +441,7 @@
               <tr><td><a href="https://openrouter.ai/models" target="_blank" rel="noopener">OpenRouter</a></td><td>Prices per model and per provider, throughput, context and supported parameters, plus free variants.</td><td>A catalog with live prices, not an evaluation.</td></tr>
             </tbody></table></div>
             <h2>Scores are guides, not verdicts</h2>
-            <p>An index is a small set of tests chosen by someone else, run at settings that may not match yours. The {{ref:reasoning-effort|effort}} setting alone can move a score a long way. A benchmark can rule a model out. Only your own task can rule one in.</p>
+            <p>An <span class="kw">index</span> is a small set of tests chosen by someone else, run at settings that may not match yours. The {{ref:reasoning-effort|effort}} setting alone can move a score a long way. A <span class="kw">benchmark</span> can rule a model out. Only your own task can rule one in.</p>
             <h2>The method: cost per completed task</h2>
             <p>Count what a finished task costs, not what one call costs. A cheap model that needs three tries, or a strong review step, can cost more than a mid-priced one that works first time. Too expensive is no good, and not good enough is no good either. Most apps show what a run cost; if yours does not, multiply the calls by the per-call price.</p>
             <ul class="plain-list">
@@ -454,11 +454,11 @@
           </article>
 
 <article data-key="reasoning-effort" data-rail="The reasoning effort dial" data-note="What more thinking costs, and when it hurts" class="slide" data-kicker="UNDERSTAND · REASONING EFFORT" data-title="The effort dial changes what an answer costs" data-subtitle="More thinking helps until it does not. The right level is the lowest one that passes your task.">
-            <p class="lead">Before a model answers, it can work through the problem privately. The reasoning effort setting decides how much of that work it does, and every token of it is on the bill.</p>
+            <p class="lead">Before a model answers, it can work through the problem privately. The <span class="kw">reasoning effort</span> setting decides how much of that work it does, and every token of it is on the bill.</p>
             <h2>The names differ by provider and app</h2>
-            <p>The common ladder is none, minimal, low, medium and high, with extra tiers at the top sold as maximum or ultra. Some providers accept a token budget instead of a name. Each model supports a subset, so read the provider's list for the model you chose. A gateway can normalize the names for you.</p>
+            <p>The common ladder is none, minimal, low, medium and high, with extra tiers at the top sold as maximum or ultra. Some providers accept a <span class="kw">token budget</span> instead of a name. Each model supports a subset, so read the provider's list for the model you chose. A gateway can normalize the names for you.</p>
             <h2>What it does</h2>
-            <p>The model produces hidden reasoning first, then the visible answer. Those reasoning tokens are billed as output tokens, they add latency, and they count against the output limit. Some apps show a summary of the thinking, some show nothing; the bill is the same either way.</p>
+            <p>The model produces hidden reasoning first, then the visible answer. Those <span class="kw">reasoning tokens</span> are billed as output tokens, they add <span class="kw">latency</span>, and they count against the output limit. Some apps show a summary of the thinking, some show nothing; the bill is the same either way.</p>
             <h2>Raise it or drop it</h2>
             <div class="two-col">
               <div class="mini-card box box--md"><span class="tag">RAISE</span><h3>Work that needs planning</h3><p>Multi-step planning, ambiguous debugging, subtle review, and any step where a wrong answer is expensive.</p></div>
