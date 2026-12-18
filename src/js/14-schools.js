@@ -22,18 +22,23 @@
     head.append(oneLineText);
     entry.append(head);
 
-    const fields = createElement('dl', 'school-fields');
+    const tableWrap = createElement('div', 'table-wrap');
+    const table = createElement('table');
+    const body = createElement('tbody');
     for (const [key, label] of FIELDS) {
-      const cell = createElement('div', 'school-field');
-      cell.append(createElement('dt', 'switch-cell-label', label));
-      const value = createElement('dd');
+      const row = createElement('tr');
+      const term = createElement('th', '', label);
+      term.scope = 'row';
+      const value = createElement('td');
       const paragraph = createElement('p');
       paragraph.append(...richText(school[key]));
       value.append(paragraph);
-      cell.append(value);
-      fields.append(cell);
+      row.append(term, value);
+      body.append(row);
     }
-    entry.append(fields);
+    table.append(body);
+    tableWrap.append(table);
+    entry.append(tableWrap);
 
     const example = createElement('p', 'school-example');
     example.append(createElement('b', '', 'One example: '), ...richText(school.example));

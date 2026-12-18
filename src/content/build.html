@@ -77,14 +77,14 @@ while STATE["step"] < 10:                          # a limit, so it can stop
   </div>
   <p>Nothing in it is hidden. Each line is an ordinary Python instruction: bring in some modules, define three functions, build a dictionary, then repeat a block until the model says it is finished.</p>
   <h2>The parts of the script, and where each one is explained</h2>
-  <div class="table-wrap"><table><thead><tr><th>Part of the script</th><th>What it is</th><th>Where it is built</th></tr></thead><tbody>
-    <tr><td><code class="inline-code box box--xs box--soft">Setup (lines 1 to 5)</code></td><td>The imports, the key read from the environment, the model name and the starting message list.</td><td>{{Slide:call}}</td></tr>
-    <tr><td><code class="inline-code box box--xs box--soft">def ask_model(messages)</code></td><td>One request to the model, and reading the reply out of it.</td><td>{{Slide:call}}</td></tr>
-    <tr><td><code class="inline-code box box--xs box--soft">def list_folder</code></td><td>A tool: a function with a name, an input and a result.</td><td>Slides {{num:tool-request}} and {{num:mock-tool}}</td></tr>
-    <tr><td><code class="inline-code box box--xs box--soft">def move_file</code></td><td>The second tool, with the checks that go before a write.</td><td>{{Slide:mock-tool}}</td></tr>
-    <tr><td><code class="inline-code box box--xs box--soft">TOOLS = { ... }</code></td><td>The {{ref:tool-request|allow-list}} of actions the model is permitted to ask for.</td><td>{{Slide:tool-request}}</td></tr>
-    <tr><td><code class="inline-code box box--xs box--soft">for turn in range(10)</code></td><td>The loop, with a limit on how many times it can run.</td><td>Slides {{num:for-loop}} and {{num:loop}}</td></tr>
-    <tr><td><code class="inline-code box box--xs box--soft">MESSAGES</code></td><td>The {{ref:context|conversation}}. This is everything the model receives on the first call.</td><td>Slides {{num:call}} and {{num:tool-result}}</td></tr>
+  <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Part of the script</th><th>What it is</th><th>Where it is built</th></tr></thead><tbody>
+    <tr><td data-label="Part of the script"><code class="inline-code box box--xs box--soft">Setup (lines 1 to 5)</code></td><td data-label="What it is">The imports, the key read from the environment, the model name and the starting message list.</td><td data-label="Where it is built">{{Slide:call}}</td></tr>
+    <tr><td data-label="Part of the script"><code class="inline-code box box--xs box--soft">def ask_model(messages)</code></td><td data-label="What it is">One request to the model, and reading the reply out of it.</td><td data-label="Where it is built">{{Slide:call}}</td></tr>
+    <tr><td data-label="Part of the script"><code class="inline-code box box--xs box--soft">def list_folder</code></td><td data-label="What it is">A tool: a function with a name, an input and a result.</td><td data-label="Where it is built">Slides {{num:tool-request}} and {{num:mock-tool}}</td></tr>
+    <tr><td data-label="Part of the script"><code class="inline-code box box--xs box--soft">def move_file</code></td><td data-label="What it is">The second tool, with the checks that go before a write.</td><td data-label="Where it is built">{{Slide:mock-tool}}</td></tr>
+    <tr><td data-label="Part of the script"><code class="inline-code box box--xs box--soft">TOOLS = { ... }</code></td><td data-label="What it is">The {{ref:tool-request|allow-list}} of actions the model is permitted to ask for.</td><td data-label="Where it is built">{{Slide:tool-request}}</td></tr>
+    <tr><td data-label="Part of the script"><code class="inline-code box box--xs box--soft">for turn in range(10)</code></td><td data-label="What it is">The loop, with a limit on how many times it can run.</td><td data-label="Where it is built">Slides {{num:for-loop}} and {{num:loop}}</td></tr>
+    <tr><td data-label="Part of the script"><code class="inline-code box box--xs box--soft">MESSAGES</code></td><td data-label="What it is">The {{ref:context|conversation}}. This is everything the model receives on the first call.</td><td data-label="Where it is built">Slides {{num:call}} and {{num:tool-result}}</td></tr>
   </tbody></table></div>
   <div class="callout"><h3>What happens next</h3><p>You start with <code class="inline-code box box--xs box--soft">print("Hello")</code> and add one part of the script at a time, a few lines per slide. At {{slide:loop}} the whole script comes back, with every line explained and a step-through of one complete run.</p></div>
   <div class="callout good"><p><b>If the shape already looks familiar,</b> you have the main idea: a program with a loop in it, and the loop asks a language {{ref:model|model}} what to do next. The rest of this guide is detail on the parts that make it safe and useful.</p></div>
@@ -205,10 +205,10 @@ done</pre></div>
   </div>
   <p>A <span class="kw">string</span> cannot move a file. It cannot create a folder, open a browser, or send an email. If your program only prints the string, then printing is all that happens. The gap between "the model proposed something" and "something changed" is filled by code you write.</p>
   <h2>Three replies that look alike and are not</h2>
-  <div class="table-wrap"><table><thead><tr><th>What the reply says</th><th>What it is</th><th>What it takes to act on it</th></tr></thead><tbody>
-    <tr><td>“Move invoice_042.pdf into Invoices.”</td><td>A sentence.</td><td>You would have to {{ref:parsing|parse}} the filename and folder out of prose, then call something.</td></tr>
-    <tr><td>A JSON object, as written out below.</td><td>Fields with names.</td><td>Parse it, {{ref:tool-request|check the action is allowed}}, then call something. That is the next two slides.</td></tr>
-    <tr><td>“I have moved invoice_042.pdf to Invoices.”</td><td>A claim in the past tense.</td><td>{{ref:execute|Verification}}. The model may be describing an action it has no ability to perform.</td></tr>
+  <div class="table-wrap table-wrap--stack"><table><thead><tr><th>What the reply says</th><th>What it is</th><th>What it takes to act on it</th></tr></thead><tbody>
+    <tr><td data-label="What the reply says">“Move invoice_042.pdf into Invoices.”</td><td data-label="What it is">A sentence.</td><td data-label="What it takes to act on it">You would have to {{ref:parsing|parse}} the filename and folder out of prose, then call something.</td></tr>
+    <tr><td data-label="What the reply says">A JSON object, as written out below.</td><td data-label="What it is">Fields with names.</td><td data-label="What it takes to act on it">Parse it, {{ref:tool-request|check the action is allowed}}, then call something. That is the next two slides.</td></tr>
+    <tr><td data-label="What the reply says">“I have moved invoice_042.pdf to Invoices.”</td><td data-label="What it is">A claim in the past tense.</td><td data-label="What it takes to act on it">{{ref:execute|Verification}}. The model may be describing an action it has no ability to perform.</td></tr>
   </tbody></table></div>
   <div class="runbox box box--md box--sunken"><div class="window-head"><span>The same reply as fields</span><span>one reply</span></div><pre class="runbox-body" data-lang="data"># the reply as fields
 {
@@ -440,11 +440,11 @@ invoice_042.pdf   IMG_0821.jpg   notes.txt   budget.xlsx
 <span class="prompt">C:\Users\you\Downloads&gt; move invoice_042.pdf Invoices\</span>
 <span class="prompt">C:\Users\you\Downloads&gt; dir Invoices</span>
 invoice_042.pdf</pre></div>
-  <div class="table-wrap"><table><thead><tr><th>Windows</th><th>macOS and Linux</th><th>What it does</th><th>The mouse equivalent</th></tr></thead><tbody>
-    <tr><td><code class="inline-code box box--xs box--soft">dir</code></td><td><code class="inline-code box box--xs box--soft">ls</code></td><td>Lists the names in the current folder.</td><td>Open a folder and look at it.</td></tr>
-    <tr><td><code class="inline-code box box--xs box--soft">mkdir Invoices</code></td><td><code class="inline-code box box--xs box--soft">mkdir Invoices</code></td><td>Creates a folder.</td><td>Right-click, New folder.</td></tr>
-    <tr><td><code class="inline-code box box--xs box--soft">move a.pdf Invoices\</code></td><td><code class="inline-code box box--xs box--soft">mv a.pdf Invoices/</code></td><td>Moves a file into a folder.</td><td>Drag and drop.</td></tr>
-    <tr><td><code class="inline-code box box--xs box--soft">copy a.pdf b.pdf</code></td><td><code class="inline-code box box--xs box--soft">cp a.pdf b.pdf</code></td><td>Copies a file.</td><td>Copy, paste.</td></tr>
+  <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Windows</th><th>macOS and Linux</th><th>What it does</th><th>The mouse equivalent</th></tr></thead><tbody>
+    <tr><td data-label="Windows"><code class="inline-code box box--xs box--soft">dir</code></td><td data-label="macOS and Linux"><code class="inline-code box box--xs box--soft">ls</code></td><td data-label="What it does">Lists the names in the current folder.</td><td data-label="The mouse equivalent">Open a folder and look at it.</td></tr>
+    <tr><td data-label="Windows"><code class="inline-code box box--xs box--soft">mkdir Invoices</code></td><td data-label="macOS and Linux"><code class="inline-code box box--xs box--soft">mkdir Invoices</code></td><td data-label="What it does">Creates a folder.</td><td data-label="The mouse equivalent">Right-click, New folder.</td></tr>
+    <tr><td data-label="Windows"><code class="inline-code box box--xs box--soft">move a.pdf Invoices\</code></td><td data-label="macOS and Linux"><code class="inline-code box box--xs box--soft">mv a.pdf Invoices/</code></td><td data-label="What it does">Moves a file into a folder.</td><td data-label="The mouse equivalent">Drag and drop.</td></tr>
+    <tr><td data-label="Windows"><code class="inline-code box box--xs box--soft">copy a.pdf b.pdf</code></td><td data-label="macOS and Linux"><code class="inline-code box box--xs box--soft">cp a.pdf b.pdf</code></td><td data-label="What it does">Copies a file.</td><td data-label="The mouse equivalent">Copy, paste.</td></tr>
   </tbody></table></div>
   <p>These are the same operations. The difference is the input device: a mouse points at a window, a <span class="kw">command line</span> writes a name. People who work in it every day say a command line is faster and more predictable for repetitive work. That is not the reason it matters here.</p>
   <div class="callout"><h3>Why a model ends up at the command line</h3><p>A {{ref:model|model}} produces text. If it is going to act, the action has to be something text can address: a program name with arguments, a function call, a URL. A command line is the thinnest interface of that kind that already exists on every machine. It is not that the command line is better than your mouse. It is that a mouse is not something text can hold.</p></div>

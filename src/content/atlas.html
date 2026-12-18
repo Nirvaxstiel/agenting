@@ -124,12 +124,12 @@
             <h2>Which AI app?</h2>
             <p>The names below are the ones whose current docs this guide could check. The list is not exhaustive. They are examples of a kind of thing, not a ranking.</p>
             <div class="callout"><p><b>How to read the table:</b> read the left column, which is the part that stays true, and treat the middle column as a snapshot as of December 2026.</p></div>
-            <div class="table-wrap"><table><thead><tr><th>What you want</th><th>Options worth investigating</th><th>Why start there</th></tr></thead><tbody>
-              <tr><td>A packaged desktop experience</td><td>ChatGPT desktop and similar provider apps</td><td>Less setup. Useful for learning the workflow before changing components.</td></tr>
-              <tr><td>A flexible harness with model choice</td><td>OpenCode</td><td>A useful place to explore separating the harness from the inference {{ref:providers|provider}}, the company that runs the model.</td></tr>
-              <tr><td>A provider-led coding workflow</td><td>Claude Code, Codex</td><td>Integrated coding workflows with provider-specific capabilities and constraints.</td></tr>
-              <tr><td>A lean, highly configurable runtime</td><td>Pi</td><td>More control and flexibility. Expects more familiarity with the moving parts.</td></tr>
-              <tr><td>A more persistent, extensible assistant</td><td>Hermes, OpenClaw, OpenHands</td><td>Worth investigating when you want longer-lived workflows, integrations, or broader {{ref:delegation|orchestration}}.</td></tr>
+            <div class="table-wrap table-wrap--stack"><table><thead><tr><th>What you want</th><th>Options worth investigating</th><th>Why start there</th></tr></thead><tbody>
+              <tr><td data-label="What you want">A packaged desktop experience</td><td data-label="Options worth investigating">ChatGPT desktop and similar provider apps</td><td data-label="Why start there">Less setup. Useful for learning the workflow before changing components.</td></tr>
+              <tr><td data-label="What you want">A flexible harness with model choice</td><td data-label="Options worth investigating">OpenCode</td><td data-label="Why start there">A useful place to explore separating the harness from the inference {{ref:providers|provider}}, the company that runs the model.</td></tr>
+              <tr><td data-label="What you want">A provider-led coding workflow</td><td data-label="Options worth investigating">Claude Code, Codex</td><td data-label="Why start there">Integrated coding workflows with provider-specific capabilities and constraints.</td></tr>
+              <tr><td data-label="What you want">A lean, highly configurable runtime</td><td data-label="Options worth investigating">Pi</td><td data-label="Why start there">More control and flexibility. Expects more familiarity with the moving parts.</td></tr>
+              <tr><td data-label="What you want">A more persistent, extensible assistant</td><td data-label="Options worth investigating">Hermes, OpenClaw, OpenHands</td><td data-label="Why start there">Worth investigating when you want longer-lived workflows, integrations, or broader {{ref:delegation|orchestration}}.</td></tr>
             </tbody></table></div>
             <p class="caption">These are starting points to investigate, not a guarantee of current plan features.</p>
             <h2>If you want to follow along</h2>
@@ -285,11 +285,11 @@
             <p class="lead">The first sensible operation is an <span class="kw">inventory</span>. The {{ref:harness|harness}} asks a filesystem {{ref:tools|tool}} for filenames, file types, sizes, and other basic <span class="kw">metadata</span>. That creates a map of what is present before anything changes.</p>
             <div class="diagram" data-edges="folder>inventory,inventory>next"><div class="diagram-row"><div class="diagram-box" data-node="folder"><strong>Folder</strong><span>{{word:files}} files</span></div><span class="arrow">→</span><div class="diagram-box emphasis" data-node="inventory"><strong>Inventory</strong><span>Name · type · size · date</span></div><span class="arrow">→</span><div class="diagram-box" data-node="next"><strong>Next step</strong><span>Choose what needs inspection</span></div></div></div>
             <h2>Different files need different treatment</h2>
-            <div class="table-wrap"><table><thead><tr><th>File</th><th>What we can learn cheaply</th><th>Possible next step</th></tr></thead><tbody>
-              <tr><td><code class="inline-code box box--xs box--soft">IMG_2024_0821.jpg</code></td><td>Image type, dimensions, date</td><td>Use metadata or inspect image if needed</td></tr>
-              <tr><td><code class="inline-code box box--xs box--soft">budget-final-v3.xlsx</code></td><td>Spreadsheet type, sheet names</td><td>Inspect only relevant workbook details</td></tr>
-              <tr><td><code class="inline-code box box--xs box--soft">invoice_042.pdf</code></td><td>PDF type, page count</td><td>Extract selected text if {{ref:classify|classification}} needs it</td></tr>
-              <tr><td><code class="inline-code box box--xs box--soft">unknown.bin</code></td><td>Unrecognized extension</td><td>Leave untouched for {{ref:review|review}}</td></tr>
+            <div class="table-wrap table-wrap--stack"><table><thead><tr><th>File</th><th>What we can learn cheaply</th><th>Possible next step</th></tr></thead><tbody>
+              <tr><td data-label="File"><code class="inline-code box box--xs box--soft">IMG_2024_0821.jpg</code></td><td data-label="What we can learn cheaply">Image type, dimensions, date</td><td data-label="Possible next step">Use metadata or inspect image if needed</td></tr>
+              <tr><td data-label="File"><code class="inline-code box box--xs box--soft">budget-final-v3.xlsx</code></td><td data-label="What we can learn cheaply">Spreadsheet type, sheet names</td><td data-label="Possible next step">Inspect only relevant workbook details</td></tr>
+              <tr><td data-label="File"><code class="inline-code box box--xs box--soft">invoice_042.pdf</code></td><td data-label="What we can learn cheaply">PDF type, page count</td><td data-label="Possible next step">Extract selected text if {{ref:classify|classification}} needs it</td></tr>
+              <tr><td data-label="File"><code class="inline-code box box--xs box--soft">unknown.bin</code></td><td data-label="What we can learn cheaply">Unrecognized extension</td><td data-label="Possible next step">Leave untouched for {{ref:review|review}}</td></tr>
             </tbody></table></div>
             <p>Metadata may be enough for obvious cases. Other files need text extraction or visual inspection. An image-only scan may not contain machine-readable text at all.</p>
             <div class="callout"><p>The {{ref:model|model}} can only reason from {{ref:context|information it receives}}. The harness should select relevant information rather than sending the entire folder indiscriminately.</p></div>
@@ -474,7 +474,7 @@
             </div>
             <h2>The schools side by side</h2>
             <p class="caption school-prefer">Where this guide starts: Subagents. One workable default, not the answer.</p>
-            <div class="table-wrap school-table-wrap"><table class="school-table">
+            <div class="table-wrap table-wrap--stack"><table>
               <thead><tr><th>School</th><th>Best when</th><th>Main cost</th></tr></thead>
               <tbody>
                 <tr><td data-label="School">Subagents</td><td data-label="Best when">Side tasks that would flood the main chat.</td><td data-label="Main cost">More tokens. No inherited history. Write conflicts.</td></tr>
@@ -571,12 +571,12 @@
 <article data-key="subscription-economics" data-tip="Compares five payment arrangements and the costs off the bill, such as duplicated context and orchestration overhead." data-rail="Paying for agents" data-note="Five arrangements and their real costs" class="slide" data-kicker="UNDERSTAND · ROUTING AND ECONOMICS" data-title="More subscriptions are not more workers" data-subtitle="Count the products you pay for separately from the work your system can coordinate.">
             <p class="lead">The number of AI products you pay for is not the same quantity as the number of workers your system can coordinate. This slide compares the arrangements people actually assemble, and the costs that do not appear on the bill.</p>
             <h2>Five arrangements</h2>
-            <div class="table-wrap"><table><thead><tr><th>Arrangement</th><th>What you are buying</th><th>The trade</th></tr></thead><tbody>
-              <tr><td>Several isolated agent subscriptions</td><td>Separate products, each with its own agent and login</td><td>Each works alone; you move context between them by hand</td></tr>
-              <tr><td>One subscription with {{ref:delegation|subagent orchestration}}</td><td>One {{ref:harness|harness}} starting workers under one coordinator</td><td>Parallel work within one allowance; coordination limited to that harness</td></tr>
-              <tr><td>One harness, several {{ref:providers|providers}}</td><td>A harness you choose, connected to more than one provider</td><td>Model choice per task; you own configuration, credentials and fallback</td></tr>
-              <tr><td>Pay-per-use API access</td><td>Metered calls, no flat fee</td><td>No unused allowance; cost follows retries and repeated context</td></tr>
-              <tr><td>A hybrid</td><td>Subscription for interactive work, metered access for automation</td><td>Fits different work; two bills and two data policies to track</td></tr>
+            <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Arrangement</th><th>What you are buying</th><th>The trade</th></tr></thead><tbody>
+              <tr><td data-label="Arrangement">Several isolated agent subscriptions</td><td data-label="What you are buying">Separate products, each with its own agent and login</td><td data-label="The trade">Each works alone; you move context between them by hand</td></tr>
+              <tr><td data-label="Arrangement">One subscription with {{ref:delegation|subagent orchestration}}</td><td data-label="What you are buying">One {{ref:harness|harness}} starting workers under one coordinator</td><td data-label="The trade">Parallel work within one allowance; coordination limited to that harness</td></tr>
+              <tr><td data-label="Arrangement">One harness, several {{ref:providers|providers}}</td><td data-label="What you are buying">A harness you choose, connected to more than one provider</td><td data-label="The trade">Model choice per task; you own configuration, credentials and fallback</td></tr>
+              <tr><td data-label="Arrangement">Pay-per-use API access</td><td data-label="What you are buying">Metered calls, no flat fee</td><td data-label="The trade">No unused allowance; cost follows retries and repeated context</td></tr>
+              <tr><td data-label="Arrangement">A hybrid</td><td data-label="What you are buying">Subscription for interactive work, metered access for automation</td><td data-label="The trade">Fits different work; two bills and two data policies to track</td></tr>
             </tbody></table></div>
             <h2>What actually costs more</h2>
             <ul class="plain-list">

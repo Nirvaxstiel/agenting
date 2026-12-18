@@ -44,7 +44,7 @@
       .deck-card { min-height: 600px; }
       .slide-head { padding: var(--s7) var(--s6) var(--s6); }
       .slide-content { padding: var(--s6); }
-      .two-col, .three-col, .branch-grid, .switch-cols, .school-fields { grid-template-columns: 1fr; }
+      .two-col, .three-col, .branch-grid, .switch-cols { grid-template-columns: 1fr; }
       /* Every diagram reads top to bottom on a phone: one column, the fallback
          arrow glyphs turned to point down, and the from-2/from-3 column
          offsets removed. Edge diagrams hide the SVG layer in
@@ -82,14 +82,15 @@
       .diagram-harness > .diagram-row.from-2::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: var(--line-strong); }
       .route-row { grid-template-columns: 34px minmax(0,1fr); }
       .route-state { grid-column: 2; }
-      /* The school comparison stacks into cards under 760px so every cell
-         stays visible without horizontal scrolling. */
-      .school-table-wrap { overflow-x: visible; border: 0; border-radius: 0; }
-      .school-table, .school-table tbody, .school-table tr, .school-table td { display: block; width: 100%; }
-      .school-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-      .school-table tr { margin-bottom: var(--s3); padding: var(--s4) var(--s5); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
-      .school-table td { padding: var(--s2) 0; border-bottom: 0; }
-      .school-table td::before { content: attr(data-label); display: block; color: var(--marker-ink); font-size: var(--fs-xs); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-wide); text-shadow: var(--shadow-label); text-transform: uppercase; }
+      /* A table marked .table-wrap--stack turns into cards under 760px so every
+         cell stays visible without horizontal scrolling. Each cell shows its
+         column header from data-label. */
+      .table-wrap--stack { overflow-x: visible; border: 0; border-radius: 0; }
+      .table-wrap--stack table, .table-wrap--stack tbody, .table-wrap--stack tr, .table-wrap--stack td, .table-wrap--stack th { display: block; width: 100%; }
+      .table-wrap--stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .table-wrap--stack tr { margin-bottom: var(--s3); padding: var(--s4) var(--s5); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+      .table-wrap--stack td { padding: var(--s2) 0; border-bottom: 0; }
+      .table-wrap--stack td::before { content: attr(data-label); display: block; color: var(--marker-ink); font-size: var(--fs-xs); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-wide); text-shadow: var(--shadow-label); text-transform: uppercase; }
       .inspector { margin-top: var(--s5); }
       .inspector-body { max-height: none; }
       .nav-controls { display: none; }

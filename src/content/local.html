@@ -81,10 +81,10 @@
             <p class="lead">Quantization stores each {{ref:weights|weight}} with fewer bits than it was trained with. The file shrinks, the memory needed shrinks, and the numbers the model computes with are rounded. That last part is the cost.</p>
             <h2>What bits per weight means</h2>
             <p>Weight values are usually saved as 16-bit floating-point numbers: two bytes per parameter (a bit is one binary digit, and 16 bits make two bytes), with a large range of possible values. Quantization stores each weight in fewer bits, so each weight can take only a small number of distinct values. An 8-bit format allows 256 values per weight. A 4-bit format allows 16. The parameter count does not change. The <span class="kw">precision</span> of every parameter does.</p>
-            <div class="table-wrap"><table><thead><tr><th>Precision</th><th>Bits per weight</th><th>Size for 7B parameters</th><th>What changes</th></tr></thead><tbody>
-              <tr><td>16-bit</td><td>16</td><td>About 14 GB</td><td>The trained precision. The reference against which others are compared.</td></tr>
-              <tr><td>8-bit</td><td>8</td><td>About 7 GB</td><td>A small <span class="kw">rounding error</span> per weight. Usually the least noticeable reduction.</td></tr>
-              <tr><td>4-bit</td><td>4</td><td>About 3.5 GB</td><td>A larger rounding error per weight. Some variants store a few extra values to correct part of it.</td></tr>
+            <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Precision</th><th>Bits per weight</th><th>Size for 7B parameters</th><th>What changes</th></tr></thead><tbody>
+              <tr><td data-label="Precision">16-bit</td><td data-label="Bits per weight">16</td><td data-label="Size for 7B parameters">About 14 GB</td><td data-label="What changes">The trained precision. The reference against which others are compared.</td></tr>
+              <tr><td data-label="Precision">8-bit</td><td data-label="Bits per weight">8</td><td data-label="Size for 7B parameters">About 7 GB</td><td data-label="What changes">A small <span class="kw">rounding error</span> per weight. Usually the least noticeable reduction.</td></tr>
+              <tr><td data-label="Precision">4-bit</td><td data-label="Bits per weight">4</td><td data-label="Size for 7B parameters">About 3.5 GB</td><td data-label="What changes">A larger rounding error per weight. Some variants store a few extra values to correct part of it.</td></tr>
             </tbody></table></div>
             <p class="caption">The sizes are illustrative arithmetic for the weights alone: bits per weight times parameter count, then bytes. They exclude {{ref:size|working memory}}, which the next slide covers.</p>
             <h2>What is actually lost</h2>
@@ -106,10 +106,10 @@
             <p class="lead">The useful question is not which model is best in general. It is which model fits the memory you have, leaves room for the conversation, and answers quickly enough for the work.</p>
             <h2>Estimating memory before downloading</h2>
             <p>Start with bytes per parameter times the parameter count. Add <span class="kw">working memory</span> for the {{ref:context|context}}, meaning the {{ref:generation|tokens}} in the prompt and every token generated so far. Each of those tokens needs state that the model keeps during the request, and that state grows with length. Add a margin for the runtime. If you know those three figures, you can predict whether a model fits before spending an hour on the download.</p>
-            <div class="table-wrap"><table><thead><tr><th>Model size</th><th>{{ref:weights|Weights}} at {{ref:quantization|4-bit}}</th><th>Weights at 16-bit</th><th>Fits where</th></tr></thead><tbody>
-              <tr><td>7B parameters</td><td>About 3.5 GB</td><td>About 14 GB</td><td>4-bit fits many laptops with a modest GPU. 16-bit wants a large GPU or generous unified memory.</td></tr>
-              <tr><td>13B parameters</td><td>About 6.5 GB</td><td>About 26 GB</td><td>Fits a mid-range discrete GPU at 4-bit.</td></tr>
-              <tr><td>70B parameters</td><td>About 35 GB</td><td>About 140 GB</td><td>Needs a multi-GPU machine or a server at 4-bit.</td></tr>
+            <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Model size</th><th>{{ref:weights|Weights}} at {{ref:quantization|4-bit}}</th><th>Weights at 16-bit</th><th>Fits where</th></tr></thead><tbody>
+              <tr><td data-label="Model size">7B parameters</td><td data-label="{{ref:weights|Weights}} at {{ref:quantization|4-bit}}">About 3.5 GB</td><td data-label="Weights at 16-bit">About 14 GB</td><td data-label="Fits where">4-bit fits many laptops with a modest GPU. 16-bit wants a large GPU or generous unified memory.</td></tr>
+              <tr><td data-label="Model size">13B parameters</td><td data-label="{{ref:weights|Weights}} at {{ref:quantization|4-bit}}">About 6.5 GB</td><td data-label="Weights at 16-bit">About 26 GB</td><td data-label="Fits where">Fits a mid-range discrete GPU at 4-bit.</td></tr>
+              <tr><td data-label="Model size">70B parameters</td><td data-label="{{ref:weights|Weights}} at {{ref:quantization|4-bit}}">About 35 GB</td><td data-label="Weights at 16-bit">About 140 GB</td><td data-label="Fits where">Needs a multi-GPU machine or a server at 4-bit.</td></tr>
             </tbody></table></div>
             <p class="caption">Illustrative arithmetic for the weights alone. A 70B model at 4-bit is about 35 GB before context and overhead.</p>
             <h2>RAM and VRAM</h2>
@@ -208,9 +208,9 @@
                 <div class="diagram-box"><strong>Text-to-speech</strong><span>text becomes audio</span></div>
               </div>
             </div>
-            <div class="table-wrap"><table><thead><tr><th>Stage</th><th>Input</th><th>Output</th><th>Where it is used</th></tr></thead><tbody>
-              <tr><td>Speech-to-text</td><td>Audio</td><td>Transcript, sometimes with timing</td><td>Dictation, captions, voice commands passed to an agent</td></tr>
-              <tr><td>Text-to-speech</td><td>Text</td><td>Audio, often with a chosen voice</td><td>Reading an answer aloud, spoken notifications</td></tr>
+            <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Stage</th><th>Input</th><th>Output</th><th>Where it is used</th></tr></thead><tbody>
+              <tr><td data-label="Stage">Speech-to-text</td><td data-label="Input">Audio</td><td data-label="Output">Transcript, sometimes with timing</td><td data-label="Where it is used">Dictation, captions, voice commands passed to an agent</td></tr>
+              <tr><td data-label="Stage">Text-to-speech</td><td data-label="Input">Text</td><td data-label="Output">Audio, often with a chosen voice</td><td data-label="Where it is used">Reading an answer aloud, spoken notifications</td></tr>
             </tbody></table></div>
             <p>Neither is the language model. A <span class="kw">speech-to-text</span> model has no idea what the words mean as a conversation; it maps sounds to text. A <span class="kw">text-to-speech</span> model does not reason about the answer; it turns text into sound. If the transcript then goes to a language model, that is a third stage, and a fourth might turn the reply back into speech.</p>
             <h2>Where speech-to-text goes wrong</h2>
@@ -231,13 +231,13 @@
               <div class="mini-card box box--md"><span class="tag">YOU TAKE ON</span><h3>Hardware and upkeep</h3><p>You need a machine with enough memory. You install the {{ref:harness|runtime}}, choose a model and a {{ref:quantization|quantization}}, and manage updates. Speed depends on your hardware. Electricity and heat are real. There is no automatic fallback to a stronger model when a task exceeds this one.</p></div>
             </div>
             <p>A local model does not improve itself while you sleep; a newer model is something you find, compare, and download. Speed varies with context length, so a task that is quick at the start of a session can slow down later. And quality is yours to judge: a rented service may quietly use a better model for hard requests, while a local setup uses what you installed, every time.</p>
-            <div class="table-wrap"><table><thead><tr><th>Question</th><th>Rented inference</th><th>Local inference</th></tr></thead><tbody>
-              <tr><td>Where computation runs</td><td>The provider’s servers</td><td>Your CPU, GPU, or shared memory</td></tr>
-              <tr><td>Cost shape</td><td>Metered usage or a subscription</td><td>Hardware, electricity, your time</td></tr>
-              <tr><td>Data</td><td>Sent to the provider under its policy</td><td>Remains on the machine</td></tr>
-              <tr><td>Model choice</td><td>What the provider offers today</td><td>Any model and quantization you can obtain and fit</td></tr>
-              <tr><td>Updates</td><td>Provided, sometimes without notice</td><td>Chosen and installed by you</td></tr>
-              <tr><td>Ceiling</td><td>Generally higher</td><td>What your hardware can hold</td></tr>
+            <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Question</th><th>Rented inference</th><th>Local inference</th></tr></thead><tbody>
+              <tr><td data-label="Question">Where computation runs</td><td data-label="Rented inference">The provider’s servers</td><td data-label="Local inference">Your CPU, GPU, or shared memory</td></tr>
+              <tr><td data-label="Question">Cost shape</td><td data-label="Rented inference">Metered usage or a subscription</td><td data-label="Local inference">Hardware, electricity, your time</td></tr>
+              <tr><td data-label="Question">Data</td><td data-label="Rented inference">Sent to the provider under its policy</td><td data-label="Local inference">Remains on the machine</td></tr>
+              <tr><td data-label="Question">Model choice</td><td data-label="Rented inference">What the provider offers today</td><td data-label="Local inference">Any model and quantization you can obtain and fit</td></tr>
+              <tr><td data-label="Question">Updates</td><td data-label="Rented inference">Provided, sometimes without notice</td><td data-label="Local inference">Chosen and installed by you</td></tr>
+              <tr><td data-label="Question">Ceiling</td><td data-label="Rented inference">Generally higher</td><td data-label="Local inference">What your hardware can hold</td></tr>
             </tbody></table></div>
             <h2>Deciding for yourself</h2>
             <div class="steps">
