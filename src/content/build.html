@@ -122,7 +122,7 @@ done</pre></div>
 <article data-key="call" class="slide" data-kicker="BUILD · THE CALL" data-title="Replace printing text with calling a model" data-subtitle="A model endpoint is a program you send text to and get text back from. The call is a request with a body.">
   <p class="script-ref"><a class="button" href="#slide-{{num:whole-program}}~blk-ask">Lines 8 to 17</a> and <a class="button" href="#slide-{{num:whole-program}}~blk-setup">lines 1 to 5</a> of the whole script</p>
   <p class="lead">Until now the program produced text itself. Now it sends text somewhere and displays what comes back. That is the whole difference between a script and an AI script.</p>
-  <p>An <b>endpoint</b> is a URL that accepts a request and returns a reply. The request is a POST (one kind of request that sends data) with three parts: an address, a set of headers (extra lines such as who is asking), and a body. The body is JSON, which is just text arranged as named fields. The reply is also JSON.</p>
+  <p>An <b>endpoint</b> is a URL that accepts a request and returns a reply. The request is an HTTP POST (one kind of request that sends data) with three parts: an address, a set of headers (extra lines such as who is asking), and a body. The body is JSON, which is just text arranged as named fields. The reply is also JSON.</p>
   <div class="code" data-lang="python">
     <div class="code-line"><span class="code-text">import json, urllib.request</span><span class="code-note">Two tools from the standard library: one builds and reads JSON, one makes the call.</span></div>
     <div class="code-line"><span class="code-text">payload = {
@@ -155,7 +155,7 @@ done</pre></div>
   <div class="callout"><h3>The shape is the same everywhere</h3><p>Every {{ref:providers|provider}}'s chat API is this: a POST, a body with the model and the messages, an auth header, and a JSON reply. Field names and nesting differ. The shape does not. Once you have read one, you can read the others by looking for the same parts.</p></div>
   <div class="callout warning"><p><b>The address and key above are placeholders.</b> Nothing on this page sends a request anywhere, and the replies shown are scripted so the lesson works without an account. When you do run it, the key goes in an environment variable, not in the file you share.</p></div>
   <div class="criteria">
-    <div class="criterion box box--soft"><b>01</b><span>Name the three parts of a web request and where the model name lives.</span></div>
+    <div class="criterion box box--soft"><b>01</b><span>Name the three parts of an HTTP request and where the model name lives.</span></div>
     <div class="criterion box box--soft"><b>02</b><span>Say what the key identifies and why it is not part of the program.</span></div>
     <div class="criterion box box--soft"><b>03</b><span>Find the model's text inside the reply structure.</span></div>
     <div class="criterion box box--soft"><b>04</b><span>Describe what leaves your machine when this line runs.</span></div>
