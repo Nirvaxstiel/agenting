@@ -46,7 +46,7 @@
    A row is not a button: no shell, no shell hover, just a clickable line. */
 .row { border: 0; background: transparent; text-align: left; cursor: pointer; }
 .side-nav { display: flex; flex-direction: column; min-height: 0; padding: var(--s6) var(--s5) var(--s6); }
-.rail-head { padding: var(--s1) var(--s1) var(--s5); border-bottom: 1px solid var(--line); }
+.rail-head { position: sticky; top: 0; z-index: 3; padding: var(--s1) var(--s1) var(--s5); border-bottom: 1px solid var(--line); background: var(--surface); }
 .rail-head .brand { margin-bottom: var(--s5); white-space: normal; line-height: var(--leading-tight); }
 .rail-head .brand > span:last-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .rail-actions { display: flex; align-items: center; gap: var(--s1); flex-wrap: wrap; min-width: 0; }
@@ -117,6 +117,9 @@
 .slide-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 7px; background-image: var(--rule-bars), linear-gradient(var(--line-strong), var(--line-strong)); background-repeat: repeat-x, no-repeat; background-size: 100% 4px, 100% 1px; background-position: left top, left bottom; }
 .slide-meta { display: flex; align-items: center; justify-content: space-between; gap: var(--s5); margin-bottom: var(--s5); }
 .kicker { color: var(--accent); font-size: var(--fs-xs); font-weight: var(--weight-heavy); letter-spacing: var(--tracking-wider); text-shadow: var(--shadow-label); text-transform: uppercase; }
+/* A kicker reads "TRACK · GROUP". The group is a section label, not a keyword:
+   it sits on its own plate so a reader can tell a section from a page. */
+.kicker-group { color: var(--ink-2); background: var(--nav-tint); border: 1px solid var(--line-strong); border-bottom-width: 2px; padding: .08em .5em; letter-spacing: var(--tracking-wide); text-shadow: none; }
 .slide-count, .loop-demo-head span { color: var(--ink-4); font: var(--weight-bold) var(--fs-xs) var(--mono); }
 .slide-count { letter-spacing: var(--tracking-wider); text-shadow: var(--shadow-label); text-transform: uppercase; }
 /* Sentence case stays; the title gets a short underline rule instead of the

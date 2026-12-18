@@ -387,7 +387,7 @@ def render_index(tracks, labels, indexes, counts):
         out.append(f"  <h2>{escape_html(track['label'], quote=False)}</h2>")
         out.append(f'  <p class="muted small">{track_note(track, indexes, counts, "indexNote")}</p>')
         for group in track["groups"]:
-            out.append(f'    <p class="kicker">{escape_html(group["name"], quote=False)}</p>')
+            out.append(f'    <p class="kicker"><span class="kicker-group">{escape_html(group["name"], quote=False)}</span></p>')
             out.append('    <div class="concept-links">')
             for key in group["slides"]:
                 out.append(

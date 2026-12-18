@@ -309,7 +309,16 @@
     const slide = slides[current];
     el.title.textContent = slide.dataset.title;
     el.subtitle.textContent = slide.dataset.subtitle;
-    el.kicker.textContent = slide.dataset.kicker;
+    /* The kicker is "TRACK · GROUP": the group is a section label, not a
+       keyword, so it sits on its own plate (see .kicker-group). */
+    el.kicker.textContent = '';
+    String(slide.dataset.kicker || '').split(' · ').forEach((part, i) => {
+      if (i) el.kicker.append(document.createTextNode(' · '));
+      const span = document.createElement('span');
+      span.className = i ? 'kicker-group' : 'kicker-track';
+      span.textContent = part;
+      el.kicker.append(span);
+    });
     el.count.textContent = `Slide ${pad(current)} · ${total} slides`;
     el.prev.disabled = current === 0;
     el.next.disabled = current === lastSlide;

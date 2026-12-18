@@ -18,7 +18,7 @@
 @media (max-width: 760px) {
       .app-shell { display: block; height: auto; overflow: visible; padding: var(--s4) var(--s4) 5rem; }
       .side-nav { display: none; }
-      .mobile-controls { display: flex; align-items: center; gap: var(--s3); margin-bottom: var(--s4); padding: var(--s3) var(--s4); }
+      .mobile-controls { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: var(--s3); margin-bottom: var(--s4); padding: var(--s3) var(--s4); }
       .mobile-stepbar { display: flex; gap: var(--s3); position: fixed; left: var(--s4); right: var(--s4); bottom: var(--s4); z-index: 30; padding: var(--s3); }
       .mobile-stepbar .control { flex: 1; min-height: 44px; }
       .mobile-controls .brand { flex: 1; min-width: 0; overflow: hidden; }
