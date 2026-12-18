@@ -63,13 +63,14 @@
 .diagram-return .arrow { font-size: var(--fs-base); }
 .diagram-return b { color: var(--accent-dark); }
 
-/* Closing concept graph: nodes and edges in one SVG, selection highlights what it touches. */
-/* Panel and detail strip carry their own surface now that markup has no .box:
-   the panel is a nested block in the slide card (elevation listed in 02-shell.css). */
-.concept-panel { margin: var(--s6) 0; padding: var(--s5) var(--s6); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+/* Closing concept graph: two panes, the map and the selected point's detail.
+   Both panes carry their own surface now that markup has no .box: they are
+   nested blocks in the slide card (elevation listed in 02-shell.css). */
+.atlas-grid { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); gap: var(--s5); align-items: start; margin: var(--s6) 0; }
+.concept-panel { padding: var(--s5) var(--s6); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
 .concept-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); margin-bottom: var(--s2); }
 .concept-scroll { overflow-x: auto; }
-.concept-scroll svg { display: block; width: 100%; min-width: 540px; height: auto; }
+.concept-scroll svg { display: block; width: 100%; min-width: 400px; height: auto; }
 .concept-edge { stroke: var(--line); stroke-width: 1.6; }
 .concept-edge.active { stroke: var(--accent); stroke-width: 2.4; }
 .concept-node { cursor: pointer; outline: none; }
@@ -84,12 +85,25 @@
 .concept-node.active .n-title { fill: var(--accent-dark); }
 svg.has-selection .concept-node:not(.active):not(.related) { opacity: .38; }
 svg.has-selection .concept-edge:not(.active) { opacity: .35; }
-.concept-detail { display: flex; align-items: center; justify-content: space-between; gap: var(--s5); margin-top: var(--s4); padding: var(--s4) var(--s5); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-soft); }
-.concept-detail p { margin: 0; color: var(--ink-3); font-size: var(--fs-sm); line-height: var(--leading-normal); }
-.concept-detail strong { display: block; margin-bottom: .15rem; color: var(--accent-dark); font-size: var(--fs-md); }
-.concept-legend { display: flex; flex-wrap: wrap; gap: var(--s5); margin-top: var(--s3); color: var(--ink-4); font-size: var(--fs-xs); }
-@media (max-width: 760px) {
-  .concept-detail { flex-direction: column; align-items: flex-start; }
+/* The legend is the shared .diagram-key paragraph; its three keys carry the
+   glyph for the selected point, a direct connection and a relationship. */
+.atlas-legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s5); margin: var(--s3) 0 0; }
+.atlas-legend .key { display: inline-block; width: .95em; height: .95em; margin-right: .45em; border: 1px solid var(--line-strong); background: var(--surface); }
+.atlas-legend .key-sel { border-color: var(--accent); background: var(--select); }
+.atlas-legend .key-rel { border-color: var(--accent); }
+.atlas-legend .key-edge { width: 1.5em; height: 0; border: 0; border-top: 2px solid var(--line); }
+.concept-detail { display: flex; flex-direction: column; gap: var(--s4); align-items: stretch; min-height: 520px; padding: var(--s6); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+.concept-eyebrow { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); }
+.concept-eyebrow .tag { margin-bottom: 0; }
+.concept-count { color: var(--ink-4); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wide); }
+.slide-content .concept-detail h2 { margin: 0; font-size: var(--fs-xl); }
+.slide-content .concept-detail h2::after { content: none; }
+.slide-content .concept-detail h3 { margin: var(--s2) 0 0; color: var(--ink-4); font-size: var(--fs-xs); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
+.slide-content .concept-detail p { margin: 0; color: var(--ink-3); font-size: var(--fs-base); line-height: var(--leading-relaxed); }
+.concept-detail .concept-links { margin: 0; }
+@media (max-width: 1050px) {
+  .atlas-grid { grid-template-columns: minmax(0, 1fr); }
+  .concept-head { flex-wrap: wrap; }
 }
 
 /* Overview blocks on slide 15: shaded lines that open the lesson which builds them. */

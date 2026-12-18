@@ -4,9 +4,11 @@
   const graph = window.DECK_GRAPH;
   const detail = document.getElementById('conceptDetail');
   const reset = document.getElementById('conceptReset');
+  const slides = [...document.querySelectorAll('.slide')];
   const SVG_NS = 'http://www.w3.org/2000/svg';
-  const BOX_W = 170;
-  const BOX_H = 70;
+  const BOX_W = 140;
+  const BOX_H = 60;
+  const GAP = 7;
   const byId = {};
   graph.nodes.forEach((node) => { byId[node.id] = node; });
 
@@ -16,6 +18,15 @@
     return element;
   };
 
+  /* A straight line leaves each box at its edge, not at its centre, so no edge
+     is drawn underneath a node. */
+  function exitPoint(node, ux, uy) {
+    const across = ux === 0 ? Infinity : (BOX_W / 2) / Math.abs(ux);
+    const down = uy === 0 ? Infinity : (BOX_H / 2) / Math.abs(uy);
+    const reach = Math.min(across, down) + GAP;
+    return [node.x + ux * reach, node.y + uy * reach];
+  }
+
   const edgeLayer = make('g', { class: 'concept-edges' });
   const nodeLayer = make('g', { class: 'concept-nodes' });
   svg.append(edgeLayer, nodeLayer);
@@ -23,9 +34,16 @@
   graph.edges.forEach(([fromId, toId]) => {
     const from = byId[fromId];
     const to = byId[toId];
+    const dx = to.x - from.x;
+    const dy = to.y - from.y;
+    const length = Math.hypot(dx, dy) || 1;
+    const ux = dx / length;
+    const uy = dy / length;
+    const [x1, y1] = exitPoint(from, ux, uy);
+    const [x2, y2] = exitPoint(to, -ux, -uy);
     const line = make('line', {
       class: 'concept-edge',
-      x1: from.x, y1: from.y, x2: to.x, y2: to.y,
+      x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1),
     });
     line.dataset.a = fromId;
     line.dataset.b = toId;
@@ -38,9 +56,9 @@
     group.append(make('rect', {
       x: node.x - BOX_W / 2, y: node.y - BOX_H / 2, width: BOX_W, height: BOX_H, rx: 0,
     }));
-    const title = make('text', { class: 'n-title', x: node.x, y: node.y - 4 });
+    const title = make('text', { class: 'n-title', x: node.x, y: node.y - 3 });
     title.textContent = node.label;
-    const subtitle = make('text', { class: 'n-sub', x: node.x, y: node.y + 18 });
+    const subtitle = make('text', { class: 'n-sub', x: node.x, y: node.y + 16 });
     subtitle.textContent = node.sub;
     group.append(title, subtitle);
     nodeLayer.append(group);
@@ -48,37 +66,64 @@
 
   let selected = null;
 
+  function neighboursOf(id) {
+    const out = [];
+    graph.edges.forEach(([fromId, toId]) => {
+      if (fromId === id) out.push(toId);
+      else if (toId === id) out.push(fromId);
+    });
+    return out;
+  }
+
+  function el(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text != null) element.textContent = text;
+    return element;
+  }
+
   function renderDetail(id) {
     detail.replaceChildren();
     if (!id) {
-      const paragraph = document.createElement('p');
-      paragraph.textContent = 'Select a point to see what it connects to. Select it again to open the slide.';
-      detail.append(paragraph);
+      detail.append(el('h2', '', 'The map'));
+      detail.append(el('p', '', 'Select a point to see what it means and what it touches, then open its slide.'));
       return;
     }
     const node = byId[id];
-    const text = document.createElement('p');
-    const strong = document.createElement('strong');
-    strong.textContent = node.label + ' · ' + node.sub;
-    text.append(strong, document.createTextNode(node.note));
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'button button--accent';
-    button.dataset.go = String(node.slide);
-    button.textContent = 'Open slide ' + window.Deck.pad(node.slide);
-    detail.append(text, button);
+    const slide = slides[node.slide] ? slides[node.slide].dataset : {};
+    const eyebrow = el('div', 'concept-eyebrow');
+    eyebrow.append(
+      el('span', 'tag', node.sub),
+      el('span', 'concept-count', window.Deck.pad(graph.nodes.indexOf(node) + 1) + ' / ' + graph.nodes.length)
+    );
+    detail.append(eyebrow);
+    detail.append(el('h2', '', node.label));
+    detail.append(el('p', '', node.note));
+
+    detail.append(el('h3', '', 'Keep this in mind'));
+    detail.append(el('p', '', slide.subtitle || slide.tip || ''));
+
+    detail.append(el('h3', '', 'Related points'));
+    const links = el('div', 'concept-links');
+    neighboursOf(id).forEach((neighbourId) => {
+      const button = el('button', 'button button--accent', byId[neighbourId].label);
+      button.type = 'button';
+      button.addEventListener('click', () => select(neighbourId));
+      links.append(button);
+    });
+    detail.append(links);
+
+    detail.append(el('h3', '', 'Open the slide'));
+    const open = el('button', 'button button--accent', window.Deck.pad(node.slide) + ' · ' + (slide.title || node.label));
+    open.type = 'button';
+    open.dataset.go = String(node.slide);
+    detail.append(open);
   }
 
   function select(id) {
     selected = id;
     svg.classList.toggle('has-selection', !!id);
-    const neighbours = new Set();
-    if (id) {
-      graph.edges.forEach(([fromId, toId]) => {
-        if (fromId === id) neighbours.add(toId);
-        if (toId === id) neighbours.add(fromId);
-      });
-    }
+    const neighbours = new Set(id ? neighboursOf(id) : []);
     svg.querySelectorAll('.concept-node').forEach((group) => {
       group.classList.toggle('active', group.dataset.id === id);
       group.classList.toggle('related', neighbours.has(group.dataset.id));
@@ -90,21 +135,20 @@
     renderDetail(id);
   }
 
-  function activate(id) {
-    if (selected === id) window.Route.goTo(byId[id].slide, null);
-    else select(id);
+  function toggle(id) {
+    select(id === selected ? null : id);
   }
 
   nodeLayer.addEventListener('click', (event) => {
     const group = event.target.closest('.concept-node');
-    if (group) activate(group.dataset.id);
+    if (group) toggle(group.dataset.id);
   });
   nodeLayer.addEventListener('keydown', (event) => {
     if (event.key !== 'Enter' && event.key !== ' ') return;
     const group = event.target.closest('.concept-node');
     if (!group) return;
     event.preventDefault();
-    activate(group.dataset.id);
+    toggle(group.dataset.id);
   });
   if (reset) reset.addEventListener('click', () => select(null));
 
