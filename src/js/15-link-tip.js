@@ -58,7 +58,7 @@
       activeLink = link;
       tag.textContent = `SLIDE ${String(link.dataset.go).padStart(2, '0')}`;
       title.textContent = slide.dataset.title || '';
-      subtitle.textContent = slide.dataset.subtitle || '';
+      subtitle.textContent = slide.dataset.tip || slide.dataset.subtitle || '';
       subtitle.hidden = !subtitle.textContent;
       link.setAttribute('aria-describedby', TIP_ID);
     }
