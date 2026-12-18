@@ -67,7 +67,7 @@
             <div class="criteria">
               <div class="criterion box box--soft"><b>01</b><span>Understand what an AI model does, and what it does not do.</span></div>
               <div class="criterion box box--soft"><b>02</b><span>Understand the AI app that connects a model to tools and real work.</span></div>
-              <div class="criterion box box--soft"><b>03</b><span>Recognize where context, memory, permissions, and <span class="kw">orchestration</span> fit.</span></div>
+              <div class="criterion box box--soft"><b>03</b><span>Recognize where context, memory, permissions, and {{ref:delegation|orchestration}} fit.</span></div>
               <div class="criterion box box--soft"><b>04</b><span>Make a sensible choice about what to install, subscribe to, or connect.</span></div>
             </div>
             <p>The running example shows why the pieces become necessary. You do not need to be a developer: ordinary computer tasks come first, and technical terms appear only when they help.</p>
@@ -168,7 +168,7 @@
               <div class="diff-line diff-add"><span class="diff-sign">+</span><span class="diff-text">Hello from the first run</span><span class="diff-hint">the line after the change</span></div>
             </div>
             <h2>Read the change</h2>
-            <p>A <span class="kw">diff</span> shows the lines a change adds or removes. Read it before accepting anything:</p>
+            <p>A {{ref:version-control|diff}} shows the lines a change adds or removes. Read it before accepting anything:</p>
             <ul class="plain-list">
               <li><b>The path</b> is inside your copy.</li>
               <li><b>The content</b> is what you asked for.</li>
@@ -248,7 +248,7 @@
               <div class="mini-card box box--md"><span class="tag">CHANGE</span><h3>Move or rename</h3><p>Perform approved file operations and report their results.</p></div>
             </div>
             <h2>A tool is an interface, not magic</h2>
-            <p>A filesystem tool might call an operating-system <span class="kw">API</span>. A browser tool might use browser automation. A calendar tool might call a web API. The {{ref:model|model}} does not need to understand the operating system's internal implementation; it needs a clear description of the available capability.</p>
+            <p>A filesystem tool might call an operating-system {{ref:first-run-access|API}}. A browser tool might use browser automation. A calendar tool might call a web API. The {{ref:model|model}} does not need to understand the operating system's internal implementation; it needs a clear description of the available capability.</p>
             <div class="diagram" data-edges="harness>interface,interface>os"><div class="diagram-row"><div class="diagram-box emphasis" data-node="harness"><strong>{{ref:harness|Harness}}</strong><span>Chooses a tool call</span></div><span class="arrow">→</span><div class="diagram-box" data-node="interface"><strong>Tool interface</strong><span>Defined inputs and outputs</span></div><span class="arrow">→</span><div class="diagram-box" data-node="os"><strong>Operating system</strong><span>Performs the operation</span></div></div></div>
             <h2>Access is a separate question</h2>
             <p>Having a tool available does not mean it should have unrestricted access. The user may grant access to one folder, require {{ref:review|confirmation}} before moving files, or prohibit deletion entirely.</p>
@@ -304,7 +304,7 @@
             <p>A <span class="kw">directed acyclic graph (DAG)</span> is a way to represent tasks and their prerequisites. An arrow means one task depends on another. Independent branches can be considered or executed separately. A cycle would mean the plan depends on itself, so the {{ref:harness|harness}} should reject or repair that graph before {{ref:execute|execution}}.</p>
             <div class="two-col">
               <div class="mini-card box box--md"><span class="tag">PLANNING MODEL</span><h3>Draft the work</h3><p>A capable {{ref:model|model}} can turn the request into tasks, dependencies, and completion conditions.</p></div>
-              <div class="mini-card box box--md"><span class="tag">DECISION MODEL</span><h3>Help choose a branch</h3><p>A smaller <span class="kw">classifier</span> can select a known route, rank likely causes, or identify which branch deserves attention first.</p></div>
+              <div class="mini-card box box--md"><span class="tag">DECISION MODEL</span><h3>Help choose a branch</h3><p>A smaller {{ref:classify|classifier}} can select a known route, rank likely causes, or identify which branch deserves attention first.</p></div>
             </div>
             <div class="callout"><p><b>Best case:</b> the available evidence points clearly to one useful path. <b>Worst case:</b> several plausible branches need to be checked. The graph makes the options visible; it does not guarantee that the first choice is correct.</p></div>
             <p class="muted small">The graph is a plan, not permission. The next step is to validate it and decide what the user must {{ref:review|approve}}.</p>
@@ -347,7 +347,7 @@
               <li><span class="loop-no">7</span><span>update task state</span></li>
               <li class="loop-return"><span class="loop-no" aria-hidden="true">&#8635;</span><span>repeat until done or blocked</span></li>
             </ol>
-            <p>A harness is a control loop: it keeps coordinating model responses and tool results until the task reaches a <span class="kw">stopping condition</span>.</p>
+            <p>A harness is a control loop: it keeps coordinating model responses and tool results until the task reaches a {{ref:loop|stopping condition}}.</p>
             <div class="callout good"><h3>Illustrative outcome</h3><p><b>{{word:likely-moves}} files moved · {{word:left-for-review}} files left untouched for review · 0 files deleted.</b></p><p>The harness then lists the folders created, the files moved, any failed operation, and the reason the remaining files were not changed.</p></div>
           </article>
 
@@ -410,7 +410,7 @@
           </article>
 
 <article data-key="providers" data-rail="Models, providers, money" data-note="Subscriptions and API access" class="slide" data-kicker="UNDERSTAND · PROVIDERS AND ECONOMICS" data-title="The model, provider, harness, and bill are separate choices" data-subtitle="An AI app, a model, and the service that hosts the model are not the same product.">
-            <p class="lead">A {{ref:harness|harness}} sends a request to a {{ref:model|model}} endpoint and gets back an <span class="kw">inference response</span>: the output the model computes from the input, without changing the model. That endpoint may be operated by the model vendor, a cloud platform, an aggregator, or a {{ref:run-local|local service}} on your own machine. A <span class="kw">gateway</span> or aggregator is a service in the middle that forwards requests to a model provider and may handle billing.</p>
+            <p class="lead">A {{ref:harness|harness}} sends a request to a {{ref:model|model}} endpoint and gets back an <span class="kw">inference response</span>: the output the model computes from the input, without changing the model. That endpoint may be operated by the model vendor, a cloud platform, an aggregator, or a {{ref:run-local|local service}} on your own machine. A {{ref:first-run-access|gateway}} or aggregator is a service in the middle that forwards requests to a model provider and may handle billing.</p>
             <div class="diagram" data-edges="harness>gateway,gateway>model"><div class="diagram-row"><div class="diagram-box" data-node="harness"><strong>Your harness</strong><span>Application and tools</span></div><span class="arrow">→</span><div class="diagram-box emphasis" data-node="gateway"><strong>Provider or gateway</strong><span>Authentication · routing · billing</span></div><span class="arrow">→</span><div class="diagram-box" data-node="model"><strong>Model</strong><span>Inference response</span></div></div></div>
             <h2>Already paying for a provider?</h2>
             <p>You may be able to use an existing subscription or identity with another client, but the provider has to support that connection. Common arrangements include:</p>
@@ -578,6 +578,6 @@
           </article>
 
 <article data-key="starting-point" data-rail="Choose a starting point" data-note="What to try next" data-map="Start with one tool and one real task" class="slide" data-kicker="UNDERSTAND · CHOOSE A STARTING POINT" data-title="Start with one tool and one real task" data-subtitle="One tool and one real task are enough to begin. The rest can wait for a reason.">
-            <p class="lead">The previous slide set out {{ref:convenience-cost|three postures}}: delegate, understand, automate. If you are delegating a first task, the question is which tool to hand it to. {{ref:harness|Harnesses}} change often. A tool that is new this year may be ordinary next year. No single AI app is best at everything. {{ref:first-run-install|The options table}} names the ones whose current docs this guide could check; the list is not exhaustive. The guide has no benchmarks of its own, so it names kinds and leaves the comparison to your task.</p>
+            <p class="lead">The previous slide set out {{ref:convenience-cost|three postures}}: delegate, understand, automate. If you are delegating a first task, the question is which tool to hand it to. {{ref:harness|Harnesses}} change often. A tool that is new this year may be ordinary next year. No single AI app is best at everything. {{ref:first-run-install|The options table}} names the ones whose current docs this guide could check.</p>
             <div class="callout good"><p><b>You have enough to begin.</b> Pick one option for one task, and judge it on what it made possible and what it cost you. The Build track starts from the {{ref:hello|simplest working program}}.</p></div>
           </article>

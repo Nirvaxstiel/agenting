@@ -2,7 +2,7 @@
             <p class="lead">When people say “the model,” they point at two things at once: a large set of learned numbers, and a small procedure for using them that does not change. Keeping those two pieces apart makes the rest of this track easier to reason about.</p>
             <h2>Training produces the numbers, and inference uses them</h2>
             <p><span class="kw">Training</span> is the process that produces the numbers. The first stage, pretraining, compares the model’s predictions with text that actually came next and adjusts the numbers to reduce the difference, over an enormous amount of text and for a long time. Later stages tune the same numbers on other signals, such as examples of good answers, human preferences or the results of tasks, so the finished model is not only a next-word predictor.</p>
-            <p><span class="kw">Inference</span> is the other direction. The numbers stay fixed, a request is passed through the procedure, and an output comes back. When you chat with a {{ref:model|model}}, the file is not learning from your conversation. The numbers that answer you are the ones that were saved. This is why a {{ref:context|memory}}, a retrieved document or a set of {{ref:where-text-goes|instructions}} can change an answer without changing the model.</p>
+            <p>{{ref:providers|Inference}} is the other direction. The numbers stay fixed, a request is passed through the procedure, and an output comes back. When you chat with a {{ref:model|model}}, the file is not learning from your conversation. The numbers that answer you are the ones that were saved. This is why a {{ref:context|memory}}, a retrieved document or a set of {{ref:where-text-goes|instructions}} can change an answer without changing the model.</p>
             <div class="diagram">
               <div class="diagram-row">
                 <div class="diagram-box"><strong>Training</strong><span>adjusts the numbers, once</span></div>
@@ -47,7 +47,7 @@
           </article>
 
 <article data-key="matmul" data-rail="Matrix multiplication" data-note="The one operation, repeated" class="slide" data-kicker="RUN LOCALLY · THE OPERATION" data-title="Matrix multiplication, over and over" data-subtitle="Once loaded, a model is arithmetic: numbers in, weighted sums, then the same pattern across many layers.">
-            <p class="lead">Once the numbers are loaded, <span class="kw">inference</span> is arithmetic. The input is turned into numbers, multiplied against the {{ref:weights|weights}}, and combined. The result moves to the next layer, and the pattern repeats.</p>
+            <p class="lead">Once the numbers are loaded, {{ref:providers|inference}} is arithmetic. The input is turned into numbers, multiplied against the {{ref:weights|weights}}, and combined. The result moves to the next layer, and the pattern repeats.</p>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Text becomes identifiers</h3><p>The {{ref:weights|tokenizer}} splits the input into pieces and replaces each piece with a number from its fixed vocabulary.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Identifiers become vectors</h3><p>Each identifier is mapped to a <span class="kw">vector</span> (a list of numbers, one per token), so a sentence becomes a set of vectors.</p></div></div>
@@ -139,7 +139,7 @@
           </article>
 
 <article data-key="modalities" data-rail="Language vs image models" data-note="Different builds, different failures" class="slide" data-kicker="RUN LOCALLY · MODALITIES" data-title="Language models and image models are not built the same way" data-subtitle="One predicts the next token; the other produces pixels in a different way. Each is good at a different job and fails differently.">
-            <p class="lead">A language {{ref:model|model}} produces <span class="kw">tokens</span> from a vocabulary of text. Most image models today produce pixels by starting from noise and removing it step by step. That is one approach, {{ref:generation|diffusion}}, and it is the common one. Other architectures exist. They are trained for different targets, structured differently, and fail in different ways.</p>
+            <p class="lead">A language {{ref:model|model}} produces {{ref:generation|tokens}} from a vocabulary of text. Most image models today produce pixels by starting from noise and removing it step by step. That is one approach, {{ref:generation|diffusion}}, and it is the common one. Other architectures exist. They are trained for different targets, structured differently, and fail in different ways.</p>
             <p>A multimodal chat model is a third thing: it accepts an image as input and still answers in text. It does not generate pictures. A dedicated image model generates images and does not hold a conversation. The rest of this slide is about the dedicated kind.</p>
             <p>Running either one {{ref:run-local|locally}} means a separate file to download, a separate memory cost and a separate license.</p>
             <div class="two-col">
@@ -228,7 +228,7 @@
             <h2>What local gives, and what it asks</h2>
             <div class="two-col">
               <div class="mini-card box box--md"><span class="tag">YOU GAIN</span><h3>Control and independence</h3><p>Works without a network. No per-token bill. Text and files stay on your machine. No provider can change the model, its price, or its policy under you. The snapshot keeps working as long as the software does.</p></div>
-              <div class="mini-card box box--md"><span class="tag">YOU TAKE ON</span><h3>Hardware and upkeep</h3><p>You need a machine with enough memory. You install the <span class="kw">runtime</span>, choose a model and a {{ref:quantization|quantization}}, and manage updates. Speed depends on your hardware. Electricity and heat are real. There is no automatic fallback to a stronger model when a task exceeds this one.</p></div>
+              <div class="mini-card box box--md"><span class="tag">YOU TAKE ON</span><h3>Hardware and upkeep</h3><p>You need a machine with enough memory. You install the {{ref:harness|runtime}}, choose a model and a {{ref:quantization|quantization}}, and manage updates. Speed depends on your hardware. Electricity and heat are real. There is no automatic fallback to a stronger model when a task exceeds this one.</p></div>
             </div>
             <p>A local model does not improve itself while you sleep; a newer model is something you find, compare, and download. Speed varies with context length, so a task that is quick at the start of a session can slow down later. And quality is yours to judge: a rented service may quietly use a better model for hard requests, while a local setup uses what you installed, every time.</p>
             <div class="table-wrap"><table><thead><tr><th>Question</th><th>Rented inference</th><th>Local inference</th></tr></thead><tbody>
