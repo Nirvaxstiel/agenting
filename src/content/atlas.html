@@ -106,17 +106,17 @@
 <article data-key="first-run-install" data-rail="First run: install" data-note="Open a copy of the example folder" data-map="Install one harness" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Install one harness and open a folder" data-subtitle="The first run needs one application, one copy of the example folder, and a window that shows both.">
             <p class="lead">A {{ref:harness|harness}} is the application with the loop around the {{ref:model|model}}. Installing one is the only setup step this run asks: one application, one copy of a folder, no configuration. OpenCode is the example below: it has a desktop app and a free tier. The table below compares them.</p>
             <h2>Which application?</h2>
-            <p>The names below are the ones whose current docs this guide could check; the list is not exhaustive. They are examples of a kind of thing, not a ranking: read the left column, which is the part that stays true, and treat the middle column as a snapshot as of December 2026. The guide has no benchmarks of its own, so it names kinds and leaves the comparison to your task.</p>
+            <p>The names below are the ones whose current docs this guide could check. The list is not exhaustive. They are examples of a kind of thing, not a ranking: read the left column, which is the part that stays true, and treat the middle column as a snapshot as of December 2026. The guide has no benchmarks of its own, so it names kinds and leaves the comparison to your task.</p>
             <div class="table-wrap"><table><thead><tr><th>What you want</th><th>Options worth investigating</th><th>Why start there</th></tr></thead><tbody>
-              <tr><td>A packaged desktop experience</td><td>ChatGPT desktop and similar provider apps</td><td>Less setup; useful for learning the workflow before changing components.</td></tr>
+              <tr><td>A packaged desktop experience</td><td>ChatGPT desktop and similar provider apps</td><td>Less setup. Useful for learning the workflow before changing components.</td></tr>
               <tr><td>A flexible harness with model choice</td><td>OpenCode</td><td>A useful place to explore separating the harness from the inference {{ref:providers|provider}}.</td></tr>
               <tr><td>A provider-led coding workflow</td><td>Claude Code, Codex</td><td>Integrated coding workflows with provider-specific capabilities and constraints.</td></tr>
-              <tr><td>A lean, highly configurable runtime</td><td>Pi</td><td>More control and flexibility; expects more familiarity with the moving parts.</td></tr>
+              <tr><td>A lean, highly configurable runtime</td><td>Pi</td><td>More control and flexibility. Expects more familiarity with the moving parts.</td></tr>
               <tr><td>A more persistent, extensible assistant</td><td>Hermes, OpenClaw, OpenHands</td><td>Worth investigating when you want longer-lived workflows, integrations, or broader {{ref:delegation|orchestration}}.</td></tr>
             </tbody></table></div>
             <p class="muted small">These are starting points to investigate, not a guarantee of current plan features. Check each project's official documentation, supported authentication methods, permissions, and data policies before connecting sensitive work.</p>
             <h2>Get the copy ready first</h2>
-            <p>Copy the folder first: the {{word:files}} files from {{ref:request|the running example}}, or any folder you can lose. Never point a first run at your Downloads folder; a wrong move then costs nothing.</p>
+            <p>Copy the folder first: the {{word:files}} files from {{ref:request|the running example}}, or any folder you can lose. Never point a first run at your Downloads folder. A wrong move then costs nothing.</p>
             <h2>Install, launch, open</h2>
             <div class="guides" data-guides-mount>
               <div class="steps">
@@ -129,29 +129,35 @@
               <div class="callout warning"><p><b>Caveat:</b> Some Console models are marked Free for a limited time and require the OpenCode app; Console bills pay-as-you-go credits, and Go is $10 a month. Desktop v2.6.0 (December 2026) replaced Electron with a Rune runtime and breaking changes.</p></div>
               <p class="guides-source caption"><a href="https://opencode.ai/desktop">Official install page</a></p>
             </div>
-            <p class="muted small">The free tier and the Go price are as of December 2026; the <a href="https://opencode.ai/docs/console/models/" target="_blank" rel="noopener">Console page</a> lists current models and prices.</p>
-            <div class="callout"><p><b>As of December 2026:</b> labels move between versions; if a control is missing, look for the same behavior under another name, such as “Open folder”.</p></div>
+            <p class="muted small">The free tier and the Go price are as of December 2026. The <a href="https://opencode.ai/docs/console/models/" target="_blank" rel="noopener">Console page</a> lists current models and prices.</p>
+            <div class="callout"><p><b>As of December 2026:</b> labels move between versions. If a control is missing, look for the same behavior under another name, such as “Open folder”.</p></div>
             <div class="callout good"><p><b>Expected result:</b> a window naming your copied folder with an empty conversation pane. A file list with nowhere to type is wrong.</p></div>
             <p>The empty conversation needs someone to answer: {{ref:first-run-access|connect a model}}.</p>
           </article>
 
 <article data-key="first-run-access" data-rail="First run: connect a model" data-note="A free catalog, an existing account, or a gateway key" data-map="Connect a model" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Connect a model without buying a second subscription" data-subtitle="Three routes reach a model. Which one fits depends on what you already pay for and what the model's data policy allows.">
             <p class="lead">{{ref:first-run-install|The app you installed}} typically prompts you to connect a provider the first time you open it. Follow those instructions. Usually that means a browser sign-in: the app opens a page, you log in or approve the request, and the app then lists the models you can use. That is the same whether you use OpenCode, OpenAI, Anthropic, Nous, OpenRouter or whatever you already pay for.</p>
-            <p>A provider is the company that runs the model. A key is a long password the app sends so the company can bill the account; an <span class="kw">API</span> is the service the key opens. On the provider's website you create a key in its account settings; it looks like a long random string.</p>
+            <p>A provider is the company that runs the model. A key is a long password the app sends so the company can bill the account. An <span class="kw">API</span> is the service the key opens. On the provider's website you create a key in its account settings. It looks like a long random string.</p>
             <div class="three-col">
               <div class="mini-card box box--md"><span class="tag">NO SUBSCRIPTION, NO KEY</span><h3>Use the app's own catalog</h3><p>The app may list free models it supplies itself. Availability, limits and region depend on the catalog and can change. Enough for this run on the copy.</p></div>
               <div class="mini-card box box--md"><span class="tag">AN ACCOUNT YOU ALREADY PAY FOR</span><h3>Connect it if the app supports it</h3><p>If you already pay for a provider, connect that account instead of buying anything. What a {{ref:subscription-economics|subscription}} grants is set by the provider's terms, not the app.</p></div>
               <div class="mini-card box box--md"><span class="tag">MORE FLEXIBILITY</span><h3>Use a gateway key</h3><p>A gateway account forwards requests to model providers and bills for the calls. OpenRouter is one example of the kind. Keys are billed per use.</p></div>
             </div>
-            <div class="callout"><p><b>No account anywhere yet?</b> With no account, take the first route; it is enough for this run. Find a free service you can trust, get an account, and go from there. The example app, OpenCode, is a reasonable first stop as of December 2026: <a href="https://opencode.ai/docs/models/">its model catalog</a>, a <a href="https://opencode.ai/docs/console/models/">Console page where some models are marked Free for a limited time</a>, and <a href="https://opencode.ai/docs/console/go/">Go at $10 a month</a>. Most providers follow the same browser sign-in the app just asked for.</p></div>
-            <div class="callout warning"><p><b>The pattern behind all three:</b> what you pay for is tied to one app and a list of models; a consumer subscription is not automatically a key that another app can use. One provider's terms as of December 2026 tie its free models to its own app; in that arrangement another harness may be refused even with a key. The exact error varies: 403 is one case; 401 or a plain plan error are others. Check your own provider's terms. {{ref:providers|Providers and entitlements}} covers the boundary.</p></div>
+            <div class="callout"><p><b>No account anywhere yet?</b> With no account, take the first route. It is enough for this run. Find a free service you can trust, get an account, and go from there. The example app, OpenCode, is a reasonable first stop as of December 2026: <a href="https://opencode.ai/docs/models/">its model catalog</a>, a <a href="https://opencode.ai/docs/console/models/">Console page where some models are marked Free for a limited time</a>, and <a href="https://opencode.ai/docs/console/go/">Go at $10 a month</a>. Most providers follow the same browser sign-in the app just asked for.</p></div>
+            <div class="callout warning"><p><b>The pattern behind all three:</b> what you pay for is tied to one app and a list of models. A consumer subscription is not automatically a key that another app can use. One provider's terms as of December 2026 tie its free models to its own app. In that arrangement another harness may be refused even with a key. The exact error varies: 403 is one case. 401 or a plain plan error are others. Check your own provider's terms. {{ref:providers|Providers and entitlements}} covers the boundary.</p></div>
             <h2>Check the data policy before anything private</h2>
-            <p>Every route sends the request, and whatever the {{ref:harness|harness}} includes with it, to a model provider. Before pointing a model at anything private, read that model's data policy: who processes requests, whether inputs are retained, and what else they are used for. Where the policy is unclear, keep confidential material out of the folder; the copy from the previous slide holds harmless files for this reason. {{ref:data-edges|What leaves your machine}} lists what a call carries. A model never touches your files; a program you installed does, under {{ref:review|permissions}} you set, on a copy you can lose.</p>
+            <p>Every route sends the request, and whatever the {{ref:harness|harness}} includes with it, to a model provider. Before pointing a model at anything private, read that model's data policy:</p>
+            <ul class="plain-list">
+              <li><b>Who processes requests.</b></li>
+              <li><b>Whether inputs are retained.</b></li>
+              <li><b>What else they are used for.</b></li>
+            </ul>
+            <p>Where the policy is unclear, keep confidential material out of the folder. The copy from the previous slide holds harmless files for this reason. {{ref:data-edges|What leaves your machine}} lists what a call carries. A model never touches your files. A program you installed does, under {{ref:review|permissions}} you set, on a copy you can lose.</p>
             <div class="callout good"><p><b>Expected result:</b> the app shows the connected model and accepts one short message without error.</p></div>
           </article>
 
 <article data-key="first-run-verify" data-rail="First run: prove it works" data-note="One small change, read and undone" data-map="Prove it works" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Prove the first run with one small change" data-subtitle="Success is a change you can read and reverse, not a convincing reply.">
-            <p class="lead">The model is connected and the copied folder is open. Now give one tiny task that leaves a visible mark, and check that the {{ref:loop|loop}} closes. This is not the full folder request yet; it only proves that the application can read your folder, propose an action, and change something under your review.</p>
+            <p class="lead">The model is connected and the copied folder is open. Now give one tiny task that leaves a visible mark, and check that the {{ref:loop|loop}} closes. This is not the full folder request yet. It only proves that the application can read your folder, propose an action, and change something under your review.</p>
             <h2>One tiny task</h2>
             <div class="callout"><p>“Create a file named hello.txt in this folder with one line of text, then tell me what you changed.” Any equally small task works, such as adding a line to an existing note in the copy.</p></div>
             <p>A diff for hello.txt looks like this:</p>
@@ -160,9 +166,15 @@
               <div class="diff-line diff-add"><span class="diff-sign">+</span><span class="diff-text">Hello from the first run</span><span class="diff-hint">the line after the change</span></div>
             </div>
             <h2>Read the change</h2>
-            <p>A <span class="kw">diff</span> shows the lines a change adds or removes. Read it before accepting anything: the path is inside your copy, the content is what you asked for, and no other file moved. The same spine appears later in the guide as {{ref:review|review before action}} and {{ref:execute|executing and verifying}}.</p>
+            <p>A <span class="kw">diff</span> shows the lines a change adds or removes. Read it before accepting anything:</p>
+            <ul class="plain-list">
+              <li><b>The path</b> is inside your copy.</li>
+              <li><b>The content</b> is what you asked for.</li>
+              <li><b>No other file</b> moved.</li>
+            </ul>
+            <p>The same spine appears later in the guide as {{ref:review|review before action}} and {{ref:execute|executing and verifying}}.</p>
             <h2>Undo it</h2>
-            <p>Reverse the change: delete the new file, or remove the added line. Do it in the app if it offers that. If the app has no <span class="kw">undo</span>, use your file manager; the copy makes mistakes free. Then confirm the folder is back the way it was. A change you can read and reverse is the whole success condition; prose describing the work is not.</p>
+            <p>Reverse the change: delete the new file, or remove the added line. Do it in the app if it offers that. If the app has no <span class="kw">undo</span>, use your file manager. The copy makes mistakes free. Then confirm the folder is back the way it was. A change you can read and reverse is the whole success condition. Prose describing the work is not.</p>
             <div class="callout warning"><p><b>If the app cannot see the folder, the permission is the cause.</b> Check that the copied folder was selected and that the operating system granted access when it asked. Grant only that folder. Do not widen access to the whole computer to make the message disappear.</p></div>
             <div class="criteria">
               <div class="criterion box box--soft"><b>✓</b><span>The change appears in a diff you can read.</span></div>
@@ -172,17 +184,23 @@
           </article>
 
 <article data-key="first-run-settings" data-rail="First run: set the switches" data-note="Approvals, lists, model picker, visible steps" data-map="Set the switches" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Set the switches before you follow along" data-subtitle="A few settings decide what the agent may change and how much you can see while it works.">
-            <p class="lead">The app now answers and changes files. Before following the rest of the guide, find four settings. Defaults differ by version and installation, so locate each one by what it does. The table below gives the app route and the command line route for each of the five example {{ref:harness|harnesses}}; the docs link under each box is the authority when a label has moved. The OpenCode desktop app's own labels are not documented: its docs cover the terminal, the config files and the Console Policies page. Pick your harness, or choose All to compare.</p>
+            <p class="lead">The app now answers and changes files. Before following the rest of the guide, find four settings. Defaults differ by version and installation, so locate each one by what it does.</p>
+            <p>The table below gives the app route and the command line route for each of the five example {{ref:harness|harnesses}}. The docs link under each box is the authority when a label has moved. The OpenCode desktop app's own labels are not documented: its docs cover the terminal, the config files and the Console Policies page. Pick your harness, or choose All to compare.</p>
             <div data-switches-mount>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Approvals before writes</h3><p>Keep the app asking before it creates, moves, or deletes a file. Automatic approval is reasonable only for a folder you can lose, such as the copy. Notice when the prompt stops appearing.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Allow and deny lists</h3><p>A short list of tools or commands the app may run, and ones it must refuse. Deny deletion for now; the request on {{slide:request}} already says no deletion. Lists are a boundary, not a guarantee; {{ref:safeguards|safeguards}} gives the layers and their limits.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Allow and deny lists</h3><p>A short list of tools or commands the app may run, and ones it must refuse. Deny deletion for now. The request on {{slide:request}} already says no deletion. Lists are a boundary, not a guarantee. {{ref:safeguards|safeguards}} gives the layers and their limits.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">3</span><div><h3>The model picker</h3><p>Shows which model answers and lets you change it. A different model may have different limits and a different data policy, as {{ref:providers|provider choice}} sets out.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">4</span><div><h3>Reasoning and tool steps</h3><p>Turn on reasoning blocks and visible tool calls. Reasoning is the model's intermediate text; tool steps show what was read or run. Both expose part of the {{ref:context|context}} the harness assembled, though not all of it.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">4</span><div><h3>Reasoning and tool steps</h3><p>Turn on reasoning blocks and visible tool calls. Reasoning is the model's intermediate text. Tool steps show what was read or run. Both expose part of the {{ref:context|context}} the harness assembled, though not all of it.</p></div></div>
             </div>
             </div>
-            <div class="callout good"><p><b>Expected result:</b> a write asks for {{ref:review|approval}}, the deny list blocks something when you test it (ask the app to delete a scratch file in the copy and watch it refuse), the picker shows your connected {{ref:model|model}}, and the app shows {{ref:reasoning-effort|reasoning}} or tool steps.</p></div>
-            <p>The rest of the guide runs on the same folder. Keep the copy open and follow along with it; when a slide describes a task or a change, try it there. The next slides explain what the app did when you ran that first small change.</p>
+            <div class="callout good"><p><b>Expected result:</b> all four checks pass.</p><ul class="plain-list">
+              <li>A write asks for {{ref:review|approval}}.</li>
+              <li>The deny list blocks something when you test it (ask the app to delete a scratch file in the copy and watch it refuse).</li>
+              <li>The picker shows your connected {{ref:model|model}}.</li>
+              <li>The app shows {{ref:reasoning-effort|reasoning}} or tool steps.</li>
+            </ul></div>
+            <p>The rest of the guide runs on the same folder. Keep the copy open and follow along with it. When a slide describes a task or a change, try it there. The next slides explain what the app did when you ran that first small change.</p>
           </article>
 
 <article data-key="model" data-rail="What a model does" data-note="And what it cannot do alone" class="slide" data-kicker="UNDERSTAND · THE MODEL" data-title="What the model does, and what it cannot do alone" data-subtitle="The model can interpret the request and propose actions. It does not automatically have access to your computer.">
@@ -197,7 +215,8 @@
           </article>
 
 <article data-key="harness" data-rail="The harness" data-note="The application around the model" class="slide" data-kicker="UNDERSTAND · THE HARNESS" data-title="The harness is the runtime machinery inside an agent" data-subtitle="The agent is the overall system; the harness manages its model interactions, tools, state, and execution.">
-            <p class="lead">The agent is the overall software system pursuing the task. The <span class="kw">harness</span> is the runtime machinery inside it: it prepares {{ref:context|context}} (the information the {{ref:model|model}} receives for one call), calls the model, interprets {{ref:parsing|structured responses}}, checks {{ref:review|permissions}}, invokes {{ref:tools|tools}}, records results, and decides whether to continue. The harness is one part of the agent system, not the model and not the agent itself. Two applications using the same model can behave very differently, because their harnesses assemble context, expose tools, enforce permissions, and run the loop differently. If you only need text back, a chat app is the right tool; this guide is about needing a change in a folder.</p>
+            <p class="lead">The agent is the overall software system pursuing the task. The <span class="kw">harness</span> is the runtime machinery inside it: it prepares {{ref:context|context}} (the information the {{ref:model|model}} receives for one call), calls the model, interprets {{ref:parsing|structured responses}}, checks {{ref:review|permissions}}, invokes {{ref:tools|tools}}, records results, and decides whether to continue. The harness is one part of the agent system, not the model and not the agent itself.</p>
+            <p>Two applications using the same model can behave very differently, because their harnesses assemble context, expose tools, enforce permissions, and run the loop differently. If you only need text back, a chat app is the right tool. This guide is about needing a change in a folder.</p>
             <p>In the Build section, the {{ref:whole-program|program}} you write is the harness.</p>
             <div class="diagram" data-edges="you>agent,agent<>model,agent>tools,tools<>files">
               <div class="diagram-row"><div class="diagram-box" data-node="you"><strong>You</strong><span>Request and constraints</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box emphasis" data-node="agent"><strong>Agent system</strong><span>Uses a harness, model, and tools</span></div><span class="arrow" aria-hidden="true">↔</span><div class="diagram-box" data-node="model"><strong>Model</strong><span>Generates proposals</span></div></div>
@@ -211,7 +230,11 @@
               <div class="step-row box box--md"><span class="step-no">3</span><div><h3>Check the proposal</h3><p>The harness checks whether the tool exists, whether its arguments and paths are valid, and whether it is permitted. This check is the control boundary between a proposal and anything real happening. It is not an infallible guardian: a check can contain a bug and a policy can miss a case, so it reduces risk and cannot guarantee correctness.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">4</span><div><h3>Run and observe</h3><p>The harness invokes the tool, receives its result, retries or stops when a step fails, updates the task state, and decides what happens next.</p></div></div>
             </div>
-            <div class="callout good"><p><b>The division of labor:</b> the model proposes; the harness decides what is allowed and runs it; tools are what touch the outside world. Without the harness, a proposal changes nothing. Without the model, the harness has nothing to decide. Without tools, nothing outside the application changes.</p></div>
+            <div class="callout good"><p><b>The division of labor:</b> the model proposes. The harness decides what is allowed and runs it. Tools are what touch the outside world.</p><ul class="plain-list">
+              <li><b>Without the harness,</b> a proposal changes nothing.</li>
+              <li><b>Without the model,</b> the harness has nothing to decide.</li>
+              <li><b>Without tools,</b> nothing outside the application changes.</li>
+            </ul></div>
             <p>Whether an application suggests or acts is a configuration, not a category: it depends on the tools the harness exposes and the permissions you grant.</p>
           </article>
 
@@ -395,13 +418,15 @@
               <div class="step-row box box--md"><span class="step-no">C</span><div><h3>Use documented API or OAuth credentials</h3><p>A key issued for a program, or OAuth, a sign-in that lets a website ask you to approve another app. Some providers let an independent harness authenticate directly. A credential is only useful where the provider allows that key to be used and what it may charge to it.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">D</span><div><h3>Use another inference provider or gateway</h3><p>Services such as cloud model platforms or aggregators may offer compatible models, different prices, and different data policies.</p></div></div>
             </div>
-            <div class="callout warning"><p><b>Do not assume one credential works everywhere.</b> An ID token identifies a login; an access token authorizes specified access. Neither is automatically a universal API key. Use supported sign-in and credential flows rather than copying private session tokens.</p></div>
+            <div class="callout warning"><p><b>Do not assume one credential works everywhere.</b> An ID token identifies a login. An access token authorizes specified access. Neither is automatically a universal API key. Use supported sign-in and credential flows rather than copying private session tokens.</p></div>
             <h2>Compare the whole task cost</h2>
             <p>A flat {{ref:subscription-economics|subscription}} can be good value for heavy usage. Metered API pricing can be more flexible when usage is occasional or you want to choose cheaper models for routine work and stronger models only when needed. Compare total task cost, quality, latency (waiting time), limits, and data handling, not just the price of one token. {{ref:subscription-economics|Paying for agents}} covers the arrangements people assemble from these parts.</p>
           </article>
 
 <article data-key="delegation" data-rail="Delegation and swarms" data-note="When multiple workers help" class="slide" data-kicker="UNDERSTAND · ORCHESTRATION" data-title="There are several ways to split the work" data-subtitle="Every school splits the same job on the same terms: one owner of the result, and a coordination cost that comes with it.">
-            <p class="lead">Delegation is one idea with several working styles: one {{ref:model|model}} splits work it could not finish alone. Each borrows a shape from human work (a helper, a lead, a team, a crew, an org chart), and each pays for its strengths in tokens, waiting time and {{ref:review|review}}. The author mostly uses the first. That is a preference, not a finding. The tabs below describe the others as their users do, so you can pick the shape that fits how your work splits. Product details come from each vendor's own documentation unless a study is named. Vendor documentation is a first-party claim, not independent evidence.</p>
+            <p class="lead">Delegation is one idea with several working styles: one {{ref:model|model}} splits work it could not finish alone. Each borrows a shape from human work (a helper, a lead, a team, a crew, an org chart), and each pays for its strengths in tokens, waiting time and {{ref:review|review}}.</p>
+            <p>The author mostly uses the first. That is a preference, not a finding. The tabs below describe the others as their users do, so you can pick the shape that fits how your work splits.</p>
+            <p>Product details come from each vendor's own documentation unless a study is named. Vendor documentation is a first-party claim, not independent evidence.</p>
             <div class="diagram" data-edges="coordinator>wa,coordinator>wb,coordinator>wc,wa>integrate,wb>integrate,wc>integrate">
               <div class="diagram-row solo"><div class="diagram-box emphasis" data-node="coordinator"><strong>Coordinator</strong><span>Owns the overall task and graph</span></div></div>
               <div class="diagram-row diagram-fan"><span class="arrow" aria-hidden="true">↙</span><span class="arrow" aria-hidden="true">↓</span><span class="arrow" aria-hidden="true">↘</span></div>
@@ -414,11 +439,11 @@
             <div class="table-wrap school-table-wrap"><table class="school-table">
               <thead><tr><th>School</th><th>Best when</th><th>Main cost</th></tr></thead>
               <tbody>
-                <tr><td data-label="School">Subagents</td><td data-label="Best when">Side tasks that would flood the main chat.</td><td data-label="Main cost">More tokens; no inherited history; write conflicts.</td></tr>
-                <tr><td data-label="School">Orchestrator and verifier</td><td data-label="Best when">Subtasks unknown in advance, such as research.</td><td data-label="Main cost">Anthropic reports 15x chat tokens in its research system; a bottleneck coordinator.</td></tr>
+                <tr><td data-label="School">Subagents</td><td data-label="Best when">Side tasks that would flood the main chat.</td><td data-label="Main cost">More tokens. No inherited history. Write conflicts.</td></tr>
+                <tr><td data-label="School">Orchestrator and verifier</td><td data-label="Best when">Subtasks unknown in advance, such as research.</td><td data-label="Main cost">Anthropic reports 15x chat tokens in its research system. The coordinator is also a bottleneck.</td></tr>
                 <tr><td data-label="School">Agent teams</td><td data-label="Best when">Parallel exploration with one owner per area.</td><td data-label="Main cost">Claude Code's agent teams: experimental, significantly more tokens, no worktree isolation.</td></tr>
-                <tr><td data-label="School">Frameworks and crews</td><td data-label="Best when">Fixed pipelines such as report drafting.</td><td data-label="Main cost">Many model calls; a MAST study of seven frameworks measured 41% to 86.7% failure.</td></tr>
-                <tr><td data-label="School">Org charts and SOPs</td><td data-label="Best when">Auditable, human-legible responsibility.</td><td data-label="Main cost">Role-play adds little; a survey of managers found employee framing lowered errors caught.</td></tr>
+                <tr><td data-label="School">Frameworks and crews</td><td data-label="Best when">Fixed pipelines such as report drafting.</td><td data-label="Main cost">Many model calls. A MAST study of seven frameworks measured 41% to 86.7% failure.</td></tr>
+                <tr><td data-label="School">Org charts and SOPs</td><td data-label="Best when">Auditable, human-legible responsibility.</td><td data-label="Main cost">Role-play adds little. A survey of managers found employee framing lowered errors caught.</td></tr>
               </tbody>
             </table></div>
             <p>Worktree fan-out is not a school. It is a method for allocating a working directory to each worker, and it can be used inside any school above. {{ref:worktrees|Its own slide}} covers it.</p>
@@ -432,7 +457,7 @@
             <div data-schools-mount>
               <p class="caption">Detailed entries, examples and sources appear here when the script runs.</p>
             </div>
-            <p class="caption">Every school gets the same fields, the same space and its strongest case, benefit before cost. The author's preferred school is marked once; it is not weighted in the comparison.</p>
+            <p class="caption">Every school gets the same fields, the same space and its strongest case, benefit before cost. The author's preferred school is marked once. It is not weighted in the comparison.</p>
           </article>
 
 <article data-key="model-capability" data-rail="Judging what a model can do" data-note="Context, benchmarks, cost per task" class="slide" data-kicker="UNDERSTAND · MODEL CAPABILITY" data-title="Judge a model by the cost of a finished task" data-subtitle="A headline score is a starting point. Your own task decides whether a model is good enough.">
@@ -463,7 +488,8 @@
             <h2>The names differ by provider and app</h2>
             <p>The common ladder is none, minimal, low, medium and high, with extra tiers at the top sold as maximum or ultra. Some providers accept a <span class="kw">token budget</span> instead of a name. Each model supports a subset, so read the provider's list for the model you chose. A gateway can normalize the names for you.</p>
             <h2>What it does</h2>
-            <p>The model produces hidden reasoning first, then the visible answer. Those <span class="kw">reasoning tokens</span> are usually billed as output tokens, they add <span class="kw">latency</span>, and on most providers they count against the output limit. Some apps show a summary of the thinking and some show nothing. Whether a provider exposes that summary, reports the tokens separately or counts them in the limit differs between providers; the cost appears on the bill either way.</p>
+            <p>The model produces hidden reasoning first, then the visible answer. Those <span class="kw">reasoning tokens</span> are usually billed as output tokens, they add <span class="kw">latency</span>, and on most providers they count against the output limit.</p>
+            <p>Some apps show a summary of the thinking and some show nothing. Whether a provider exposes that summary, reports the tokens separately or counts them in the limit differs between providers. The cost appears on the bill either way.</p>
             <h2>Raise it or drop it</h2>
             <div class="two-col">
               <div class="mini-card box box--md"><span class="tag">RAISE</span><h3>Work that needs planning</h3><p>Multi-step planning, ambiguous debugging, subtle review, and any step where a wrong answer is expensive.</p></div>
@@ -472,7 +498,13 @@
             <h2>The trap: overthinking</h2>
             <p>More thinking is not steadily better. A 2024 study found that models reviewing their own reasoning without outside feedback make it worse, not better (<a href="https://doi.org/10.48550/arxiv.2310.01798" target="_blank" rel="noopener">arXiv 2310.01798</a>, ICLR 2024). A NeurIPS 2025 paper, “Does Thinking More Always Help?”, reports accuracy rising from 82.2% to 87.3% and then falling to 70.3% as average thinking tokens grew from 385 to 1,100 to 15,980 (<a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/fc067ac218430c409d6f65403328f740-Abstract-Conference.html" target="_blank" rel="noopener">NeurIPS 2025</a>). Past a point, more effort turns a correct answer into a wrong one: the model can second-guess a right answer or reinforce its own wrong assumption.</p>
             <h2>The method</h2>
-            <p>Start at the default or a middle level. Run your own task. Keep the lowest level that passes your bar. Lower it first when cost or latency is too high, and raise the output limit or lower the effort when an answer is cut off. Compare models at the same level: {{ref:model-capability|capability}} numbers mean little without it. The level is one more input to {{ref:model-routing|routing}}, and one more line in {{ref:subscription-economics|the bill}}.</p>
+            <div class="steps">
+              <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Baseline</h3><p>Start at the default or a middle level. Run your own task.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Floor</h3><p>Keep the lowest level that passes your bar.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">3</span><div><h3>Trim</h3><p>Lower it first when cost or latency is too high, and raise the output limit or lower the effort when an answer is cut off.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">4</span><div><h3>Compare</h3><p>Compare models at the same level: {{ref:model-capability|capability}} numbers mean little without it.</p></div></div>
+            </div>
+            <p>The level is one more input to {{ref:model-routing|routing}}, and one more line in {{ref:subscription-economics|the bill}}.</p>
           </article>
 
 <article data-key="model-routing" data-rail="Choosing a model per task" data-note="Routing, fallback, trade-offs" class="slide" data-kicker="UNDERSTAND · MODEL ROUTING" data-title="Send each task to the model it needs" data-subtitle="Different steps require different strengths. Routing chooses which model answers each one.">
