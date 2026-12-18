@@ -18,6 +18,7 @@ COUNTS = CONTENT / "counts.json"
 OUT = ROOT / "dist" / "agenting.html"
 VERSION = ROOT / "dist" / "version.json"
 LOG_DEPTH = 30
+STATIC_ASSETS = ["favicon.svg", "favicon-32.png", "apple-touch-icon.png"]
 INCLUDE = re.compile(r"<!--@include:([^>]+?)-->")
 LINK = re.compile(r'<link rel="stylesheet" href="([^"]+)">')
 SCRIPT = re.compile(r'<script src="([^"]+)"></script>')
@@ -572,6 +573,8 @@ def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT, "w", encoding="utf-8", newline="") as output_file:
         output_file.write(html)
+    for name in STATIC_ASSETS:
+        (OUT.parent / name).write_bytes((SRC / "assets" / name).read_bytes())
     version = {"sha": stamp[0]["sha"] if stamp else None, "log": stamp or []}
     with open(VERSION, "w", encoding="utf-8", newline="") as version_file:
         version_file.write(json.dumps(version) + "\n")
