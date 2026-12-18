@@ -385,16 +385,33 @@ else:
 </article>
 
 <article data-key="folder-loop" data-tip="Maps each phase of the folder example to a function in the loop and names the extra check each one needs." data-rail="Back to the folder" data-note="The running example mapped to functions" class="slide" data-kicker="BUILD · BACK TO THE FOLDER" data-title="The same loop, with the folder's {{word:files}} files" data-subtitle="Each step in the running example is one function in your loop, plus the small addition it still needs.">
-  <p class="lead">The first half of the guide described an AI app that {{ref:inspect|inspects}} a folder, {{ref:classify|classifies}} the files, {{ref:plan|plans}}, asks for {{ref:review|review}}, then acts and verifies. The {{ref:loop|loop}} from {{slide:loop}} covers Inspect, Act and Verify. The other three phases are small additions you make around it. Here is the mapping.</p>
-  <div class="table-wrap"><table><thead><tr><th>Running example phase</th><th>What it is in your loop</th><th>What it has to be careful about</th></tr></thead><tbody>
-    <tr><td>Inspect</td><td>A <code class="inline-code box box--xs box--soft">list_folder</code> tool that returns names, types and sizes. In the walkthrough it is a two-file mock; a real one lists the folder's {{word:files}} files.</td><td>Reads {{ref:inspect|metadata}} first. Cheap, and nothing leaves the machine.</td></tr>
-    <tr><td>Classify</td><td>The model's reply, constrained to a small set of labels</td><td>It can be confidently wrong. Keep a <code class="inline-code box box--xs box--soft">review</code> label instead of forcing a guess.</td></tr>
-    <tr><td>Plan</td><td>A reply containing a list of actions</td><td>Validate the whole list before running any of it.</td></tr>
-    <tr><td>Review</td><td>Print the plan, then read one line from the keyboard. This is the call you would add.</td><td>It is a function call, not a prompt. The answer comes from the person at the keyboard, not from the model.</td></tr>
-    <tr><td>Act</td><td><code class="inline-code box box--xs box--soft">move_file</code> with the checks from {{slide:mock-tool}}: name listed, inside the base folder, destination free</td><td>Refuse an unlisted name or a path outside the folder. Refuse to overwrite. Never delete.</td></tr>
-    <tr><td>Verify</td><td>Call <code class="inline-code box box--xs box--soft">list_folder</code> again afterwards</td><td>Do not accept the model's claim that it worked.</td></tr>
-  </tbody></table></div>
-  <p>These two calls are not in the loop on {{slide:whole-program}} yet. They are the ones you would add:</p>
+  <p class="lead">The first half of the guide described an AI app that {{ref:inspect|inspects}} a folder, {{ref:classify|classifies}} the files, {{ref:plan|plans}}, asks for {{ref:review|review}}, then acts and verifies.</p>
+  <div class="diagram">
+    <div class="diagram-row">
+      <div class="diagram-box emphasis"><strong>Inspect</strong><span>list_folder</span></div>
+      <span class="arrow">→</span>
+      <div class="diagram-box"><strong>Classify</strong><span>the model's labels</span></div>
+      <span class="arrow">→</span>
+      <div class="diagram-box"><strong>Plan</strong><span>a list of actions</span></div>
+    </div>
+    <div class="diagram-row">
+      <div class="diagram-box"><strong>Review</strong><span>a human answers</span></div>
+      <span class="arrow">→</span>
+      <div class="diagram-box emphasis"><strong>Act</strong><span>move_file, with checks</span></div>
+      <span class="arrow">→</span>
+      <div class="diagram-box emphasis"><strong>Verify</strong><span>list_folder again</span></div>
+    </div>
+    <div class="diagram-return"><span class="arrow">↩</span><span>The {{ref:loop|loop}} from {{slide:loop}} covers <b>Inspect, Act and Verify</b>. <b>Classify, Plan and Review</b> are small additions you make around it.</span></div>
+  </div>
+  <div class="three-col">
+    <div class="mini-card box box--md"><span class="tag">INSPECT</span><h3>list_folder, a tool</h3><p>Returns names, types and sizes. In the walkthrough it is a two-file mock; a real one lists the folder's {{word:files}} files.</p><p>Reads {{ref:inspect|metadata}} first. Cheap, and nothing leaves the machine.</p></div>
+    <div class="mini-card box box--md"><span class="tag">CLASSIFY</span><h3>The model's reply</h3><p>Constrained to a small set of labels. It can be confidently wrong. Keep a <code class="inline-code box box--xs box--soft">review</code> label instead of forcing a guess.</p></div>
+    <div class="mini-card box box--md"><span class="tag">PLAN</span><h3>A list of actions</h3><p>A reply containing a list of actions. Validate the whole list before running any of it.</p></div>
+    <div class="mini-card box box--md"><span class="tag">REVIEW</span><h3>A human at the keyboard</h3><p>Print the plan, then read one line from the keyboard. This is the call you would add. It is a function call, not a prompt. The answer comes from the person at the keyboard, not from the model.</p></div>
+    <div class="mini-card box box--md"><span class="tag">ACT</span><h3>move_file, with checks</h3><p>With the checks from {{slide:mock-tool}}: name listed, inside the base folder, destination free. Refuse an unlisted name or a path outside the folder. Refuse to overwrite. Never delete.</p></div>
+    <div class="mini-card box box--md"><span class="tag">VERIFY</span><h3>list_folder, again</h3><p>Call <code class="inline-code box box--xs box--soft">list_folder</code> again afterwards. Do not accept the model's claim that it worked.</p></div>
+  </div>
+  <p>These two calls are not in the loop on {{slide:whole-program}} yet:</p>
   <div class="code" data-lang="python">
     <div class="code-line"><span class="code-text">for step in plan["actions"]:
     print("will", step["action"], step["file"], "->", step["to"])</span><span class="code-note">Show the plan before anything happens. This is the preview the running example describes.</span></div>
@@ -465,13 +482,30 @@ invoice_042.pdf</pre></div>
 
 <article data-key="data-edges" data-tip="Lists what leaves the machine at each boundary: prompts to the provider, tool arguments to the service, and results back again." data-rail="What leaves your machine" data-note="The double edge" class="slide" data-kicker="BUILD · WHAT LEAVES YOUR MACHINE" data-title="The double edge: what leaves your machine" data-subtitle="Connecting a tool to an external service is also a decision about where your data goes.">
   <p class="lead">The moment a {{ref:tools|tool call}} crosses a network boundary, two separate things happen: your <span class="kw">prompt</span> goes to the inference {{ref:providers|provider}}, and the tool arguments go to the service. Connecting everything is convenient. It is also a description of what you are now sending.</p>
-  <div class="table-wrap"><table><thead><tr><th>What is sent</th><th>To whom</th><th>When</th></tr></thead><tbody>
-    <tr><td>The prompt and every message in the list</td><td>The inference provider</td><td>Every call. This includes tool results from {{ref:context-grows|earlier turns}}.</td></tr>
-    <tr><td>The tool name and its arguments</td><td>The connector or service</td><td>When your program calls the tool.</td></tr>
-    <tr><td>File names, folder paths, document excerpts</td><td>Whichever of the two asked for them</td><td>As soon as they are put into a message or an argument.</td></tr>
-    <tr><td>The tool's result</td><td>Back to the inference provider, on the next call</td><td>Because you fed it into the message list.</td></tr>
-  </tbody></table></div>
-  <div class="callout"><h3>Every boundary is a decision</h3><p>In the folder example: the file <em>names</em> go to the {{ref:model|model}} when you list them. The file <em>contents</em> go if you extract text from them. The result of a cloud listing goes back into the model's {{ref:context|context}} on the next turn. None of that is hidden, and none of it is a reason to refuse. But "I connected my documents to an agent" means exactly this, and you should be able to say what you are sending.</p></div>
+  <div class="diagram cols-2">
+    <div class="diagram-row">
+      <div class="diagram-box"><strong>Your loop</strong><span>prompt and message list</span></div>
+      <span class="arrow">→</span>
+      <div class="diagram-box emphasis"><strong>Inference provider</strong><span>every call</span></div>
+    </div>
+    <div class="diagram-row">
+      <div class="diagram-box"><strong>Your loop</strong><span>tool name and arguments</span></div>
+      <span class="arrow">→</span>
+      <div class="diagram-box emphasis"><strong>Connector or service</strong><span>when the tool is called</span></div>
+    </div>
+    <div class="diagram-return"><span class="arrow">↩</span><span><b>The tool's result</b> returns to the message list and reaches the inference provider on the next call</span></div>
+  </div>
+  <div class="two-col">
+    <div class="mini-card box box--md"><span class="tag">TO THE INFERENCE PROVIDER</span><h3>The prompt and every message in the list</h3><p>Every call. This includes tool results from {{ref:context-grows|earlier turns}}.</p></div>
+    <div class="mini-card box box--md"><span class="tag">TO THE CONNECTOR OR SERVICE</span><h3>The tool name and its arguments</h3><p>When your program calls the tool.</p></div>
+    <div class="mini-card box box--md"><span class="tag">TO WHICHEVER ASKED FOR THEM</span><h3>File names, folder paths, document excerpts</h3><p>As soon as they are put into a message or an argument.</p></div>
+    <div class="mini-card box box--md"><span class="tag">BACK TO THE INFERENCE PROVIDER</span><h3>The tool's result</h3><p>On the next call, because you fed it into the message list.</p></div>
+  </div>
+  <div class="callout"><h3>Every boundary is a decision</h3><p>In the folder example:</p><ul class="plain-list">
+    <li>The file <em>names</em> go to the {{ref:model|model}} when you list them.</li>
+    <li>The file <em>contents</em> go if you extract text from them.</li>
+    <li>The result of a cloud listing goes back into the model's {{ref:context|context}} on the next turn.</li>
+  </ul><p>None of that is hidden, and none of it is a reason to refuse. But "I connected my documents to an agent" means exactly this, and you should be able to say what you are sending.</p></div>
   <div class="two-col">
     <div class="mini-card box box--md"><span class="tag">WHAT YOU CAN CONTROL</span><h3>Before it leaves</h3><p>What you include in the message. Which provider you call. Whether a tool runs locally. What you redact first. Whether the action is allowed at all.</p></div>
     <div class="mini-card box box--md"><span class="tag">WHAT YOU CANNOT CONTROL AFTERWARDS</span><h3>Once it is sent</h3><p>Retention, logs, who processes it downstream, and whatever the provider's policy allows. You are relying on terms, not on architecture.</p></div>
