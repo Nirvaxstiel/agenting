@@ -49,7 +49,7 @@
   const railPane = byId('railGroups');
   const inspector = document.querySelector('.inspector');
   const inspectorHome = document.querySelector('.inspector-column') || shell;
-  const slideHead = document.querySelector('.slide-head');
+  const slideBody = document.querySelector('.slide-content');
   const tablist = document.querySelector('.inspector-tabs');
   const inspectorTabs = [...document.querySelectorAll('.inspector-tab')];
   const mobileQuery = window.matchMedia('(max-width: 760px)');
@@ -290,12 +290,13 @@
     document.querySelectorAll('.nav-group').forEach((group) => { group.open = group.dataset.track === activeTrack; });
   }
 
-  /* Below 760px the inspector sits directly after the slide head so the
-     reader meets Related, Roadblocks and State before the long body. */
+  /* One column below 760px: the slide body reads first and the inspector
+     follows it. Sitting between the head and the body pushed the point being
+     explained below the fold on every slide. */
   function dockInspector() {
     if (!inspector) return;
     if (mobileQuery.matches) {
-      if (slideHead && slideHead.nextElementSibling !== inspector) slideHead.after(inspector);
+      if (slideBody && slideBody.nextElementSibling !== inspector) slideBody.after(inspector);
     } else if (inspector.parentElement !== inspectorHome) {
       inspectorHome.append(inspector);
     }

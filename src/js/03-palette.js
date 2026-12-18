@@ -172,7 +172,9 @@
     palette.hidden = false;
     input.setAttribute('aria-expanded', 'true');
     input.value = '';
-    input.focus();
+    /* A hovering pointer is a mouse; a touch keyboard would cover the results
+       before the reader has chosen anything. Tap the field to type. */
+    if (window.matchMedia('(hover: hover)').matches) input.focus();
     refresh();
   }
 
