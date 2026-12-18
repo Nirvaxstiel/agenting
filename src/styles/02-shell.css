@@ -112,7 +112,7 @@
 .phase-step span:last-child { color: var(--ink-5); font-size: var(--fs-xs); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wider); text-shadow: var(--shadow-label); text-transform: uppercase; }
 .phase-step.active span:last-child { color: var(--marker-ink); }
 .phase-step.active span:last-child::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: .3rem; background: var(--marker); vertical-align: .04em; }
-.deck-card { flex: 1 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; overflow-anchor: none; }
+.deck-card { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; overflow-anchor: none; }
 .deck-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* Double rule under the head: the 50px geometric bar band (--rule-bars: a 10px
    bar then two 4px sub-bars) above a hairline, both pinned to the bottom edge.
@@ -136,7 +136,7 @@
 .slide-head h1:focus { outline: none; }
 .slide-head h1::after { content: ""; display: block; width: 4.5rem; height: 3px; margin-top: var(--s5); border-radius: var(--r-pill); background: var(--accent); }
 .slide-subtitle { max-width: 830px; margin: var(--s5) 0 0; color: var(--ink-3); font-size: var(--fs-base); }
-.slide-content { min-height: 390px; padding: clamp(1.25rem,3vw,2.6rem); }
+.slide-content { flex: 1 0 auto; min-height: 390px; padding: clamp(1.25rem,3vw,2.6rem); }
 .slide { display: none; }
 .slide.active { display: block; }
 .slide-content h2 { margin: var(--s8) 0 var(--s3); font-size: var(--fs-xl); letter-spacing: var(--tracking-tight); }

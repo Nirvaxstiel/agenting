@@ -83,9 +83,9 @@
       .cmdk { max-height: 86vh; }
       .cmdk-foot span:last-child { display: none; }
     }
-/* Above the mobile breakpoint the column is wide enough for word-processor
-   justification; below it, long lines space too loosely. */
-@media (min-width: 761px) {
-  .slide-content p, .slide-content li { text-align: justify; }
+/* Only the wide desktop column is justified, and hyphenation keeps the word
+   gaps even: a narrower column stretches a line into rivers. */
+@media (min-width: 1121px) {
+  .slide-content p, .slide-content li { text-align: justify; hyphens: auto; hyphenate-limit-chars: 7 4 3; }
 }
 
