@@ -302,6 +302,14 @@ def load_schools():
     for sid, school in data.items():
         if not isinstance(school, dict):
             raise BuildError(f"schools.data.js: school '{sid}' must be an object")
+        unknown = [key for key in school if key not in set(SCHOOL_FIELDS) | {"recommended"}]
+        if unknown:
+            raise BuildError(f"schools.data.js: school '{sid}' has unknown field(s): {', '.join(unknown)}")
+        expected = list(SCHOOL_FIELDS)
+        if "recommended" in school:
+            expected.insert(1, "recommended")
+        if list(school.keys()) != expected:
+            raise BuildError(f"schools.data.js: school '{sid}' fields must be in the order {', '.join(expected)}")
         for field in SCHOOL_FIELDS:
             value = school.get(field)
             if not isinstance(value, str) or not value.strip():
