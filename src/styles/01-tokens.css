@@ -234,8 +234,8 @@
    same tokens: inline code is accent ink on --t-chip-bg, strong text is
    --t-strong, the .kw span is accent ink at semibold while the .kw.ref link
    adds the 2px --marker underline, h3 and th take accent-dark and marker-ink,
-   list markers take the accent. The faintest
-   text step is lifted to clear 4.5:1 in both themes. */
+   list markers take the accent. The faintest text step is lifted to clear
+   4.5:1 in both themes. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
