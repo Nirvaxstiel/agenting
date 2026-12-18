@@ -7,14 +7,26 @@
 .diagram-edge-layer polygon { fill: currentColor; stroke: none; }
 @keyframes diagram-edge-draw { to { stroke-dashoffset: 0; } }
 @keyframes diagram-edge-head { from { opacity: 0; } to { opacity: 1; } }
+@keyframes diagram-edge-label-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: no-preference) {
   .diagram--draw .diagram-edge-layer path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: diagram-edge-draw var(--dur-edge) var(--ease) forwards; }
   .diagram--draw .diagram-edge-layer polygon { opacity: 0; animation: diagram-edge-head var(--dur-edge-head) linear var(--delay-edge-head) forwards; }
+  .diagram--draw .diagram-edge-label { animation: diagram-edge-label-in var(--dur-mid) var(--ease) var(--delay-edge-head) both; }
 }
+/* An optional edge label, declared with data-edge-labels on the diagram:
+   the words sit on a surface-coloured plate at the middle of their path so
+   the stroke passes behind them. Both fills come from theme tokens. */
+.diagram-edge-label rect { fill: var(--surface); stroke: var(--line); stroke-width: 1; }
+.diagram-edge-label text { fill: var(--ink-3); font-size: var(--fs-xs); font-weight: var(--weight-semibold); }
+/* The plan's three branches are a set, not a choice: branch-join chips sit
+   in the gaps between the cards, and stack between them on a phone. */
+.diagram .branch-grid.diagram-set { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; }
+.diagram .branch-grid.diagram-set > .branch-join { justify-self: center; }
 /* On a phone the measured SVG layer is dropped: the nodes stack in reading
    order (07-responsive.css) and the markup's arrow glyphs, hidden above,
    carry the direction between them. */
 @media (max-width: 760px) {
   .diagram-edge-layer { display: none; }
   .diagram--edges .arrow { visibility: visible; }
+  .diagram .branch-grid.diagram-set { grid-template-columns: minmax(0, 1fr); }
 }

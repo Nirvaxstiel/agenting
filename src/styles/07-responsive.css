@@ -59,6 +59,27 @@
       .diagram-row.diagram-fan > .arrow { display: none; }
       .diagram-row.diagram-fan > .arrow:nth-child(2) { display: block; }
       .diagram-box { max-width: none; min-height: 64px; padding: var(--s4) var(--s5); }
+      /* The harness diagram keeps its branches on a phone instead of reading
+         as one flat list. The model is a side input to the agent system, so it
+         hangs off the agent on an indented rail; the tools and files boxes
+         stay a stacked pair on their own rail, linked by the bidirectional
+         arrow. A rail is the left border of the arrow cell in the first
+         column. Desktop is untouched: all of this lives in the breakpoint. */
+      .diagram-harness > .diagram-row:first-child { grid-template-columns: 1.5rem minmax(0, 1fr); column-gap: .55rem; }
+      .diagram-harness > .diagram-row:first-child > :nth-child(1),
+      .diagram-harness > .diagram-row:first-child > :nth-child(2),
+      .diagram-harness > .diagram-row:first-child > :nth-child(3) { grid-column: 1 / -1; }
+      .diagram-harness > .diagram-row:first-child > .arrow:nth-of-type(2) { grid-column: 1; justify-self: stretch; display: grid; place-items: center; }
+      .diagram-harness > .diagram-row:first-child > [data-node="model"] { grid-column: 2; position: relative; }
+      /* The rail is a pseudo-element on the box, not a border on the arrow
+         cell: the arrow glyph is rotated 90 degrees, and a border on it would
+         turn sideways with the glyph. */
+      .diagram-harness > .diagram-row:first-child > [data-node="model"]::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(-1.5rem - .55rem - 1px); width: 1px; background: var(--line-strong); }
+      .diagram-harness > .diagram-row.from-2 { position: relative; grid-template-columns: 1.5rem minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: .55rem; }
+      .diagram-harness > .diagram-row.from-2 > [data-node="tools"] { grid-column: 2; grid-row: 1; }
+      .diagram-harness > .diagram-row.from-2 > [data-node="files"] { grid-column: 2; grid-row: 3; }
+      .diagram-harness > .diagram-row.from-2 > .arrow { grid-column: 1; grid-row: 1 / 4; justify-self: stretch; display: grid; place-items: center; }
+      .diagram-harness > .diagram-row.from-2::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: var(--line-strong); }
       .route-row { grid-template-columns: 34px minmax(0,1fr); }
       .route-state { grid-column: 2; }
       /* The school comparison stacks into cards under 760px so every cell

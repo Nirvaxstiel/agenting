@@ -9,6 +9,8 @@
   const HEAD_HALF_WIDTH = 4.2;
   const LANE_INSET = 7;
   const LANE_SPACING = 4;
+  const LABEL_PAD_X = 5;
+  const LABEL_PAD_Y = 2;
 
   const round = (value) => Math.round(value * 10) / 10;
 
@@ -21,6 +23,79 @@
       if (match[2] === '<>') edges.push([match[3], match[1]]);
     });
     return edges;
+  }
+
+  /* Optional labels, declared on the same element as a sibling attribute:
+     data-edge-labels="from>to:label text|from>to:another label". A label
+     names the connection, so a "<>" pair labels both directions. Parts that
+     do not match the shape are ignored, and a diagram without the attribute
+     gets an empty map. */
+  function parseLabels(list) {
+    const labels = new Map();
+    String(list || '').split('|').forEach((part) => {
+      const match = part.trim().match(/^([\w-]+)(<>|>)([\w-]+)\s*:\s*([\s\S]+)$/);
+      if (!match) return;
+      const text = match[4].trim();
+      if (!text) return;
+      labels.set(`${match[1]}>${match[3]}`, text);
+      if (match[2] === '<>') labels.set(`${match[3]}>${match[1]}`, text);
+    });
+    return labels;
+  }
+
+  function makeLabel(text) {
+    const group = document.createElementNS(SVG_NS, 'g');
+    group.setAttribute('class', 'diagram-edge-label');
+    group.style.visibility = 'hidden';
+    const rect = document.createElementNS(SVG_NS, 'rect');
+    const label = document.createElementNS(SVG_NS, 'text');
+    label.setAttribute('text-anchor', 'middle');
+    label.setAttribute('dominant-baseline', 'central');
+    label.textContent = text;
+    group.append(rect, label);
+    return { group, rect, label };
+  }
+
+  /* The label sits at the middle of its path on a surface-coloured plate, so
+     the stroke passes behind the words. It is measured while hidden by
+     visibility (display:none would give no box to measure). */
+  function placeLabel(label, path, width, height) {
+    const length = path.getTotalLength ? path.getTotalLength() : 0;
+    if (!length) {
+      label.group.style.visibility = 'hidden';
+      return;
+    }
+    const point = path.getPointAtLength(length / 2);
+    let textWidth = 0;
+    let textHeight = 0;
+    try {
+      const bounds = label.label.getBBox();
+      textWidth = bounds.width;
+      textHeight = bounds.height;
+      const advance = label.label.getComputedTextLength ? label.label.getComputedTextLength() : 0;
+      if (advance > textWidth) textWidth = advance;
+    } catch (error) {
+      textWidth = 0;
+    }
+    if (!textWidth) {
+      label.group.style.visibility = 'hidden';
+      return;
+    }
+    if (!textHeight) textHeight = 12;
+    const plateWidth = textWidth + LABEL_PAD_X * 2;
+    const plateHeight = textHeight + LABEL_PAD_Y * 2;
+    const halfWidth = plateWidth / 2;
+    const halfHeight = plateHeight / 2;
+    const maxX = Math.max(halfWidth, width - halfWidth);
+    const maxY = Math.max(halfHeight, height - halfHeight);
+    const x = Math.min(Math.max(point.x, halfWidth), maxX);
+    const y = Math.min(Math.max(point.y, halfHeight), maxY);
+    label.rect.setAttribute('x', round(-halfWidth));
+    label.rect.setAttribute('y', round(-halfHeight));
+    label.rect.setAttribute('width', round(plateWidth));
+    label.rect.setAttribute('height', round(plateHeight));
+    label.group.setAttribute('transform', `translate(${round(x)} ${round(y)})`);
+    label.group.style.visibility = 'visible';
   }
 
   function rectsOf(item, origin) {
@@ -187,6 +262,7 @@
       }
       item.parts[i].path.setAttribute('d', route.pathData);
       item.parts[i].head.setAttribute('points', route.arrowPoints);
+      if (item.parts[i].label) placeLabel(item.parts[i].label, item.parts[i].path, width, element.clientHeight);
     });
     if (!item.drawn) {
       item.drawn = true;
@@ -197,6 +273,7 @@
   function setup(element) {
     const edges = parseEdges(element.getAttribute('data-edges'));
     if (!edges.length) return null;
+    const labels = parseLabels(element.getAttribute('data-edge-labels'));
     const nodes = new Map();
     element.querySelectorAll('[data-node]').forEach((node) => nodes.set(node.getAttribute('data-node'), node));
     if (edges.some((pair) => !nodes.has(pair[0]) || !nodes.has(pair[1]))) return null;
@@ -209,7 +286,14 @@
       path.setAttribute('pathLength', '1');
       const head = document.createElementNS(SVG_NS, 'polygon');
       svg.append(path, head);
-      return { path, head };
+      return { path, head, label: null };
+    });
+    /* Labels go last so every stroke and arrowhead stays under the plates. */
+    edges.forEach((pair, i) => {
+      const text = labels.get(`${pair[0]}>${pair[1]}`);
+      if (!text) return;
+      parts[i].label = makeLabel(text);
+      svg.append(parts[i].label.group);
     });
     element.append(svg);
     element.classList.add('diagram--edges');
