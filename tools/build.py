@@ -19,6 +19,7 @@ OUT = ROOT / "dist" / "agenting.html"
 VERSION = ROOT / "dist" / "version.json"
 LOG_DEPTH = 30
 STATIC_ASSETS = ["favicon.svg", "favicon-32.png", "apple-touch-icon.png"]
+IMAGE_MIME = {".webp": "image/webp", ".png": "image/png", ".svg": "image/svg+xml"}
 INCLUDE = re.compile(r"<!--@include:([^>]+?)-->")
 LINK = re.compile(r'<link rel="stylesheet" href="([^"]+)">')
 SCRIPT = re.compile(r'<script src="([^"]+)"></script>')
@@ -57,8 +58,9 @@ def inline_image(match):
     path = SRC / match.group(2)
     if not path.exists():
         return match.group(0)
+    mime = IMAGE_MIME.get(path.suffix, "image/webp")
     encoded = base64.b64encode(path.read_bytes()).decode("ascii")
-    return match.group(1) + "data:image/webp;base64," + encoded + match.group(3)
+    return match.group(1) + f"data:{mime};base64," + encoded + match.group(3)
 
 
 def inline_font(match):

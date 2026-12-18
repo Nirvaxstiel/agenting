@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Draw the site mark and write it as the favicon set: a 32-unit square tile in
-ink with the accent loop, an arrowhead that closes it, and the state block it
-keeps. Outputs src/assets/favicon.svg, favicon-32.png and apple-touch-icon.png.
+"""Draw the site mark and write it as the favicon set: an ouroboros square, the
+loop closed on itself with one crease where the band folds over its own start,
+and the state block it keeps. Outputs src/assets/favicon.svg, favicon-32.png and
+apple-touch-icon.png.
 
 The geometry is written once here; the SVG and the PNGs rasterise the same
 shapes so the small sizes cannot drift from the vector."""
@@ -16,22 +17,16 @@ SIZE = 32
 TILE = (11, 15, 20)
 MARK = (0, 255, 159)
 
-# The loop is the square path M24 14 V24 H8 V8 H15 with a 4-unit stroke and
-# square caps; the arrowhead closes the gap at the top right.
-LOOP_RECTS = [
-    (22, 12, 26, 26),
-    (6, 22, 26, 26),
-    (6, 6, 10, 26),
-    (6, 6, 17, 10),
-]
-ARROW = [(15, 3.5), (27.5, 8), (15, 12.5)]
-STATE = (13, 13, 19, 19)
+RING_OUTER = (6, 6, 26, 26)
+RING_INNER = (10, 10, 22, 22)
+STATE = (13.5, 13.5, 18.5, 18.5)
+CREASE = [(20.6, 7.2), (22.4, 7.2), (25.4, 10.2), (25.4, 12)]
 
 SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <rect width="32" height="32" fill="#0b0f14"/>
-  <path d="M24 14V24H8V8H15" fill="none" stroke="#00ff9f" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter"/>
-  <polygon points="15,3.5 27.5,8 15,12.5" fill="#00ff9f"/>
-  <rect x="13" y="13" width="6" height="6" fill="#00ff9f"/>
+  <path d="M8 8H24V24H8Z" fill="none" stroke="#00ff9f" stroke-width="4" stroke-linejoin="miter"/>
+  <polygon points="20.6,7.2 22.4,7.2 25.4,10.2 25.4,12" fill="#0b0f14"/>
+  <rect x="13.5" y="13.5" width="5" height="5" fill="#00ff9f"/>
 </svg>
 """
 
@@ -41,18 +36,20 @@ def in_rect(x, y, box):
     return left <= x <= right and top <= y <= bottom
 
 
-def in_triangle(x, y, points):
-    (x1, y1), (x2, y2), (x3, y3) = points
-    d1 = (x - x2) * (y1 - y2) - (x1 - x2) * (y - y2)
-    d2 = (x - x3) * (y2 - y3) - (x2 - x3) * (y - y3)
-    d3 = (x - x1) * (y3 - y1) - (x3 - x1) * (y - y1)
-    return not ((d1 < 0 or d2 < 0 or d3 < 0) and (d1 > 0 or d2 > 0 or d3 > 0))
+def in_polygon(x, y, points):
+    inside = False
+    for (x1, y1), (x2, y2) in zip(points, points[1:] + points[:1]):
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+            inside = not inside
+    return inside
 
 
 def in_mark(x, y):
-    if in_triangle(x, y, ARROW):
+    if in_polygon(x, y, CREASE):
+        return False
+    if in_rect(x, y, STATE):
         return True
-    return any(in_rect(x, y, box) for box in LOOP_RECTS + [STATE])
+    return in_rect(x, y, RING_OUTER) and not in_rect(x, y, RING_INNER)
 
 
 def rasterise(size, samples=4):
