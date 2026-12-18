@@ -104,7 +104,7 @@
             <p class="muted small">This is a teaching example. The filenames and eventual outcome are illustrative. No files on your computer are accessed or changed by this page. To try the task yourself, the first run starts with {{ref:first-run-install|installing one harness on a copy of this folder}}.</p>
           </article>
 
-<article data-key="first-run-install" data-rail="First run: install" data-note="Open a copy of the example folder" data-map="Install one harness" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Install one harness and open a folder" data-subtitle="The first run needs one AI app, one copy of the example folder, and a window that shows both.">
+<article data-key="first-run-install" data-rail="First run: install" data-note="Open a copy of the example folder" data-map="Install one harness" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Install one harness and open a folder" data-subtitle="The first run needs one AI app, one copy of a folder you can lose, and a window that shows both.">
             <p class="lead">An AI app with a {{ref:harness|harness}} repeatedly calls the {{ref:model|model}} in the cloud. One call may not finish the task. The app sends the result back to the model and continues until the work is done. That repeat is the loop: ask the model, act on its answer, check the result, then ask again. Installing one is the only setup step this run asks: one AI app and one copy of the example folder from {{ref:request|your first agent task}}, with no configuration. In this example we use OpenCode: it has a desktop app and a free tier. The table below compares the options.</p>
             <h2>Which AI app?</h2>
             <p>The names below are the ones whose current docs this guide could check. The list is not exhaustive. They are examples of a kind of thing, not a ranking: read the left column, which is the part that stays true, and treat the middle column as a snapshot as of December 2026. The guide has no benchmarks of its own, so it names kinds and leaves the comparison to your task.</p>
@@ -116,8 +116,8 @@
               <tr><td>A more persistent, extensible assistant</td><td>Hermes, OpenClaw, OpenHands</td><td>Worth investigating when you want longer-lived workflows, integrations, or broader {{ref:delegation|orchestration}}.</td></tr>
             </tbody></table></div>
             <p class="muted small">These are starting points to investigate, not a guarantee of current plan features. Check each project's official documentation, supported authentication methods, permissions, and data policies before connecting sensitive work.</p>
-            <h2>Get the copy ready first</h2>
-            <p>Copy the folder first: the {{word:files}} example files from {{ref:request|your first agent task}}, or any folder you can lose. Never point a first run at your Downloads folder. A wrong move then costs nothing. Name the copy something obvious. This slide and the rest of the route call it the copy.</p>
+            <h2>If you want to follow along</h2>
+            <p>The route follows one folder from start to finish. To follow it yourself, make a copy of a folder you can lose. The {{word:files}} example files from {{ref:request|your first agent task}} give you the same story, and any scratch folder with a few files in it works just as well: twelve files is not a rule. Never point a first run at your Downloads folder. The point is that nothing in the copy matters, so a wrong move costs nothing. Name it something obvious. This slide and the rest of the route call it the copy.</p>
             <h2>Install, launch, open</h2>
             <div class="guides" data-guides-mount>
               <div class="steps">
@@ -154,12 +154,12 @@
               <li><b>Whether inputs are retained.</b></li>
               <li><b>What else they are used for.</b></li>
             </ul>
-            <p>Where the policy is unclear, keep confidential material out of the folder. The copy of the example folder holds harmless files for this reason. {{ref:data-edges|What leaves your machine}} lists what a call carries. A model never touches your files. A program you installed does, under {{ref:review|permissions}} you set, on a copy you can lose.</p>
+            <p>Where the policy is unclear, keep confidential material out of the folder. Your copy holds harmless files for this reason. {{ref:data-edges|What leaves your machine}} lists what a call carries. A model never touches your files. A program you installed does, under {{ref:review|permissions}} you set, on a copy you can lose.</p>
             <div class="callout good"><p><b>Expected result:</b> the app shows the connected model and accepts one short message without error.</p></div>
           </article>
 
 <article data-key="first-run-verify" data-rail="First run: prove it works" data-note="One small change, read and undone" data-map="Prove it works" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Prove the first run with one small change" data-subtitle="Success is a change you can read and reverse, not a convincing reply.">
-            <p class="lead">The model is connected and the copy of the example folder is open. Now give one tiny task that leaves a visible mark. The app reads the folder, proposes a change, and waits for you to approve it. You approve, it changes one file, and you read the diff. That is one turn of the {{ref:loop|loop}} the guide describes later in Build. This is not the full folder request yet. It only proves that the AI app can read your folder, propose an action, and change something under your review.</p>
+            <p class="lead">The model is connected and your copy is open. Now give one tiny task that leaves a visible mark. The app reads the folder, proposes a change, and waits for you to approve it. You approve, it changes one file, and you read the diff. That is one turn of the {{ref:loop|loop}} the guide describes later in Build. This is not the full folder request yet. It only proves that the AI app can read your folder, propose an action, and change something under your review.</p>
             <h2>One tiny task</h2>
             <div class="callout"><p>“Create a file named hello.txt in this folder with one line of text, then tell me what you changed.” Any equally small task works, such as adding a line to an existing note in the copy.</p></div>
             <p>A diff for hello.txt looks like this:</p>
