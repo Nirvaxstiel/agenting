@@ -11,12 +11,10 @@
   .diagram--draw .diagram-edge-layer path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: diagram-edge-draw var(--dur-edge) var(--ease) forwards; }
   .diagram--draw .diagram-edge-layer polygon { opacity: 0; animation: diagram-edge-head var(--dur-edge-head) linear var(--delay-edge-head) forwards; }
 }
-/* Keep the three branch columns while the room allows it; the SVG routes
-   adapt on their own and the stacked layout below switches to side lanes. */
+/* On a phone the measured SVG layer is dropped: the nodes stack in reading
+   order (07-responsive.css) and the markup's arrow glyphs, hidden above,
+   carry the direction between them. */
 @media (max-width: 760px) {
-  .diagram--edges .branch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@media (max-width: 520px) {
-  .diagram--edges { padding-left: 2.6rem; padding-right: 2.6rem; }
-  .diagram--edges .branch-grid { grid-template-columns: 1fr; }
+  .diagram-edge-layer { display: none; }
+  .diagram--edges .arrow { visibility: visible; }
 }

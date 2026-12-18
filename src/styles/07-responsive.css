@@ -18,13 +18,18 @@
 @media (max-width: 760px) {
       .app-shell { display: block; height: auto; overflow: visible; padding: var(--s4) var(--s4) 5rem; }
       .side-nav { display: none; }
-      .mobile-controls { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: var(--s3); margin-bottom: var(--s4); padding: var(--s3) var(--s4); }
-      .mobile-stepbar { display: flex; gap: var(--s3); position: fixed; left: var(--s4); right: var(--s4); bottom: var(--s4); z-index: 30; padding: var(--s3); }
-      .mobile-stepbar .control { flex: 1; min-height: 44px; }
+      /* The brand row scrolls away; the route dropdown pins to the top and
+         becomes the progress readout (slide number and title) and the jump
+         menu at any depth. Search and the theme toggle live in the bottom
+         bar, so this row carries no controls. */
+      .mobile-controls { display: flex; align-items: center; gap: var(--s3); margin-bottom: var(--s4); padding: var(--s3) var(--s4); }
+      .mobile-stepbar { display: flex; align-items: center; gap: var(--s3); position: fixed; left: var(--s4); right: var(--s4); bottom: var(--s4); z-index: 30; padding: var(--s3); }
+      .mobile-stepbar .control { flex: 0 1 auto; min-width: 0; min-height: 44px; padding: var(--s2) var(--s3); }
+      .mobile-stepbar .search-open { margin-left: auto; }
+      .mobile-stepbar .search-glyph { font-size: var(--fs-lg); }
       .mobile-controls .brand { flex: 1; min-width: 0; overflow: hidden; }
       .mobile-controls .brand > span:last-child { overflow: hidden; text-overflow: ellipsis; }
-      .mobile-controls .search-open { flex: none; }
-      .mobile-nav { display: block; margin-bottom: var(--s4); overflow: hidden; }
+      .mobile-nav { display: block; position: sticky; top: 0; z-index: 30; margin-bottom: var(--s4); overflow: hidden; }
       .mobile-nav summary { padding: var(--s5) var(--s5); color: var(--accent-dark); font-size: var(--fs-md); font-weight: var(--weight-bold); }
       .mobile-nav .mobile-list { max-height: 48vh; overflow: auto; padding: 0 var(--s3) var(--s4); }
       .mobile-nav .nav-item { display: grid; }
@@ -40,10 +45,20 @@
       .slide-head { padding: var(--s7) var(--s6) var(--s6); }
       .slide-content { padding: var(--s6); }
       .two-col, .three-col, .branch-grid, .switch-cols, .school-fields { grid-template-columns: 1fr; }
-      /* A four-step chain has no room for four columns on a phone: it stacks
-         into one column and the arrow turns to point down. */
-      .diagram.cols-4 { --diagram-cols: minmax(0, 1fr); }
-      .diagram.cols-4 .arrow { display: block; transform: rotate(90deg); }
+      /* Every diagram reads top to bottom on a phone: one column, the fallback
+         arrow glyphs turned to point down, and the from-2/from-3 column
+         offsets removed. Edge diagrams hide the SVG layer in
+         08-diagram-edges.css and use these same glyphs. */
+      .diagram, .diagram.cols-2, .diagram.cols-4 { --diagram-cols: minmax(0, 1fr); }
+      .diagram-row { grid-template-columns: var(--diagram-cols); row-gap: .55rem; }
+      .diagram-row.from-2 > :nth-child(n), .diagram-row.from-3 > :nth-child(n) { grid-column: auto; }
+      .diagram-row > .arrow { grid-column: auto; justify-self: center; }
+      .diagram-row > .arrow.at-3 { grid-column: auto; }
+      .diagram:not(.cols-2) .diagram-row:not(.diagram-link):not(.diagram-fan) > .arrow { transform: rotate(90deg); }
+      .diagram-row.diagram-fan { grid-template-columns: minmax(0, 1fr); }
+      .diagram-row.diagram-fan > .arrow { display: none; }
+      .diagram-row.diagram-fan > .arrow:nth-child(2) { display: block; }
+      .diagram-box { max-width: none; min-height: 64px; padding: var(--s4) var(--s5); }
       .route-row { grid-template-columns: 34px minmax(0,1fr); }
       .route-state { grid-column: 2; }
       /* The school comparison stacks into cards under 760px so every cell
