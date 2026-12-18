@@ -81,8 +81,6 @@
       .diagram-harness > .diagram-row.from-2 > [data-node="files"] { grid-column: 2; grid-row: 3; }
       .diagram-harness > .diagram-row.from-2 > .arrow { grid-column: 1; grid-row: 1 / 4; justify-self: stretch; display: grid; place-items: center; }
       .diagram-harness > .diagram-row.from-2::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: var(--line-strong); }
-      .route-row { grid-template-columns: 34px minmax(0,1fr); }
-      .route-state { grid-column: 2; }
       /* A table marked .table-wrap--stack turns into cards under 760px so every
          cell stays visible without horizontal scrolling. Each cell shows its
          column header from data-label. */

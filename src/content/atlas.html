@@ -14,14 +14,7 @@
               <span class="tag">THE ROUTE</span>
               <h3>The route: Start here, in order</h3>
               <p class="route-intro">Follow them in order; the rest of the rail is reference material.</p>
-              <ol class="route-steps">
-                <li><button type="button" class="route-row row" data-go="{{num:intro}}" aria-current="step"><span class="route-num" aria-hidden="true">{{pad:intro}}</span><span class="route-title">Your AI subscription can do more</span><span class="route-state">You are here</span></button></li>
-                <li><button type="button" class="route-row row" data-go="{{num:request}}"><span class="route-num" aria-hidden="true">{{pad:request}}</span><span class="route-title">Your first agent task: organize a messy folder</span></button></li>
-                <li><button type="button" class="route-row row" data-go="{{num:first-run-install}}"><span class="route-num" aria-hidden="true">{{pad:first-run-install}}</span><span class="route-title">Install one harness and open a folder</span></button></li>
-                <li><button type="button" class="route-row row" data-go="{{num:first-run-access}}"><span class="route-num" aria-hidden="true">{{pad:first-run-access}}</span><span class="route-title">Connect a model</span></button></li>
-                <li><button type="button" class="route-row row" data-go="{{num:first-run-verify}}"><span class="route-num" aria-hidden="true">{{pad:first-run-verify}}</span><span class="route-title">Prove the first run with one small change</span></button></li>
-                <li><button type="button" class="route-row row" data-go="{{num:first-run-settings}}"><span class="route-num" aria-hidden="true">{{pad:first-run-settings}}</span><span class="route-title">Set the switches before you follow along</span></button></li>
-              </ol>
+              <div class="route-steps" data-route-mount></div>
               <button type="button" class="button route-begin" data-go="{{num:request}}">Begin the route <span aria-hidden="true">→</span></button>
             </div>
             <p>If you already read code, Build opens with the loop itself: {{ref:bare-bones|this is all an agent is}}, in about ten lines of Python.</p>

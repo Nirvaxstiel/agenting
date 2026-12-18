@@ -224,13 +224,10 @@ a[href^="http"]:hover::before { transform: translate(1px, -1px); }
 .route-card { position: relative; margin: var(--s6) 0; padding: var(--s6); border: 2px solid var(--accent); border-radius: var(--r-md); background: var(--surface); box-shadow: var(--shadow-hard); }
 .slide-content .route-card h3 { margin: 0 0 var(--s2); }
 .slide-content .route-intro { margin: 0 0 var(--s5); color: var(--ink-3); font-size: var(--fs-base); }
-.route-steps { display: grid; gap: var(--s2); margin: 0 0 var(--s6); padding: 0; list-style: none; }
-.route-steps li { margin: 0; }
-.route-row { display: grid; grid-template-columns: 34px minmax(0,1fr) auto; align-items: center; gap: var(--s3); width: 100%; min-height: 44px; padding: var(--s3) var(--s4); border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-soft); color: var(--ink-2); font-size: var(--fs-base); box-shadow: var(--shadow-nested); }
-.route-num { color: var(--accent-dark); font: var(--weight-heavy) var(--fs-md) var(--mono); }
-.route-title { font-weight: var(--weight-semibold); }
-.route-row[aria-current="step"] { border-color: var(--accent); background: var(--select); }
-.route-state { color: var(--accent-dark); font-size: var(--fs-xs); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wide); text-transform: uppercase; white-space: nowrap; }
+/* The route card mounts the rail's own group: no summary row, the card's own
+   head already names it. */
+.route-steps { margin: 0 0 var(--s6); }
+.route-card .nav-group > summary { display: none; }
 .route-begin { min-height: 44px; padding: var(--s3) var(--s6); border-width: 2px; border-color: var(--accent-dark); background: var(--accent-dark); color: var(--ink-inverse); font-size: var(--fs-md); font-weight: var(--weight-bold); box-shadow: var(--shadow-hard-press); }
 .route-card .route-begin::after { background: var(--accent); }
 .route-card .route-begin:hover { border-color: var(--accent-dark); color: var(--ink-inverse); }

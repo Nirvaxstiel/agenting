@@ -77,6 +77,33 @@
     return button;
   }
 
+  /* One group component: the rail, the mobile list and the intro route card all
+     render the same group markup from the manifest. */
+  function navGroup(track, group, open) {
+    const details = document.createElement('details');
+    details.className = 'nav-group';
+    details.dataset.track = track.track;
+    if (group.route) details.classList.add('is-route');
+    details.open = !!open;
+    const summary = document.createElement('summary');
+    summary.className = 'nav-group-label row';
+    const glyph = document.createElement('span');
+    glyph.className = 'folder-glyph';
+    glyph.setAttribute('aria-hidden', 'true');
+    glyph.textContent = '▾';
+    summary.append(glyph, document.createTextNode(group.name));
+    if (group.route) {
+      const chip = document.createElement('span');
+      chip.className = 'route-chip';
+      chip.setAttribute('aria-hidden', 'true');
+      chip.textContent = 'ROUTE';
+      summary.append(chip);
+    }
+    details.append(summary);
+    group.items.forEach((item) => details.append(navItem(item, true)));
+    return details;
+  }
+
   /* Render into both targets: the mobile list gets the same markup, not a clone. */
   function renderNav() {
     [dom.railGroups, dom.mobileList].forEach((target) => {
@@ -91,31 +118,16 @@
         span.textContent = track.note || '';
         head.append(strong, span);
         target.append(head);
-        (track.groups || []).forEach((group) => {
-          const details = document.createElement('details');
-          details.className = 'nav-group';
-          details.dataset.track = track.track;
-          if (group.route) details.classList.add('is-route');
-          const summary = document.createElement('summary');
-          summary.className = 'nav-group-label row';
-          const glyph = document.createElement('span');
-          glyph.className = 'folder-glyph';
-          glyph.setAttribute('aria-hidden', 'true');
-          glyph.textContent = '▾';
-          summary.append(glyph, document.createTextNode(group.name));
-          if (group.route) {
-            const chip = document.createElement('span');
-            chip.className = 'route-chip';
-            chip.setAttribute('aria-hidden', 'true');
-            chip.textContent = 'ROUTE';
-            summary.append(chip);
-          }
-          details.append(summary);
-          group.items.forEach((item) => details.append(navItem(item, true)));
-          target.append(details);
-        });
+        (track.groups || []).forEach((group) => target.append(navGroup(track, group, false)));
       });
     });
+    const routeMount = document.querySelector('[data-route-mount]');
+    if (routeMount) {
+      routeMount.replaceChildren();
+      (window.DECK_NAV || []).forEach((track) => (track.groups || []).forEach((group) => {
+        if (group.route) routeMount.append(navGroup(track, group, true));
+      }));
+    }
   }
 
   function renderCaseBar(slideNumber) {
