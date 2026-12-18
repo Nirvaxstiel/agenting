@@ -41,7 +41,6 @@
       .phase-current:empty { display: none; }
       .phase-current::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: .3rem; background: var(--marker); vertical-align: .04em; }
       .deck-card { min-height: 600px; }
-      .deck-card > .inspector { margin: var(--s5) var(--s6) 0; }
       .slide-head { padding: var(--s7) var(--s6) var(--s6); }
       .slide-content { padding: var(--s6); }
       .two-col, .three-col, .branch-grid, .switch-cols, .school-fields { grid-template-columns: 1fr; }

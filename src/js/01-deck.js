@@ -48,16 +48,12 @@
   const shell = document.querySelector('.app-shell');
   const railPane = byId('railGroups');
   const inspector = document.querySelector('.inspector');
-  const inspectorHome = document.querySelector('.inspector-column') || shell;
-  const slideBody = document.querySelector('.slide-content');
   const tablist = document.querySelector('.inspector-tabs');
   const inspectorTabs = [...document.querySelectorAll('.inspector-tab')];
-  const mobileQuery = window.matchMedia('(max-width: 760px)');
   let currentPanel = 'related';
   let lastTrack = null;
   let focusAfterStep = false;
   let tabsWired = false;
-  let dockObserver = null;
 
   function navItem(item, withDesc) {
     const [slideNumber, label, desc] = item;
@@ -290,18 +286,6 @@
     document.querySelectorAll('.nav-group').forEach((group) => { group.open = group.dataset.track === activeTrack; });
   }
 
-  /* One column below 760px: the slide body reads first and the inspector
-     follows it. Sitting between the head and the body pushed the point being
-     explained below the fold on every slide. */
-  function dockInspector() {
-    if (!inspector) return;
-    if (mobileQuery.matches) {
-      if (slideBody && slideBody.nextElementSibling !== inspector) slideBody.after(inspector);
-    } else if (inspector.parentElement !== inspectorHome) {
-      inspectorHome.append(inspector);
-    }
-  }
-
   /* The router owns navigation, history and scrolling: every jump enters
      through Route.goTo, so this runs exactly once per change and the memo is
      always captured before the DOM swap. */
@@ -369,15 +353,7 @@
   }
 
   renderNav();
-  dockInspector();
   selectPanel('related');
-  if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', dockInspector);
-  window.addEventListener('resize', dockInspector);
-  if (window.ResizeObserver) {
-    dockObserver = new ResizeObserver(dockInspector);
-    dockObserver.observe(document.documentElement);
-    dockObserver.observe(document.body);
-  }
   document.addEventListener('DOMContentLoaded', () => selectPanel(currentPanel));
   dom.mobileNav.addEventListener('toggle', () => {
     if (!dom.mobileNav.open) return;
