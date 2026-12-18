@@ -1,11 +1,11 @@
 <article data-key="whole-program" class="slide" data-kicker="BUILD · THE WHOLE PROGRAM" data-title="The whole program, before the pieces" data-subtitle="{{Word:script-lines}} lines that call a model, run a tool and loop. The shape comes first; every part is then built on its own.">
-  <p class="lead">This is the finished script. You are not expected to understand every line yet. Read it for the shape: three functions at the top, a list of {{ref:tools|tools}}, and a {{ref:loop|loop}} at the bottom that asks, decides, acts and reports.</p>
+  <p class="lead">This is the finished script. You are not expected to understand every line yet. This track needs no app from the First run; you only need Python, which {{slide:hello}} shows you how to install. Read it for the shape: three functions at the top, a list of {{ref:tools|tools}}, and a {{ref:loop|loop}} at the bottom that asks, decides, acts and reports.</p>
   <div class="code" data-lang="python">
     <div class="code-line" id="blk-setup" data-block="setup" data-go="{{num:call}}" tabindex="0" role="button" aria-label="Setup: imports, the key, the model name, the conversation. Opens {{slide:call}}."><span class="code-text">import json, os, urllib.request</span><span class="code-note">Bring in three standard-library modules: json, os and urllib.request.</span></div>
     <div class="code-line" data-block="setup" data-go="{{num:call}}"><span class="code-text"> </span></div>
     <div class="code-line" data-block="setup" data-go="{{num:call}}"><span class="code-text">API_KEY = os.environ[&quot;API_KEY&quot;]</span><span class="code-note">The secret stays in the environment, not in the file.</span></div>
     <div class="code-line" data-block="setup" data-go="{{num:call}}"><span class="code-text">MODEL = &quot;some-model-name&quot;</span><span class="code-note">Which model to ask. A setting, not logic. Names in capitals (API_KEY, MODEL, MESSAGES) are constants set once here at the top.</span></div>
-    <div class="code-line" data-block="setup" data-go="{{num:call}}"><span class="code-text">MESSAGES = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Organize the files. Reply with JSON only.&quot;}]</span><span class="code-note">The conversation. This list is the only memory the model has.</span></div>
+    <div class="code-line" data-block="setup" data-go="{{num:call}}"><span class="code-text">MESSAGES = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Organize the files. Reply with JSON only.&quot;}]</span><span class="code-note">The conversation. This list is everything the model receives on the first call.</span></div>
     <div class="code-line"><span class="code-text"> </span></div>
     <div class="code-line"><span class="code-text"> </span></div>
     <div class="code-line" id="blk-ask" data-block="ask" data-go="{{num:call}}" tabindex="0" role="button" aria-label="ask_model: one request and the reply. Opens {{slide:call}}."><span class="code-text">def ask_model(messages):</span><span class="code-note">A function: everything indented under it belongs to it.</span></div>
@@ -52,7 +52,7 @@
     <tr><td><code class="inline-code box box--xs box--soft">def move_file</code></td><td>The second tool, with the checks that go before a write.</td><td>{{Slide:mock-tool}}</td></tr>
     <tr><td><code class="inline-code box box--xs box--soft">TOOLS = { ... }</code></td><td>The {{ref:tool-request|allow-list}} of actions the model is permitted to ask for.</td><td>{{Slide:tool-request}}</td></tr>
     <tr><td><code class="inline-code box box--xs box--soft">for turn in range(10)</code></td><td>The loop, with a limit on how many times it can run.</td><td>Slides {{num:for-loop}} and {{num:loop}}</td></tr>
-    <tr><td><code class="inline-code box box--xs box--soft">MESSAGES</code></td><td>The {{ref:context|conversation}}. This is everything the model can remember.</td><td>Slides {{num:call}} and {{num:tool-result}}</td></tr>
+    <tr><td><code class="inline-code box box--xs box--soft">MESSAGES</code></td><td>The {{ref:context|conversation}}. This is everything the model receives on the first call.</td><td>Slides {{num:call}} and {{num:tool-result}}</td></tr>
   </tbody></table></div>
   <div class="callout"><h3>What happens next</h3><p>You start with <code class="inline-code box box--xs box--soft">print("Hello")</code> and add one part of the script at a time, a few lines per slide. At {{slide:loop}} the whole script comes back, with every line explained and a step-through of one complete run.</p></div>
   <div class="callout good"><p><b>If the shape already looks familiar,</b> you have the main idea: a program with a loop in it, and the loop asks a language {{ref:model|model}} what to do next. The rest of this guide is detail on the parts that make it safe and useful.</p></div>
@@ -74,7 +74,7 @@
   <div class="runbox box box--md box--sunken"><div class="runbox-head"><span>What you see</span><span>scripted</span></div><pre class="runbox-body">Hello, folder
 Looking at Downloads</pre></div>
   <h2>Why this is the right place to start</h2>
-  <p>Every concept later in this guide is made of these lines. A {{ref:call|model call}} is a line that sends text somewhere and puts the answer in a name. A {{ref:tools|tool}} is a named block of lines. A {{ref:loop|loop}} is a block that runs more than once. If you can read the three lines above, you can read the rest of the track.</p>
+  <p>Every concept later in this guide is made of these lines. A {{ref:call|model call}} is a line that sends text somewhere and puts the answer in a name. A {{ref:tools|tool}} is a named block of lines. A {{ref:loop|loop}} is a block that runs more than once.</p>
   <div class="two-col">
     <div class="mini-card box box--md"><span class="tag">A FILE</span><h3>Instructions, written down</h3><p>Plain text. You can open it in any editor, read it, change it, and run it again.</p></div>
     <div class="mini-card box box--md"><span class="tag">AN ORDER</span><h3>Top to bottom</h3><p>Line two runs after line one. Order is part of the meaning, not a formatting preference.</p></div>
@@ -151,11 +151,11 @@ done</pre></div>
 }</pre></div>
   <h2>What you are actually renting</h2>
   <p>That URL is somebody else's machine. Using it means the text you send (including anything you pasted in) {{ref:data-edges|leaves your computer}}, is processed there, and may be logged or retained according to their policy. You also pay per call, either metered or through a {{ref:subscription-economics|subscription}}. This is not an argument against it; it is the description of the trade. {{ref:run-local|Local models}} are the other end of the same trade and have their own slide later in the guide.</p>
-  <div class="callout"><h3>The setup lines</h3><p>Lines 1 to 5 of the whole script are the setup. <code class="inline-code box box--xs box--soft">import os</code> brings in the module that reads the environment. <code class="inline-code box box--xs box--soft">API_KEY = os.environ["API_KEY"]</code> takes the secret from an environment variable, so the key is never written in a file you share. <code class="inline-code box box--xs box--soft">MODEL = "some-model-name"</code> names the model once, at the top. <code class="inline-code box box--xs box--soft">MESSAGES</code> is the starting conversation: one user message holding your instruction. The request above reads the {{ref:model|model}} name and the key from there.</p></div>
+  <div class="callout"><h3>The setup lines</h3><p>Lines 1 to 5 of the whole script are the setup. <code class="inline-code box box--xs box--soft">import os</code> brings in the module that reads the environment. <code class="inline-code box box--xs box--soft">API_KEY = os.environ["API_KEY"]</code> takes the secret from an environment variable, so the key is never written in a file you share. The key comes from your provider's account page. <code class="inline-code box box--xs box--soft">MODEL = "some-model-name"</code> names the model once, at the top. <code class="inline-code box box--xs box--soft">MESSAGES</code> is the starting conversation: one user message holding your instruction. The request above reads the {{ref:model|model}} name and the key from there.</p></div>
   <div class="callout"><h3>The shape is the same everywhere</h3><p>Every {{ref:providers|provider}}'s chat API is this: a POST, a body with the model and the messages, an auth header, and a JSON reply. Field names and nesting differ. The shape does not. Once you have read one, you can read the others by looking for the same parts.</p></div>
   <div class="callout warning"><p><b>The address and key above are placeholders.</b> Nothing on this page sends a request anywhere, and the replies shown are scripted so the lesson works without an account. When you do run it, the key goes in an environment variable, not in the file you share.</p></div>
   <div class="criteria">
-    <div class="criterion box box--soft"><b>01</b><span>Name the three parts of an HTTP request and where the model name lives.</span></div>
+    <div class="criterion box box--soft"><b>01</b><span>Name the three parts of a web request and where the model name lives.</span></div>
     <div class="criterion box box--soft"><b>02</b><span>Say what the key identifies and why it is not part of the program.</span></div>
     <div class="criterion box box--soft"><b>03</b><span>Find the model's text inside the reply structure.</span></div>
     <div class="criterion box box--soft"><b>04</b><span>Describe what leaves your machine when this line runs.</span></div>
@@ -164,7 +164,7 @@ done</pre></div>
 
 <article data-key="text" class="slide" data-kicker="BUILD · TEXT IS THE OUTPUT" data-title="The model returns text, not actions" data-subtitle="The reply is a string. It is not a file move, a folder, or a permission. Nothing has happened yet.">
   <p class="script-ref"><a class="button" href="#slide-{{num:whole-program}}~blk-ask">Lines 8 to 17 of the whole script</a></p>
-  <p class="lead">The reply sounds like work happened. It did not. The {{ref:model|model}} produced characters. This is the confusion that causes most beginner disappointment.</p>
+  <p class="lead">The reply sounds like work happened. It did not. The {{ref:model|model}} produced characters. This confusion leads to disappointment.</p>
   <div class="diagram"><div class="diagram-row"><div class="diagram-box"><strong>Your program</strong><span>sends a request</span></div><span class="arrow">→</span><div class="diagram-box emphasis"><strong>Provider</strong><span>runs the model</span></div><span class="arrow">→</span><div class="diagram-box"><strong>Your program</strong><span>receives text</span></div></div></div>
   <div class="code" data-lang="python">
     <div class="code-line"><span class="code-text">text = data["choices"][0]["message"]["content"]</span><span class="code-note">A string: characters in a variable.</span></div>
@@ -276,7 +276,7 @@ else:
     <div class="code-line"><span class="code-text">    return {"ok": True, "moved": file, "to": to}</span><span class="code-note">The result shape is unchanged, so the loop cannot tell the difference.</span></div>
   </div>
   <div class="callout warning"><p><b>The real version is where the rules live.</b> These checks belong in the tool, not in the prompt: a prompt is a request to the {{ref:model|model}}, and the tool is where the answer is enforced.</p></div>
-  <div class="callout good"><p><b>Same interface, different body.</b> That is what makes a tool replaceable: the loop cannot tell a mock from a real one, a {{ref:tool-basics|command-line wrapper}}, or a {{ref:services|published connector}}. This is the practical meaning of the running example's "tools are interchangeable".</p></div>
+  <div class="callout good"><p><b>Same interface, different body.</b> This is what "a tool is replaceable" means here: the loop cannot tell a mock from a real one, a {{ref:tool-basics|command-line wrapper}}, or a {{ref:services|published connector}}.</p></div>
 </article>
 
 <article data-key="tool-result" class="slide" data-kicker="BUILD · THE RESULT" data-title="Return the tool result to the model" data-subtitle="The loop is not finished until the model sees what happened. Otherwise it cannot correct itself.">
@@ -470,7 +470,8 @@ invoice_042.pdf</pre></div>
 </article>
 
 <article data-key="protocol" class="slide" data-kicker="BUILD · WHY MCP EXISTS" data-title="Why a protocol exists at all" data-subtitle="A published tool already speaks to a system you do not reach directly.">
-  <p class="lead">You could write a {{ref:tools|tool}} for your {{ref:services|cloud storage}}. You would first have to learn its authentication, its endpoints, its pagination, its error codes and its rate limits, and then keep it working when any of that changes. Someone who has already done that can publish the tool instead.</p>
+  <p class="lead">You could write a {{ref:tools|tool}} for your {{ref:services|cloud storage}}. You would first have to learn its authentication, its endpoints, its pagination (fetching results a page at a time), its error codes and its rate limits, and then keep it working when any of that changes. Someone who has already done that can publish the tool instead.</p>
+  <p>A tool server is the connector's process: a small program that offers tools.</p>
   <div class="diagram diagram-branch-row">
     <div class="branch-source"><div class="diagram-box emphasis"><strong>{{ref:harness|Your harness}}</strong><span>one loop, one tool list</span></div></div>
     <div class="branch-arrows"><span class="arrow">→</span><span class="arrow">→</span></div>
@@ -481,8 +482,8 @@ invoice_042.pdf</pre></div>
   </div>
   <div class="callout"><h3>A protocol is a contract about shape, not a new capability</h3><p>Name, description, input schema, result. MCP, the Model Context Protocol, is one published standard for that contract. If every tool server describes itself that way, one harness can use all of them without new code for each. That is the entire benefit. The capability is the service; the protocol is only how it is announced.</p></div>
   <div class="two-col">
-    <div class="mini-card box box--md"><span class="tag">WHAT THE PROTOCOL STANDARDISES</span><h3>The boring, useful parts</h3><p>How a tool is described. How a call is made. How errors come back. How a client discovers what a server offers.</p></div>
-    <div class="mini-card box box--md"><span class="tag">WHAT IT CANNOT STANDARDISE</span><h3>The parts you still judge</h3><p>Whether the service is honest, whether the tool is safe, whether your data is handled well, and whether the scope it asks for is the scope it needs.</p></div>
+    <div class="mini-card box box--md"><span class="tag">WHAT THE PROTOCOL STANDARDIZES</span><h3>The boring, useful parts</h3><p>How a tool is described. How a call is made. How errors come back. How a client discovers what a server offers.</p></div>
+    <div class="mini-card box box--md"><span class="tag">WHAT IT CANNOT STANDARDIZE</span><h3>The parts you still judge</h3><p>Whether the service is honest, whether the tool is safe, whether your data is handled well, and whether the scope it asks for is the scope it needs.</p></div>
   </div>
   <div class="callout warning"><p><b>Installing a tool server is installing software that can reach your accounts.</b> Read what scopes it asks for. A connector you have not read is a credential you handed to a stranger, and the protocol does not vouch for the implementer.</p></div>
   <div class="table-wrap"><table><thead><tr><th></th><th>Your own tool</th><th>A published tool</th></tr></thead><tbody>
@@ -494,7 +495,7 @@ invoice_042.pdf</pre></div>
   <h2>A skill is instructions, not a new agent</h2>
   <p>A skill is a reusable package of {{ref:where-text-goes|instructions}} and procedures, plus optional scripts and reference files. It adds no {{ref:model|model}}, no agent and no tool. It changes how an existing agent approaches a class of task.</p>
   <p>Skills are usually written in Markdown, plain text that people and models both read: a <code class="inline-code box box--xs box--soft">SKILL.md</code> file with a name, a short description and the instructions, and optional scripts or reference files beside it. An agent finds them by convention, for example a folder such as <code class="inline-code box box--xs box--soft">skills/&lt;name&gt;/</code>, filenames the harness reads, or a text search with a tool like <code class="inline-code box box--xs box--soft">grep</code>.</p>
-  <p>Loading is staged. The name and description are read first. The full instructions load only when the task makes them relevant, and reference files only when needed. This is called progressive disclosure, and it exists to save {{ref:context|context}}, because context is a limited supply.</p>
+  <p>Loading is staged. The name and description are read first. The full instructions load only when the task makes them relevant, and reference files only when needed. This is {{ref:capabilities|progressive disclosure}}, and it exists to save {{ref:context|context}}, because context is a limited supply.</p>
   <p>A skill is not a smaller agent. It carries task knowledge; the agent is the system that pursues the objective. The format is also a convention, not a universal standard: products name and arrange these things differently, using words such as plugins, commands or custom instructions.</p>
   <div class="callout warning"><p><b>A skill is text supplied in context.</b> Instructions you did not write are still untrusted input, and a skill that ships scripts asks you to trust code. A script is still a resource the harness has to permit and run, so the layers on {{slide:safeguards}} apply.</p></div>
   <div class="callout good"><p><b>Nothing in the loop changed.</b> The {{ref:loop|loop}} from {{slide:loop}} runs whichever tool is in its list, and {{slide:services}} shows why every tool has the same shape.</p></div>
@@ -502,6 +503,7 @@ invoice_042.pdf</pre></div>
 
 <article data-key="where-text-goes" class="slide" data-kicker="BUILD · WHERE THE TEXT GOES" data-title="Where the text you give the agent actually goes" data-subtitle="Your instructions, a project file, a skill, an agent definition, a memory note and a fetched document all arrive as text in one list.">
   <p class="lead">Everything an agent knows about a task arrives in one place: the message list that goes to <code class="inline-code box box--xs box--soft">ask_model(MESSAGES)</code>. A {{ref:harness|harness}} has many kinds of input, and they travel on one channel. Each kind is text put into the list before the call.</p>
+  <p>A project file such as CLAUDE.md or AGENTS.md is a plain text file the project leaves for the agent to read before it starts.</p>
   <div class="code" data-lang="python">
     <div class="code-line"><span class="code-text">MESSAGES = [{&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You organize files. Reply with JSON only.&quot;}]</span><span class="code-note">Your instructions. Some APIs carry a separate system role; the script on {{slide:whole-program}} puts the same text in the first user message.</span></div>
     <div class="code-line"><span class="code-text">MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: open(&quot;CLAUDE.md&quot;).read()})</span><span class="code-note">A project file: read from disk, added as text.</span></div>
@@ -543,7 +545,7 @@ turn 2   5 messages   + reply, + result
 turn 3   7 messages   + reply, + result
 turn 4   9 messages   the reply says done; the loop stops</pre></div>
   <p>Turn 4 sends {{word:messages}} messages where turn 0 sent one. With a project file, a {{ref:protocol|skill}} and a few long tool results in the list, the growth is steeper, and every message is paid for again on every call. <button class="concept-link button" type="button" data-go="{{num:context}}">Open {{slide:context}} for what runs out</button></p>
-  <div class="callout"><h3>What real harnesses add on top</h3><p>Modern agents do not append until the list is full. They choose what goes in: retrieve the {{ref:context|memory note}} or document that matches this request, load a skill only when the task needs it, summarize or compact old turns, drop what no longer matters. The loop is the same. What changed is the decision about what to put in the list, and a real {{ref:harness|harness}} makes that decision every turn.</p><p>This guide does not teach those choices. They are what the products differ on: how much they load by default, how they decide what to keep, and whether you can see any of it.</p></div>
+  <div class="callout"><h3>What real harnesses add on top</h3><p>Modern agents do not append until the list is full. They choose what goes in: retrieve the {{ref:context|memory note}} or document that matches this request, use {{ref:capabilities|progressive disclosure}} for skills only when the task needs them, shorten old turns into a summary, drop what no longer matters. The loop is the same. What changed is the decision about what to put in the list, and a real {{ref:harness|harness}} makes that decision every turn.</p><p>This guide does not teach those choices. They are what the products differ on: how much they load by default, how they decide what to keep, and whether you can see any of it.</p></div>
   <div class="callout good"><p><b>Why build the bare loop first.</b> Once you can see that the list is just text, every trick above is visible for what it is: text added, text left out or text shortened, before the call, by a program someone could read. Nothing about it is hidden. What a product does differently is a choice you can now inspect.</p></div>
 </article>
 
@@ -551,14 +553,14 @@ turn 4   9 messages   the reply says done; the loop stops</pre></div>
   <p class="lead">You gave the same detailed instructions last week: rename these files, move the ones with a date, leave the scans alone, check nothing was overwritten. The model may follow every step, or five of six. A procedure in prose is a request; written as a program, it runs the same way every time.</p>
   <h2>Three questions before you automate</h2>
   <div class="three-col">
-    <div class="mini-card box box--md"><span class="tag">RECURRING?</span><h3>Twice is a signal</h3><p>Once is a task. Twice is a signal. The tenth time is a cost you keep paying.</p></div>
+    <div class="mini-card box box--md"><span class="tag">RECURRING?</span><h3>When it repeats</h3><p>Once is a task. Twice is a signal. The tenth time is a cost you keep paying.</p></div>
     <div class="mini-card box box--md"><span class="tag">PREDICTABLE?</span><h3>Conditions, not judgement</h3><p>If the steps can be written as conditions, a script can hold them. If each case needs judgement, the {{ref:model|model}} keeps that part.</p></div>
     <div class="mini-card box box--md"><span class="tag">RELIABLE?</span><h3>Same input, same result</h3><p>Fixed rules, no drift between runs. That is the reason to move work into code.</p></div>
   </div>
   <h2>Who is responsible for what</h2>
   <div class="table-wrap"><table><thead><tr><th>Part</th><th>Responsibility</th></tr></thead><tbody>
     <tr><td>Model</td><td>Interprets ambiguous requests.</td></tr>
-    <tr><td>Agent</td><td>Recognises when a procedure applies. The agent is the whole system, not the {{ref:harness|harness}}.</td></tr>
+    <tr><td>Agent</td><td>Recognizes when a procedure applies. The agent is the whole system, not the {{ref:harness|harness}}.</td></tr>
     <tr><td>Skill</td><td>Explains how and when to use a procedure.</td></tr>
     <tr><td>Script</td><td>Performs deterministic operations.</td></tr>
     <tr><td>Tool</td><td>Accesses external capabilities.</td></tr>
@@ -566,7 +568,7 @@ turn 4   9 messages   the reply says done; the loop stops</pre></div>
   </tbody></table></div>
   <div class="callout"><h3>The principle</h3><p>Use {{ref:model|models}} for interpretation and ambiguity. Use deterministic code for predictable operations. Moving work to the right row is most of the design.</p></div>
   <h2>Available is not loaded</h2>
-  <p>A script in a folder, or a {{ref:tools|tool}} on the allow-list, is available: it sits there, changing nothing. It is loaded when the agent reads the {{ref:where-text-goes|instructions}} describing it and decides to use it. A {{ref:protocol|skill}} need not reproduce an implementation in natural language. It can say when to use a script, its inputs, how to run it and how to verify the output; the implementation stays in code.</p>
+  <p>A script in a folder, or a {{ref:tools|tool}} on the allow-list, is available: it sits there, changing nothing. It is loaded when the agent reads the {{ref:where-text-goes|instructions}} describing it and decides to use it, which is {{ref:capabilities|progressive disclosure}}. A {{ref:protocol|skill}} need not reproduce an implementation in natural language. It can say when to use a script, its inputs, how to run it and how to verify the output; the implementation stays in code.</p>
   <div class="callout warning"><p><b>Deterministic does not mean correct.</b> A script still needs validation, error handling, {{ref:review|permissions}} and tests. The safeguards on {{slide:safeguards}} and the checks from {{slide:mock-tool}} apply to code as they do to a model's request.</p></div>
 </article>
 
