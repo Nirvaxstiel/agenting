@@ -50,17 +50,19 @@
   }
 
   function show(link) {
-    if (!link || link === activeLink) return;
+    if (!link) return;
     const slide = targetSlide(link);
     if (!slide) return;
-    if (activeLink) activeLink.removeAttribute('aria-describedby');
-    activeLink = link;
-    tag.textContent = `SLIDE ${String(link.dataset.go).padStart(2, '0')}`;
-    title.textContent = slide.dataset.title || '';
-    subtitle.textContent = slide.dataset.subtitle || '';
-    subtitle.hidden = !subtitle.textContent;
+    if (link !== activeLink) {
+      if (activeLink) activeLink.removeAttribute('aria-describedby');
+      activeLink = link;
+      tag.textContent = `SLIDE ${String(link.dataset.go).padStart(2, '0')}`;
+      title.textContent = slide.dataset.title || '';
+      subtitle.textContent = slide.dataset.subtitle || '';
+      subtitle.hidden = !subtitle.textContent;
+      link.setAttribute('aria-describedby', TIP_ID);
+    }
     tip.hidden = false;
-    link.setAttribute('aria-describedby', TIP_ID);
     place(link);
   }
 
