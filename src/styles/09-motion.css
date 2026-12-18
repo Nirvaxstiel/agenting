@@ -47,11 +47,12 @@ a[href^="http"]:active, .iface figcaption a[href^="http"]:active {
   transform: translate(1px,1px); box-shadow: var(--shadow-hard-down);
 }
 
-/* A keyword link (.kw.ref) joins the same interaction model as the other
-   controls: a left-fill wipe in --hover and the accent colour, with the shared
-   focus ring. It stays display:inline on purpose - an inline-block grows the
-   line box and breaks the paragraph rhythm. A plain .kw span stays static
-   because it is not a control. */
+/* A keyword link (.kw.ref) is the clickable half of the keyword pair: plain
+   .kw is emphasis with no underline (03-components.css), while .kw.ref carries
+   the 2px --marker underline at rest and joins the shared interaction model
+   here: a left-fill wipe in --hover, the accent colour and the focus ring. It
+   stays display:inline on purpose - an inline-block grows the line box and
+   breaks the paragraph rhythm. */
 .slide-content .kw.ref {
   padding: 0 .28em; margin: 0 -.28em;
   background-image: linear-gradient(var(--hover), var(--hover));

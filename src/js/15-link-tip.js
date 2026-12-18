@@ -1,0 +1,96 @@
+/* A preview of the target slide for keyword links: one fixed tooltip reused
+   for every .kw.ref, shown on hover or keyboard focus. Touch pointers have no
+   hover, so the module binds nothing when (hover: none) matches. */
+(() => {
+  if (window.matchMedia('(hover: none)').matches) return;
+
+  const TIP_ID = 'linkTip';
+  const GAP = 8;
+  const VIEWPORT_MARGIN = 12;
+
+  const tip = document.createElement('div');
+  tip.id = TIP_ID;
+  tip.className = 'link-tip';
+  tip.setAttribute('role', 'tooltip');
+  tip.hidden = true;
+  const tag = document.createElement('span');
+  tag.className = 'link-tip-tag';
+  const title = document.createElement('p');
+  title.className = 'link-tip-title';
+  const subtitle = document.createElement('p');
+  subtitle.className = 'link-tip-sub';
+  tip.append(tag, title, subtitle);
+  document.body.append(tip);
+
+  let activeLink = null;
+
+  function targetSlide(link) {
+    const number = Number(link.dataset.go);
+    return document.querySelector(`.slide[data-slide="${number}"]`);
+  }
+
+  function hide() {
+    if (activeLink) activeLink.removeAttribute('aria-describedby');
+    activeLink = null;
+    tip.hidden = true;
+  }
+
+  function place(link) {
+    const linkRect = link.getBoundingClientRect();
+    const tipRect = tip.getBoundingClientRect();
+    let left = linkRect.left + linkRect.width / 2 - tipRect.width / 2;
+    left = Math.max(VIEWPORT_MARGIN, Math.min(left, window.innerWidth - tipRect.width - VIEWPORT_MARGIN));
+    let top = linkRect.bottom + GAP;
+    if (top + tipRect.height > window.innerHeight - VIEWPORT_MARGIN) {
+      top = linkRect.top - tipRect.height - GAP;
+    }
+    top = Math.max(VIEWPORT_MARGIN, Math.min(top, window.innerHeight - tipRect.height - VIEWPORT_MARGIN));
+    tip.style.left = `${Math.round(left)}px`;
+    tip.style.top = `${Math.round(top)}px`;
+  }
+
+  function show(link) {
+    if (!link || link === activeLink) return;
+    const slide = targetSlide(link);
+    if (!slide) return;
+    if (activeLink) activeLink.removeAttribute('aria-describedby');
+    activeLink = link;
+    tag.textContent = `SLIDE ${String(link.dataset.go).padStart(2, '0')}`;
+    title.textContent = slide.dataset.title || '';
+    subtitle.textContent = slide.dataset.subtitle || '';
+    subtitle.hidden = !subtitle.textContent;
+    tip.hidden = false;
+    link.setAttribute('aria-describedby', TIP_ID);
+    place(link);
+  }
+
+  const linkFrom = (event) => (event.target instanceof Element ? event.target.closest('.kw.ref') : null);
+
+  document.addEventListener('mouseover', (event) => {
+    const link = linkFrom(event);
+    if (link) show(link);
+  });
+  document.addEventListener('mouseout', (event) => {
+    const link = linkFrom(event);
+    if (!link || link !== activeLink) return;
+    const next = event.relatedTarget;
+    if (next instanceof Node && link.contains(next)) return;
+    hide();
+  });
+  document.addEventListener('focusin', (event) => {
+    const link = linkFrom(event);
+    if (link) show(link);
+  });
+  document.addEventListener('focusout', (event) => {
+    const link = linkFrom(event);
+    if (link && link === activeLink) hide();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && activeLink) hide();
+  });
+  window.addEventListener('scroll', hide, true);
+  window.addEventListener('hashchange', hide);
+  document.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('[data-go]')) hide();
+  }, true);
+})();

@@ -119,7 +119,8 @@
   --t-tok-kw: #b02a4a; --t-tok-const: #b02a4a; --t-tok-str: #4a6b2a; --t-tok-num: #9a4e22;
   --t-tok-call: #1e5870; --t-tok-com: #6b624c;
   /* prose colour: inline code chips sit on a warm tint with accent ink; the
-     editorial keyword span takes accent ink with an amber marker underline.
+     editorial keyword pair is accent ink at semibold: plain .kw carries no
+     underline, while a clickable .kw.ref adds a 2px amber marker underline.
      The tint is one step warmer than surface-soft so chips read as words.
      Strong/bold text takes the keyword crimson here (5.2:1 or better on every
      paper ground, including the green callout); dark takes the neon accent
@@ -231,9 +232,10 @@
    to the ink-teal accent on warm paper: keyword and constant crimson, string
    olive, number rust, function call teal, comment ink-4. Prose colour reads the
    same tokens: inline code is accent ink on --t-chip-bg, strong text is
-   --t-strong, the .kw span is accent ink with a 2px --marker underline, h3 and
-   th take accent-dark and marker-ink, list markers take the accent. The faintest
-   text step is lifted to clear 4.5:1 in both themes. */
+   --t-strong, the .kw span is accent ink at semibold while the .kw.ref link
+   adds the 2px --marker underline, h3 and th take accent-dark and marker-ink,
+   list markers take the accent. The faintest text step is lifted to clear
+   4.5:1 in both themes. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;

@@ -124,3 +124,12 @@ svg.has-selection .concept-edge:not(.active) { opacity: .35; }
 /* Lesson-side pointer back to the block on slide 15 that this slide builds. */
 .script-ref { margin: 0 0 var(--s5); }
 .script-ref a { display: inline-block; padding: var(--s1) var(--s4); color: var(--accent-dark); font-size: var(--fs-md); font-weight: var(--weight-bold); text-decoration: none; }
+
+/* Keyword-link preview: one fixed tooltip reused for every .kw.ref. Square
+   corners, the surface and the nested rung of the elevation ladder; it sits
+   above the deck and takes no pointer events so it never blocks the click. */
+.link-tip { position: fixed; z-index: 60; max-width: min(22rem, calc(100vw - 1.5rem)); padding: var(--s5) var(--s6); border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); box-shadow: var(--shadow-nested), var(--shadow-card); pointer-events: none; }
+.link-tip[hidden] { display: none; }
+.link-tip-tag { display: block; margin-bottom: var(--s2); color: var(--marker-ink); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wider); text-shadow: var(--shadow-label); text-transform: uppercase; }
+.link-tip-title { margin: 0; color: var(--ink-1); font-size: var(--fs-base); font-weight: var(--weight-semibold); line-height: var(--leading-tight); }
+.link-tip-sub { margin: var(--s2) 0 0; color: var(--ink-3); font-size: var(--fs-sm); line-height: var(--leading-normal); }
