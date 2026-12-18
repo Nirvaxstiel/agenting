@@ -41,8 +41,8 @@
             <p class="lead">Once the numbers are loaded, inference is arithmetic. The input is turned into numbers, multiplied against the {{ref:weights|weights}}, and combined. The result moves to the next layer, and the pattern repeats.</p>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Text becomes identifiers</h3><p>The {{ref:weights|tokenizer}} splits the input into pieces and replaces each piece with a number from its fixed vocabulary.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Identifiers become vectors</h3><p>Each identifier is mapped to a list of numbers, so a sentence becomes a set of numeric vectors.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">3</span><div><h3>Vectors meet weight matrices</h3><p>Each vector is multiplied by matrices of weights, the results are added, and a simple nonlinear step is applied.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Identifiers become vectors</h3><p>Each identifier is mapped to a vector (a list of numbers, one per token), so a sentence becomes a set of vectors.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">3</span><div><h3>Vectors meet weight matrices</h3><p>Each vector is multiplied by matrices of weights, the results are added, and a fixed function squashes the result.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">4</span><div><h3>Repeat through the layers</h3><p>The output of one layer is the input of the next. The model’s depth is this repetition. One component inside a layer, called attention, lets each position in the input use information from the other positions.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">5</span><div><h3>Score the next token</h3><p>The final layer produces one score for every token in the vocabulary. A selection rule turns those scores into the next token.</p></div></div>
             </div>
@@ -51,7 +51,7 @@
             <div class="codebox box box--md box--code">input vector      weights (2 x 2)       output
 [ 5 ]             [ 1  2 ]              [ 1*5 + 2*6 ]     [ 17 ]
 [ 6 ]      x      [ 3  4 ]     =        [ 3*5 + 4*6 ]  =  [ 39 ]</div>
-            <p>The first output is 5 times 1 plus 6 times 2. The second is 5 times 3 plus 6 times 4. Change one weight and both effects change. In a real model the vectors are thousands of numbers long, the matrices hold millions or billions of weights, and a single {{ref:generation|generated token}} passes through dozens of layers.</p>
+            <p>The first output is 5 times 1 plus 6 times 2. The second is 5 times 3 plus 6 times 4. Change one weight and both outputs change. In a real model the vectors are thousands of numbers long, the matrices hold millions or billions of weights, and a single {{ref:generation|generated token}} passes through dozens of layers.</p>
             <h2>The same operation, a huge number of times</h2>
             <p>There is no separate machinery for grammar, facts, or reasoning. The arithmetic is the process, and the “meaning” is encoded in the weights. That is what makes the computation uniform: the same kind of multiply-and-add is issued again and again. A graphics processor helps because it contains many small units that perform these multiplications at the same time. It also helps because each generated token requires reading the weights from memory, so the rate at which that memory can be read is often the practical limit.</p>
             <div class="diagram">
@@ -71,7 +71,7 @@
 <article data-key="quantization" class="slide" data-kicker="RUN LOCALLY · QUANTIZATION" data-title="Fewer bits per weight" data-subtitle="Storing each weight in fewer bits makes a model smaller and cheaper to run, and changes the answers it gives.">
             <p class="lead">Quantization stores each {{ref:weights|weight}} with fewer bits than it was trained with. The file shrinks, the memory needed shrinks, and the numbers the model computes with are rounded. That last part is the cost.</p>
             <h2>What bits per weight means</h2>
-            <p>Weight values are usually saved as 16-bit floating-point numbers: two bytes per parameter, with a large range of possible values. Quantization stores each weight in fewer bits, so each weight can take only a small number of distinct values. An 8-bit format allows 256 values per weight; a 4-bit format allows 16. The parameter count does not change. The precision of every parameter does.</p>
+            <p>Weight values are usually saved as 16-bit floating-point numbers: two bytes per parameter (a bit is one binary digit; 16 bits make two bytes), with a large range of possible values. Quantization stores each weight in fewer bits, so each weight can take only a small number of distinct values. An 8-bit format allows 256 values per weight; a 4-bit format allows 16. The parameter count does not change. The precision of every parameter does.</p>
             <div class="table-wrap"><table><thead><tr><th>Precision</th><th>Bits per weight</th><th>Size for 7B parameters</th><th>What changes</th></tr></thead><tbody>
               <tr><td>16-bit</td><td>16</td><td>About 14 GB</td><td>The trained precision. The reference against which others are compared.</td></tr>
               <tr><td>8-bit</td><td>8</td><td>About 7 GB</td><td>A small rounding error per weight. Usually the least noticeable reduction.</td></tr>
@@ -86,7 +86,7 @@
             <div class="callout warning"><p><b>“No quality loss” is always a claim about particular tests.</b> A 4-bit file is a different set of numbers from the 16-bit file, and benchmarks check a narrow set of tasks. If your work depends on precision, keep the higher-precision file for those tasks and compare on your own examples.</p></div>
           </article>
 
-<article data-key="size" class="slide" data-kicker="RUN LOCALLY · SIZE AND HARDWARE" data-title="Model size, quality, and what your machine can run" data-subtitle="A larger model is not automatically the better choice; one that fits in memory without swapping usually answers faster than one that does not.">
+<article data-key="size" class="slide" data-kicker="RUN LOCALLY · SIZE AND HARDWARE" data-title="Model size, quality, and what your machine can run" data-subtitle="A larger model is not automatically the better choice; one that fits in memory without moving data to disk usually answers faster than one that does not.">
             <p class="lead">The useful question is not which model is best in general. It is which model fits the memory you have, leaves room for the conversation, and answers quickly enough for the work.</p>
             <h2>Estimating memory before downloading</h2>
             <p>Start with bytes per parameter times the parameter count. Add working memory for the {{ref:context|context}}, meaning the {{ref:generation|tokens}} in the prompt and every token generated so far. Each of those tokens needs state that the model keeps during the request, and that state grows with length. Add a margin for the runtime. If you know those three figures, you can predict whether a model fits before spending an hour on the download.</p>
@@ -114,7 +114,7 @@
 
 <article data-key="modalities" class="slide" data-kicker="RUN LOCALLY · MODALITIES" data-title="Language models and image models are not built the same way" data-subtitle="One predicts the next token; the other produces pixels in a different way. Each is good at a different job and fails differently.">
             <p class="lead">A language {{ref:model|model}} produces tokens from a vocabulary of text. Most image models today produce pixels by starting from noise and removing it step by step. That is one approach, {{ref:generation|diffusion}}, and it is the common one; other architectures exist. They are trained for different targets, structured differently, and fail in different ways.</p>
-            <p>Running either one {{ref:run-local|locally}} means a separate file to download, a separate memory cost and a separate licence.</p>
+            <p>Running either one {{ref:run-local|locally}} means a separate file to download, a separate memory cost and a separate license.</p>
             <div class="two-col">
               <div class="mini-card box box--md"><span class="tag">LANGUAGE MODEL</span><h3>Predicts the next token</h3><p>Input: text. Output: a score for every token in a vocabulary, then one chosen token at a time. Failure mode: fluent, well-formed text that is wrong, out of date, or internally inconsistent.</p></div>
               <div class="mini-card box box--md"><span class="tag">IMAGE MODEL</span><h3>Removes noise</h3><p>Input: noise and a prompt. Output: pixels. Training adds noise to images in stages and teaches the model to reverse it. Failure mode: a plausible picture with wrong details, unreadable lettering, or shapes that do not add up.</p></div>
@@ -154,7 +154,7 @@
             </div>
             <p>The first token can arrive quickly because only the prompt has to be processed. The rest arrive at a steady rate, so a longer answer takes longer in direct proportion to its length. Streaming makes the wait feel shorter because you read as it goes, but the total time still grows with the number of tokens. Feeding the growing answer back in is also why {{ref:context-grows|context length}} costs something: there is more state to carry with each token.</p>
             <h2>Diffusion image generation</h2>
-            <p>An image model starts with random noise and refines it over a fixed number of steps. Every step processes the whole image representation, so the work per step is roughly constant and relatively heavy. No finished image exists until the last steps. The process is therefore slow to start in a useful sense: there is nothing complete to show, only the intermediate noise being shaped. After the final step the image is decoded and the result appears whole.</p>
+            <p>An image model starts with random noise and refines it over a fixed number of steps. Every step processes the whole image representation, so the work per step is roughly constant and relatively heavy. Nothing complete exists until the last steps, so there is no partial image to judge; only the intermediate noise is being shaped. After the final step the image is decoded and the result appears whole.</p>
             <div class="table-wrap"><table><thead><tr><th></th><th>Text: tokens</th><th>Image: steps</th></tr></thead><tbody>
               <tr><td>What one unit produces</td><td>One token appended to the answer</td><td>One refinement pass over the whole image</td></tr>
               <tr><td>What determines the cost</td><td>Output length and context carried</td><td>Number of steps and image resolution</td></tr>
@@ -219,7 +219,7 @@
             </div>
             <h2>A smallest first run</h2>
             <div class="mini-card box box--md"><span class="tag">SMALLEST FIRST RUN</span><h3>One runtime, one small model, two measurements</h3>
-              <p><b>Choose a runtime.</b> Ollama, llama.cpp and vLLM are open-source examples with different interfaces and hardware assumptions. LM Studio is a commercial example with a graphical interface. These names are examples, not a ranking.</p>
+              <p><b>Choose a runtime.</b> Ollama, llama.cpp and vLLM are open-source examples with different interfaces and hardware assumptions. LM Studio is a commercial example with a graphical interface. These names are examples of the kind.</p>
               <p><b>Download a small quantized model.</b> A 7B model at 4-bit is about 3.5 GB before overhead; leave room on disk for the model file and the runtime. Each model carries its own license, and some licenses restrict commercial use, so read the model card before you rely on it.</p>
               <p><b>Run offline and measure.</b> Note tokens per second and memory use on a prompt that resembles your own work. Those two numbers are what the criteria on this slide ask you to judge.</p>
             </div>
