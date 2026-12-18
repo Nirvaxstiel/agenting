@@ -71,7 +71,7 @@
 .fan-arrows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin: .5rem 0; }
 .fan-arrows .arrow { text-align: center; }
 .branch-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.diagram-return { display: flex; align-items: center; justify-content: center; gap: .55rem; margin-top: .65rem; padding: .5rem .75rem; border: 1px dashed var(--line-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--ink-3); font-size: var(--fs-sm); line-height: 1.45; }
+.diagram-return { display: flex; align-items: center; justify-content: center; gap: .55rem; margin-top: var(--s4); padding: var(--s3) var(--s5); border: 1px dashed var(--line-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--ink-3); font-size: var(--fs-sm); line-height: 1.45; }
 .diagram-return .arrow { font-size: var(--fs-base); }
 .diagram-return b { color: var(--accent-dark); }
 @media (max-width: 760px) {

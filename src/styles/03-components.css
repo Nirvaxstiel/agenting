@@ -2,7 +2,7 @@
 /* Element default: the keyboard chip. Small inline geometry (radius xs, soft
    fill, hairline paddings below the spacing scale) stays a literal. */
 kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--line); border-radius: var(--r-xs); background: var(--surface-soft); color: var(--ink-3); font: var(--weight-bold) var(--fs-xs) var(--mono); white-space: nowrap; }
-.plain-list { margin: var(--s4) 0 var(--s6); padding-left: var(--s7); color: var(--ink-3); font-size: var(--fs-base); }
+.plain-list { margin: var(--s6) 0; padding-left: var(--s7); color: var(--ink-3); font-size: var(--fs-base); }
 .plain-list li + li { margin-top: var(--s2); }
 /* .slide-content .lead and .slide-content .muted outrank .slide-content p on
    specificity alone; no !important needed. */
@@ -16,8 +16,13 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 /* .kicker serves the slide head and the content sections alike; the content
    copy needs the bottom margin, the slide head does not. */
 .slide-content .kicker { margin: 0 0 var(--s2); }
+/* A boxed surface owns its padding: a child's own outer margin would add to the
+   padding on one side only and make two boxes with the same padding read
+   differently. The first and last child of every box loses its outer margin,
+   whatever element it is. */
+.callout > :first-child, .mini-card > :first-child, .step-row > :first-child, .criterion > :first-child, .switch-row > :first-child, .route-card > :first-child, .branch > :first-child, .diagram-box > :first-child, .codebox > :first-child, .loop-steps > :first-child { margin-top: 0; }
+.callout > :last-child, .mini-card > :last-child, .step-row > :last-child, .criterion > :last-child, .switch-row > :last-child, .route-card > :last-child, .branch > :last-child, .diagram-box > :last-child, .codebox > :last-child, .loop-steps > :last-child { margin-bottom: 0; }
 .callout { margin: var(--s6) 0; padding: var(--s6) var(--s6); border: 1px solid var(--select-line); border-left-color: var(--accent); border-radius: var(--r-md); background: var(--select); }
-.callout p:last-child { margin-bottom: 0; }
 .warning { position: relative; border-color: var(--warning-border); border-left-color: var(--marker); background: var(--warning-soft); }
 /* Amber status marker at the top-right corner of a warning block, inside the
    padding so it never touches the text. */
@@ -42,10 +47,9 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .two-col { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--s5); margin: var(--s6) 0; }
 .three-col { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--s5); margin: var(--s6) 0; }
 .mini-card { min-width: 0; padding: var(--s6) var(--s6); }
-.mini-card p:last-child { margin-bottom: 0; }
 .mini-card .tag { display: inline-block; margin-bottom: var(--s3); color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wider); text-shadow: var(--shadow-label); text-transform: uppercase; }
 .steps { display: grid; gap: var(--s3); margin: var(--s6) 0; }
-.step-row { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: var(--s5); align-items: start; padding: var(--s5) var(--s5); border-left: 3px solid var(--ornament); }
+.step-row { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: var(--s5); align-items: start; padding: var(--s6) var(--s6); border-left: 3px solid var(--ornament); }
 .step-no { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-sm); background: var(--select); color: var(--accent-dark); font: var(--weight-heavy) var(--fs-xs) var(--mono); }
 .step-row p { margin: .15rem 0 0; font-size: var(--fs-base); }
 /* Install-guide command lines: one code strip per platform or package
@@ -63,9 +67,9 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .file-kind { flex: none; display: grid; place-items: center; width: 22px; height: 22px; color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); }
 .file-row span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .criteria { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--s3); margin: var(--s6) 0; }
-.criterion { display: flex; gap: var(--s3); align-items: start; padding: var(--s4) var(--s5); color: var(--ink-3); font-size: var(--fs-base); }
+.criterion { display: flex; gap: var(--s3); align-items: start; padding: var(--s5) var(--s6); color: var(--ink-3); font-size: var(--fs-base); }
 .criterion b { color: var(--accent-dark); }
-.diagram { --diagram-cols: minmax(0,1fr) 1.6rem minmax(0,1fr) 1.6rem minmax(0,1fr); display: grid; grid-template-columns: minmax(0,1fr); gap: .55rem; margin: 1rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-soft); }
+.diagram { --diagram-cols: minmax(0,1fr) 1.6rem minmax(0,1fr) 1.6rem minmax(0,1fr); display: grid; grid-template-columns: minmax(0,1fr); gap: .55rem; margin: var(--s6) 0; padding: var(--s6); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-soft); }
 .diagram.cols-2 { --diagram-cols: minmax(0,1fr) 1.6rem minmax(0,1fr); }
 .diagram.cols-4 { --diagram-cols: minmax(0,1fr) 1.6rem minmax(0,1fr) 1.6rem minmax(0,1fr) 1.6rem minmax(0,1fr); }
 .diagram-row { display: grid; grid-template-columns: var(--diagram-cols); align-items: center; justify-items: center; column-gap: .5rem; min-width: 0; }
@@ -81,16 +85,16 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .diagram-fan { grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: .6rem; }
 .diagram-fan > .arrow { justify-self: center; }
 .diagram .branch-grid { margin: 0; }
-.diagram-box { width: 100%; max-width: 240px; min-width: 0; min-height: 88px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .18rem; padding: .8rem; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); text-align: center; }
+.diagram-box { width: 100%; max-width: 240px; min-width: 0; min-height: 88px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .18rem; padding: var(--s5) var(--s6); border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); text-align: center; }
 .diagram-box strong { font-size: var(--fs-md); }
 .diagram-box.emphasis { border: 1px solid var(--accent); background: var(--select); }
 .arrow { color: var(--ink-5); font-size: var(--fs-lg); font-weight: var(--weight-bold); }
-.codebox { overflow-x: auto; margin: var(--s5) 0; padding: var(--s6) var(--s6); color: var(--ink-2); font: var(--fs-md)/var(--leading-relaxed) var(--mono); white-space: pre; }
+.codebox { overflow-x: auto; margin: var(--s6) 0; padding: var(--s6) var(--s6); color: var(--ink-2); font: var(--fs-md)/var(--leading-relaxed) var(--mono); white-space: pre; }
 /* A diff: removed lines on the danger family, added lines on the good (select)
    family, each with a sign, the line, and an inlay hint that says what the
    line means. Hints take ink-3, the faintest step that clears 4.5:1 on both
    surfaces. */
-.codebox.diff { display: grid; gap: 2px; padding: var(--s5) var(--s5); white-space: normal; }
+.codebox.diff { display: grid; gap: 2px; padding: var(--s6) var(--s6); white-space: normal; }
 .diff-line { display: flex; align-items: baseline; gap: var(--s3); padding: .08rem var(--s4) .08rem var(--s3); border-left: 3px solid transparent; }
 .diff-sign { flex: none; width: 1ch; font-weight: var(--weight-bold); }
 .diff-text { flex: none; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -101,7 +105,7 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .diff-add .diff-sign, .diff-add .diff-text { color: var(--accent-dark); }
 /* The execution loop as a numbered ladder: mono lines, an accent step number,
    and the return step set off by a dashed rule with the loop glyph. */
-.loop-steps { display: grid; gap: var(--s2); margin: var(--s5) 0; padding: var(--s5) var(--s6); list-style: none; color: var(--ink-2); font: var(--fs-md)/var(--leading-relaxed) var(--mono); }
+.loop-steps { display: grid; gap: var(--s2); margin: var(--s6) 0; padding: var(--s6) var(--s6); list-style: none; color: var(--ink-2); font: var(--fs-md)/var(--leading-relaxed) var(--mono); }
 .loop-steps li { display: grid; grid-template-columns: 1.4rem 1fr; align-items: baseline; gap: var(--s3); }
 .loop-no { color: var(--accent); font-weight: var(--weight-bold); }
 .loop-return { margin-top: var(--s2); padding-top: var(--s2); border-top: 1px dashed var(--line-strong); }
@@ -159,8 +163,8 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 /* Switch table on the settings slide: one box per switch, with the app route
    and the command line route side by side and the command strips underneath. */
 .switches-entry + .switches-entry { margin-top: var(--s8); padding-top: var(--s6); border-top: 1px solid var(--line); }
-.switches { display: grid; gap: var(--s3); margin: var(--s4) 0; }
-.switch-row { display: grid; gap: var(--s2); padding: var(--s5) var(--s5); }
+.switches { display: grid; gap: var(--s3); margin: var(--s6) 0; }
+.switch-row { display: grid; gap: var(--s2); padding: var(--s6) var(--s6); }
 .switch-row h3 { margin: 0; font-size: var(--fs-lg); }
 .slide-content .switch-question { margin: 0; color: var(--ink-4); font-size: var(--fs-sm); }
 .switch-cols { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--s4); }
@@ -170,14 +174,14 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .switch-source { margin: 0; }
 .table-wrap { overflow-x: auto; margin: var(--s6) 0; border: 1px solid var(--line); border-radius: var(--r-md); }
 table { width: 100%; border-collapse: collapse; font-size: var(--fs-base); }
-th, td { padding: var(--s4) var(--s5); border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th, td { padding: var(--s5) var(--s6); border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 th { background: var(--surface-soft); color: var(--marker-ink); font-size: var(--fs-xs); letter-spacing: var(--tracking-wide); text-shadow: var(--shadow-label); text-transform: uppercase; }
 tr:last-child td { border-bottom: 0; }
 td { color: var(--ink-3); }
 .concept-links { display: flex; flex-wrap: wrap; gap: var(--s3); margin: var(--s5) 0; }
 .concept-link { padding: var(--s3) var(--s4); color: var(--accent-dark); font-size: var(--fs-md); font-weight: var(--weight-bold); }
-.branch-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .6rem; margin: .9rem 0; }
-.branch { padding: .75rem; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+.branch-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--s3); margin: var(--s6) 0; }
+.branch { padding: var(--s5); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
 .branch strong { display: block; margin-bottom: .2rem; font-size: var(--fs-lg); }
 
 /* Interface strip on slide 00: real screenshots of the same loop in different windows. */
@@ -208,7 +212,7 @@ a[href^="http"]:hover::before { transform: translate(1px, -1px); }
    features on the opening slide. Square corners, 2px accent border, the
    card hard shadow; the rows reuse the row hover and press from 09-motion. */
 .route-card { position: relative; margin: var(--s6) 0; padding: var(--s6); border: 2px solid var(--accent); border-radius: var(--r-md); background: var(--surface); box-shadow: var(--shadow-hard); }
-.route-kicker { display: inline-block; margin-bottom: var(--s2); color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wider); text-shadow: var(--shadow-label); text-transform: uppercase; }
+.route-kicker { display: block; margin-bottom: var(--s2); color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wider); text-shadow: var(--shadow-label); text-transform: uppercase; }
 .slide-content .route-card h3 { margin: 0 0 var(--s2); }
 .slide-content .route-intro { margin: 0 0 var(--s5); color: var(--ink-3); font-size: var(--fs-base); }
 .route-steps { display: grid; gap: var(--s2); margin: 0 0 var(--s6); padding: 0; list-style: none; }
