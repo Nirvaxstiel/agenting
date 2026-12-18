@@ -109,7 +109,7 @@
             <p>The names below are the ones whose current docs this guide could check. The list is not exhaustive. They are examples of a kind of thing, not a ranking: read the left column, which is the part that stays true, and treat the middle column as a snapshot as of December 2026. The guide has no benchmarks of its own, so it names kinds and leaves the comparison to your task.</p>
             <div class="table-wrap"><table><thead><tr><th>What you want</th><th>Options worth investigating</th><th>Why start there</th></tr></thead><tbody>
               <tr><td>A packaged desktop experience</td><td>ChatGPT desktop and similar provider apps</td><td>Less setup. Useful for learning the workflow before changing components.</td></tr>
-              <tr><td>A flexible harness with model choice</td><td>OpenCode</td><td>A useful place to explore separating the harness from the inference {{ref:providers|provider}}.</td></tr>
+              <tr><td>A flexible harness with model choice</td><td>OpenCode</td><td>A useful place to explore separating the harness from the inference {{ref:providers|provider}}, the company that runs the model.</td></tr>
               <tr><td>A provider-led coding workflow</td><td>Claude Code, Codex</td><td>Integrated coding workflows with provider-specific capabilities and constraints.</td></tr>
               <tr><td>A lean, highly configurable runtime</td><td>Pi</td><td>More control and flexibility. Expects more familiarity with the moving parts.</td></tr>
               <tr><td>A more persistent, extensible assistant</td><td>Hermes, OpenClaw, OpenHands</td><td>Worth investigating when you want longer-lived workflows, integrations, or broader {{ref:delegation|orchestration}}.</td></tr>
@@ -420,7 +420,7 @@
             </div>
             <div class="callout warning"><p><b>Do not assume one credential works everywhere.</b> An ID token identifies a login. An access token authorizes specified access. Neither is automatically a universal API key. Use supported sign-in and credential flows rather than copying private session tokens.</p></div>
             <h2>Compare the whole task cost</h2>
-            <p>A flat {{ref:subscription-economics|subscription}} can be good value for heavy usage. Metered API pricing can be more flexible when usage is occasional or you want to choose cheaper models for routine work and stronger models only when needed. Compare total task cost, quality, latency (waiting time), limits, and data handling, not just the price of one token. {{ref:subscription-economics|Paying for agents}} covers the arrangements people assemble from these parts.</p>
+            <p>A flat {{ref:subscription-economics|subscription}} can be good value for heavy usage. Metered API pricing can be more flexible when usage is occasional or you want to choose cheaper models for routine work and stronger models only when needed. Compare total task cost, quality, latency (waiting time), limits, and data handling, not just the price of one token (a token is a small piece of text: the unit a model is billed in). {{ref:subscription-economics|Paying for agents}} covers the arrangements people assemble from these parts.</p>
           </article>
 
 <article data-key="delegation" data-rail="Delegation and swarms" data-note="When multiple workers help" class="slide" data-kicker="UNDERSTAND · ORCHESTRATION" data-title="There are several ways to split the work" data-subtitle="Every school splits the same job on the same terms: one owner of the result, and a coordination cost that comes with it.">
