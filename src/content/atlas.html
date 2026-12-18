@@ -396,7 +396,7 @@
           </article>
 
 <article data-key="delegation" data-rail="Delegation and swarms" data-note="When multiple workers help" class="slide" data-kicker="UNDERSTAND · ORCHESTRATION" data-title="There are several ways to split the work" data-subtitle="Every school splits the same job on the same terms: one owner of the result, and a coordination cost that comes with it.">
-            <p class="lead">Delegation is one idea with several working styles: one {{ref:model|model}} splits work it could not finish alone. Each borrows a shape from human work (a helper, a team, a branch, an org chart), and each pays for its strengths in tokens, waiting time and {{ref:review|review}}. The author mostly uses the first; that is a preference, not a finding, and the tabs below describe the others as their users do, so you can pick the shape that fits how your work splits. Product details come from each vendor's own documentation unless a study is named; vendor documentation is a first-party claim, not independent evidence.</p>
+            <p class="lead">Delegation is one idea with several working styles: one {{ref:model|model}} splits work it could not finish alone. Each borrows a shape from human work (a helper, a lead, a team, a crew, an org chart), and each pays for its strengths in tokens, waiting time and {{ref:review|review}}. The author mostly uses the first. That is a preference, not a finding. The tabs below describe the others as their users do, so you can pick the shape that fits how your work splits. Product details come from each vendor's own documentation unless a study is named. Vendor documentation is a first-party claim, not independent evidence.</p>
             <div class="diagram" data-edges="coordinator>wa,coordinator>wb,coordinator>wc,wa>integrate,wb>integrate,wc>integrate">
               <div class="diagram-row solo"><div class="diagram-box emphasis" data-node="coordinator"><strong>Coordinator</strong><span>Owns the overall task and graph</span></div></div>
               <div class="diagram-row diagram-fan"><span class="arrow" aria-hidden="true">↙</span><span class="arrow" aria-hidden="true">↓</span><span class="arrow" aria-hidden="true">↘</span></div>
@@ -412,11 +412,11 @@
                 <tr><td data-label="School">Subagents</td><td data-label="Best when">Side tasks that would flood the main chat.</td><td data-label="Main cost">More tokens; no inherited history; write conflicts.</td></tr>
                 <tr><td data-label="School">Orchestrator and verifier</td><td data-label="Best when">Subtasks unknown in advance, such as research.</td><td data-label="Main cost">Anthropic reports 15x chat tokens in its research system; a bottleneck coordinator.</td></tr>
                 <tr><td data-label="School">Agent teams</td><td data-label="Best when">Parallel exploration with one owner per area.</td><td data-label="Main cost">Claude Code's agent teams: experimental, significantly more tokens, no worktree isolation.</td></tr>
-                <tr><td data-label="School">Worktree fan-out</td><td data-label="Best when">Several workstreams in one repository, one checkout per agent.</td><td data-label="Main cost">A checkout per worktree; merge conflicts; review load.</td></tr>
                 <tr><td data-label="School">Frameworks and crews</td><td data-label="Best when">Fixed pipelines such as report drafting.</td><td data-label="Main cost">Many model calls; a MAST study of seven frameworks measured 41% to 86.7% failure.</td></tr>
                 <tr><td data-label="School">Org charts and SOPs</td><td data-label="Best when">Auditable, human-legible responsibility.</td><td data-label="Main cost">Role-play adds little; a survey of managers found employee framing lowered errors caught.</td></tr>
               </tbody>
             </table></div>
+            <p>Worktree fan-out is not a school. It is a method for allocating a working directory to each worker, and it can be used inside any school above. {{ref:worktrees|Its own slide}} covers it.</p>
             <h2>What every school needs</h2>
             <ul class="plain-list">
               <li><b>A bounded task.</b> One outcome per worker, from the {{ref:plan|plan}}, small enough to describe in a sentence.</li>

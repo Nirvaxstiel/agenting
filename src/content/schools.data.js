@@ -11,12 +11,12 @@ window.DECK_SCHOOLS = {
     "name": "Subagents",
     "recommended": true,
     "fullName": "Subagents inside one harness",
-    "oneLine": "The main agent starts bounded workers in the same harness; they work in their own context and return a summary.",
+    "oneLine": "The main agent starts bounded workers in the same harness. They work in their own context and return a summary.",
     "split": "One main agent keeps the plan and starts a worker for each bounded task. The worker receives a goal, relevant context, a tool set and its own context window. Only the final summary returns. The main agent owns the final state.",
     "suits": "Everyday coding, research and triage where a side task would flood the main chat, or a few independent tasks can run at once.",
     "why": "The main context stays clean: noisy logs, search results and file dumps never enter it. Workers can run on cheaper models while the expensive model keeps the judgement. A harness can start workers without a second product, and native subagents share the coordinator's tool conventions.",
     "cost": "OpenAI's Codex docs state that subagent workflows consume more tokens than comparable single-agent runs. A child starts with no history, so the parent must hand over context. Parallel write-heavy work conflicts. Claude Code warns when custom subagent descriptions pass 15,000 tokens, since they sit in the main context.",
-    "example": "As of December 2026, Claude Code subagents run in their own context window with a custom prompt, tool access and permission rules; the built-in Explore and Plan agents exclude the edit tools. Others ship comparable primitives under different constraints: OpenAI's docs say Codex subagents are separate agent threads that inherit the parent's permissions and MCP servers; OpenCode subagents are child sessions with their own prompt and permissions; Gemini CLI subagents run in a separate context loop with their own tools; Hermes' delegate_task gives a child a fresh conversation and inherited toolsets. Antigravity's /swarm is a shared-board team, not a subagent call. Vendor documentation is a first-party claim, not independent evidence.",
+    "example": "As of December 2026, Claude Code subagents run in their own context window with a custom prompt, tool access and permission rules. Its built-in Explore and Plan agents exclude the edit tools. Others ship comparable primitives under different constraints. OpenAI's docs say Codex subagents are separate agent threads that inherit the parent's permissions and MCP servers. OpenCode subagents are child sessions with their own prompt and permissions. Gemini CLI subagents run in a separate context loop with their own tools. Hermes' delegate_task gives a child a fresh conversation and inherited toolsets. Antigravity's /swarm is a shared-board team, not a subagent call. Vendor documentation is a first-party claim, not independent evidence.",
     "source": "https://code.claude.com/docs/en/sub-agents",
     "sourceLabel": "Claude Code subagent documentation"
   },
@@ -40,21 +40,9 @@ window.DECK_SCHOOLS = {
     "suits": "Parallel exploration, competing hypotheses, or a cross-layer change where each teammate owns a different set of files.",
     "why": "Teammates share findings and challenge each other without routing every message through the lead, which shortens the loop on open-ended questions. The shared board makes ownership visible. Idle workers in a swarm can sleep at no token cost: Antigravity documents a @monitor that stays asleep while the swarm makes progress and posts only if every member goes quiet before the work is done.",
     "cost": "Claude Code calls agent teams experimental and disabled by default, says they add coordination overhead and use significantly more tokens than a single session, and states that teammates are not isolated in worktrees. Antigravity warns that every worker is its own agent, so a swarm uses quota much faster than a single conversation.",
-    "example": "As of December 2026, Claude Code agent teams are off by default; one session is lead and teammates message each other directly. Antigravity's /swarm preview uses a shared message board, usually adds a @verifier for every two to four workers and adds a sleeping @monitor. Cognition's Devin docs describe managed Devins: a coordinator session spawns child Devins, each in its own isolated VM.",
+    "example": "As of December 2026, Claude Code agent teams are off by default. One session is the lead, and teammates message each other directly. Antigravity's /swarm preview uses a shared message board, usually adds a @verifier for every two to four workers and adds a sleeping @monitor. Cognition's Devin docs describe managed Devins: a coordinator session spawns child Devins, each in its own isolated VM.",
     "source": "https://code.claude.com/docs/en/agent-teams",
     "sourceLabel": "Claude Code agent teams documentation"
-  },
-  "worktrees": {
-    "name": "Worktrees",
-    "fullName": "Worktree fan-out",
-    "oneLine": "Give every agent you spawn its own working directory and branch: one worker, one checkout, one diff.",
-    "split": "Every agent gets its own git worktree: a separate checkout on its own branch, so edits cannot collide. It is a way of allocating a working directory, so it applies to any kind of worker, a native subagent, an external harness or a second tool, as long as the workstreams share one repository. Each returns a branch, a commit or a pull request. A human or lead reviews the diffs and merges; the integration owner holds the final state.",
-    "suits": "Several workstreams in one repository, whatever kind of agent runs each of them, when each can work on its own copy and merge later.",
-    "why": "Each agent works in its own directory, so agents cannot overwrite each other's files. Work can run in the background, and review happens on a diff rather than on a transcript. You rarely type the commands yourself: asking the agent to work in a worktree is usually enough, and some harnesses take a worktree as an option on the call that delegates the task. Claude Code's /batch splits one large change into 5 to 30 worktree-isolated subagents, and OpenAI's Codex docs say worktrees let independent chats run in the same project without interfering.",
-    "cost": "Every worktree needs a checkout and an environment, including ignored files such as .env. Merge conflicts still occur if scopes overlap, review of N diffs is still your work, and stale worktrees drift or go unremoved. Claude Code prompts to keep or remove on exit, and non-interactive runs do not clean up.",
-    "example": "As of December 2026, Claude Code's claude --worktree <name> creates a branch and directory under .claude/worktrees, and /batch fans out 5 to 30 isolated subagents. Codex-managed worktrees live under $CODEX_HOME/worktrees and start detached. Community write-ups describe fan out, merge, review as an unaudited practice.",
-    "source": "https://code.claude.com/docs/en/worktrees",
-    "sourceLabel": "Claude Code worktree documentation"
   },
   "frameworks": {
     "name": "Frameworks",
@@ -76,7 +64,7 @@ window.DECK_SCHOOLS = {
     "suits": "Teams that want an auditable, human-legible assignment of responsibility.",
     "why": "Titles specify a prompt, a tool allowlist and an owner in a form a non-engineer can read; the permission rules are real even when the title is cosmetic. Writing down who does what, in what order, with what hand-off is SOP discipline. The documented value is SOPs, explicit done criteria, approval gates and an audit trail. Critics use the word \"cosplay\" for the titles.",
     "cost": "The role-play adds little over a plain subagent: a CEO agent that can only talk to a CTO agent is a chain of model calls with extra latency. In a 2025 randomized survey of 1,261 managers, presenting drafts as AI employee work rather than AI tool work cut the share of errors detected by 17% and raised requests for extra review by 22 percentage points, among managers whose organizations already listed AI agents on org charts. No controlled benchmark of org charts against flat delegation exists.",
-    "example": "As of December 2026, CellCog's AI Organization page is vendor marketing: 10 AI employees in real teams, with real hire dates and self-reported task counts; anything risky waits for a person's yes. Its academic root is MetaGPT and ChatDev.",
+    "example": "As of December 2026, CellCog's AI Organization page is vendor marketing: 10 AI employees in real teams, with real hire dates and self-reported task counts. Anything risky waits for a person's yes. Its academic root is MetaGPT and ChatDev.",
     "source": "https://www.emmawiles.com/publication/ai-org-chart",
     "sourceLabel": "Wiles: Putting AI on the Org Chart (survey of 1,261 managers)"
   }
