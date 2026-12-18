@@ -10,6 +10,14 @@
 .code-line.refused { background: var(--danger-soft); box-shadow: inset 3px 0 0 var(--danger-line); }
 .code-line.refused:hover { background: var(--danger-soft); }
 .code-line.refused .code-text, .code-line.refused .code-text span { color: var(--danger-ink); }
+/* A diff inside a .code block (same colours as .diff-line in the diff box). */
+.code-line.diff-del { background: var(--danger-soft); box-shadow: inset 3px 0 0 var(--danger-line); }
+.code-line.diff-del:hover { background: var(--danger-soft); }
+.code-line.diff-del .code-text { color: var(--danger-ink); }
+.code-line.diff-add { background: var(--select); box-shadow: inset 3px 0 0 var(--good-line); }
+.code-line.diff-add:hover { background: var(--select); }
+.code-line.diff-add .code-text { color: var(--accent-dark); }
+.code-line.diff-del .code-note, .code-line.diff-add .code-note { color: var(--ink-3); }
 .code-text { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink-2); tab-size: 4; }
 .code-note { display: inline-block; max-width: 100%; margin-left: var(--s7); color: var(--ink-5); font: italic var(--fs-sm)/var(--leading-normal) var(--sans); }
 .code-note::before { content: "\2190  "; color: var(--hint-glyph); font-style: normal; }
