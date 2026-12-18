@@ -19,9 +19,10 @@
       "note": "From a print statement to a working loop, across {{word:track:build}} slides.",
       "source": "build.html",
       "groups": [
-        { "name": "From zero to a loop", "slides": ["whole-program", "hello", "for-loop", "call", "text", "parsing", "tool-request", "mock-tool", "tool-result", "loop"] },
+        { "name": "From zero to a loop", "slides": ["whole-program", "hello", "for-loop", "call", "text", "parsing", "tool-request", "version-control", "mock-tool", "tool-result", "loop"] },
         { "name": "Beyond the loop", "slides": ["folder-loop", "tool-basics", "services", "data-edges", "safeguards", "protocol", "where-text-goes", "instructions-to-software", "context-grows"] },
-        { "name": "Git and parallel work", "slides": ["version-control", "version-control-storage", "worktrees"] }
+        { "name": "Git and parallel work", "slides": ["version-control-storage", "worktrees"] },
+        { "name": "Put it together", "slides": ["combined-demo"] }
       ]
     },
     {
@@ -37,11 +38,10 @@
     {
       "id": "map",
       "label": "The whole map",
-      "note": "Every slide in one place, and the route that leads through them.",
-      "indexNote": "One repeated task taken through the whole system, then the closing view that links back to every slide.",
+      "note": "The closing view: how the pieces connect, and every slide as an index.",
+      "indexNote": "The closing view that links back to every slide, and a choice that is yours to make.",
       "source": "map.html",
       "groups": [
-        { "name": "Capstone", "slides": ["combined-demo"] },
         { "name": "Closing", "slides": ["whole-map"] }
       ]
     }

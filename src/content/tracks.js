@@ -112,9 +112,10 @@ window.DECK_TRACKS = {
       "{{num:where-text-goes}}": 8,
       "{{num:instructions-to-software}}": 8,
       "{{num:context-grows}}": 8,
-      "{{num:version-control}}": 8,
+      "{{num:version-control}}": 4,
       "{{num:version-control-storage}}": 8,
       "{{num:worktrees}}": 8,
+      "{{num:combined-demo}}": 8,
       "{{num:whole-program}}": 0
     }
   },
@@ -162,17 +163,12 @@ window.DECK_TRACKS = {
     "caseNote": "Every track and every slide in one view, with links back to each one",
     "phases": [
       {
-        "label": "CAPSTONE",
-        "go": "{{num:combined-demo}}"
-      },
-      {
         "label": "MAP",
         "go": "{{num:whole-map}}"
       }
     ],
     "phaseForSlide": {
-      "{{num:combined-demo}}": 0,
-      "{{num:whole-map}}": 1
+      "{{num:whole-map}}": 0
     }
   }
 };

@@ -101,7 +101,17 @@
           </article>
 
 <article data-key="first-run-install" data-rail="First run: install" data-note="Open a copy of the example folder" data-map="Install one harness" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Install one harness and open a folder" data-subtitle="The first run needs one application, one copy of the example folder, and a window that shows both.">
-            <p class="lead">A {{ref:harness|harness}} is the application with the loop around the {{ref:model|model}}. Installing one is the only setup step this run asks: one application, one copy of a folder, no configuration. OpenCode is the example below: it has a desktop app and a free tier. {{ref:starting-point|The list of options}} compares them.</p>
+            <p class="lead">A {{ref:harness|harness}} is the application with the loop around the {{ref:model|model}}. Installing one is the only setup step this run asks: one application, one copy of a folder, no configuration. OpenCode is the example below: it has a desktop app and a free tier. The table below compares them.</p>
+            <h2>Which application?</h2>
+            <p>The names below are the ones whose current docs this guide could check; the list is not exhaustive. They are examples of a kind of thing, not a ranking: read the left column, which is the part that stays true, and treat the middle column as a snapshot as of December 2026. The guide has no benchmarks of its own, so it names kinds and leaves the comparison to your task.</p>
+            <div class="table-wrap"><table><thead><tr><th>What you want</th><th>Options worth investigating</th><th>Why start there</th></tr></thead><tbody>
+              <tr><td>A packaged desktop experience</td><td>ChatGPT desktop and similar provider apps</td><td>Less setup; useful for learning the workflow before changing components.</td></tr>
+              <tr><td>A flexible harness with model choice</td><td>OpenCode</td><td>A useful place to explore separating the harness from the inference {{ref:providers|provider}}.</td></tr>
+              <tr><td>A provider-led coding workflow</td><td>Claude Code, Codex</td><td>Integrated coding workflows with provider-specific capabilities and constraints.</td></tr>
+              <tr><td>A lean, highly configurable runtime</td><td>Pi</td><td>More control and flexibility; expects more familiarity with the moving parts.</td></tr>
+              <tr><td>A more persistent, extensible assistant</td><td>Hermes, OpenClaw, OpenHands</td><td>Worth investigating when you want longer-lived workflows, integrations, or broader {{ref:delegation|orchestration}}.</td></tr>
+            </tbody></table></div>
+            <p class="muted small">These are starting points to investigate, not a guarantee of current plan features. Check each project's official documentation, supported authentication methods, permissions, and data policies before connecting sensitive work.</p>
             <h2>Get the copy ready first</h2>
             <p>Copy the folder first: the {{word:files}} files from {{ref:request|the running example}}, or any folder you can lose. Never point a first run at your Downloads folder; a wrong move then costs nothing.</p>
             <h2>Install, launch, open</h2>
@@ -315,12 +325,7 @@
 
 <article data-key="obstacles" data-rail="When things go wrong" data-note="Common roadblocks" class="slide" data-kicker="UNDERSTAND · ROADBLOCKS" data-title="The normal path has interruptions" data-subtitle="A useful system is not one where nothing goes wrong. It is one that notices, explains, and recovers safely.">
             <p class="lead">Real workflows encounter mundane problems: {{ref:review|access denied}}, a file is open in another application, a document is unreadable, a destination already exists, or the process stops halfway through.</p>
-            <p>These are not side issues. They are part of the system's job. Open a <span class="kw">roadblock</span> in the right panel to see what it looks like, why it happens, and a common way to handle it.</p>
-            <div class="three-col">
-              <div class="mini-card box box--md"><span class="tag">ACCESS</span><h3>“I can't see that folder.”</h3><p>Check selected path and granted permissions.</p></div>
-              <div class="mini-card box box--md"><span class="tag">INPUT</span><h3>“I can't read this scan.”</h3><p>Leave it for review or use an appropriate extraction method.</p></div>
-              <div class="mini-card box box--md"><span class="tag">EXECUTION</span><h3>“That file is already there.”</h3><p>Check for a conflict; do not silently overwrite.</p></div>
-            </div>
+            <p>These are not side issues. They are part of the system's job.</p>
             <div class="callout warning"><p>Do not respond to an error by running a {{ref:tool-basics|command}} you cannot explain, wherever it came from, or by granting an application access to the entire computer. Understand what failed and grant only the access needed.</p></div>
             <h2>Recovery should preserve state</h2>
             <p>If eight files were moved before the ninth operation failed, the {{ref:harness|application}} should report those eight completed operations and the one failure. It should {{ref:inspect|inspect}} the current folder before retrying. It must not assume that restarting means starting from zero.</p>
@@ -389,10 +394,7 @@
             </div>
             <div class="callout warning"><p><b>Do not assume one credential works everywhere.</b> An ID token identifies a login; an access token authorizes specified access. Neither is automatically a universal API key. Use supported sign-in and credential flows rather than copying private session tokens.</p></div>
             <h2>Compare the whole task cost</h2>
-            <p>A flat {{ref:subscription-economics|subscription}} can be good value for heavy usage. Metered API pricing can be more flexible when usage is occasional or you want to choose cheaper models for routine work and stronger models only when needed. Compare total task cost, quality, latency (waiting time), limits, and data handling, not just the price of one token.</p>
-            <h2>Subscriptions as sources of capacity</h2>
-            <p>One way to look at it: a subscription is a source of model capacity, not a permanent attachment between one product and one agent. If you hold more than one, a harness that supports both can use one until its allowance is exhausted and then continue on another. The work stays in the same harness and the same {{ref:context|context}}; only the endpoint that answers changes.</p>
-            <p>Whether that works is not up to the harness alone. The provider decides: it must support the sign-in, its subscription terms must allow this use, its usage limits must permit it, and the harness must be compatible. The terms that let you chat in one application may not allow programmatic use, may limit which clients or runtimes can connect, and may exclude automated traffic; one provider's terms as of December 2026 say so, and the exact refusal varies (a 403, a 401, or a plan error). Check what the provider documents before relying on a second allowance. {{ref:first-run-access|The first run}} applies the same rule when connecting a model for the first time.</p>
+            <p>A flat {{ref:subscription-economics|subscription}} can be good value for heavy usage. Metered API pricing can be more flexible when usage is occasional or you want to choose cheaper models for routine work and stronger models only when needed. Compare total task cost, quality, latency (waiting time), limits, and data handling, not just the price of one token. {{ref:subscription-economics|Paying for agents}} covers the arrangements people assemble from these parts.</p>
           </article>
 
 <article data-key="delegation" data-rail="Delegation and swarms" data-note="When multiple workers help" class="slide" data-kicker="UNDERSTAND · ORCHESTRATION" data-title="There are several ways to split the work" data-subtitle="Every school splits the same job on the same terms: one owner of the result, and a coordination cost that comes with it.">
@@ -510,6 +512,9 @@
               <li><b>Parallel execution:</b> workers run at the same time, so usage is spent concurrently and limits arrive sooner.</li>
               <li><b>Integration and model switching:</b> moving a result between products, or {{ref:model-routing|changing models}}, loses some {{ref:context|context}} and needs checking.</li>
             </ul>
+            <h2>Subscriptions as sources of capacity</h2>
+            <p>One way to look at it: a subscription is a source of model capacity, not a permanent attachment between one product and one agent. If you hold more than one, a harness that supports both can use one until its allowance is exhausted and then continue on another. The work stays in the same harness and the same {{ref:context|context}}; only the endpoint that answers changes.</p>
+            <p>Whether that works is not up to the harness alone. The provider decides: it must support the sign-in, its subscription terms must allow this use, its usage limits must permit it, and the harness must be compatible. The terms that let you chat in one application may not allow programmatic use, may limit which clients or runtimes can connect, and may exclude automated traffic; one provider's terms as of December 2026 say so, and the exact refusal varies (a 403, a 401, or a plan error). Check what the provider documents before relying on a second allowance. {{ref:first-run-access|The first run}} applies the same rule when connecting a model for the first time.</p>
             <div class="callout good"><p><b>The distinction to keep:</b> more subscriptions do not automatically mean more intelligence, more coordination or better results. Learn to distinguish the number of products you pay for from the number of workers your system can coordinate.</p></div>
             <p>Compare what each arrangement lets a completed task cost, not the monthly headline. Measure a {{ref:model-capability|cost per task}} on your own work, and lower {{ref:reasoning-effort|reasoning effort}} before paying for a bigger plan. <button class="concept-link button" type="button" data-go="{{num:providers}}">Open {{slide:providers}}</button> for the conceptual choices underneath.</p>
           </article>
@@ -536,21 +541,6 @@
           </article>
 
 <article data-key="starting-point" data-rail="Choose a starting point" data-note="What to try next" data-map="Start with one tool and one real task" class="slide" data-kicker="UNDERSTAND · CHOOSE A STARTING POINT" data-title="Start with one tool and one real task" data-subtitle="One tool and one real task are enough to begin. The rest can wait for a reason.">
-            <p class="lead">The previous slide set out {{ref:convenience-cost|three postures}}: delegate, understand, automate. If you are delegating a first task, the question is which tool to hand it to. {{ref:harness|Harnesses}} change often. A tool that is new this year may be ordinary next year. No single application is best at everything. The names below are the ones whose current docs this guide could check; the list is not exhaustive. They are examples of a kind of thing, not a ranking: read the left column, which is the part that stays true, and treat the middle column as a snapshot as of December 2026. The guide has no benchmarks of its own, so it names kinds and leaves the comparison to your task.</p>
-            <div class="table-wrap"><table><thead><tr><th>What you want</th><th>Options worth investigating</th><th>Why start there</th></tr></thead><tbody>
-              <tr><td>A packaged desktop experience</td><td>ChatGPT desktop and similar provider apps</td><td>Less setup; useful for learning the workflow before changing components.</td></tr>
-              <tr><td>A flexible harness with model choice</td><td>OpenCode</td><td>A useful place to explore separating the harness from the inference {{ref:providers|provider}}.</td></tr>
-              <tr><td>A provider-led coding workflow</td><td>Claude Code, Codex</td><td>Integrated coding workflows with provider-specific capabilities and constraints.</td></tr>
-              <tr><td>A lean, highly configurable runtime</td><td>Pi</td><td>More control and flexibility; expects more familiarity with the moving parts.</td></tr>
-              <tr><td>A more persistent, extensible assistant</td><td>Hermes, OpenClaw, OpenHands</td><td>Worth investigating when you want longer-lived workflows, integrations, or broader {{ref:delegation|orchestration}}.</td></tr>
-            </tbody></table></div>
-            <p class="muted small">These are starting points to investigate, not a guarantee of current plan features. Check each project's official documentation, supported authentication methods, permissions, and data policies before connecting sensitive work.</p>
-            <h2>A practical first experiment</h2>
-            <div class="steps">
-              <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Pick a harmless task</h3><p>Ask an application to summarize a few non-sensitive files or organize a temporary test folder.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Watch what it can access</h3><p>Notice which {{ref:tools|tools}} it uses, what {{ref:review|permissions}} it asks for, and what information it sends to a provider.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">3</span><div><h3>Check the result yourself</h3><p>Compare proposed actions with actual changes. Learn where it was reliable and where it needed supervision.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">4</span><div><h3>Change one thing at a time</h3><p>Only then try a different harness, {{ref:model|model}}, memory provider, or orchestration feature.</p></div></div>
-            </div>
+            <p class="lead">The previous slide set out {{ref:convenience-cost|three postures}}: delegate, understand, automate. If you are delegating a first task, the question is which tool to hand it to. {{ref:harness|Harnesses}} change often. A tool that is new this year may be ordinary next year. No single application is best at everything. {{ref:first-run-install|The options table}} names the ones whose current docs this guide could check; the list is not exhaustive. The guide has no benchmarks of its own, so it names kinds and leaves the comparison to your task.</p>
             <div class="callout good"><p><b>You have enough to begin.</b> Pick one option for one task, and judge it on what it made possible and what it cost you. The Build track starts from the {{ref:hello|simplest working program}}.</p></div>
           </article>

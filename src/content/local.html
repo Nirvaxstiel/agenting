@@ -155,7 +155,7 @@
             </div>
             <p>The first token can arrive quickly because only the prompt has to be processed. The rest arrive at a steady rate, so a longer answer takes longer in direct proportion to its length. <span class="kw">Streaming</span> makes the wait feel shorter because you read as it goes, but the total time still grows with the number of tokens. Feeding the growing answer back in is also why {{ref:context-grows|context length}} costs something: there is more state to carry with each token.</p>
             <h2>Diffusion image generation</h2>
-            <p>An image model starts with random noise and refines it over a fixed number of steps. Every step processes the whole image representation, so the work per step is roughly constant and relatively heavy. There is no final image until the last steps; a tool may show a preview of the intermediate result, but that is not the output. After the final step the image is decoded and the result appears whole.</p>
+            <p>An image {{ref:modalities|model}} works in steps, not tokens: each step is a refinement pass over the whole image, so the cost is counted in steps and resolution rather than output length. {{ref:modalities|How denoising works}} is on the image model slide.</p>
             <div class="table-wrap"><table><thead><tr><th></th><th>Text: tokens</th><th>Image: steps</th></tr></thead><tbody>
               <tr><td>What one unit produces</td><td>One token appended to the answer</td><td>One refinement pass over the whole image</td></tr>
               <tr><td>What determines the cost</td><td>Output length and context carried</td><td>Number of steps and image resolution</td></tr>
