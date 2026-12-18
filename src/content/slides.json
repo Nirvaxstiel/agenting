@@ -3,6 +3,7 @@
     {
       "id": "atlas",
       "label": "Understand",
+      "note": "One folder, {{word:files}} files, followed from request to verified result.",
       "source": "atlas.html",
       "groups": [
         { "name": "Start here", "slides": ["intro", "request", "first-run-install", "first-run-access", "first-run-verify", "first-run-settings"] },
@@ -15,6 +16,7 @@
     {
       "id": "build",
       "label": "Build",
+      "note": "From a print statement to a working loop, across {{word:track:build}} slides.",
       "source": "build.html",
       "groups": [
         { "name": "From zero to a loop", "slides": ["whole-program", "hello", "for-loop", "call", "text", "parsing", "tool-request", "mock-tool", "tool-result", "loop"] },
@@ -25,6 +27,7 @@
     {
       "id": "local",
       "label": "Run locally",
+      "note": "What a model is made of, and what changes when it runs on your machine.",
       "source": "local.html",
       "groups": [
         { "name": "What a model is made of", "slides": ["what-model-is", "weights", "matmul", "quantization", "size"] },
@@ -34,6 +37,8 @@
     {
       "id": "map",
       "label": "The whole map",
+      "note": "Every slide in one place, and the route that leads through them.",
+      "indexNote": "One repeated task taken through the whole system, then the closing view that links back to every slide.",
       "source": "map.html",
       "groups": [
         { "name": "Capstone", "slides": ["combined-demo"] },

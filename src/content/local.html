@@ -1,4 +1,4 @@
-<article data-key="what-model-is" class="slide" data-kicker="RUN LOCALLY · WHAT A MODEL IS" data-title="What a model actually is" data-subtitle="A model is a fixed set of learned numbers plus a fixed procedure for using them, and that distinction settles most questions about running one.">
+<article data-key="what-model-is" data-rail="What a model is" data-note="Patterns, not facts" class="slide" data-kicker="RUN LOCALLY · WHAT A MODEL IS" data-title="What a model actually is" data-subtitle="A model is a fixed set of learned numbers plus a fixed procedure for using them, and that distinction settles most questions about running one.">
             <p class="lead">When people say “the model,” they point at two things at once: a large set of learned numbers, and a small procedure for using them that does not change. Keeping those two pieces apart makes the rest of this track easier to reason about.</p>
             <h2>Training produces the numbers; inference uses them</h2>
             <p>Training is the process that produces the numbers. A training run compares the model’s predictions with text that actually came next and adjusts the numbers to reduce the difference, over an enormous amount of text and for a long time. Inference is the other direction. The numbers stay fixed, a request is passed through the procedure, and an output comes back. When you chat with a {{ref:model|model}}, the file is not learning from your conversation; the numbers that answer you are the ones that were saved. This is why a {{ref:context|memory}}, a retrieved document or a set of {{ref:where-text-goes|instructions}} can change an answer without changing the model.</p>
@@ -20,7 +20,7 @@
             <div class="callout"><p><b>A practical consequence:</b> because the parameters are fixed and the model only works with what it is given, the same file can produce a correct answer or a confident error depending on what surrounds the request. That is why this guide keeps returning to what the harness supplies.</p></div>
           </article>
 
-<article data-key="weights" class="slide" data-kicker="RUN LOCALLY · WEIGHTS" data-title="A model is a file full of numbers" data-subtitle="The word “weights” describes ordinary numerical data on disk, which is why a model can be copied, backed up, and run without a network.">
+<article data-key="weights" data-rail="Weights" data-note="A file full of numbers" class="slide" data-kicker="RUN LOCALLY · WEIGHTS" data-title="A model is a file full of numbers" data-subtitle="The word “weights” describes ordinary numerical data on disk, which is why a model can be copied, backed up, and run without a network.">
             <p class="lead">Under the interface, a {{ref:what-model-is|model is a file}}. “Weights” and “parameters” name the numbers inside it, and their size explains most of the hardware questions that follow.</p>
             <h2>One number per parameter</h2>
             <p>A parameter is a single stored number. Weights is the everyday name for the same thing. A model carries billions of them, arranged in structured groups, and the file that holds them is usually several gigabytes, sometimes hundreds. Very large models are split across several files, but the idea is unchanged: numbers, saved, with a small amount of configuration describing how they are arranged. A name such as 7B states the count directly: roughly seven billion parameters. The count is a size label, not a quality score; two models with the same count can differ in training, data, and design.</p>
@@ -37,7 +37,7 @@
             <div class="callout good"><p><b>What this buys you:</b> a snapshot you control. It keeps working when the original service changes or disappears, and you decide when to replace it with a newer file.</p></div>
           </article>
 
-<article data-key="matmul" class="slide" data-kicker="RUN LOCALLY · THE OPERATION" data-title="Matrix multiplication, over and over" data-subtitle="Once loaded, a model is arithmetic: numbers in, weighted sums, then the same pattern across many layers.">
+<article data-key="matmul" data-rail="Matrix multiplication" data-note="The one operation, repeated" class="slide" data-kicker="RUN LOCALLY · THE OPERATION" data-title="Matrix multiplication, over and over" data-subtitle="Once loaded, a model is arithmetic: numbers in, weighted sums, then the same pattern across many layers.">
             <p class="lead">Once the numbers are loaded, inference is arithmetic. The input is turned into numbers, multiplied against the {{ref:weights|weights}}, and combined. The result moves to the next layer, and the pattern repeats.</p>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Text becomes identifiers</h3><p>The {{ref:weights|tokenizer}} splits the input into pieces and replaces each piece with a number from its fixed vocabulary.</p></div></div>
@@ -68,7 +68,7 @@
             <div class="callout"><p>Storing those numbers in fewer bits changes both the {{ref:size|size of the file}} and how fast it can be read. That is {{ref:quantization|quantization}}.</p></div>
           </article>
 
-<article data-key="quantization" class="slide" data-kicker="RUN LOCALLY · QUANTIZATION" data-title="Fewer bits per weight" data-subtitle="Storing each weight in fewer bits makes a model smaller and cheaper to run, and changes the answers it gives.">
+<article data-key="quantization" data-rail="Quantization" data-note="Fewer bits per weight" class="slide" data-kicker="RUN LOCALLY · QUANTIZATION" data-title="Fewer bits per weight" data-subtitle="Storing each weight in fewer bits makes a model smaller and cheaper to run, and changes the answers it gives.">
             <p class="lead">Quantization stores each {{ref:weights|weight}} with fewer bits than it was trained with. The file shrinks, the memory needed shrinks, and the numbers the model computes with are rounded. That last part is the cost.</p>
             <h2>What bits per weight means</h2>
             <p>Weight values are usually saved as 16-bit floating-point numbers: two bytes per parameter (a bit is one binary digit; 16 bits make two bytes), with a large range of possible values. Quantization stores each weight in fewer bits, so each weight can take only a small number of distinct values. An 8-bit format allows 256 values per weight; a 4-bit format allows 16. The parameter count does not change. The precision of every parameter does.</p>
@@ -86,7 +86,7 @@
             <div class="callout warning"><p><b>“No quality loss” is always a claim about particular tests.</b> A 4-bit file is a different set of numbers from the 16-bit file, and benchmarks check a narrow set of tasks. If your work depends on precision, keep the higher-precision file for those tasks and compare on your own examples.</p></div>
           </article>
 
-<article data-key="size" class="slide" data-kicker="RUN LOCALLY · SIZE AND HARDWARE" data-title="Model size, quality, and what your machine can run" data-subtitle="A larger model is not automatically the better choice; one that fits in memory without moving data to disk usually answers faster than one that does not.">
+<article data-key="size" data-rail="Size and hardware" data-note="What your machine can run" class="slide" data-kicker="RUN LOCALLY · SIZE AND HARDWARE" data-title="Model size, quality, and what your machine can run" data-subtitle="A larger model is not automatically the better choice; one that fits in memory without moving data to disk usually answers faster than one that does not.">
             <p class="lead">The useful question is not which model is best in general. It is which model fits the memory you have, leaves room for the conversation, and answers quickly enough for the work.</p>
             <h2>Estimating memory before downloading</h2>
             <p>Start with bytes per parameter times the parameter count. Add working memory for the {{ref:context|context}}, meaning the {{ref:generation|tokens}} in the prompt and every token generated so far. Each of those tokens needs state that the model keeps during the request, and that state grows with length. Add a margin for the runtime. If you know those three figures, you can predict whether a model fits before spending an hour on the download.</p>
@@ -112,7 +112,7 @@
             </div>
           </article>
 
-<article data-key="modalities" class="slide" data-kicker="RUN LOCALLY · MODALITIES" data-title="Language models and image models are not built the same way" data-subtitle="One predicts the next token; the other produces pixels in a different way. Each is good at a different job and fails differently.">
+<article data-key="modalities" data-rail="Language vs image models" data-note="Different builds, different failures" class="slide" data-kicker="RUN LOCALLY · MODALITIES" data-title="Language models and image models are not built the same way" data-subtitle="One predicts the next token; the other produces pixels in a different way. Each is good at a different job and fails differently.">
             <p class="lead">A language {{ref:model|model}} produces tokens from a vocabulary of text. Most image models today produce pixels by starting from noise and removing it step by step. That is one approach, {{ref:generation|diffusion}}, and it is the common one; other architectures exist. They are trained for different targets, structured differently, and fail in different ways.</p>
             <p>Running either one {{ref:run-local|locally}} means a separate file to download, a separate memory cost and a separate license.</p>
             <div class="two-col">
@@ -143,7 +143,7 @@
             <p>Each modality has its own file size, memory requirement, and license. A local setup that handles text well may still need a separate download to generate an image or {{ref:audio|transcribe audio}}, with its own hardware needs and its own quality trade-offs. Software that combines them is a convenience, not evidence that one model can do everything.</p>
           </article>
 
-<article data-key="generation" class="slide" data-kicker="RUN LOCALLY · GENERATION" data-title="One token at a time, or a whole image at once" data-subtitle="Text arrives piece by piece while an image is assembled over steps, and the two costs are counted in different units.">
+<article data-key="generation" data-rail="Tokens vs diffusion" data-note="Two ways to generate" class="slide" data-kicker="RUN LOCALLY · GENERATION" data-title="One token at a time, or a whole image at once" data-subtitle="Text arrives piece by piece while an image is assembled over steps, and the two costs are counted in different units.">
             <p class="lead">When you run a text model {{ref:run-local|locally}}, the unit you watch is the token: time and memory per token. An image {{ref:model|model}} works in a different unit, the {{ref:modalities|denoising step}}. Text streams out a token at a time, and each token is conditioned on everything before it. An image has no final form until its denoising steps are nearly finished; a preview of the intermediate result is not the output.</p>
             <h2>Text generation, one token at a time</h2>
             <div class="steps">
@@ -165,7 +165,7 @@
             <p>A comparison of “20 tokens” against “20 steps” says nothing, because each step does far more work than one token. Cost estimates are useful only within one model and one unit. An image that takes twenty steps is not comparable in effort to a twenty-token sentence, and a {{ref:providers|provider}}’s price list for text does not translate into a price list for images.</p>
           </article>
 
-<article data-key="audio" class="slide" data-kicker="RUN LOCALLY · AUDIO" data-title="Speech and voice models" data-subtitle="Speech-to-text and text-to-speech are separate models, and voice input brings a recording of a person into the system.">
+<article data-key="audio" data-rail="Speech and voice" data-note="Audio models" class="slide" data-kicker="RUN LOCALLY · AUDIO" data-title="Speech and voice models" data-subtitle="Speech-to-text and text-to-speech are separate models, and voice input brings a recording of a person into the system.">
             <p class="lead">A voice interface is usually a pipeline of two speech models, with a language {{ref:model|model}} between them. Understanding the order explains where the errors come from and what leaves your machine.</p>
             <p>Running speech {{ref:run-local|locally}} makes that pipeline literal: each stage is a separate file to download, and all of them have to fit in memory.</p>
             <div class="diagram">
@@ -192,7 +192,7 @@
             <p>If a voice answer is wrong, check which stage failed: the speech-to-text may have misheard a name, the language model may have ignored it, or the text-to-speech may only be pronouncing it oddly. Each has a different fix.</p>
           </article>
 
-<article data-key="run-local" class="slide" data-kicker="RUN LOCALLY · RUNNING IT YOURSELF" data-title="Running it locally instead of renting inference" data-subtitle="Renting gives you a stronger model without owning hardware; running locally gives you control without a service. Neither is automatically right.">
+<article data-key="run-local" data-rail="Local vs rented" data-note="What you gain and what you take on" class="slide" data-kicker="RUN LOCALLY · RUNNING IT YOURSELF" data-title="Running it locally instead of renting inference" data-subtitle="Renting gives you a stronger model without owning hardware; running locally gives you control without a service. Neither is automatically right.">
             <p class="lead">Renting inference means each request is computed on someone else’s hardware and paid for. Running locally means the {{ref:model|model}} is on your machine and the work happens there. Both arrangements are legitimate, and each takes something back in return.</p>
             <h2>What renting looks like</h2>
             <p>An API call sends a request to a {{ref:providers|provider}} and returns a response, billed per token or per request. A {{ref:subscription-economics|subscription}} pays for access through an app, often with limits on how much you can use. In both cases the provider owns the hardware, applies its terms, updates its models when it chooses, and generally can run models far {{ref:size|larger than a laptop holds}}. Your prompt and the material you include {{ref:data-edges|travel to that provider}} and are handled under its policy.</p>
