@@ -31,13 +31,13 @@ window.DECK_TRACKS = {
       },
       {
         "label": "VERIFY",
-        "go": "{{num:execute}}"
+        "go": "{{num:first-run-verify}}"
       }
     ],
     "phaseForSlide": {
       "{{num:first-run-install}}": 0,
       "{{num:first-run-access}}": 0,
-      "{{num:first-run-verify}}": 0,
+      "{{num:first-run-verify}}": 6,
       "{{num:first-run-settings}}": 0,
       "{{num:intro}}": 0,
       "{{num:request}}": 0,
@@ -48,13 +48,7 @@ window.DECK_TRACKS = {
       "{{num:classify}}": 2,
       "{{num:plan}}": 3,
       "{{num:review}}": 4,
-      "{{num:execute}}": 6,
-      "{{num:capabilities}}": 6,
-      "{{num:model-capability}}": 6,
-      "{{num:model-routing}}": 6,
-      "{{num:reasoning-effort}}": 6,
-      "{{num:subscription-economics}}": 6,
-      "{{num:convenience-cost}}": 6
+      "{{num:execute}}": 5
     }
   },
   "build": {
