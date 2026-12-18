@@ -128,7 +128,7 @@
               <div class="mini-card box box--md"><span class="tag">FITS IN MEMORY</span><h3>Predictable speed</h3><p>The whole model is resident, so each token requires reading weights from memory and computing. Speed stays roughly constant as you use it.</p></div>
               <div class="mini-card box box--md"><span class="tag">DOES NOT FIT</span><h3>Swaps to disk</h3><p>Parts of the model are moved in and out. A larger model in this state can be slower than a smaller one that fits, and the machine becomes busy for everything else.</p></div>
             </div>
-            <p>A smaller model that fits comfortably can answer faster and more predictably than a larger one that is constantly moving data to and from disk. Quality and speed are two separate questions, and the hardware turns one into the other.</p>
+            <p>Quality and speed are two separate questions, and the hardware turns one into the other.</p>
             <div class="callout warning"><p><b>Check both ends of a session.</b> A model that loads with almost no memory free will slow down once the context grows. Leave room for the longest conversation or document you expect to put through it, not only for the empty prompt.</p></div>
             <div class="criteria">
               <div class="criterion box box--soft"><b>1</b><span>Does the weights size fit in available memory?</span></div>
