@@ -11,7 +11,7 @@
               <div class="mini-card box box--md"><span class="tag">THE MACHINERY INSIDE</span><h3>Harness</h3><p>The <b>harness</b> is the technical name for the same thing, used by people who build agents, so the two words are interchangeable. This guide says harness when it means the machinery inside that runs the loop.</p></div>
             </div>
             <div class="route-card">
-              <span class="route-kicker">THE ROUTE</span>
+              <span class="tag">THE ROUTE</span>
               <h3>The route: Start here, in order</h3>
               <p class="route-intro">Follow them in order; the rest of the rail is reference material.</p>
               <ol class="route-steps">
@@ -44,7 +44,7 @@
     if decision["action"] == "done":
         break
     result = TOOLS[decision["action"]](**fields)</pre>
-                <figcaption><b>A script you run</b><span>A file, a loop and a model call. No window. Build takes this shape apart.</span><button class="concept-link button" type="button" data-go="{{num:whole-program}}">Open {{slide:whole-program}}</button></figcaption>
+                <figcaption><b>A script you run</b><span>A file, a loop and a model call. No window. Build takes this shape apart.</span><button class="button button--accent" type="button" data-go="{{num:whole-program}}">Open {{slide:whole-program}}</button></figcaption>
               </figure>
               <figure class="iface box box--md">
                 <img src="assets/interfaces/terminal-codex-cli.webp" alt="A terminal window running Codex CLI: a prompt, an inline diff of a Python file, a test run and a passing result." loading="lazy">
@@ -110,7 +110,7 @@
               <div class="criterion box box--soft"><b>✓</b><span>Nothing is deleted or silently overwritten.</span></div>
               <div class="criterion box box--soft"><b>✓</b><span>You receive a report of what changed.</span></div>
             </div>
-            <p class="muted small">This is a teaching example. The filenames and eventual outcome are illustrative. No files on your computer are accessed or changed by this page. To try the task yourself, the first run starts with {{ref:first-run-install|installing one harness on a copy of this folder}}.</p>
+            <p class="caption">This is a teaching example. The filenames and eventual outcome are illustrative. No files on your computer are accessed or changed by this page. To try the task yourself, the first run starts with {{ref:first-run-install|installing one harness on a copy of this folder}}.</p>
           </article>
 
 <article data-key="first-run-install" data-tip="Steps through installing one AI app, opening a copy of the folder, and comparing the common options." data-rail="First run: install" data-note="Open a copy of the example folder" data-map="Install one harness" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Install one harness and open a folder" data-subtitle="The first run needs one AI app, one copy of a folder you can lose, and a window that shows both.">
@@ -131,7 +131,7 @@
               <tr><td>A lean, highly configurable runtime</td><td>Pi</td><td>More control and flexibility. Expects more familiarity with the moving parts.</td></tr>
               <tr><td>A more persistent, extensible assistant</td><td>Hermes, OpenClaw, OpenHands</td><td>Worth investigating when you want longer-lived workflows, integrations, or broader {{ref:delegation|orchestration}}.</td></tr>
             </tbody></table></div>
-            <p class="muted small">These are starting points to investigate, not a guarantee of current plan features.</p>
+            <p class="caption">These are starting points to investigate, not a guarantee of current plan features.</p>
             <h2>If you want to follow along</h2>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Make a copy of a folder you can lose</h3><p>The route follows one folder from start to finish. The {{word:files}} example files from {{ref:request|your first agent task}} give you the same story, and any scratch folder with a few files in it works just as well: twelve files is not a rule.</p></div></div>
@@ -150,7 +150,7 @@
               <div class="callout warning"><p><b>Caveat:</b> Some Console models are marked Free for a limited time and require the OpenCode app; Console bills pay-as-you-go credits, and Go is $10 a month. Desktop v2.6.0 (December 2026) replaced Electron with a Rune runtime and breaking changes.</p></div>
               <p class="guides-source caption"><a href="https://opencode.ai/desktop">Official install page</a></p>
             </div>
-            <p class="muted small">The free tier and the Go price are as of December 2026. The <a href="https://opencode.ai/docs/console/models/" target="_blank" rel="noopener">Console page</a> lists current models and prices.</p>
+            <p class="caption">The free tier and the Go price are as of December 2026. The <a href="https://opencode.ai/docs/console/models/" target="_blank" rel="noopener">Console page</a> lists current models and prices.</p>
             <div class="callout"><p><b>As of December 2026:</b> labels move between versions. If a control is missing, look for the same behavior under another name, such as “Open folder”.</p></div>
             <div class="callout good"><p><b>Expected result:</b> a window naming your copied folder with an empty conversation pane. A file list with nowhere to type is wrong.</p></div>
             <p>The empty conversation needs someone to answer: {{ref:first-run-access|connect a model}}.</p>
@@ -293,7 +293,7 @@
             </tbody></table></div>
             <p>Metadata may be enough for obvious cases. Other files need text extraction or visual inspection. An image-only scan may not contain machine-readable text at all.</p>
             <div class="callout"><p>The {{ref:model|model}} can only reason from {{ref:context|information it receives}}. The harness should select relevant information rather than sending the entire folder indiscriminately.</p></div>
-            <p class="muted small">As the example progresses: the folder has been inventoried, but no files have been moved, renamed, or deleted.</p>
+            <p class="caption">As the example progresses: the folder has been inventoried, but no files have been moved, renamed, or deleted.</p>
           </article>
 
 <article data-key="classify" data-tip="Explains when plain rules beat a model for sorting files, and how a fixed label list keeps a review fallback." data-rail="Classify and decide" data-note="Rules, models, and uncertainty" class="slide" data-kicker="UNDERSTAND · CLASSIFICATION" data-title="Classify what you can; keep uncertainty visible" data-subtitle="An ordinary rule settles obvious facts; a model earns its place only where meaning has to be inferred.">
@@ -415,7 +415,7 @@
             <h2>Why context size and reuse matter</h2>
             <p>Sending irrelevant information costs tokens (the small pieces of text a model reads and writes) and can bury important details. A stable prompt prefix can be cached by some {{ref:providers|providers}}, which lowers cost on repeated calls. The goal is not to preserve stale context for the sake of caching; it is to supply the right information with sensible reuse.</p>
             <div class="callout"><p><b>In our folder example:</b> the harness does not need to send every full document to the model. It can {{ref:inspect|inspect}} metadata first, extract only relevant sections, and retrieve a saved naming preference when needed.</p></div>
-            <p><b>What changes:</b> everything on this slide changes what the model sees in one call and none of it changes the {{ref:weights|model file}}. <button class="concept-link button" type="button" data-go="{{num:what-model-is}}">Open {{slide:what-model-is}}</button></p>
+            <p><b>What changes:</b> everything on this slide changes what the model sees in one call and none of it changes the {{ref:weights|model file}}. <button class="button button--accent" type="button" data-go="{{num:what-model-is}}">Open {{slide:what-model-is}}</button></p>
           </article>
 
 <article data-key="capabilities" data-tip="Groups extensions into instructions, access, and coordination, and lists what each one costs the agent." data-rail="Every capability has a cost" data-note="What gets added, and what it costs" class="slide" data-kicker="UNDERSTAND · CAPABILITIES" data-title="Every capability you add changes the context" data-subtitle="A capability can make the agent more useful and make its next decision harder.">
@@ -442,7 +442,7 @@
               <div class="mini-card box box--md"><span class="tag">THE GENERAL DISCIPLINE</span><h3>Deliberate context management</h3><p>Decide what enters each call, what stays out, and what is written for later.</p></div>
             </div>
             <div class="callout warning"><p><b>More capability is not a neutral choice.</b> An addition can improve one result and dilute the instructions that already worked. When behavior changes, remove the newest capability and test again.</p></div>
-            <div class="callout good"><p><b>The question:</b> does this capability improve the result enough to justify the additional complexity? <button class="concept-link button" type="button" data-go="{{num:context-grows}}">Open {{slide:context-grows}}</button> shows the list growing.</p></div>
+            <div class="callout good"><p><b>The question:</b> does this capability improve the result enough to justify the additional complexity? <button class="button button--accent" type="button" data-go="{{num:context-grows}}">Open {{slide:context-grows}}</button> shows the list growing.</p></div>
           </article>
 
 <article data-key="providers" data-tip="Separates the app, the model host, and the bill, and describes four ways an existing account can connect." data-rail="Models, providers, money" data-note="Subscriptions and API access" class="slide" data-kicker="UNDERSTAND · PROVIDERS AND ECONOMICS" data-title="The model, provider, harness, and bill are separate choices" data-subtitle="An AI app, a model, and the service that hosts the model are not the same product.">
@@ -565,7 +565,7 @@
               <tr><td>Credential scope</td><td>Each provider has its own key and terms</td><td>Keep credentials separate and scoped</td></tr>
             </tbody></table></div>
             <div class="callout warning"><p><b>A router is another component that can fail.</b> A fallback may be answering while you believe the first choice did. Record which model served each step and test every route.</p></div>
-            <p>For endpoints, <button class="concept-link button" type="button" data-go="{{num:providers}}">Open {{slide:providers}}</button>. For the cost of holding them, <button class="concept-link button" type="button" data-go="{{num:subscription-economics}}">Open {{slide:subscription-economics}}</button>.</p>
+            <p>For endpoints, <button class="button button--accent" type="button" data-go="{{num:providers}}">Open {{slide:providers}}</button>. For the cost of holding them, <button class="button button--accent" type="button" data-go="{{num:subscription-economics}}">Open {{slide:subscription-economics}}</button>.</p>
           </article>
 
 <article data-key="subscription-economics" data-tip="Compares five payment arrangements and the costs off the bill, such as duplicated context and orchestration overhead." data-rail="Paying for agents" data-note="Five arrangements and their real costs" class="slide" data-kicker="UNDERSTAND · ROUTING AND ECONOMICS" data-title="More subscriptions are not more workers" data-subtitle="Count the products you pay for separately from the work your system can coordinate.">
@@ -589,7 +589,7 @@
             <p>One way to look at it: a subscription is a source of model capacity, not a permanent attachment between one product and one agent. If you hold more than one, a harness that supports both can use one until its allowance is exhausted and then continue on another. The work stays in the same harness and the same {{ref:context|context}}; only the endpoint that answers changes.</p>
             <p>Whether that works is not up to the harness alone. The provider decides: it must support the sign-in, its subscription terms must allow this use, its usage limits must permit it, and the harness must be compatible. The terms that let you chat in one app may not allow programmatic use, may limit which clients or runtimes can connect, and may exclude automated traffic; one provider's terms as of December 2026 say so, and the exact refusal varies (a 403, a 401, or a plan error). Check what the provider documents before relying on a second allowance. {{ref:first-run-access|The first run}} applies the same rule when connecting a model for the first time.</p>
             <div class="callout good"><p><b>The distinction to keep:</b> more subscriptions do not automatically mean more intelligence, more coordination or better results. Learn to distinguish the number of products you pay for from the number of workers your system can coordinate.</p></div>
-            <p>Compare what each arrangement lets a completed task cost, not the monthly headline. Measure a {{ref:model-capability|cost per task}} on your own work, and lower {{ref:reasoning-effort|reasoning effort}} before paying for a bigger plan. <button class="concept-link button" type="button" data-go="{{num:providers}}">Open {{slide:providers}}</button> for the conceptual choices underneath.</p>
+            <p>Compare what each arrangement lets a completed task cost, not the monthly headline. Measure a {{ref:model-capability|cost per task}} on your own work, and lower {{ref:reasoning-effort|reasoning effort}} before paying for a bigger plan. <button class="button button--accent" type="button" data-go="{{num:providers}}">Open {{slide:providers}}</button> for the conceptual choices underneath.</p>
           </article>
 
 <article data-key="convenience-cost" data-tip="Sets out three postures for a task (delegate, understand, automate) and the failure modes convenience does not cover." data-rail="Convenience and understanding" data-note="Delegate, understand, automate" class="slide" data-kicker="UNDERSTAND · CONVENIENCE AND UNDERSTANDING" data-title="Convenience is real, and so is its cost" data-subtitle="An agent can run the whole task without you understanding any of it. Decide when that is what you want.">
@@ -610,7 +610,7 @@
               <li><b>{{ref:providers|Credentials}} and {{ref:review|permissions}}:</b> success may depend on access you granted without noticing.</li>
               <li><b>A successful command is not a configured system:</b> one exit code of zero does not mean the tool is set up correctly for next time.</li>
             </ul>
-            <div class="callout"><p><b>When understanding is worth the cost:</b> when the task will repeat, when a failure would be expensive, or when you must decide what to trust. <button class="concept-link button" type="button" data-go="{{num:starting-point}}">Open {{slide:starting-point}}</button> is about choosing where to begin.</p></div>
+            <div class="callout"><p><b>When understanding is worth the cost:</b> when the task will repeat, when a failure would be expensive, or when you must decide what to trust. <button class="button button--accent" type="button" data-go="{{num:starting-point}}">Open {{slide:starting-point}}</button> is about choosing where to begin.</p></div>
           </article>
 
 <article data-key="starting-point" data-tip="Suggests trying one app on one real task and judging it by what it made possible and what it cost." data-rail="Choose a starting point" data-note="What to try next" data-map="Start with one tool and one real task" class="slide" data-kicker="UNDERSTAND · CHOOSE A STARTING POINT" data-title="Start with one tool and one real task" data-subtitle="One tool and one real task are enough to begin. The rest can wait for a reason.">

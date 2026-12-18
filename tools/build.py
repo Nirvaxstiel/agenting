@@ -333,13 +333,13 @@ def render_index(tracks, labels, indexes, counts):
     lines = []
     for track in tracks:
         lines.append(f"  <h2>{escape_html(track['label'], quote=False)}</h2>")
-        lines.append(f'  <p class="muted small">{track_note(track, indexes, counts, "indexNote")}</p>')
+        lines.append(f'  <p class="caption">{track_note(track, indexes, counts, "indexNote")}</p>')
         for group in track["groups"]:
             lines.append(f'    <p class="kicker"><span class="kicker-group">{escape_html(group["name"], quote=False)}</span></p>')
             lines.append('    <div class="concept-links">')
             for key in group["slides"]:
                 lines.append(
-                    f'      <button class="concept-link button" type="button" data-go="{indexes[key]}">'
+                    f'      <button class="button button--accent" type="button" data-go="{indexes[key]}">'
                     f'{escape_html(labels[key]["map"], quote=False)}</button>'
                 )
             lines.append("    </div>")

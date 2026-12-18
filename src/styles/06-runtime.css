@@ -123,7 +123,6 @@ svg.has-selection .concept-edge:not(.active) { opacity: .35; }
 
 /* Lesson-side pointer back to the block on slide 15 that this slide builds. */
 .script-ref { margin: 0 0 var(--s5); }
-.script-ref a { display: inline-block; padding: var(--s1) var(--s4); color: var(--accent-dark); font-size: var(--fs-md); font-weight: var(--weight-bold); text-decoration: none; }
 
 /* Keyword-link preview: one fixed tooltip reused for every .kw.ref. Square
    corners, the surface and the nested rung of the elevation ladder; it sits

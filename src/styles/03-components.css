@@ -4,11 +4,9 @@
 kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--line); border-radius: var(--r-xs); background: var(--surface-soft); color: var(--ink-3); font: var(--weight-bold) var(--fs-xs) var(--mono); white-space: nowrap; }
 .plain-list { margin: var(--s6) 0; padding-left: var(--s7); color: var(--ink-3); font-size: var(--fs-base); }
 .plain-list li + li { margin-top: var(--s2); }
-/* .slide-content .lead and .slide-content .muted outrank .slide-content p on
-   specificity alone; no !important needed. */
+/* .slide-content .lead outranks .slide-content p on specificity alone; no
+   !important needed. */
 .slide-content .lead { max-width: 860px; color: var(--ink-2); font-size: var(--fs-lg); line-height: var(--leading-relaxed); }
-.slide-content .muted { color: var(--ink-4); }
-.small, .slide-content .small { font-size: var(--fs-sm); }
 /* One caption: the quiet second line under a head, in the rail, the inspector,
    the case bar footer, the concept graph and the interface strip. Every local
    rule that used to repeat the ink-4 / fs-sm pair reads this one declaration. */
@@ -49,7 +47,7 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .two-col { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--s5); margin: var(--s6) 0; }
 .three-col { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--s5); margin: var(--s6) 0; }
 .mini-card { min-width: 0; padding: var(--s6) var(--s6); }
-.mini-card .tag { display: inline-block; margin-bottom: var(--s3); color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wider); text-shadow: var(--shadow-label); text-transform: uppercase; }
+.tag { display: inline-block; margin-bottom: var(--s3); color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wider); text-shadow: var(--shadow-label); text-transform: uppercase; }
 .steps { display: grid; gap: var(--s3); margin: var(--s6) 0; }
 .step-row { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: var(--s5); align-items: start; padding: var(--s6) var(--s6); border-left: 3px solid var(--ornament); }
 .step-no { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-sm); background: var(--select); color: var(--accent-dark); font: var(--weight-heavy) var(--fs-xs) var(--mono); }
@@ -200,7 +198,9 @@ th { background: var(--surface-soft); color: var(--marker-ink); font-size: var(-
 tr:last-child td { border-bottom: 0; }
 td { color: var(--ink-3); }
 .concept-links { display: flex; flex-wrap: wrap; gap: var(--s3); margin: var(--s5) 0; }
-.concept-link { padding: var(--s3) var(--s4); color: var(--accent-dark); font-size: var(--fs-md); font-weight: var(--weight-bold); }
+/* The in-prose jump button: one look for the code-block anchor (.script-ref)
+   and the slide jump. Accent text on the shared .button shell. */
+.button--accent, .script-ref a { padding: var(--s1) var(--s4); color: var(--accent-dark); font-size: var(--fs-md); font-weight: var(--weight-bold); }
 .branch-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--s3); margin: var(--s6) 0; }
 .branch { padding: var(--s5); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
 .branch strong { display: block; margin-bottom: .2rem; font-size: var(--fs-lg); }
@@ -213,7 +213,7 @@ td { color: var(--ink-3); }
 .iface figcaption { padding: var(--s3) var(--s4) var(--s4); }
 .iface figcaption b { display: block; margin-bottom: .15rem; font-size: var(--fs-md); }
 .iface figcaption span { display: block; color: var(--ink-3); font-size: var(--fs-sm); line-height: var(--leading-normal); }
-.iface figcaption a, .iface figcaption .concept-link { display: inline-block; margin-top: var(--s2); }
+.iface figcaption a { display: inline-block; margin-top: var(--s2); }
 .iface figcaption a { color: var(--accent-dark); font-size: var(--fs-sm); border-radius: var(--r-sm); }
 /* An external reference is a link, not a button: a small outbound marker that
    nudges on hover, with the same wipe underline the other controls share. */
@@ -233,7 +233,6 @@ a[href^="http"]:hover::before { transform: translate(1px, -1px); }
    features on the opening slide. Square corners, 2px accent border, the
    card hard shadow; the rows reuse the row hover and press from 09-motion. */
 .route-card { position: relative; margin: var(--s6) 0; padding: var(--s6); border: 2px solid var(--accent); border-radius: var(--r-md); background: var(--surface); box-shadow: var(--shadow-hard); }
-.route-kicker { display: block; margin-bottom: var(--s2); color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wider); text-shadow: var(--shadow-label); text-transform: uppercase; }
 .slide-content .route-card h3 { margin: 0 0 var(--s2); }
 .slide-content .route-intro { margin: 0 0 var(--s5); color: var(--ink-3); font-size: var(--fs-base); }
 .route-steps { display: grid; gap: var(--s2); margin: 0 0 var(--s6); padding: 0; list-style: none; }

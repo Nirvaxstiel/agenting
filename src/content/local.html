@@ -86,7 +86,7 @@
               <tr><td>8-bit</td><td>8</td><td>About 7 GB</td><td>A small <span class="kw">rounding error</span> per weight. Usually the least noticeable reduction.</td></tr>
               <tr><td>4-bit</td><td>4</td><td>About 3.5 GB</td><td>A larger rounding error per weight. Some variants store a few extra values to correct part of it.</td></tr>
             </tbody></table></div>
-            <p class="muted small">The sizes are illustrative arithmetic for the weights alone: bits per weight times parameter count, then bytes. They exclude {{ref:size|working memory}}, which the next slide covers.</p>
+            <p class="caption">The sizes are illustrative arithmetic for the weights alone: bits per weight times parameter count, then bytes. They exclude {{ref:size|working memory}}, which the next slide covers.</p>
             <h2>What is actually lost</h2>
             <p>Each weight is rounded to the nearest value the smaller format can represent. The error on any one weight is small, but the model applies billions of them, layer after layer, and the errors accumulate.</p>
             <p>The result is not a broken model but a slightly different one: a model that {{ref:size|fits in less memory}} and makes somewhat different choices in hard cases. Because the difference is not a single, visible symptom, it is easy to underestimate from one short conversation.</p>
@@ -111,7 +111,7 @@
               <tr><td>13B parameters</td><td>About 6.5 GB</td><td>About 26 GB</td><td>Fits a mid-range discrete GPU at 4-bit.</td></tr>
               <tr><td>70B parameters</td><td>About 35 GB</td><td>About 140 GB</td><td>Needs a multi-GPU machine or a server at 4-bit.</td></tr>
             </tbody></table></div>
-            <p class="muted small">Illustrative arithmetic for the weights alone. A 70B model at 4-bit is about 35 GB before context and overhead.</p>
+            <p class="caption">Illustrative arithmetic for the weights alone. A 70B model at 4-bit is about 35 GB before context and overhead.</p>
             <h2>RAM and VRAM</h2>
             <p>A CPU uses system memory (<span class="kw">RAM</span>). A graphics card has its own memory (<span class="kw">VRAM</span>), which is much faster for this kind of arithmetic and much smaller. Some machines share one pool between processor and graphics. If the model is larger than VRAM, the runtime can keep part of it on the GPU and part in system memory. That works, but it is slower.</p>
             <p>If the model does not fit in memory at all, the operating system may move pieces to disk. Performance then falls sharply, because reading from a drive is an order of magnitude slower than reading from memory.</p>
