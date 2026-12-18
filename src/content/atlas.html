@@ -247,7 +247,7 @@
             <p class="lead">The agent is the overall software system pursuing the task. The <span class="kw">harness</span> is the runtime machinery inside it: it prepares {{ref:context|context}} (the information the {{ref:model|model}} receives for one call), calls the model, interprets {{ref:parsing|structured responses}}, checks {{ref:review|permissions}}, invokes {{ref:tools|tools}}, records results, and decides whether to continue. The harness is one part of the agent system, not the model and not the agent itself.</p>
             <p>Two AI apps using the same model can behave very differently, because their harnesses assemble context, expose tools, enforce permissions, and run the loop differently. If you only need text back, a chat app is the right tool. This guide is about needing a change in a folder.</p>
             <p>In the Build section, the {{ref:whole-program|program}} you write is the harness.</p>
-            <div class="diagram" data-edges="you>agent,agent<>model,agent>tools,tools<>files">
+            <div class="diagram diagram-harness" data-edges="you>agent,agent<>model,agent>tools,tools<>files">
               <div class="diagram-row"><div class="diagram-box" data-node="you"><strong>You</strong><span>Request and constraints</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box emphasis" data-node="agent"><strong>Agent system</strong><span>Uses a harness, model, and tools</span></div><span class="arrow" aria-hidden="true">↔</span><div class="diagram-box" data-node="model"><strong>Model</strong><span>Generates proposals</span></div></div>
               <div class="diagram-row diagram-link"><span class="arrow" aria-hidden="true">↓</span></div>
               <div class="diagram-row from-2"><div class="diagram-box" data-node="tools"><strong>Tools</strong><span>Read, create, move, verify</span></div><span class="arrow" aria-hidden="true">↔</span><div class="diagram-box" data-node="files"><strong>Your files</strong><span>The real environment</span></div></div>
@@ -304,9 +304,12 @@
               <div class="mini-card box box--md"><span class="tag">MODEL-BASED INTERPRETATION</span><h3>Use a {{ref:model|model}} for meaning</h3><p>Document text may indicate that a PDF is an invoice or that a scanned page is a receipt.</p></div>
             </div>
             <h2>A small decision model can return a bounded answer</h2>
-            <p>Instead of asking for an essay, the AI app can ask a <span class="kw">classifier</span> to choose from allowed categories:</p>
-            <div class="pill-row"><span class="pill box box--pill active">INVOICE</span><span class="pill box box--pill active">RECEIPT</span><span class="pill box box--pill active">IMAGE</span><span class="pill box box--pill active">DOCUMENT</span><span class="pill box box--pill active">SPREADSHEET</span><span class="pill box box--pill fallback">REVIEW</span></div>
-            <p class="caption">REVIEW is the fallback answer: the classifier may return it, and the file then waits for a person.</p>
+            <p>Instead of asking for an essay, the AI app can ask a <span class="kw">classifier</span> to choose from a fixed set of labels. Those labels are the legal answers; one of them is the fallback.</p>
+            <div class="three-col">
+              <div class="mini-card box box--md"><span class="tag">LEGAL ANSWERS</span><h3>A fixed label set</h3><div class="pill-row"><span class="pill box box--pill active">INVOICE</span><span class="pill box box--pill active">RECEIPT</span><span class="pill box box--pill active">IMAGE</span><span class="pill box box--pill active">DOCUMENT</span><span class="pill box box--pill active">SPREADSHEET</span><span class="pill box box--pill fallback">REVIEW</span></div><p>These are the only answers the classifier may return; a reply outside the list is invalid.</p></div>
+              <div class="mini-card box box--md"><span class="tag">FALLBACK STATE</span><h3>Thrown back for review</h3><p>If the model cannot determine a category, it throws the file back with REVIEW. The default you configured decides what happens next: manual review, or the main model reviews it. The app does not force a guess.</p></div>
+              <div class="mini-card box box--md"><span class="tag">CONFIDENCE</span><h3>High confidence proceeds</h3><p>Classifier models often return a confidence level with the label. High confidence can start the next step. Low confidence prompts more questions, asks the model again, or sends the file to REVIEW.</p></div>
+            </div>
             <p>The {{ref:harness|harness}} can then {{ref:model-routing|route}} each result through ordinary application code. A fixed set of labels makes the response easier to validate and use.</p>
             <div class="callout warning"><p><b>A constrained answer is not a guaranteed correct answer.</b> The model can still choose the wrong category. Confidence scores can help prioritize review, but they are not proof. Keep ambiguous files in a {{ref:review|review}} queue rather than forcing a guess.</p></div>
             <h2>Illustrative result</h2>
@@ -315,12 +318,14 @@
 
 <article data-key="plan" data-tip="Shows a task graph of dependencies drawn before any file moves, and why a cycle has to be rejected or repaired." data-rail="Make a plan" data-note="DAGs and task dependencies" class="slide" data-kicker="UNDERSTAND · PLANNING" data-title="Make a plan before doing the work" data-subtitle="A task graph shows which jobs exist, what depends on what, and which branches can proceed independently.">
             <p class="lead">Now the AI app knows what is in the folder and has tentative {{ref:classify|classifications}}. It should not immediately start moving files. First, it should work out the operations and their dependencies.</p>
-            <div class="diagram cols-2" data-edges="inventory>classify,classify>prepare,classify>check,classify>review,prepare>reviewplan,check>reviewplan,review>reviewplan,reviewplan>execute">
+            <div class="diagram cols-2" data-edges="inventory>classify,classify>prepare,classify>check,classify>review,prepare>reviewplan,check>reviewplan,review>reviewplan,reviewplan>execute" data-edge-labels="check>reviewplan:collects all the outputs to review">
               <div class="diagram-row"><div class="diagram-box emphasis" data-node="inventory"><strong>{{ref:inspect|Inventory files}}</strong><span>Gather facts</span></div><span class="arrow" aria-hidden="true">↓</span><div class="diagram-box" data-node="classify"><strong>Classify files</strong><span>Choose likely categories</span></div></div>
               <div class="diagram-row diagram-fan"><span class="arrow" aria-hidden="true">↙</span><span class="arrow" aria-hidden="true">↓</span><span class="arrow" aria-hidden="true">↘</span></div>
-              <div class="branch-grid">
+              <div class="branch-grid diagram-set">
                 <div class="branch" data-node="prepare"><strong>Prepare folders</strong><span>Invoices · Images · Documents</span></div>
+                <span class="branch-join pill box box--pill" aria-hidden="true">AND</span>
                 <div class="branch" data-node="check"><strong>Check destinations</strong><span>Names · duplicates · conflicts</span></div>
+                <span class="branch-join pill box box--pill" aria-hidden="true">AND</span>
                 <div class="branch" data-node="review"><strong>Review uncertain files</strong><span>Do not guess or overwrite</span></div>
               </div>
               <div class="diagram-row diagram-link"><span class="arrow" aria-hidden="true">↓</span></div>
@@ -328,7 +333,7 @@
               <div class="diagram-row diagram-link"><span class="arrow" aria-hidden="true">↓</span></div>
               <div class="diagram-row solo"><div class="diagram-box" data-node="execute"><strong>Execute and verify</strong><span>Approved operations only</span></div></div>
             </div>
-            <p class="diagram-key"><span class="arrow" aria-hidden="true">↓</span> reads <b>depends on</b>: the box at the tail must finish before the box at the head starts.</p>
+            <p class="diagram-key"><span class="arrow" aria-hidden="true">↓</span> reads <b>depends on</b>: the box at the tail must finish before the box at the head starts. <b>AND</b> reads <b>a set, not a choice</b>: all three branches belong to the plan, and their arrows collect all the outputs to review.</p>
             <h2>This dependency map is a DAG</h2>
             <p>A <span class="kw">directed acyclic graph (DAG)</span> is a way to represent tasks and their prerequisites. Independent branches can be considered or executed separately. A cycle would mean the plan depends on itself, so the {{ref:harness|harness}} should reject or repair that graph before {{ref:execute|execution}}.</p>
             <div class="two-col">
