@@ -108,6 +108,7 @@
 /* Only the wide desktop column is justified, and hyphenation keeps the word
    gaps even: a narrower column stretches a line into rivers. */
 @media (min-width: 1121px) {
-  .slide-content p, .slide-content li { text-align: justify; hyphens: auto; hyphenate-limit-chars: 7 4 3; }
+  .slide-content p:not(.two-col *, .three-col *, .mini-card *, .iface-grid *, .branch-grid *, .route-card *, .criteria *, .steps *, .guides *, .table-wrap *),
+  .slide-content li:not(.two-col *, .three-col *, .mini-card *, .iface-grid *, .branch-grid *, .route-card *, .criteria *, .steps *, .guides *) { text-align: justify; hyphens: auto; hyphenate-limit-chars: 7 4 3; }
 }
 
