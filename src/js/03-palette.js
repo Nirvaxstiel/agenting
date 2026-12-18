@@ -30,8 +30,9 @@
     indexBuilt = true;
 
     slides.forEach((slide, slideIndex) => {
+      const label = window.Deck.labelOfSlide(slideIndex);
       addEntry({ slide: slideIndex, anchor: null, kind: 'slide', weight: KINDS.slide.weight,
-        text: `${slide.dataset.title}: ${slide.dataset.subtitle}` });
+        text: `${label} ${slide.dataset.title}: ${slide.dataset.subtitle}` });
       let blockNo = 0;
       slide.querySelectorAll(BLOCK_SELECTOR).forEach((el) => {
         if (el.parentElement && el.parentElement.closest(BLOCK_SELECTOR)) return;
@@ -152,6 +153,7 @@
   }
 
   const palette = document.getElementById('cmdk');
+  const shell = document.querySelector('.app-shell');
   const input = document.getElementById('cmdkInput');
   const resultsEl = document.getElementById('cmdkResults');
   const countEl = document.getElementById('cmdkCount');
@@ -167,6 +169,7 @@
   function open() {
     buildIndex();
     lastFocus = document.activeElement;
+    if (shell) shell.inert = true;
     palette.hidden = false;
     input.setAttribute('aria-expanded', 'true');
     input.value = '';
@@ -178,6 +181,7 @@
     palette.hidden = true;
     input.setAttribute('aria-expanded', 'false');
     input.blur();
+    if (shell) shell.inert = false;
     if (lastFocus && lastFocus.isConnected) lastFocus.focus();
     lastFocus = null;
   }
@@ -224,6 +228,7 @@
       button.type = 'button';
       button.className = 'cmdk-hit button button--ghost';
       button.setAttribute('role', 'option');
+      button.tabIndex = -1;
       button.id = `cmdk-opt-${i}`;
       button.setAttribute('aria-selected', String(i === selected));
 
@@ -304,6 +309,7 @@
 
   input.addEventListener('input', refresh);
   input.addEventListener('keydown', (event) => {
+    if (event.key === 'Tab') { event.preventDefault(); input.focus(); return; }
     if ((event.ctrlKey || event.metaKey) && (event.key || '').toLowerCase() === 'k') { event.preventDefault(); event.stopPropagation(); close(); return; }
     if (event.key === 'ArrowDown') { event.preventDefault(); move(1); }
     else if (event.key === 'ArrowUp') { event.preventDefault(); move(-1); }
@@ -315,6 +321,7 @@
 
   document.addEventListener('keydown', (event) => {
     const key = (event.key || '').toLowerCase();
+    if (isOpen() && event.key === 'Tab') { event.preventDefault(); input.focus(); return; }
     if ((event.ctrlKey || event.metaKey) && key === 'k') { event.preventDefault(); toggle(); return; }
     if (event.key === 'Escape' && isOpen()) { close(); return; }
     if (event.altKey && event.key === 'ArrowLeft') { event.preventDefault(); history.back(); return; }
