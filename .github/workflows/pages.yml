@@ -20,6 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/build.py
+      - run: python3 tools/lint.py
       - run: cp dist/agenting.html dist/index.html
       - uses: actions/configure-pages@v5
         with:

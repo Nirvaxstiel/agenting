@@ -12,6 +12,12 @@ Source layout:
 The manifest defines the document structure. Each <article> carries data-key; the
 build assigns data-slide (the article's zero-based index in manifest order) and
 data-track (the manifest track id), and emits the articles in manifest order.
+A slide's names live on its own <article>: data-rail (the short label in the rail
+and the mobile list), data-note (the one-line note under it) and data-map (the
+label in the whole-map index, defaulting to data-rail). window.DECK_NAV and the
+whole-map index list are generated from the manifest plus those labels, so order
+lives in slides.json only: <!--@index--> inside an article marks where the index
+is inserted, and no nav list is kept by hand.
 Cross-references are written as keys in the source and resolved to numbers here:
   {{slide:key}}   -> "slide 24"   (prose)
   {{Slide:key}}   -> "Slide 24"   (prose, sentence start)
@@ -333,6 +339,82 @@ def load_schools():
     return data
 
 
+def load_labels(articles, indexes, counts):
+    """Read the per-slide names from the article element itself.
+
+    data-rail is the short label in the rail and the mobile list, data-note the
+    one-line note under it, data-map the label in the whole-map index (defaults
+    to data-rail). Names live on the slide's own article so the manifest stays
+    order only and the nav and the index are derived from it.
+    """
+    labels = {}
+    for key, article in articles.items():
+        head = article.split(">", 1)[0]
+        values = {}
+        for name in ("rail", "note", "map"):
+            match = re.search(r'\bdata-' + name + r'="([^"]*)"', head)
+            values[name] = match.group(1) if match else ""
+        where = f"slide '{key}'"
+        if not values["rail"].strip():
+            raise BuildError(f"{where}: needs data-rail on its <article>")
+        if not values["note"].strip():
+            raise BuildError(f"{where}: needs data-note on its <article>")
+        labels[key] = {
+            "rail": resolve_text(values["rail"], indexes, counts, where),
+            "note": resolve_text(values["note"], indexes, counts, where),
+            "map": resolve_text(values["map"] or values["rail"], indexes, counts, where),
+        }
+    seen = {}
+    for key, value in labels.items():
+        slug = value["rail"].strip().lower()
+        if slug in seen:
+            raise BuildError(f"slides '{seen[slug]}' and '{key}' share the rail label '{value['rail']}'")
+        seen[slug] = key
+    return labels
+
+
+def track_note(track, indexes, counts, field="note"):
+    note = track.get(field) or track.get("note")
+    if not isinstance(note, str) or not note.strip():
+        raise BuildError(f"slides.json: track '{track.get('id')}' needs a note")
+    return resolve_text(note, indexes, counts, f"slides.json track '{track['id']}'")
+
+
+def render_index(tracks, labels, indexes, counts):
+    """The whole-map list, generated from the manifest and the article labels."""
+    out = []
+    for track in tracks:
+        out.append(f"  <h2>{escape_html(track['label'], quote=False)}</h2>")
+        out.append(f'  <p class="muted small">{track_note(track, indexes, counts, "indexNote")}</p>')
+        for group in track["groups"]:
+            out.append(f'    <p class="kicker">{escape_html(group["name"], quote=False)}</p>')
+            out.append('    <div class="concept-links">')
+            for key in group["slides"]:
+                out.append(
+                    f'      <button class="concept-link button" type="button" data-go="{indexes[key]}">'
+                    f'{escape_html(labels[key]["map"], quote=False)}</button>'
+                )
+            out.append("    </div>")
+    return "\n".join(out)
+
+
+def nav_js(tracks, labels, indexes, counts):
+    """window.DECK_NAV, the rail and mobile nav, generated from the manifest."""
+    out = []
+    for track in tracks:
+        groups = []
+        for group in track["groups"]:
+            items = [[indexes[key], labels[key]["rail"], labels[key]["note"]] for key in group["slides"]]
+            groups.append({"name": group["name"], "items": items})
+        out.append({
+            "track": track["id"],
+            "label": track["label"],
+            "note": track_note(track, indexes, counts),
+            "groups": groups,
+        })
+    return "window.DECK_NAV = " + json.dumps(out, ensure_ascii=False, indent=2) + ";"
+
+
 def count_markup(articles, key, pattern, label):
     if key not in articles:
         raise BuildError(f"derived count '{label}': slide key '{key}' not found")
@@ -455,6 +537,7 @@ def main():
     load_guides()
     load_switches()
     load_schools()
+    labels = load_labels(articles, indexes, counts)
 
     slides_html = []
     refs_by_slide = {}
@@ -463,7 +546,7 @@ def main():
             raise BuildError(f"slides.json: manifest key '{key}' has no article in {source}")
         attrs_and_body = articles[key]
         attrs, body = attrs_and_body.split(">", 1)
-        attrs = re.sub(r'\s+data-(?:slide|track)="[^"]*"', "", attrs)
+        attrs = re.sub(r'\s+data-(?:slide|track|rail|note|map)="[^"]*"', "", attrs)
         tag = f'{attrs} data-slide="{i}" data-track="{track_id}">'
         article = tag + body
         refs = {}
@@ -474,12 +557,21 @@ def main():
     if empty_refs:
         raise BuildError("article has no ref tokens: " + ", ".join(empty_refs))
 
+    index_html = render_index(tracks, labels, indexes, counts)
+    for i, html_piece in enumerate(slides_html):
+        slides_html[i] = html_piece.replace("<!--@index-->", index_html)
+    if any("<!--@index-->" in html_piece for html_piece in slides_html):
+        raise BuildError("unresolved index marker left in output")
+
     refs_js = ["window.DECK_REFS = {"]
     for key, _, _ in order:
         items = ", ".join(f'["{k}", {v}]' for k, v in refs_by_slide[key].items())
         refs_js.append(f'  "{key}": [{items}],')
     refs_js.append("};")
-    refs_block = "<script>\n" + "\n".join(refs_js) + "\n</script>"
+    refs_block = (
+        "<script>\n" + "\n".join(refs_js) + "\n"
+        + nav_js(tracks, labels, indexes, counts) + "\n</script>"
+    )
 
     html = read("index.html")
     if "<!--@slides-->" not in html:
