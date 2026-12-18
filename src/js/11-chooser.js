@@ -1,5 +1,3 @@
-/* Small shared DOM helpers for the registries that render into a slide: the
-   element builder, the backtick inline token, and the command strip list. */
 window.DeckUi = {
   el(tag, className, text) {
     const node = document.createElement(tag);
@@ -8,7 +6,7 @@ window.DeckUi = {
     return node;
   },
   /* A text field may mark an inline token with backticks: `claude`, /help.
-     Commands are never in this text; they arrive as [when, command] pairs. */
+     Commands never appear here; they arrive as [when, command] pairs. */
   richText(text) {
     const nodes = [];
     String(text || '').split('`').forEach((part, index) => {
@@ -17,39 +15,36 @@ window.DeckUi = {
     });
     return nodes;
   },
-  /* A list of [when, command] pairs as code strips, or null when empty. */
   commands(list) {
     if (!Array.isArray(list) || !list.length) return null;
-    const cmds = window.DeckUi.el('div', 'step-cmds');
+    const commandList = window.DeckUi.el('div', 'step-cmds');
     for (const [when, command] of list) {
       const line = window.DeckUi.el('div', 'step-cmd');
       if (when) line.append(window.DeckUi.el('span', 'step-cmd-when', when));
       line.append(window.DeckUi.el('code', 'step-cmd-line', command));
-      cmds.append(line);
+      commandList.append(line);
     }
-    return cmds;
+    return commandList;
   }
 };
 
-/* One roving-tabindex and arrow/Home/End behaviour for every tablist in the
-   guide: the inspector panels and the chooser tabs share this logic. */
 window.DeckTabs = {
   sync(tabs, valueOf, selectedValue) {
     tabs.forEach((tab) => {
-      const on = valueOf(tab) === selectedValue;
-      tab.setAttribute('aria-selected', String(on));
-      tab.tabIndex = on ? 0 : -1;
+      const isSelected = valueOf(tab) === selectedValue;
+      tab.setAttribute('aria-selected', String(isSelected));
+      tab.tabIndex = isSelected ? 0 : -1;
     });
   },
   wire(tablist, options) {
     tablist.addEventListener('keydown', (event) => {
       if (event.altKey || event.ctrlKey || event.metaKey) return;
       const tabs = [...tablist.querySelectorAll('[role="tab"]')];
-      const at = tabs.findIndex((tab) => options.valueOf(tab) === options.getSelected());
-      if (at < 0) return;
+      const currentIndex = tabs.findIndex((tab) => options.valueOf(tab) === options.getSelected());
+      if (currentIndex < 0) return;
       let next = null;
-      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = tabs[(at + 1) % tabs.length];
-      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = tabs[(at - 1 + tabs.length) % tabs.length];
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = tabs[(currentIndex + 1) % tabs.length];
+      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = tabs[(currentIndex - 1 + tabs.length) % tabs.length];
       else if (event.key === 'Home') next = tabs[0];
       else if (event.key === 'End') next = tabs[tabs.length - 1];
       if (!next) return;
@@ -61,19 +56,6 @@ window.DeckTabs = {
   }
 };
 
-/* One tab chooser over a registry: a tablist, one panel per entry, an optional
-   All panel, the chosen tab remembered like the theme, arrow keys, Home and End
-   moving between tabs, one panel visible at a time. The install guides and the
-   switch table both mount it, so the markup, ARIA and keyboard behaviour are
-   written once. Without a registry or JavaScript the article's static fallback
-   stays in place.
-
-   mount       the element to fill (the article carries a static fallback)
-   options     { data, label, rememberKey, allLabel, renderEntry, preferred }
-     data        the registry object, key order is tab order
-     renderEntry (entry, id) -> node, the body of one panel
-     preferred   the entry to preselect; defaults to the first
-   Returns { select, selected, ids } or null when nothing could be mounted. */
 window.DeckChooser = function createChooser(mount, options) {
   const ALL = 'all';
   const { data, label, rememberKey, allLabel, renderEntry, preferred } = options;
@@ -82,7 +64,7 @@ window.DeckChooser = function createChooser(mount, options) {
   if (!ids.length) return null;
   const DEFAULT = ids.includes(preferred) ? preferred : ids[0];
 
-  function el(tag, className, text) { return window.DeckUi.el(tag, className, text); }
+  function createElement(tag, className, text) { return window.DeckUi.el(tag, className, text); }
 
   function stored() {
     try {
@@ -97,18 +79,18 @@ window.DeckChooser = function createChooser(mount, options) {
     try { localStorage.setItem(rememberKey, value); } catch (error) { /* the choice still holds for this page view */ }
   }
 
-  const widget = el('div', 'chooser');
-  const tablist = el('div', 'chooser-tabs');
+  const widget = createElement('div', 'chooser');
+  const tablist = createElement('div', 'chooser-tabs');
   tablist.setAttribute('role', 'tablist');
   tablist.setAttribute('aria-label', label || 'Choices');
-  const panelHost = el('div', 'chooser-panels');
+  const panelHost = createElement('div', 'chooser-panels');
 
   const tabs = {};
   const panels = {};
   const order = ids.concat(ALL);
 
   order.forEach((id) => {
-    const tab = el('button', 'chooser-tab', id === ALL ? (allLabel || 'All') : data[id].name);
+    const tab = createElement('button', 'chooser-tab', id === ALL ? (allLabel || 'All') : data[id].name);
     tab.type = 'button';
     tab.id = 'chooser-tab-' + rememberKey + '-' + id;
     tab.setAttribute('role', 'tab');
@@ -120,7 +102,7 @@ window.DeckChooser = function createChooser(mount, options) {
     tabs[id] = tab;
     tablist.append(tab);
 
-    const panel = el('div', 'chooser-panel');
+    const panel = createElement('div', 'chooser-panel');
     panel.id = 'chooser-panel-' + rememberKey + '-' + id;
     panel.setAttribute('role', 'tabpanel');
     panel.setAttribute('aria-labelledby', tab.id);

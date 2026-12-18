@@ -1,46 +1,42 @@
-/* The switch table: window.DECK_SWITCHES rendered as a chooser over the
-   harness entries plus an All view, into the [data-switches-mount] slot on the
-   first-run-settings slide. The chooser is js/11-chooser.js, the same one the
-   install guides use; this file only knows what one harness row looks like.
-   Without the registry or JavaScript the article's static fallback (the four
+/* Without the registry or JavaScript the article's static fallback (the four
    generic switches) stays in place. */
 (() => {
-  const { el, richText, commands } = window.DeckUi;
-  const data = window.DECK_SWITCHES;
+  const { el: createElement, richText, commands } = window.DeckUi;
+  const switches = window.DECK_SWITCHES;
   const mount = document.querySelector('[data-switches-mount]');
-  if (!data || !mount) return;
+  if (!switches || !mount) return;
 
   const SIDES = [['ui', 'In the app'], ['cli', 'On the command line']];
 
   function switchRow(item) {
-    const row = el('div', 'switch-row box box--md');
-    row.append(el('h3', '', item.name));
+    const row = createElement('div', 'switch-row box box--md');
+    row.append(createElement('h3', '', item.name));
     if (item.question) {
-      const q = el('p', 'switch-question');
-      q.append(...richText(item.question));
-      row.append(q);
+      const question = createElement('p', 'switch-question');
+      question.append(...richText(item.question));
+      row.append(question);
     }
-    const cols = el('div', 'switch-cols');
+    const columns = createElement('div', 'switch-cols');
     const lists = item.commands || {};
     for (const [side, label] of SIDES) {
       const text = item[side];
       const lines = lists[side];
       if (!text && !(lines && lines.length)) continue;
-      const cell = el('div', 'switch-cell');
-      cell.append(el('span', 'switch-cell-label', label));
+      const cell = createElement('div', 'switch-cell');
+      cell.append(createElement('span', 'switch-cell-label', label));
       if (text) {
-        const p = el('p');
-        p.append(...richText(text));
-        cell.append(p);
+        const paragraph = createElement('p');
+        paragraph.append(...richText(text));
+        cell.append(paragraph);
       }
       const strip = commands(lines);
       if (strip) cell.append(strip);
-      cols.append(cell);
+      columns.append(cell);
     }
-    if (cols.childElementCount) row.append(cols);
+    if (columns.childElementCount) row.append(columns);
     if (item.source) {
-      const source = el('p', 'switch-source caption');
-      const link = el('a', '', 'Docs');
+      const source = createElement('p', 'switch-source caption');
+      const link = createElement('a', '', 'Docs');
       link.href = item.source;
       link.target = '_blank';
       link.rel = 'noopener';
@@ -52,20 +48,20 @@
   }
 
   function harnessEntry(harness) {
-    const entry = el('div', 'switches-entry');
-    const head = el('div', 'guides-head');
-    head.append(el('h3', 'guides-name', harness.name));
+    const entry = createElement('div', 'switches-entry');
+    const head = createElement('div', 'guides-head');
+    head.append(createElement('h3', 'guides-name', harness.name));
     if (harness.scope) {
-      const scope = el('p', 'guides-platform');
+      const scope = createElement('p', 'guides-platform');
       scope.append(...richText(harness.scope));
       head.append(scope);
     }
     const links = [['guides-site', 'Docs', harness.docs], ['', 'Setup guide', harness.setup]]
       .filter(([, , href]) => href);
     if (links.length) {
-      const row = el('p', 'guides-links');
+      const row = createElement('p', 'guides-links');
       for (const [className, label, href] of links) {
-        const link = el('a', className, label);
+        const link = createElement('a', className, label);
         link.href = href;
         link.target = '_blank';
         link.rel = 'noopener';
@@ -75,15 +71,15 @@
       head.append(row);
     }
     entry.append(head);
-    const rows = el('div', 'switches');
+    const rows = createElement('div', 'switches');
     (harness.switches || []).forEach((item) => rows.append(switchRow(item)));
     entry.append(rows);
-    entry.append(el('p', 'guides-source caption', harness.date || ''));
+    entry.append(createElement('p', 'guides-source caption', harness.date || ''));
     return entry;
   }
 
   const chooser = window.DeckChooser(mount, {
-    data,
+    data: switches,
     label: 'Settings by harness',
     rememberKey: 'agenting-switches',
     allLabel: 'All',

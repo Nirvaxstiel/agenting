@@ -1,27 +1,24 @@
-/* Install guides: window.DECK_GUIDES rendered as a chooser over the harness
-   entries plus an All view, into the [data-guides-mount] slot on the
-   first-run-install slide. The chooser itself is js/11-chooser.js; this file
-   only knows what one guide entry looks like. Without the registry or
-   JavaScript the article's static fallback (the OpenCode steps) stays. */
+/* Without the registry or JavaScript the article's static fallback (the
+   OpenCode steps) stays. */
 (() => {
-  const { el, richText, commands } = window.DeckUi;
-  const data = window.DECK_GUIDES;
+  const { el: createElement, richText, commands } = window.DeckUi;
+  const guides = window.DECK_GUIDES;
   const mount = document.querySelector('[data-guides-mount]');
-  if (!data || !mount) return;
+  if (!guides || !mount) return;
 
   function guideEntry(guide) {
-    const entry = el('div', 'guides-entry');
-    const head = el('div', 'guides-head');
-    head.append(el('h3', 'guides-name', guide.name));
-    const platform = el('p', 'guides-platform');
+    const entry = createElement('div', 'guides-entry');
+    const head = createElement('div', 'guides-head');
+    head.append(createElement('h3', 'guides-name', guide.name));
+    const platform = createElement('p', 'guides-platform');
     platform.append(...richText(guide.platform));
     head.append(platform);
     const links = [['guides-site', 'Website and downloads', guide.website], ['', 'Step-by-step guide', guide.stepsPage]]
       .filter(([, , href]) => href);
     if (links.length) {
-      const row = el('p', 'guides-links');
+      const row = createElement('p', 'guides-links');
       for (const [className, label, href] of links) {
-        const link = el('a', className, label);
+        const link = createElement('a', className, label);
         link.href = href;
         link.target = '_blank';
         link.rel = 'noopener';
@@ -32,40 +29,40 @@
     }
     entry.append(head);
 
-    const steps = el('div', 'steps');
+    const steps = createElement('div', 'steps');
     guide.steps.forEach((step, index) => {
-      const row = el('div', 'step-row box box--md');
-      const body = el('div');
-      const text = el('p');
+      const row = createElement('div', 'step-row box box--md');
+      const body = createElement('div');
+      const text = createElement('p');
       text.append(...richText(step.text));
-      body.append(el('h3', '', step.label), text);
-      const cmds = commands(step.commands);
-      if (cmds) body.append(cmds);
-      row.append(el('span', 'step-no', String(index + 1)), body);
+      body.append(createElement('h3', '', step.label), text);
+      const commandList = commands(step.commands);
+      if (commandList) body.append(commandList);
+      row.append(createElement('span', 'step-no', String(index + 1)), body);
       steps.append(row);
     });
     entry.append(steps);
 
     if (guide.lookFor) {
-      const look = el('p', 'guides-look');
-      look.append(el('b', '', 'Look for: '), ...richText(guide.lookFor));
+      const look = createElement('p', 'guides-look');
+      look.append(createElement('b', '', 'Look for: '), ...richText(guide.lookFor));
       entry.append(look);
     }
     if (guide.caveat) {
-      const caveat = el('div', 'callout warning');
-      const p = el('p');
-      p.append(el('b', '', 'Caveat: '), ...richText(guide.caveat));
-      caveat.append(p);
+      const caveat = createElement('div', 'callout warning');
+      const paragraph = createElement('p');
+      paragraph.append(createElement('b', '', 'Caveat: '), ...richText(guide.caveat));
+      caveat.append(paragraph);
       entry.append(caveat);
     }
-    const foot = el('p', 'guides-source caption');
+    const foot = createElement('p', 'guides-source caption');
     foot.append(document.createTextNode(guide.date ? guide.date + '.' : ''));
     entry.append(foot);
     return entry;
   }
 
   const chooser = window.DeckChooser(mount, {
-    data,
+    data: guides,
     label: 'Install guides',
     rememberKey: 'agenting-guide',
     allLabel: 'All',

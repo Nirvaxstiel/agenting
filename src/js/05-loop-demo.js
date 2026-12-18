@@ -1,4 +1,3 @@
-/* Interactive execution loop: steps through one iteration of the harness at a time. */
 (() => {
   const root = document.getElementById('loopDemo');
   if (!root) return;
@@ -32,39 +31,38 @@
     { stage: 2, turn: 3, title: 'Stop condition', body: 'decision["action"] == "done"  ->  break', note: 'The loop ends. Two iterations, five messages, and the folder is still untouched because the tool was a mock.' },
   ];
 
-  let at = -1;
+  let position = -1;
 
-  /* The payload is always a heading over a pre; both states build it the same way. */
   function payloadNodes(title, body) {
-    const h = document.createElement('h4');
-    h.textContent = title;
+    const heading = document.createElement('h4');
+    heading.textContent = title;
     const pre = document.createElement('pre');
     pre.textContent = body;
-    return [h, pre];
+    return [heading, pre];
   }
 
   function renderStages() {
     stagesEl.replaceChildren();
-    STAGES.forEach(([label, desc], i) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'loop-stage button';
-      const s = document.createElement('span');
-      s.textContent = label;
-      const t = document.createElement('strong');
-      t.textContent = desc;
-      b.append(s, t);
-      b.addEventListener('click', () => {
-        const found = FRAMES.findIndex((f) => f.stage === i);
-        at = found === -1 ? 0 : found;
+    STAGES.forEach(([label, descriptionText], i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'loop-stage button';
+      const labelText = document.createElement('span');
+      labelText.textContent = label;
+      const description = document.createElement('strong');
+      description.textContent = descriptionText;
+      button.append(labelText, description);
+      button.addEventListener('click', () => {
+        const found = FRAMES.findIndex((frame) => frame.stage === i);
+        position = found === -1 ? 0 : found;
         render();
       });
-      stagesEl.append(b);
+      stagesEl.append(button);
     });
   }
 
   function render() {
-    const frame = FRAMES[at] || null;
+    const frame = FRAMES[position] || null;
     stagesEl.querySelectorAll('.loop-stage').forEach((node, i) => {
       const active = !!frame && frame.stage === i;
       node.classList.toggle('active', active);
@@ -84,18 +82,18 @@
     turnEl.textContent = `turn ${frame.turn} - stage ${frame.stage + 1} of ${STAGES.length}`;
     payloadEl.append(...payloadNodes(frame.title, frame.body));
     if (frame.note) {
-      const p = document.createElement('p');
-      p.className = 'loop-note';
-      p.textContent = frame.note;
-      payloadEl.append(p);
+      const paragraph = document.createElement('p');
+      paragraph.className = 'loop-note';
+      paragraph.textContent = frame.note;
+      payloadEl.append(paragraph);
     }
-    const last = at >= FRAMES.length - 1;
+    const last = position >= FRAMES.length - 1;
     stepBtn.textContent = last ? 'Finished' : 'Step ->';
     stepBtn.disabled = last;
   }
 
-  stepBtn.addEventListener('click', () => { if (at < FRAMES.length - 1) { at += 1; render(); } });
-  resetBtn.addEventListener('click', () => { at = -1; render(); });
+  stepBtn.addEventListener('click', () => { if (position < FRAMES.length - 1) { position += 1; render(); } });
+  resetBtn.addEventListener('click', () => { position = -1; render(); });
 
   renderStages();
   render();
