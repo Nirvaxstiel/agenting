@@ -115,6 +115,15 @@
             <h2>RAM and VRAM</h2>
             <p>A CPU uses system memory (<span class="kw">RAM</span>). A graphics card has its own memory (<span class="kw">VRAM</span>), which is much faster for this kind of arithmetic and much smaller. Some machines share one pool between processor and graphics. If the model is larger than VRAM, the runtime can keep part of it on the GPU and part in system memory. That works, but it is slower.</p>
             <p>If the model does not fit in memory at all, the operating system may move pieces to disk. Performance then falls sharply, because reading from a drive is an order of magnitude slower than reading from memory.</p>
+            <h2>Unified memory</h2>
+            <p>Some machines replace separate graphics memory with one pool of RAM shared by the CPU and GPU: <span class="kw">unified memory</span>. Apple uses it on its Apple silicon Macs, and its Metal documentation describes a GPU that shares all memory with the CPU and reports a recommended working-set size. AMD's Ryzen AI Max processors map one pool rather than separate VRAM, and NVIDIA's GB10 chip shares 128 GB between CPU and GPU.</p>
+            <p>For a local model this changes the arithmetic. The weights sit in the shared pool, so the memory figure is the ceiling on which models fit, and memory bandwidth sets how fast they run. It does not compare one to one with a dedicated card's VRAM. You pay for it in the machine price and in the RAM option you buy.</p>
+            <div class="three-col">
+              <div class="mini-card box box--md"><span class="tag">CAPACITY</span><h3>Assignable share</h3><p>Not the total on the box.</p></div>
+              <div class="mini-card box box--md"><span class="tag">BANDWIDTH</span><h3>Memory speed</h3><p>Sets tokens per second.</p></div>
+              <div class="mini-card box box--md"><span class="tag">VENDOR LIMIT</span><h3>Working-set limit</h3><p>The cap the vendor states.</p></div>
+            </div>
+            <p>Marketing quotes unified memory as if it were VRAM. Check vendor documentation for the capacity you can assign, the bandwidth, and the vendor's stated limit.</p>
             <div class="two-col">
               <div class="mini-card box box--md"><span class="tag">FITS IN MEMORY</span><h3>Predictable speed</h3><p>The whole model is resident, so each token requires reading weights from memory and computing. Speed stays roughly constant as you use it.</p></div>
               <div class="mini-card box box--md"><span class="tag">DOES NOT FIT</span><h3>Swaps to disk</h3><p>Parts of the model are moved in and out. A larger model in this state can be slower than a smaller one that fits, and the machine becomes busy for everything else.</p></div>
