@@ -98,6 +98,7 @@
           const details = document.createElement('details');
           details.className = 'nav-group';
           details.dataset.track = track.track;
+          if (group.route) details.classList.add('is-route');
           const summary = document.createElement('summary');
           summary.className = 'nav-group-label row';
           const glyph = document.createElement('span');
@@ -105,6 +106,13 @@
           glyph.setAttribute('aria-hidden', 'true');
           glyph.textContent = '▾';
           summary.append(glyph, document.createTextNode(group.name));
+          if (group.route) {
+            const chip = document.createElement('span');
+            chip.className = 'route-chip';
+            chip.setAttribute('aria-hidden', 'true');
+            chip.textContent = 'ROUTE';
+            summary.append(chip);
+          }
           details.append(summary);
           group.items.forEach((item) => details.append(navItem(item, true)));
           target.append(details);

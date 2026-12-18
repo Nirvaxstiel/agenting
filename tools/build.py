@@ -342,11 +342,14 @@ def render_index(tracks, labels, indexes, counts):
 
 def nav_js(tracks, labels, indexes, counts):
     track_entries = []
-    for track in tracks:
+    for track_index, track in enumerate(tracks):
         groups = []
-        for group in track["groups"]:
+        for group_index, group in enumerate(track["groups"]):
             items = [[indexes[key], labels[key]["rail"], labels[key]["note"]] for key in group["slides"]]
-            groups.append({"name": group["name"], "items": items})
+            entry = {"name": group["name"], "items": items}
+            if track_index == 0 and group_index == 0:
+                entry["route"] = True
+            groups.append(entry)
         track_entries.append({
             "track": track["id"],
             "label": track["label"],

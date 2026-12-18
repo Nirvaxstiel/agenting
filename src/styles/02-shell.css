@@ -64,6 +64,11 @@
 .nav-group-label::-webkit-details-marker { display: none; }
 .folder-glyph { display: inline-block; width: .8rem; color: var(--accent); font-size: var(--fs-sm); transition: transform var(--dur-fast) var(--ease); }
 .nav-group:not([open]) .folder-glyph { transform: rotate(-90deg); }
+/* The intended route: the first group of the first track carries an accent
+   bar and a chip, so the entry path reads apart from the reference groups. */
+.nav-group.is-route { border-left: 3px solid var(--accent); }
+.nav-group.is-route > .nav-group-label { color: var(--accent-dark); }
+.route-chip { flex: none; margin-left: auto; padding: 0 var(--s1); border: 1px solid var(--accent); border-radius: var(--r-xs); background: var(--select); color: var(--accent-dark); font: var(--weight-heavy) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wide); line-height: 1.5; }
 .nav-group .nav-item { margin-left: .1rem; }
 .nav-item { position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: 27px minmax(0,1fr); align-items: start; gap: var(--s3); width: 100%; padding: var(--s3) var(--s3) var(--s3) var(--s5); border-radius: var(--r-sm); }
 .nav-item > * { position: relative; z-index: 1; }
