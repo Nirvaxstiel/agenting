@@ -4,7 +4,6 @@
       .side-nav { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); padding: var(--s6) var(--s4) var(--s6); }
       .rail-head { padding: var(--s1) var(--s2) var(--s5); }
       .rail-head .brand { gap: var(--s3); }
-      .rail-head kbd { padding: .08rem var(--s1); }
       .rail-actions { gap: var(--s2); }
       .rail-actions .search-open { gap: var(--s1); padding: var(--s2) var(--s2); }
       .rail-actions .search-open .cmdk-key { display: none; }
@@ -23,8 +22,13 @@
          menu at any depth. Search and the theme toggle live in the bottom
          bar, so this row carries no controls. */
       .mobile-controls { display: flex; align-items: center; gap: var(--s3); margin-bottom: var(--s2); padding: var(--s2) var(--s4); }
-      .mobile-stepbar { display: flex; align-items: center; gap: var(--s3); position: fixed; left: var(--s4); right: var(--s4); bottom: var(--s4); z-index: 30; padding: var(--s3); }
-      .mobile-stepbar .control { flex: 0 1 auto; min-width: 0; min-height: 44px; padding: var(--s2) var(--s3); }
+      .mobile-stepbar { display: flex; align-items: center; gap: var(--s2); position: fixed; left: var(--s4); right: var(--s4); bottom: var(--s4); z-index: 30; padding: var(--s2) var(--s3); }
+      .mobile-stepbar .control { flex: 0 1 auto; min-width: 0; min-height: 44px; padding: var(--s2) var(--s2); font-size: var(--fs-sm); }
+      .mobile-stepbar .profile-menu { flex: none; position: static; }
+      .mobile-stepbar .profile-menu > summary { min-width: 44px; min-height: 44px; padding: var(--s2); gap: var(--s1); }
+      .mobile-stepbar .profile-menu .search-label { display: none; }
+      .mobile-stepbar .profile-menu > summary::before { content: "◈"; font-size: var(--fs-md); line-height: 1; }
+      .mobile-stepbar .profile-panel { position: fixed; top: auto; right: var(--s4); bottom: calc(var(--s4) + 4.25rem); left: var(--s4); width: auto; max-height: 55vh; }
       .mobile-stepbar .search-open { margin-left: auto; }
       .mobile-stepbar .search-glyph { font-size: var(--fs-lg); }
       .mobile-controls .brand { flex: 1; min-width: 0; overflow: hidden; }
@@ -37,13 +41,11 @@
       .mobile-nav .mobile-list { max-height: 48vh; overflow: auto; padding: 0 var(--s3) var(--s4); }
       .mobile-nav .nav-item { display: grid; }
       .mobile-nav .mobile-note { margin: 0; padding: var(--s4) var(--s5) var(--s5); border-top: 1px solid var(--line); }
-      /* The case bar keeps its two rows on a phone: the track title and the
-         profile chip share the top, the current phase label sits under them,
-         and the phase bar runs full width at the bottom. The steps keep their
-         44px tap height with the bar centred inside them. */
+      /* The case bar keeps the phase label and the phase bar on a phone; the
+         toolbar row lives in the bottom step bar, so the top row is hidden.
+         The steps keep their 44px tap height with the bar centred inside. */
       .casebar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--s4); row-gap: var(--s1); margin-bottom: var(--s3); padding: var(--s1) var(--s4); border-top: 0; }
-      .casebar-top { grid-column: 1 / -1; gap: var(--s3); }
-      .case-title span { display: none; }
+      .casebar-top { display: none; }
       .profile-menu { max-width: 100%; }
       .profile-panel { width: min(20rem, calc(100vw - 2rem)); max-height: 55vh; }
       .phase-track { grid-column: 1 / -1; margin-top: 0; }
@@ -103,7 +105,6 @@
       .table-wrap--stack td::before { content: attr(data-label); display: block; color: var(--marker-ink); font-size: var(--fs-xs); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-wide); text-shadow: var(--shadow-label); text-transform: uppercase; }
       .inspector { margin-top: var(--s5); }
       .inspector-body { max-height: none; }
-      .nav-controls { display: none; }
       .tool-button, .chooser-tab, .control, .inspector-tab, .button--accent, .code-line { min-height: 44px; }
       .tool-button.icon, .chooser-tab { min-width: 44px; }
       /* An invisible hit area around an inline keyword link: the absolutely
@@ -139,6 +140,7 @@
   .deck-column { padding-bottom: var(--s6); }
   .side-nav { position: sticky; top: 0; height: 100dvh; overflow: auto; overscroll-behavior: contain; }
   .inspector-column { position: sticky; top: 0; height: 100dvh; padding-bottom: var(--s6); }
+  .casebar { position: sticky; top: 0; z-index: 20; }
   .deck-card { flex: none; overflow: visible; overscroll-behavior: auto; }
 }
 
