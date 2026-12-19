@@ -34,7 +34,6 @@
 .box--md { border-radius: var(--r-md); }
 .box--pill { border-radius: var(--r-pill); }
 .box--soft { background: var(--surface-soft); }
-.box--sunken { background: var(--surface-sunken); }
 /* Nested elevation: blocks inside a card sit one rung down the ladder
    (--shadow-nested, 2px at the softer ink alpha), so a card never shares the
    casebar's exact drop. One list, one declaration. Palette rows take the same

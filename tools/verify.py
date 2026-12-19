@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build and check the guide in one command: tools/build.py, tools/lint.py,
-tools/lint.py --fresh, and node --check on every src/js/*.js when node is on
-PATH. Exits 1 when any step fails."""
+tools/lint.py --fresh, tools/deadcode.py, tools/test_deadcode.py and node --check
+on every src/js/*.js when node is on PATH. Exits 1 when any step fails."""
 from pathlib import Path
 import shutil
 import subprocess
@@ -40,6 +40,8 @@ def main():
         ("build", [sys.executable, str(ROOT / "tools" / "build.py")]),
         ("lint", [sys.executable, str(ROOT / "tools" / "lint.py")]),
         ("lint --fresh", [sys.executable, str(ROOT / "tools" / "lint.py"), "--fresh"]),
+        ("deadcode", [sys.executable, str(ROOT / "tools" / "deadcode.py")]),
+        ("tests", [sys.executable, str(ROOT / "tools" / "test_deadcode.py")]),
     ]
     failed = [label for label, command in steps if not run_step(label, command)]
     if not check_scripts():

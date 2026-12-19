@@ -11,9 +11,6 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
    the case bar footer, the concept graph and the interface strip. Every local
    rule that used to repeat the ink-4 / fs-sm pair reads this one declaration. */
 .caption, .nav-desc, .panel-intro, .panel-card span, .diagram-box span, .branch span, .cmdk-meta, .cmdk-empty, .panel-empty { color: var(--ink-4); font-size: var(--fs-sm); }
-/* .kicker serves the slide head and the content sections alike; the content
-   copy needs the bottom margin, the slide head does not. */
-.slide-content .kicker { margin: 0 0 var(--s2); font-size: var(--fs-xs); }
 /* A boxed surface owns its padding: a child's own outer margin would add to the
    padding on one side only and make two boxes with the same padding read
    differently. The first and last child of every box loses its outer margin,
@@ -34,10 +31,8 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
    signal and the pair reads as a boundary, not decoration. */
 .mini-card.allowed { border-color: var(--good-border); border-left: 3px solid var(--good-line); background: var(--good-soft); }
 .mini-card.allowed .tag { color: var(--good-ink); }
-.mini-card.allowed h3 { color: var(--good-ink-deep); }
 .mini-card.stop { border-color: var(--danger-border); border-left: 3px solid var(--danger-line); background: var(--danger-soft); }
 .mini-card.stop .tag { color: var(--danger-ink); }
-.mini-card.stop h3 { color: var(--danger-ink-deep); }
 /* A stop condition inside a callout: the same danger family as the boundary,
    with the corner marker in the bar colour so it cannot be read as amber. */
 .callout.stop { position: relative; border-color: var(--danger-border); border-left-color: var(--danger-line); background: var(--danger-soft); }
@@ -107,7 +102,6 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .diff-text { flex: none; white-space: pre-wrap; overflow-wrap: anywhere; }
 .diff-hint { color: var(--ink-3); font: italic var(--fs-sm)/var(--leading-normal) var(--sans); }
 .diff-del { border-left-color: var(--danger-line); background: var(--danger-soft); }
-.diff-del .diff-sign, .diff-del .diff-text { color: var(--danger-ink); }
 .diff-add { border-left-color: var(--good-line); background: var(--select); }
 .diff-add .diff-sign, .diff-add .diff-text { color: var(--accent-dark); }
 /* The execution loop as a numbered ladder: mono lines, an accent step number,
@@ -238,10 +232,6 @@ a[href^="http"]:hover::before { transform: translate(1px, -1px); }
 .route-card { position: relative; margin: var(--s6) 0; padding: var(--s6); border: 2px solid var(--accent); border-radius: var(--r-md); background: var(--surface); box-shadow: var(--shadow-hard); }
 .slide-content .route-card h3 { margin: 0 0 var(--s2); }
 .slide-content .route-intro { margin: 0 0 var(--s5); color: var(--ink-3); font-size: var(--fs-base); }
-/* The route card mounts the rail's own group: no summary row, the card's own
-   head already names it. */
-.route-steps { margin: 0 0 var(--s6); }
-.route-card .nav-group > summary { display: none; }
 .route-begin { min-height: 44px; padding: var(--s3) var(--s6); border-width: 2px; border-color: var(--accent-dark); background: var(--accent-dark); color: var(--ink-inverse); font-size: var(--fs-md); font-weight: var(--weight-bold); box-shadow: var(--shadow-hard-press); }
 .route-card .route-begin::after { background: var(--accent); }
 .route-card .route-begin:hover { border-color: var(--accent-dark); color: var(--ink-inverse); }

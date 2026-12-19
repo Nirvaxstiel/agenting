@@ -163,7 +163,7 @@
   }
 
   const recommendedId = Object.keys(switches).find((id) => switches[id].recommended === true);
-  const chooser = window.DeckChooser(mount, {
+  window.DeckChooser(mount, {
     data: switches,
     label: 'Settings by harness',
     rememberKey: 'agenting-switches',
@@ -171,5 +171,4 @@
     preferred: recommendedId,
     renderEntry: harnessEntry
   });
-  if (chooser) window.Switches = chooser;
 })();

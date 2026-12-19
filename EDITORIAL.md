@@ -95,6 +95,9 @@ Rules of the house:
   (+ `good`/`warning`), `caption`, `kicker`, `button` (+ `--accent`/`--ghost`), `control`,
   `three-col`/`two-col`, `steps`/`step-row`, `table-wrap`, `runbox`/`window-head`, `code`,
   `cmdk-hit` rows (dropdown/listbox), `details`.
+- `python tools/deadcode.py` runs inside `tools/verify.py` and fails on a class, id, custom
+  property, selector target, export or tool helper with no consumer. Remove the emitter and its
+  consumer in the same pass.
 - One idea per slide. The subtitle states the consequence, not the topic.
 - A `warning` callout is for a real limitation or a common mistake. Never for decoration.
 - Roadblocks are things that actually interrupt that step, with a cause and a response.

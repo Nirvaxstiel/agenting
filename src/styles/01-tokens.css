@@ -12,7 +12,7 @@
      on resting surfaces. Tier 1: --shadow-hard (3px 3px 0) on every card resting
      on the page (rail, deck card, inspector, casebar, mobile nav and controls)
      and on the resting nav controls. Tier 2: --shadow-nested (2px 2px 0 at the
-     softer --hard-ink-soft alpha) on blocks nested inside a card (mini-card,
+     softer --t-hard-ink-soft alpha) on blocks nested inside a card (mini-card,
      step row, panel card, state item, callout, table, diagram,
      code block, branch, interface figure, palette row). Tier 3: the press/down
      steps of the hard shadow (--shadow-hard-press 2px, --shadow-hard-down 1px) on buttons.
@@ -94,9 +94,9 @@
      cards, --line-strong for interactive controls */
   --t-line: #e0d8c5; --t-line-strong: #bfb59b;
   --t-warning-border: #e4cf9f;
-  --t-warning-line: #a2711e; --t-good-line: #6d8f5c;
+  --t-good-line: #6d8f5c;
   /* accent: ink teal, muted against the paper */
-  --t-accent: #2f6b63; --t-accent-dark: #1f524b; --t-accent-muted: #4f6f65;
+  --t-accent: #2f6b63; --t-accent-dark: #1f524b;
   /* warning: amber that sits on paper; the good callout takes the good family */
   --t-warning-soft: #f5e9cf; --t-warning-ink: #5d4f30; --t-warning-ink-deep: #4d3d1c;
   /* good: permitted or allowed. The same four-part shape as the danger family
@@ -144,7 +144,6 @@
   --ink-inverse: var(--t-ink-inverse); --hint-glyph: var(--t-hint-glyph);
   --nav-tint: var(--t-nav-tint); --hover: var(--t-hover);
   --select: var(--t-select); --select-line: var(--t-select-line);
-  --hard-ink: var(--t-hard-ink); --hard-ink-soft: var(--t-hard-ink-soft);
   --shadow-hard: var(--t-shadow-hard); --shadow-hard-press: var(--t-shadow-hard-press); --shadow-hard-down: var(--t-shadow-hard-down);
   --shadow-nested: var(--t-shadow-nested); --shadow-label: var(--t-shadow-label);
   --texture-line: var(--t-texture-line); --grid-line: var(--t-grid-line); --reg-mark: var(--t-reg-mark);
@@ -152,11 +151,11 @@
   --marker: var(--t-marker); --marker-ink: var(--t-marker-ink); --on-accent-muted: var(--t-on-accent-muted);
   --line: var(--t-line); --line-strong: var(--t-line-strong);
   --warning-border: var(--t-warning-border);
-  --warning-line: var(--t-warning-line); --good-line: var(--t-good-line);
+  --good-line: var(--t-good-line);
   --good-border: var(--t-good-border); --good-soft: var(--t-good-soft);
   --good-ink: var(--t-good-ink); --good-ink-deep: var(--t-good-ink-deep);
   --shadow-card: var(--t-shadow-card); --shadow-pop: var(--t-shadow-pop);
-  --accent: var(--t-accent); --accent-dark: var(--t-accent-dark); --accent-muted: var(--t-accent-muted);
+  --accent: var(--t-accent); --accent-dark: var(--t-accent-dark);
   --warning-soft: var(--t-warning-soft); --warning-ink: var(--t-warning-ink); --warning-ink-deep: var(--t-warning-ink-deep);
   --danger-line: var(--t-danger-line); --danger-border: var(--t-danger-border);
   --danger-soft: var(--t-danger-soft); --danger-ink: var(--t-danger-ink); --danger-ink-deep: var(--t-danger-ink-deep);
@@ -200,7 +199,7 @@
      four stagger steps for the entrance sequences */
   --dur-fast: 120ms; --dur-mid: 180ms; --dur-slow: 260ms;
   --dur-flash: 2.8s; --dur-edge: 500ms; --dur-edge-head: 10ms;
-  --delay-step: 35ms; --delay-callout: 60ms; --delay-phase: 40ms; --delay-edge-head: 420ms;
+  --delay-step: 35ms; --delay-callout: 60ms; --delay-edge-head: 420ms;
   --ease: cubic-bezier(.2,.7,.2,1);
   /* faces */
   --sans: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -265,8 +264,8 @@
     --t-on-accent-muted: #0b2a1e;
     --t-line: #1a2332; --t-line-strong: #2b3b52;
     --t-warning-border: #5a4116;
-    --t-warning-line: #ffa726; --t-good-line: #00ff9f;
-    --t-accent: #00ff9f; --t-accent-dark: #5cffc0; --t-accent-muted: #7fd4b8;
+    --t-good-line: #00ff9f;
+    --t-accent: #00ff9f; --t-accent-dark: #5cffc0;
     --t-warning-soft: #2a1e0c; --t-warning-ink: #ffd28a; --t-warning-ink-deep: #ffe4b5;
     /* good: dark good ink 11.98 and deep ink 14.89 on the deep green fill. */
     --t-good-border: #1d5c44; --t-good-soft: #08251b;
@@ -317,8 +316,8 @@
   --t-on-accent-muted: #0b2a1e;
   --t-line: #1a2332; --t-line-strong: #2b3b52;
   --t-warning-border: #5a4116;
-  --t-warning-line: #ffa726; --t-good-line: #00ff9f;
-  --t-accent: #00ff9f; --t-accent-dark: #5cffc0; --t-accent-muted: #7fd4b8;
+  --t-good-line: #00ff9f;
+  --t-accent: #00ff9f; --t-accent-dark: #5cffc0;
   --t-warning-soft: #2a1e0c; --t-warning-ink: #ffd28a; --t-warning-ink-deep: #ffe4b5;
   /* good: dark good ink 11.98 and deep ink 14.89 on the deep green fill. */
   --t-good-border: #1d5c44; --t-good-soft: #08251b;
