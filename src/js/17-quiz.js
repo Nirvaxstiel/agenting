@@ -48,23 +48,34 @@
   const retake = el('button', 'button', 'Retake the questions');
   retake.type = 'button';
   retake.hidden = true;
+  const back = el('button', 'button', '← Back');
+  back.type = 'button';
+  const next = el('button', 'button primary', 'Next →');
+  next.type = 'button';
+  const stepLabel = el('p', 'caption');
+  stepLabel.setAttribute('aria-live', 'polite');
+  const pager = el('div', 'quiz-actions');
+  pager.append(back, next, submit, stepLabel);
 
+  const fieldsets = [];
   questions.forEach((question, questionIndex) => {
     const fieldset = el('fieldset', 'quiz-question');
-    fieldset.append(el('legend', '', `${questionIndex + 1}. ${question.text}`));
+    const legend = el('legend', '', `${questionIndex + 1}. ${question.text}`);
+    legend.tabIndex = -1;
+    fieldset.append(legend);
     (question.answers || []).forEach((answer, answerIndex) => {
       const label = el('label', 'quiz-answer');
       const input = el('input');
       input.type = 'radio';
       input.name = `quiz-${question.id}`;
       input.value = String(answerIndex);
-      input.required = true;
       label.append(input, el('span', '', answer.text));
       fieldset.append(label);
     });
+    fieldsets.push(fieldset);
     form.append(fieldset);
   });
-  form.append(submit);
+  form.append(pager);
 
   body.append(result, retake, form);
   details.append(summary, body);
@@ -83,16 +94,38 @@
   function openForm() {
     form.hidden = false;
     retake.hidden = true;
-    const first = form.querySelector('input');
-    if (first) first.focus();
+    const firstOpen = questions.findIndex((question) => !checkedInput(question));
+    showStep(firstOpen < 0 ? 0 : firstOpen);
+    focusStep();
   }
 
   function checkedInput(question) {
     return form.querySelector(`input[name="quiz-${question.id}"]:checked`);
   }
 
+  /* One question per page: the form shows the current fieldset and the pager
+     swaps Next for the submit on the last one. */
+  let step = 0;
+
+  function showStep(index) {
+    step = Math.min(Math.max(index, 0), fieldsets.length - 1);
+    fieldsets.forEach((fieldset, i) => { fieldset.hidden = i !== step; });
+    const last = step === fieldsets.length - 1;
+    back.hidden = step === 0;
+    next.hidden = last;
+    submit.hidden = !last;
+    stepLabel.textContent = `Question ${step + 1} of ${fieldsets.length}`;
+    syncSubmit();
+  }
+
+  function focusStep() {
+    const legend = fieldsets[step] ? fieldsets[step].querySelector('legend') : null;
+    if (legend) legend.focus();
+  }
+
   function syncSubmit() {
     const answered = questions.filter((question) => checkedInput(question)).length;
+    if (next) next.disabled = !checkedInput(questions[step]);
     submit.disabled = answered < questions.length;
   }
 
@@ -202,6 +235,12 @@
   }
 
   retake.addEventListener('click', openForm);
+  back.addEventListener('click', () => { showStep(step - 1); focusStep(); });
+  next.addEventListener('click', () => {
+    if (!checkedInput(questions[step])) return;
+    showStep(step + 1);
+    focusStep();
+  });
   form.addEventListener('change', syncSubmit);
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -212,7 +251,7 @@
 
   mount.replaceChildren(details);
   details.open = true;
-  syncSubmit();
+  showStep(0);
   const saved = stored();
   if (saved) renderStored(saved);
   else setSummary();

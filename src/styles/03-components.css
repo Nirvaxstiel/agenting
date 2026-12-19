@@ -273,6 +273,7 @@ a[href^="http"]:hover::before { transform: translate(1px, -1px); }
 .profile-quiz [type="submit"]:disabled { border-color: var(--line-strong); background: var(--surface-soft); color: var(--ink-4); cursor: not-allowed; }
 .quiz-form { display: grid; gap: var(--s5); }
 .quiz-form[hidden] { display: none; }
+.quiz-question[hidden] { display: none; }
 .quiz-question { display: grid; gap: var(--s2); margin: 0; padding: 0; border: 0; }
 .quiz-question legend { padding: 0; color: var(--ink-1); font-size: var(--fs-base); font-weight: var(--weight-semibold); }
 .quiz-answer { display: flex; align-items: flex-start; gap: var(--s3); padding: var(--s2) var(--s3); border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-soft); color: var(--ink-2); font-size: var(--fs-base); cursor: pointer; }

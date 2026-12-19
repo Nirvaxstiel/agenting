@@ -140,9 +140,5 @@
   .inspector-column { position: sticky; top: 0; height: 100dvh; padding-bottom: var(--s6); }
   .casebar { position: sticky; top: 0; z-index: 20; }
   .deck-card { flex: none; overflow: visible; overscroll-behavior: auto; }
-  /* The open quiz sits above the template cards; two question columns keep it
-     from pushing them off the first screen. */
-  .quiz-form { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-  .quiz-form > [type="submit"] { grid-column: 1 / -1; justify-self: start; }
 }
 
