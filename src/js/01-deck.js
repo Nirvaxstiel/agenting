@@ -31,7 +31,7 @@
   const dom = {
     title: byId('slideTitle'), subtitle: byId('slideSubtitle'), kicker: byId('slideKicker'), count: byId('slideCount'), announce: byId('slideAnnounce'),
     prev: byId('prevBtn'), next: byId('nextBtn'),
-    profileMenu: byId('profileMenu'), profileSummary: byId('profileSummary'), profileSummaryLabel: byId('profileSummaryLabel'), profilePanel: byId('profilePanel'), routeCrumbs: byId('routeCrumbs'), phaseCurrent: byId('phaseCurrent'),
+    profileMenu: byId('profileMenu'), profileSummary: byId('profileSummary'), profileSummaryLabel: byId('profileSummaryLabel'), profilePanel: byId('profilePanel'), caseTitle: byId('caseTitle'), caseNote: byId('caseNote'), phaseTrack: byId('phaseTrack'), phaseCurrent: byId('phaseCurrent'),
     railGroups: byId('railGroups'), mobileList: byId('mobileNavList'), mobileNav: byId('mobileNav'), mobileSummary: byId('mobileNavSummary'),
     related: byId('relatedList'), roadblocks: byId('roadblockList'), roadblockDetail: byId('roadblockDetail'), stateList: byId('stateList'),
   };
@@ -187,7 +187,7 @@
     activePath = path.id;
     persistPath(activePath);
     renderProfileMenu();
-    renderRouteCrumbs(current);
+    renderCaseBar(current);
     applyNavState(current);
     return true;
   }
@@ -289,50 +289,44 @@
     }
   }
 
-  /* The route bar: an active path shows its steps, the whole guide shows its
-     tracks; the current stop is marked and every chip jumps to its slide. */
-  function renderRouteCrumbs(slideNumber) {
-    if (!dom.routeCrumbs) return;
-    dom.routeCrumbs.replaceChildren();
-    const entries = [];
+  /* The case bar: the track title and note sit on the left and the profile
+     chip on the right; the phase track shows the active path's steps, or the
+     track's own phases when the whole guide is the active path. */
+  function renderCaseBar(slideNumber) {
+    const track = trackConfig(trackOf(slideNumber));
+    if (dom.caseTitle) dom.caseTitle.textContent = track.caseTitle || 'Running example';
+    if (dom.caseNote) dom.caseNote.textContent = track.caseNote || '';
+    if (!dom.phaseTrack) return;
+    dom.phaseTrack.replaceChildren();
     const path = activePath === 'whole' ? null : pathById(activePath);
+    let steps;
     if (path && Array.isArray(path.items) && path.items.length) {
       const position = path.items.indexOf(slideNumber);
-      path.items.forEach((stop, i) => {
-        entries.push({ go: stop, label: labelOfSlide(stop), current: i === position, done: position !== -1 && i < position });
-      });
+      steps = path.items.map((stop, i) => ({ go: stop, label: labelOfSlide(stop), current: i === position, done: position !== -1 && i < position }));
     } else {
-      const activeTrack = trackOf(slideNumber);
-      const tracks = [];
-      (window.DECK_NAV || []).forEach((track) => {
-        const firstGroup = (track.groups || [])[0];
-        const firstItem = firstGroup && firstGroup.items && firstGroup.items[0];
-        if (!firstItem) return;
-        tracks.push({ go: Number(firstItem[0]), label: track.label, current: track.track === activeTrack });
-      });
-      const position = tracks.findIndex((track) => track.current);
-      tracks.forEach((track, i) => entries.push({ ...track, done: position !== -1 && i < position }));
+      const activePhase = (track.phaseForSlide || {})[slideNumber];
+      steps = (track.phases || []).map((phase, i) => ({ go: phase.go, label: phase.label, current: activePhase === i, done: activePhase !== undefined && activePhase !== null && i < activePhase }));
     }
     if (dom.phaseCurrent) dom.phaseCurrent.textContent = '';
-    entries.forEach((entry) => {
+    steps.forEach((step) => {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'phase-step';
-      button.dataset.go = String(entry.go);
-      button.title = entry.label;
-      button.setAttribute('aria-label', entry.label);
+      button.dataset.go = String(step.go);
+      button.title = step.label;
+      button.setAttribute('aria-label', step.label);
       const line = document.createElement('span');
       line.className = 'phase-line';
       const label = document.createElement('span');
-      label.textContent = entry.label;
+      label.textContent = step.label;
       button.append(line, label);
-      button.classList.toggle('active', entry.current);
-      button.classList.toggle('done', entry.done);
-      if (entry.current) {
+      button.classList.toggle('active', step.current);
+      button.classList.toggle('done', step.done);
+      if (step.current) {
         button.setAttribute('aria-current', 'step');
-        if (dom.phaseCurrent) dom.phaseCurrent.textContent = entry.label;
+        if (dom.phaseCurrent) dom.phaseCurrent.textContent = step.label;
       }
-      dom.routeCrumbs.append(button);
+      dom.phaseTrack.append(button);
     });
   }
 
@@ -509,7 +503,7 @@
       setGroupOpen(activeTrack);
     }
     revealActiveNav();
-    renderRouteCrumbs(current);
+    renderCaseBar(current);
     renderRelated(current);
     renderRoadblocks(current);
     renderState(current);
@@ -552,7 +546,7 @@
 
   renderNav();
   renderProfileMenu();
-  renderRouteCrumbs(current);
+  renderCaseBar(current);
   applyNavState(current);
   selectPanel('related');
   document.addEventListener('DOMContentLoaded', () => selectPanel(currentPanel));
