@@ -43,6 +43,11 @@ SWITCH_OBJECT = re.compile(r"window\.DECK_SWITCHES\s*=\s*(\{.*\})\s*;\s*$", re.S
 SCHOOLS = CONTENT / "schools.data.js"
 SCHOOL_OBJECT = re.compile(r"window\.DECK_SCHOOLS\s*=\s*(\{.*\})\s*;\s*$", re.S)
 SCHOOL_FIELDS = ("name", "fullName", "oneLine", "split", "suits", "why", "cost", "example", "source", "sourceLabel")
+PROFILES = CONTENT / "profiles.data.js"
+PROFILE_OBJECT = re.compile(r"window\.DECK_PROFILES\s*=\s*(\{.*\})\s*;\s*$", re.S)
+PROFILE_FIELDS = ("id", "name", "sentence", "description")
+PROFILE_COUNT = 8
+QUESTION_COUNT = 5
 YEAR = re.compile(r"\b(?:19|20)\d{2}\b")
 DATE = re.compile(r"^as of (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}$")
 # A shell command that stayed in prose instead of a step's commands list. The
@@ -366,6 +371,100 @@ def load_schools():
             "schools.data.js: 'recommended' may mark at most one school; found " + ", ".join(recommended)
         )
     return schools
+
+
+def load_profiles(paths):
+    """The profile quiz registry: eight profiles keyed by path id, five
+    questions whose answer weights name those profiles, and every profile
+    reachable from at least one answer."""
+    if not PROFILES.exists():
+        raise BuildError("profiles.data.js: missing the profile quiz registry")
+    source_text = PROFILES.read_text(encoding="utf-8")
+    match = PROFILE_OBJECT.search(source_text)
+    if not match:
+        raise BuildError("profiles.data.js: expected window.DECK_PROFILES = { ... };")
+    try:
+        profiles_data = json.loads(match.group(1))
+    except json.JSONDecodeError as exc:
+        raise BuildError(f"profiles.data.js is not valid JSON: {exc}")
+    if not isinstance(profiles_data, dict):
+        raise BuildError("profiles.data.js: the registry must be an object")
+    unknown_keys = sorted(set(profiles_data) - {"profiles", "questions"})
+    if unknown_keys:
+        raise BuildError("profiles.data.js: unknown key(s): " + ", ".join(unknown_keys))
+    profiles = profiles_data.get("profiles")
+    if not isinstance(profiles, list) or len(profiles) != PROFILE_COUNT:
+        raise BuildError(f"profiles.data.js: 'profiles' must list exactly {PROFILE_COUNT} profiles")
+    path_ids = {path["id"] for path in paths}
+    seen_ids = []
+    for index, profile in enumerate(profiles, 1):
+        where = f"profiles.data.js: profile {index}"
+        if not isinstance(profile, dict):
+            raise BuildError(f"{where}: must be an object")
+        unknown = sorted(set(profile) - set(PROFILE_FIELDS))
+        if unknown:
+            raise BuildError(f"{where}: unknown field(s): {', '.join(unknown)}")
+        for field in PROFILE_FIELDS:
+            value = profile.get(field)
+            if not isinstance(value, str) or not value.strip():
+                raise BuildError(f"{where}: missing {field}")
+            if "{{" in value or "}}" in value:
+                raise BuildError(f"{where}: field '{field}' must not carry a token")
+        profile_id = profile["id"]
+        if profile_id in seen_ids:
+            raise BuildError(f"profiles.data.js: duplicate profile id '{profile_id}'")
+        if profile_id not in path_ids:
+            raise BuildError(f"{where}: id '{profile_id}' is not a path id in slides.json")
+        seen_ids.append(profile_id)
+    questions = profiles_data.get("questions")
+    if not isinstance(questions, list) or len(questions) != QUESTION_COUNT:
+        raise BuildError(f"profiles.data.js: 'questions' must list exactly {QUESTION_COUNT} questions")
+    seen_questions = set()
+    covered = set()
+    for index, question in enumerate(questions, 1):
+        where = f"profiles.data.js: question {index}"
+        if not isinstance(question, dict):
+            raise BuildError(f"{where}: must be an object")
+        unknown = sorted(set(question) - {"id", "text", "answers"})
+        if unknown:
+            raise BuildError(f"{where}: unknown field(s): {', '.join(unknown)}")
+        question_id = question.get("id")
+        if not isinstance(question_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", question_id):
+            raise BuildError(f"{where}: id must be letters, digits, hyphens or underscores")
+        if question_id in seen_questions:
+            raise BuildError(f"profiles.data.js: duplicate question id '{question_id}'")
+        seen_questions.add(question_id)
+        text = question.get("text")
+        if not isinstance(text, str) or not text.strip() or "{{" in text or "}}" in text:
+            raise BuildError(f"{where}: missing text")
+        answers = question.get("answers")
+        if not isinstance(answers, list) or len(answers) < 2:
+            raise BuildError(f"{where}: needs at least two answers")
+        for answer_index, answer in enumerate(answers, 1):
+            answer_where = f"{where} answer {answer_index}"
+            if not isinstance(answer, dict):
+                raise BuildError(f"{answer_where}: must be an object")
+            unknown = sorted(set(answer) - {"text", "weights"})
+            if unknown:
+                raise BuildError(f"{answer_where}: unknown field(s): {', '.join(unknown)}")
+            answer_text = answer.get("text")
+            if not isinstance(answer_text, str) or not answer_text.strip() or "{{" in answer_text or "}}" in answer_text:
+                raise BuildError(f"{answer_where}: missing text")
+            weights = answer.get("weights")
+            if not isinstance(weights, dict) or not weights:
+                raise BuildError(f"{answer_where}: needs a weights object")
+            for profile_id, weight in weights.items():
+                if profile_id not in seen_ids:
+                    raise BuildError(f"{answer_where}: weight names unknown profile '{profile_id}'")
+                if isinstance(weight, bool) or not isinstance(weight, int) or weight <= 0:
+                    raise BuildError(f"{answer_where}: weight for '{profile_id}' must be a positive integer")
+                covered.add(profile_id)
+    missing = [profile_id for profile_id in seen_ids if profile_id not in covered]
+    if missing:
+        raise BuildError(
+            "profiles.data.js: no answer weight reaches profile(s): " + ", ".join(missing)
+        )
+    return profiles_data
 
 
 def load_labels(articles, indexes, counts):
@@ -702,6 +801,7 @@ def main():
     counts = build_counts(base_counts, tracks, order, articles, guides, switches)
     labels = load_labels(articles, indexes, counts)
     paths = load_paths(order)
+    load_profiles(paths)
 
     slides_html = []
     refs_by_slide = {}
