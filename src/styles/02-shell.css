@@ -135,7 +135,7 @@
    A heading is not a control, so it takes no focus ring. */
 .slide-head h1:focus { outline: none; }
 .slide-head h1::after { content: ""; display: block; width: 4.5rem; height: 3px; margin-top: var(--s5); border-radius: var(--r-pill); background: var(--accent); }
-.slide-subtitle { max-width: 830px; margin: var(--s5) 0 0; color: var(--ink-3); font-size: var(--fs-base); }
+.slide-subtitle { max-width: 830px; margin: var(--s5) 0 0; color: var(--ink-2); font-size: var(--fs-lg); font-weight: var(--weight-medium); line-height: var(--leading-normal); }
 .slide-content { flex: 1 0 auto; min-height: 390px; padding: clamp(1.25rem,3vw,2.6rem); }
 .slide { display: none; }
 .slide.active { display: block; }

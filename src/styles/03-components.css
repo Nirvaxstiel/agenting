@@ -13,7 +13,7 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .caption, .nav-desc, .case-title span, .panel-intro, .panel-card span, .diagram-box span, .branch span, .cmdk-meta, .cmdk-empty, .panel-empty { color: var(--ink-4); font-size: var(--fs-sm); }
 /* .kicker serves the slide head and the content sections alike; the content
    copy needs the bottom margin, the slide head does not. */
-.slide-content .kicker { margin: 0 0 var(--s2); }
+.slide-content .kicker { margin: 0 0 var(--s2); font-size: var(--fs-xs); }
 /* A boxed surface owns its padding: a child's own outer margin would add to the
    padding on one side only and make two boxes with the same padding read
    differently. The first and last child of every box loses its outer margin,

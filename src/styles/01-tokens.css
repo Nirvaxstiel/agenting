@@ -27,9 +27,10 @@
    - Border: 1px --line for separators, hairlines and cards; 1px --line-strong for
      interactive controls. The 3px accent bar on callouts and the 3px danger bar on
      roadblock cards are the only heavier edges, declared once in 03-components.css.
-   - Ink: --ink-1..--ink-5, dark to light. Steps 1-4 pass 4.5:1 on the paper ground
-     and on the dark ground (measured: light 13.8, 10.0, 7.2, 5.5; dark 17.1, 14.0,
-     9.5, 7.0), step 5 is faint and decorative only (>= 3:1; light 3.8, dark 4.5).
+   - Ink: --ink-1..--ink-5, dark to light. All five steps pass 4.5:1 on the paper
+     ground and on the dark ground (steps 1-4 measured: light 13.8, 10.0, 7.2, 5.5;
+     dark 17.1, 14.0, 9.5, 7.0; step 5: light 4.88 on surface and 4.55 on bg,
+     dark 5.08 on surface and 5.19 on bg) and stay the faintest step.
      Colours keep their distinct roles: accent, warning, good, danger,
      code surfaces and syntax hues. The functional contract: danger marks what is
      rejected, failed, prohibited or a stop; warning (amber) marks caution, pending
@@ -63,7 +64,7 @@
      the lightest, with soft and sunken one notch below it each */
   --t-bg: #f7f3e8; --t-surface: #fdfbf6; --t-surface-soft: #faf7ef; --t-surface-sunken: #f1ecdf;
   /* ink ramp: sepia-olive black */
-  --t-ink-1: #2a2519; --t-ink-2: #423b2b; --t-ink-3: #57503d; --t-ink-4: #6b624c; --t-ink-5: #867b62;
+  --t-ink-1: #2a2519; --t-ink-2: #423b2b; --t-ink-3: #57503d; --t-ink-4: #6b624c; --t-ink-5: #786e55;
   --t-ink-inverse: #fdfbf6; --t-hint-glyph: #bdb08f;
   /* nav rail: the open group sits on a faint ground just off the card so the
     active slab stays the only strong block. Hover is a neutral tan from the paper
@@ -242,7 +243,7 @@
   :root:not([data-theme="light"]) {
     color-scheme: dark;
     --t-bg: #0a0e14; --t-surface: #0d1117; --t-surface-soft: #111a24; --t-surface-sunken: #070b10;
-    --t-ink-1: #dff4ff; --t-ink-2: #b3e5fc; --t-ink-3: #94bccf; --t-ink-4: #7fa0b2; --t-ink-5: #5f7f8f;
+    --t-ink-1: #dff4ff; --t-ink-2: #b3e5fc; --t-ink-3: #94bccf; --t-ink-4: #7fa0b2; --t-ink-5: #68899a;
     --t-ink-inverse: #04150e; --t-hint-glyph: #3f5666;
     --t-nav-tint: #101924; --t-hover: #1c2b3d; --t-select: #083e30; --t-select-line: #145a48;
     --t-hard-ink: rgba(0,255,159,.30);
@@ -294,7 +295,7 @@
   color-scheme: dark;
   /* identical raw values to the media block above */
   --t-bg: #0a0e14; --t-surface: #0d1117; --t-surface-soft: #111a24; --t-surface-sunken: #070b10;
-  --t-ink-1: #dff4ff; --t-ink-2: #b3e5fc; --t-ink-3: #94bccf; --t-ink-4: #7fa0b2; --t-ink-5: #5f7f8f;
+  --t-ink-1: #dff4ff; --t-ink-2: #b3e5fc; --t-ink-3: #94bccf; --t-ink-4: #7fa0b2; --t-ink-5: #68899a;
   --t-ink-inverse: #04150e; --t-hint-glyph: #3f5666;
   --t-nav-tint: #101924; --t-hover: #1c2b3d; --t-select: #083e30; --t-select-line: #145a48;
   --t-hard-ink: rgba(0,255,159,.30);

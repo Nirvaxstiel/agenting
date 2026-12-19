@@ -12,6 +12,20 @@
   const byId = {};
   graph.nodes.forEach((node) => { byId[node.id] = node; });
 
+  /* Tighten the viewBox to the node boxes so the same labels render larger
+     at the panel's fixed width; the padding keeps the edge strokes clear. */
+  const xs = graph.nodes.map((node) => node.x);
+  const ys = graph.nodes.map((node) => node.y);
+  const PAD = 3;
+  const vx = Math.min(...xs) - BOX_W / 2 - PAD;
+  const vy = Math.min(...ys) - BOX_H / 2 - PAD;
+  svg.setAttribute('viewBox', [
+    vx,
+    vy,
+    Math.max(...xs) - Math.min(...xs) + BOX_W + PAD * 2,
+    Math.max(...ys) - Math.min(...ys) + BOX_H + PAD * 2,
+  ].join(' '));
+
   const make = (name, attrs) => {
     const element = document.createElementNS(SVG_NS, name);
     Object.keys(attrs).forEach((key) => element.setAttribute(key, attrs[key]));

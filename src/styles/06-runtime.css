@@ -66,7 +66,7 @@
 /* Closing concept graph: two panes, the map and the selected point's detail.
    Both panes carry their own surface now that markup has no .box: they are
    nested blocks in the slide card (elevation listed in 02-shell.css). */
-.atlas-grid { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); gap: var(--s5); align-items: start; margin: var(--s6) 0; }
+.atlas-grid { display: grid; grid-template-columns: minmax(0, 3.1fr) minmax(0, 1fr); gap: var(--s5); align-items: start; margin: var(--s6) 0; }
 .concept-panel { padding: var(--s5) var(--s6); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
 .concept-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); margin-bottom: var(--s2); }
 .concept-scroll { overflow-x: auto; }
@@ -80,8 +80,8 @@
 .concept-node.active rect { fill: var(--select); stroke: var(--accent); stroke-width: 2.6; }
 .concept-node.related rect { stroke: var(--accent); stroke-width: 1.9; }
 .concept-node text { text-anchor: middle; font-family: var(--sans); pointer-events: none; }
-.concept-node .n-title { font-size: var(--fs-lg); font-weight: var(--weight-bold); fill: var(--ink-1); }
-.concept-node .n-sub { font-size: var(--fs-sm); fill: var(--ink-4); }
+.concept-node .n-title { font-size: var(--fs-xl); font-weight: var(--weight-bold); fill: var(--ink-1); }
+.concept-node .n-sub { font-size: var(--fs-md); fill: var(--ink-4); }
 .concept-node.active .n-title { fill: var(--accent-dark); }
 svg.has-selection .concept-node:not(.active):not(.related) { opacity: .38; }
 svg.has-selection .concept-edge:not(.active) { opacity: .35; }
@@ -92,7 +92,7 @@ svg.has-selection .concept-edge:not(.active) { opacity: .35; }
 .atlas-legend .key-sel { border-color: var(--accent); background: var(--select); }
 .atlas-legend .key-rel { border-color: var(--accent); }
 .atlas-legend .key-edge { width: 1.5em; height: 0; border: 0; border-top: 2px solid var(--line); }
-.concept-detail { display: flex; flex-direction: column; gap: var(--s4); align-items: stretch; min-height: 520px; padding: var(--s6); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+.concept-detail { display: flex; flex-direction: column; gap: var(--s4); align-items: stretch; align-self: stretch; min-height: 0; padding: var(--s6); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
 .concept-eyebrow { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); }
 .concept-eyebrow .tag { margin-bottom: 0; }
 .concept-count { color: var(--ink-4); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wide); }
@@ -104,14 +104,19 @@ svg.has-selection .concept-edge:not(.active) { opacity: .35; }
 @media (max-width: 1050px) {
   .atlas-grid { grid-template-columns: minmax(0, 1fr); }
   .concept-head { flex-wrap: wrap; }
+  /* Keep the map labels readable when the map is stacked: a wider fixed
+     minimum holds the viewBox scale up, and the map scrolls sideways. */
+  .concept-scroll svg { min-width: 540px; }
 }
 
-/* Overview blocks on slide 15: shaded lines that open the lesson which builds them. */
-.code-line[data-block] { cursor: pointer; }
+/* Overview blocks on whole-program: marked at rest with a left rule and a
+   quiet code tint so the block reads apart from plain lines; hover and focus
+   take the accent bar and the hover wipe. */
+.code-line[data-block] { cursor: pointer; background: var(--code-hover); box-shadow: inset 2px 0 0 var(--line-strong); }
 .code-line[data-block]:hover, .code-line.is-preview { background: var(--hover); box-shadow: inset 2px 0 0 var(--accent); }
 .code-line[data-block]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.code-toast { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 40; display: flex; align-items: baseline; gap: var(--s3); max-width: min(30rem, calc(100vw - 2.2rem)); padding: var(--s3) var(--s5); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--toast-bg); box-shadow: var(--shadow-card), var(--shadow-pop); opacity: 0; pointer-events: none; transform: translateY(6px); }
-.code-toast.is-open { opacity: 1; pointer-events: auto; transform: none; }
+.code-toast { position: fixed; right: 1.1rem; bottom: calc(1.1rem + 63px + var(--s4)); z-index: 40; display: flex; align-items: baseline; gap: var(--s3); max-width: min(30rem, calc(100vw - 2.2rem)); padding: var(--s3) var(--s5); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--toast-bg); box-shadow: var(--shadow-card), var(--shadow-pop); opacity: 0; pointer-events: none; transform: translateY(6px); }
+.code-toast.is-open { opacity: 1; transform: none; }
 .code-toast-tag { flex: 0 0 auto; padding: .14rem var(--s2); border-radius: var(--r-xs); background: var(--select); color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
 .code-toast p { margin: 0; color: var(--ink-3); font-size: var(--fs-sm); line-height: var(--leading-normal); }
 .code-toast p strong { color: var(--accent-dark); }
