@@ -478,8 +478,8 @@ invoice_042.pdf</pre></div>
   <div class="callout good"><p>You can learn the {{ref:loop|loop}} in an afternoon, and the fundamentals do not expire when a product changes its interface. That is a cheaper thing to own than fluency in one vendor's buttons.</p></div>
 </article>
 
-<article data-key="services" data-tip="Explains connectors: a tool whose network request carries a credential from the environment, not from the prompt." data-rail="External capabilities" data-note="Connectors and credentials" class="slide" data-kicker="BUILD · CONNECTING TO SERVICES" data-title="External capabilities: the same call, with credentials" data-subtitle="MCP (Model Context Protocol), connectors, integrations: the name of the protocol changes. A tool call goes out with credentials attached, and a result comes back.">
-  <p class="lead">The {{ref:tools|tools}} you write yourself stop at what you can write. When a service has something you need, such as your mail, your calendar or a document store, someone exposes a tool for it, and your {{ref:loop|loop}} calls that instead.</p>
+<article data-key="services" data-tip="Explains connectors: a tool whose network request carries a credential from the environment, not from the prompt." data-rail="External capabilities" data-note="Connectors and credentials" class="slide" data-kicker="BUILD · CONNECTING TO SERVICES" data-title="External capabilities: the same call, with credentials" data-subtitle="Connectors, integrations and MCP servers: the names vary. A tool call goes out with credentials attached, and a result comes back.">
+  <p class="lead">The {{ref:tools|tools}} you write yourself stop at what you can write. When a service has something you need, such as your mail, your calendar or a document store, someone exposes a tool for it, and your {{ref:loop|loop}} calls that instead. Products use connector, integration and MCP server loosely; in this guide a connector is the tool your loop calls, usually over the MCP (Model Context Protocol) protocol, and the process on the other side is its tool server, called an MCP server.</p>
   <div class="diagram">
     <div class="diagram-row"><div class="diagram-box"><strong>Your loop</strong><span>tool name + arguments</span></div><span class="arrow">→</span><div class="diagram-box emphasis"><strong>Connector</strong><span>holds the credentials</span></div><span class="arrow">→</span><div class="diagram-box"><strong>External service</strong><span>does the work</span></div></div>
     <div class="diagram-return"><span class="arrow">↩</span><span><b>Result</b> returns to your program, which appends it to the messages and asks again</span></div>
@@ -571,9 +571,9 @@ invoice_042.pdf</pre></div>
             </div>
 </article>
 
-<article data-key="protocol" data-tip="MCP is one published standard for describing tools: a harness can then use many outside tool servers without new code for each." data-rail="Why a protocol exists" data-note="A published tool for a system you do not reach" class="slide" data-kicker="BUILD · WHY MCP EXISTS" data-title="Why a protocol exists at all" data-subtitle="A published tool already speaks to a system you do not reach directly.">
+<article data-key="protocol" data-tip="MCP is one published standard for describing tools: a harness can then use many outside tool servers without new code for each." data-rail="Why a protocol exists" data-note="A published tool for a system you do not reach" class="slide" data-kicker="BUILD · WHY MCP EXISTS" data-title="Why a protocol exists at all" data-subtitle="A published tool speaks to a system you do not reach directly. MCP is the contract, and the tool server is the process that offers the tool.">
   <p class="lead">You could write a {{ref:tools|tool}} for your {{ref:services|cloud storage}}. You would first have to learn its authentication, its endpoints, its pagination (fetching results a page at a time), its error codes and its rate limits, and then keep it working when any of that changes. Someone who has already done that can publish the tool instead.</p>
-  <p>A tool server is the connector's process: a small program that offers tools.</p>
+  <p>A tool server, also called an MCP server, is the connector's process: a small program that offers tools.</p>
   <div class="diagram">
     <div class="diagram-row solo"><div class="diagram-box emphasis"><strong>{{ref:harness|Your harness}}</strong><span>one loop, one tool list</span></div></div>
     <div class="diagram-row diagram-fan"><span class="arrow" aria-hidden="true">↙</span><span class="arrow" aria-hidden="true">↘</span></div>
@@ -609,7 +609,7 @@ invoice_042.pdf</pre></div>
   <p>Skills are usually written in Markdown, plain text that people and models both read: a <code class="inline-code box box--xs box--soft">SKILL.md</code> file with a name, a short description and the instructions, and optional scripts or reference files beside it. An agent finds them by convention, for example a folder such as <code class="inline-code box box--xs box--soft">skills/&lt;name&gt;/</code>, filenames the harness reads, or a text search with a tool like <code class="inline-code box box--xs box--soft">grep</code>.</p>
   <p>Loading is staged using {{ref:capabilities|progressive disclosure}}.</p>
   <p>A skill is not a smaller agent. It carries task knowledge. The agent is the system that pursues the objective.</p>
-  <div class="callout warning"><p><b>A skill is text supplied in context.</b> Instructions you did not write are still untrusted input, and a skill that ships scripts asks you to trust code. A script is still a resource the harness has to permit and run, so the layers on {{slide:safeguards}} apply.</p></div>
+  <div class="callout warning"><p><b>A skill is text supplied in context.</b> Instructions you did not write are still untrusted input, the prompt injection case named on {{slide:review}}, and a skill that ships scripts asks you to trust code. A script is still a resource the harness has to permit and run, so the layers on {{slide:safeguards}} apply.</p></div>
   <div class="callout good"><p><b>Nothing in the loop changed.</b> The {{ref:loop|loop}} from {{slide:loop}} runs whichever tool is in its list, and {{slide:services}} shows why every tool has the same shape.</p></div>
   <p>A <span class="kw">project file</span> such as CLAUDE.md or AGENTS.md is a plain text file the project leaves for the agent to read before it starts.</p>
   <div class="code" data-lang="python">
@@ -629,7 +629,7 @@ invoice_042.pdf</pre></div>
     <tr><td>Retrieved documents</td><td>A user turn, from the search or retrieval step</td><td>Your program</td></tr>
   </tbody></table></div>
   <p>Products name and arrange these differently. The list keeps the same shape.</p>
-  <div class="callout warning"><p><b>The roles label who wrote a message. They do not make its text trusted.</b> {{Slide:tool-result}} made the same point about tool results.</p></div>
+  <div class="callout warning"><p><b>The roles label who wrote a message. They do not make its text trusted.</b> Prompt injection does not care which role carries it. {{Slide:tool-result}} made the same point about tool results.</p></div>
   <div class="callout good"><p><b>Everything in the list goes to the model provider on every call.</b> That includes project files, loaded skills, retrieved memory notes and tool results, so those leave your machine with the request, not only the question you typed. {{ref:data-edges|What leaves your machine}} lists the boundaries.</p></div>
 </article>
 
