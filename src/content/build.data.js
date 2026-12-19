@@ -96,33 +96,6 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "{{num:text}}": {
-  "state": [
-   [
-    "Current step",
-    "TEXT IS THE OUTPUT"
-   ],
-   [
-    "What exists",
-    "A string in a variable"
-   ],
-   [
-    "What changed on disk",
-    "Nothing"
-   ],
-   [
-    "What is still needed",
-    "Code that acts"
-   ]
-  ],
-  "roadblocks": [
-   [
-    "The model says it moved the file",
-    "The reply is a sentence; no tool ran.",
-    "Check whether the program called a tool, then verify the folder."
-   ]
-  ]
- },
  "{{num:parsing}}": {
   "state": [
    [
@@ -131,7 +104,11 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "What exists",
-    "A dictionary, or None"
+    "A string, then a dictionary or None"
+   ],
+   [
+    "What changed on disk",
+    "Nothing"
    ],
    [
     "What can fail",
@@ -143,6 +120,11 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ],
   "roadblocks": [
+   [
+    "The model says it moved the file",
+    "The reply is a sentence; no tool ran.",
+    "Check whether the program called a tool, then verify the folder."
+   ],
    [
     "json.loads fails on the reply",
     "The reply has prose around the JSON, markdown fences, or is not JSON.",

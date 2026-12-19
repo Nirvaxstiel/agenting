@@ -140,33 +140,69 @@ Looking at Downloads</pre></div>
 
 <article data-key="for-loop" data-tip="Explains how one loop repeats a block for each item, and how Python uses indentation to mark that block." data-rail="A for loop" data-note="Repeating a block" class="slide" data-kicker="BUILD · LOOPS" data-title="A for loop: doing the same thing to every item" data-subtitle="A loop repeats one block for every item in a list. An agent loop is the same shape with more parts inside it.">
   <p class="script-ref"><a class="button" href="#slide-{{num:whole-program}}~blk-loop">The same shape as the loop that starts at line 30 of the whole script</a></p>
-  <p class="lead">You have {{word:files}} files in a folder. You could write {{word:files}} print statements. A loop says it once and lets the computer walk the list.</p>
-  <div class="code" data-lang="python">
-    <div class="code-line"><span class="code-text">files = ["invoice_042.pdf", "IMG_0821.jpg", "notes.txt"]</span><span class="code-note">A list of three names, in order.</span></div>
-    <div class="code-line"><span class="code-text">for name in files:</span><span class="code-note">For each item in the list, give it the label <b>name</b> and run the block below.</span></div>
-    <div class="code-line"><span class="code-text">    print("found:", name)</span><span class="code-note">This line is inside the loop because it is indented under the colon.</span></div>
-    <div class="code-line"><span class="code-text">print("done")</span><span class="code-note">Not indented, so it runs once, after the loop has finished.</span></div>
+  <p class="lead">You have {{word:files}} files in a folder. One way is {{word:files}} print statements, one per name. Another is to write the action once and hand it a list.</p>
+  <div class="two-col">
+    <div class="runbox box box--md box--sunken">
+      <div class="window-head"><span>Repeated by hand</span><span>one line per file</span></div>
+      <pre class="runbox-body" data-lang="python">print("found: invoice_042.pdf")
+print("found: IMG_2024_0821.jpg")
+print("found: scan_0007.pdf")
+print("found: meeting-notes.docx")
+print("found: receipt_9382.png")
+print("found: budget-final-v3.xlsx")
+print("found: contract-draft.pdf")
+print("found: IMG_2024_0902.jpg")
+print("found: notes.txt")
+print("found: statement_May.pdf")
+print("found: unknown.bin")
+print("found: duplicate_invoice.pdf")
+print("done")</pre>
+    </div>
+    <div class="runbox box box--md box--sunken">
+      <div class="window-head"><span>One loop</span><span>one action</span></div>
+      <pre class="runbox-body" data-lang="python">files = [
+    "invoice_042.pdf", "IMG_2024_0821.jpg",
+    "scan_0007.pdf", "meeting-notes.docx",
+    "receipt_9382.png", "budget-final-v3.xlsx",
+    "contract-draft.pdf", "IMG_2024_0902.jpg",
+    "notes.txt", "statement_May.pdf",
+    "unknown.bin", "duplicate_invoice.pdf",
+]
+for name in files:
+    print("found:", name)
+print("done")</pre>
+    </div>
   </div>
   <div class="runbox box box--md box--sunken"><div class="window-head"><span>What you see</span><span>scripted</span></div><pre class="runbox-body">found: invoice_042.pdf
-found: IMG_0821.jpg
+found: IMG_2024_0821.jpg
+found: scan_0007.pdf
+found: meeting-notes.docx
+found: receipt_9382.png
+found: budget-final-v3.xlsx
+found: contract-draft.pdf
+found: IMG_2024_0902.jpg
 found: notes.txt
+found: statement_May.pdf
+found: unknown.bin
+found: duplicate_invoice.pdf
 done</pre></div>
+  <p>Both panes print the same {{word:files}} lines. The loop writes the action once. Each pass hands it a different name, so each pass prints a different line. Add a file and the same loop handles it.</p>
   <h2>Indentation is punctuation here</h2>
-  <p>In Python the <span class="kw">indentation</span> after a colon is what marks the start and the end of a <span class="kw">block</span>. Two lines indented by the same amount belong to the same block. When the indentation stops, the block has ended and normal order resumes.</p>
+  <p>In Python the <span class="kw">indentation</span> after a colon is what marks the start and the end of a <span class="kw">block</span>. Two lines indented by the same amount belong to the same block. When the indentation stops, the block has ended.</p>
   <p>Other languages mark blocks differently:</p>
   <ul class="plain-list">
     <li>C, JavaScript and many others use braces <code class="inline-code box box--xs box--soft">{ }</code>.</li>
     <li>Ruby uses <code class="inline-code box box--xs box--soft">end</code>.</li>
     <li>Lua uses <code class="inline-code box box--xs box--soft">do</code> and <code class="inline-code box box--xs box--soft">end</code>.</li>
   </ul>
-  <p>Python uses layout. That is the only difference, and it is a real one: in Python the spacing <em>is</em> the structure, so an editor that mixes tabs and spaces is a source of bugs, not a matter of taste.</p>
-  <div class="callout warning"><p><b>An indent that should not be there changes the program.</b> Move the last line of the example four spaces to the right and it prints <code class="inline-code box box--xs box--soft">done</code> three times instead of once. Nothing complains. This is a common beginner mistake in Python and it looks like a formatting problem.</p></div>
+  <p>Python uses layout: the spacing <em>is</em> the structure, so an editor that mixes tabs and spaces is a source of bugs, not a matter of taste.</p>
+  <div class="callout warning"><p><b>An indent that should not be there changes the program.</b> Move the last line of the example four spaces to the right and it prints <code class="inline-code box box--xs box--soft">done</code> {{word:files}} times instead of once. Nothing complains.</p></div>
   <div class="two-col">
     <div class="mini-card box box--md"><span class="tag">WHAT A LOOP NEEDS</span><h3>The list, the name, the work</h3><p>A collection to walk, a name for one item, and the same work repeated for each one.</p></div>
-    <div class="mini-card box box--md"><span class="tag">WHAT A LOOP GIVES YOU</span><h3>One place to change</h3><p>Change the body once and it applies to every item. Add an item to the list and it is handled.</p></div>
+    <div class="mini-card box box--md"><span class="tag">WHAT A LOOP GIVES YOU</span><h3>One place to change</h3><p>Change the body once and every item follows. Add an item and it is handled.</p></div>
   </div>
   <h2>Why this matters for an agent</h2>
-  <p>An agent {{ref:harness|harness}} runs a {{ref:loop|loop}}. Not this one exactly: it does not know in advance how many turns it will take, so the {{ref:whole-program|script}} repeats a fixed maximum number of turns and stops early when the reply says done. You will meet that on {{slide:loop}}. The idea is identical: a block that runs again, with the same indentation rule deciding what belongs inside it.</p>
+  <p>An agent {{ref:harness|harness}} runs a {{ref:loop|loop}}. Not this one exactly: it does not know in advance how many turns it will take, so the {{ref:whole-program|script}} repeats a fixed maximum number of turns and stops early when the reply says done. You will meet that on {{slide:loop}}. The idea is identical: a block that runs again, and indentation decides what belongs inside it.</p>
   <div class="callout good"><p><b>When you read code, look at the indentation first.</b> The shape of the block tells you what repeats, what happens once, and what is nested inside something else.</p></div>
 </article>
 
@@ -214,63 +250,75 @@ done</pre></div>
             </div>
 </article>
 
-<article data-key="text" data-tip="Shows that the reply is a string in a variable and that printing it does not move or change anything." data-rail="Text is not an action" data-note="What the reply can and cannot do" class="slide" data-kicker="BUILD · TEXT IS THE OUTPUT" data-title="The model returns text, not actions" data-subtitle="The reply is a string. It is not a file move, a folder, or a permission. Nothing has happened yet.">
-  <p class="script-ref"><a class="button" href="#slide-{{num:whole-program}}~blk-ask">Lines 8 to 17 of the whole script</a></p>
-  <p class="lead">The reply sounds like work happened. It did not. The {{ref:model|model}} produced characters. This confusion leads to disappointment.</p>
-  <div class="diagram"><div class="diagram-row"><div class="diagram-box"><strong>Your program</strong><span>sends a request</span></div><span class="arrow">→</span><div class="diagram-box emphasis"><strong>Provider</strong><span>runs the model</span></div><span class="arrow">→</span><div class="diagram-box"><strong>Your program</strong><span>receives text</span></div></div></div>
-  <div class="code" data-lang="python">
-    <div class="code-line"><span class="code-text">text = data["choices"][0]["message"]["content"]</span><span class="code-note">A string: characters in a variable.</span></div>
-    <div class="code-line"><span class="code-text">print(type(text))</span><span class="code-note">Prints <b>class 'str'</b>. A string is data, not a command.</span></div>
-    <div class="code-line"><span class="code-text">print(text)</span><span class="code-note">Displays the characters. It does not execute them.</span></div>
-  </div>
-  <p>A <span class="kw">string</span> cannot move a file. It cannot create a folder, open a browser, or send an email. If your program only prints the string, then printing is all that happens. The gap between "the model proposed something" and "something changed" is filled by code you write.</p>
-  <h2>A sentence, fields, or a claim</h2>
-  <div class="table-wrap table-wrap--stack"><table><thead><tr><th>What the reply says</th><th>What it is</th><th>What it takes to act on it</th></tr></thead><tbody>
-    <tr><td data-label="What the reply says">“Move invoice_042.pdf into Invoices.”</td><td data-label="What it is">A sentence.</td><td data-label="What it takes to act on it">You would have to {{ref:parsing|parse}} the filename and folder out of prose, then call something.</td></tr>
-    <tr><td data-label="What the reply says">A JSON object, as written out below.</td><td data-label="What it is">Fields with names.</td><td data-label="What it takes to act on it">Parse it, {{ref:tool-request|check the action is allowed}}, then call something. That is the next two slides.</td></tr>
-    <tr><td data-label="What the reply says">“I have moved invoice_042.pdf to Invoices.”</td><td data-label="What it is">A claim in the past tense.</td><td data-label="What it takes to act on it">{{ref:execute|Verification}}. The model may be describing an action it has no ability to perform.</td></tr>
-  </tbody></table></div>
-  <div class="runbox box box--md box--sunken"><div class="window-head"><span>The same reply as fields</span><span>one reply</span></div><pre class="runbox-body" data-lang="data"># the reply as fields
-{
-  &quot;action&quot;: &quot;move&quot;,
-  &quot;file&quot;: &quot;invoice_042.pdf&quot;,
-  &quot;to&quot;: &quot;Invoices&quot;
-}</pre></div>
-  <div class="callout"><h3>The division of labor</h3><p><b>The model proposes. Your {{ref:harness|program}} decides. Your program acts.</b> Every later improvement in this guide is a change to the middle and last parts, not to the model.</p></div>
-  <div class="two-col">
-    <div class="mini-card box box--md"><span class="tag">WHAT THE TEXT CAN BE</span><h3>Anything expressible</h3><p>A sentence, a list, a JSON object written as characters, a plan, an apology, a confident wrong answer.</p></div>
-    <div class="mini-card box box--md"><span class="tag">WHAT THE TEXT CANNOT BE</span><h3>An action that already happened</h3><p>A model without {{ref:tools|tools}} cannot change your files, and a model with tools changes them only when your code calls the tool.</p></div>
-  </div>
-  <div class="callout warning"><p><b>A confident sentence is not evidence.</b> Check the folder. Verification is a separate step from the model.</p></div>
-</article>
-
-<article data-key="parsing" data-tip="Asks the model for JSON fields and parses them, including what to do when the reply is not valid JSON." data-rail="Structured output" data-note="Text into fields" class="slide" data-kicker="BUILD · PARSING" data-title="From free text to JSON fields" data-subtitle="Free text is hard to act on. A JSON object with agreed field names is easy, and you can ask the model to produce one.">
+<article data-key="parsing" data-tip="Parsing is turning the reply text into named fields: the model is asked for JSON, and json.loads turns the string into a dictionary your program can look up." data-rail="Structured output" data-note="Text into fields" class="slide" data-kicker="BUILD · PARSING" data-title="From reply text to JSON fields" data-subtitle="The reply is a string. Ask for JSON with agreed field names, and the same characters arrive as fields your program can check.">
   <p class="script-ref"><a class="button" href="#slide-{{num:whole-program}}~blk-parse">The parse step, lines 32 to 35 of the whole script</a></p>
-  <p class="lead">You do not want a paragraph. You want a decision your program can branch on: which action, which file, which destination. That means fields with names.</p>
+  <p class="lead">The reply sounds like work happened. It did not. The model produced characters in a string, and a string cannot move a file. Ask for JSON with agreed field names and the same characters arrive as fields.</p>
   <div class="code" data-lang="python">
     <div class="code-line"><span class="code-text">MESSAGES[0]["content"] = (
     "You organize files. Reply with JSON only: "
     '{"action": "move", "file": "...", "to": "..."}'
 )</span><span class="code-note">The instruction now includes the shape you want back. Field names, in advance.</span></div>
-    <div class="code-line"><span class="code-text">raw = data["choices"][0]["message"]["content"]</span><span class="code-note">Still a string. It might be exactly the JSON you asked for.</span></div>
+  </div>
+  <div class="two-col">
+    <div class="runbox box box--md box--sunken">
+      <div class="window-head"><span>What the model sent</span><span>one string</span></div>
+      <pre class="runbox-body" data-lang="python">raw = data["choices"][0]["message"]["content"]
+print(raw)</pre>
+      <pre class="runbox-body" data-lang="data">{"action": "move", "file": "invoice_042.pdf", "to": "Invoices"}</pre>
+    </div>
+    <div class="runbox box box--md box--sunken">
+      <div class="window-head"><span>The same characters, as fields</span><span>json</span></div>
+      <pre class="runbox-body" data-lang="python">decision = json.loads(raw)
+print(json.dumps(decision, indent=2))</pre>
+      <pre class="runbox-body" data-lang="data">{
+  "action": "move",
+  "file": "invoice_042.pdf",
+  "to": "Invoices"
+}</pre>
+    </div>
+  </div>
+  <div class="code">
+    <div class="code-line"><span class="code-text"><span class="tok-com">{</span> <span class="inline-code box box--xs box--soft"><span class="tok-kw">"action"</span><span class="tok-com">:</span> <span class="tok-str">"move"</span></span><span class="tok-com">,</span> <span class="inline-code box box--xs box--soft"><span class="tok-kw">"file"</span><span class="tok-com">:</span> <span class="tok-str">"invoice_042.pdf"</span></span><span class="tok-com">,</span> <span class="inline-code box box--xs box--soft"><span class="tok-kw">"to"</span><span class="tok-com">:</span> <span class="tok-str">"Invoices"</span></span> <span class="tok-com">}</span></span></div>
+  </div>
+  <p class="caption">Both panes hold the same tokens. A quoted name before a colon is a field, the colon pairs it with its value, and a comma separates fields. Only the spaces and line breaks differ.</p>
+  <h2>Why there is a [0] in the path</h2>
+  <p>The provider wraps its answer in a list called <code class="inline-code box box--xs box--soft">choices</code>, one entry per candidate reply. <code class="inline-code box box--xs box--soft">[0]</code> reads the first.</p>
+  <div class="runbox box box--md box--sunken"><div class="window-head"><span>A reply with two candidates</span><span>dummy</span></div><pre class="runbox-body" data-lang="data">{
+  "choices": [
+    { "message": { "role": "assistant", "content": "{\"action\": \"move\", ...}" } },
+    { "message": { "role": "assistant", "content": "{\"action\": \"list\"}" } }
+  ]
+}</pre></div>
+  <p>A reply can hold more than one candidate. The script reads the first; the second sits at <code class="inline-code box box--xs box--soft">choices[1]</code> and is ignored.</p>
+  <h2>When parsing fails</h2>
+  <div class="code" data-lang="python">
     <div class="code-line"><span class="code-text">try:
     decision = json.loads(raw)
 except json.JSONDecodeError:
-    decision = None</span><span class="code-note">Try to read it as JSON. If it is not JSON, keep going with <b>None</b> instead of crashing.</span></div>
-    <div class="code-line"><span class="code-text">print(decision)</span><span class="code-note">Now a dictionary you can look things up in: <b>decision["action"]</b>.</span></div>
+    decision = None</span><span class="code-note">Try to read it as JSON. If it is not JSON, keep going with None instead of crashing.</span></div>
+    <div class="code-line"><span class="code-text">print(decision)</span><span class="code-note">Now a dictionary you can look things up in: decision["action"].</span></div>
   </div>
   <div class="runbox box box--md box--sunken"><div class="window-head"><span>Two runs, two outcomes</span><span>scripted</span></div><pre class="runbox-body" data-lang="data">{'action': 'move', 'file': 'invoice_042.pdf', 'to': 'Invoices'}
 
 None</pre></div>
-  <p>The second run is the one that matters. The {{ref:model|model}} answered with a polite sentence instead of the <span class="kw">JSON</span> it was asked for. The program did not crash. It got <code class="inline-code box box--xs box--soft">None</code> and can now decide what to do: ask again, skip the file, or stop and report.</p>
-  <div class="callout warning"><p><b>Asking for JSON is a request, not a guarantee.</b> Models wrap answers in prose, add markdown fences, use a field name you did not define, or produce a value you did not allow. Parsing can fail. Your {{ref:harness|program}} needs a path for that, and a <code class="inline-code box box--xs box--soft">try</code> block is the minimum.</p></div>
-  <h2>What makes structured output useful</h2>
-  <div class="table-wrap"><table><thead><tr><th>Field</th><th>Allowed values</th><th>What your program does with it</th></tr></thead><tbody>
-    <tr><td><code class="inline-code box box--xs box--soft">action</code></td><td><code class="inline-code box box--xs box--soft">move</code>, <code class="inline-code box box--xs box--soft">list</code>, <code class="inline-code box box--xs box--soft">done</code></td><td>Looks it up in a list of {{ref:tools|tools}} you wrote. Anything else is refused.</td></tr>
-    <tr><td><code class="inline-code box box--xs box--soft">file</code></td><td>A filename that exists in the folder</td><td>Checks it against the listing. A name you never listed is suspicious.</td></tr>
-    <tr><td><code class="inline-code box box--xs box--soft">to</code></td><td>A folder inside the one you chose</td><td>Checks the destination. Never outside the folder the user selected.</td></tr>
+  <p>The second run is the one that matters. The model answered with a polite sentence instead of JSON. The program did not crash. It got <code class="inline-code box box--xs box--soft">None</code> and can decide what to do: ask again, skip the file, or stop and report.</p>
+  <div class="callout warning"><p><b>Asking for JSON is a request, not a guarantee.</b> Models wrap answers in prose, add markdown fences, or produce a value you did not allow. Your {{ref:harness|program}} needs a path for that, and a <code class="inline-code box box--xs box--soft">try</code> block is the minimum.</p></div>
+  <h2>A sentence, fields, or a claim</h2>
+  <div class="table-wrap table-wrap--stack"><table><thead><tr><th>What the reply says</th><th>What it is</th><th>What it takes to act on it</th></tr></thead><tbody>
+    <tr><td data-label="What the reply says">“Move invoice_042.pdf into Invoices.”</td><td data-label="What it is">A sentence.</td><td data-label="What it takes to act on it">Find the filename and the folder in prose, then call something.</td></tr>
+    <tr><td data-label="What the reply says">“I have moved invoice_042.pdf to Invoices.”</td><td data-label="What it is">A claim in the past tense.</td><td data-label="What it takes to act on it">{{ref:execute|Verification}}. The model may be describing an action it has no ability to perform.</td></tr>
+    <tr><td data-label="What the reply says"><code class="inline-code box box--xs box--soft">"action": "move"</code></td><td data-label="What it is">One field, one value.</td><td data-label="What it takes to act on it">Match the value to the tool with that name. A value means one thing.</td></tr>
   </tbody></table></div>
-  <div class="callout good"><p>A small fixed set of fields, values you can validate, and a failure path. Those three things are what make a model's output usable by ordinary code. Many APIs now offer a "structured output" option that constrains the reply to a <span class="kw">schema</span> for you. It is convenient. The idea is the one you just read.</p></div>
+  <div class="diagram">
+    <div class="diagram-row">
+      <div class="diagram-box"><strong>Reply text</strong><span>one string</span></div>
+      <span class="arrow">→</span>
+      <div class="diagram-box"><strong>Fields</strong><span>json.loads</span></div>
+      <span class="arrow">→</span>
+      <div class="diagram-box emphasis"><strong>"action": "move"</strong><span>one value</span></div>
+    </div>
+  </div>
+  <div class="callout"><p><b>That value is where the next slide starts.</b> Your program looks <code class="inline-code box box--xs box--soft">"move"</code> up in the {{ref:tool-request|tools you wrote}} and refuses any value not in the list.</p></div>
 </article>
 
 <article data-key="tool-request" data-tip="Shows a dictionary mapping action names to your own functions, which acts as an allow-list for the model's requests." data-rail="A tool request" data-note="Allow-listing what the model can ask for" class="slide" data-kicker="BUILD · TOOL REQUESTS" data-title="Reading the object as a tool request" data-subtitle="Once the reply has fields, your program can look up what the model asked for and decide whether to do it.">
@@ -289,8 +337,8 @@ def move_file(file, to):
 else:
     print("unknown action, refusing:", wanted)</span><span class="code-note">The allow-list. Only names you defined can pass.</span></div>
   </div>
-  <div class="diagram cols-4">
-    <div class="diagram-row"><div class="diagram-box"><strong>Reply text</strong><span>a string</span></div><span class="arrow">→</span><div class="diagram-box"><strong>Parse</strong><span>fields</span></div><span class="arrow">→</span><div class="diagram-box emphasis"><strong>Allow-list</strong><span>is this a tool I wrote?</span></div><span class="arrow">→</span><div class="diagram-box"><strong>Tool</strong><span>a function call</span></div></div>
+  <div class="diagram">
+    <div class="diagram-row"><div class="diagram-box"><strong>"action": "move"</strong><span>one value</span></div><span class="arrow">→</span><div class="diagram-box emphasis"><strong>Allow-list</strong><span>is this a tool I wrote?</span></div><span class="arrow">→</span><div class="diagram-box"><strong>Tool</strong><span>move_file(file, to)</span></div></div>
   </div>
   <div class="callout"><h2 class="subhead">An allow-list limits what the model can request</h2><p>A {{ref:model|model}} can ask for anything it can phrase. It cannot make your program do anything that is not already in that <span class="kw">dictionary</span>. The set of things your agent can do is the set of functions you wrote, decided by you before the conversation started.</p></div>
   <div class="callout warning"><p><b>When the model asks for something you never defined</b>, such as a tool name that is not in the dictionary or a field you did not describe, refuse it and record that it happened. Do not "helpfully" guess what it meant. An invented action is the clearest sign that the model is filling a gap, and filling it for it is how surprises get in.</p></div>

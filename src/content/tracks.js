@@ -97,7 +97,6 @@ window.DECK_TRACKS = {
       "{{num:hello}}": 1,
       "{{num:for-loop}}": 2,
       "{{num:call}}": 3,
-      "{{num:text}}": 3,
       "{{num:parsing}}": 4,
       "{{num:tool-request}}": 4,
       "{{num:mock-tool}}": 5,

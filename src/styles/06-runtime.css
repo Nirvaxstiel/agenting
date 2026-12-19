@@ -42,6 +42,11 @@
 .window-head { display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s2) var(--s5); border-bottom: 1px solid var(--shell-line); background: var(--shell-head); color: var(--shell-head-ink); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
 .runbox-body { margin: 0; padding: var(--s5) var(--s5); color: var(--ink-2); font: var(--fs-md)/var(--leading-relaxed) var(--mono); white-space: pre-wrap; }
 .runbox-body .prompt { color: var(--accent-dark); }
+/* Two runboxes side by side in a .two-col (the same work written two ways): the
+   grid owns the gap, so the boxes drop their own margin, and a second body in one
+   box (the code, then the value it prints) is separated by a hairline. */
+.two-col > .runbox { margin: 0; }
+.runbox-body + .runbox-body { border-top: 1px solid var(--line); }
 /* The shell bar over a code block: the head bleeds to the block edges and the
    block border takes the shell line colour, so the code sits under a dark IDE
    bar rather than in a bare sheet. */
