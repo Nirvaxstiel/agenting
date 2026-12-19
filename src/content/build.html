@@ -419,7 +419,7 @@ else:
   <div class="code" data-lang="python"><div class="window-head"><span>The loop</span><span>Python</span></div>
     <div class="code-line is-focus"><span class="code-text">for turn in range(10):</span><span class="code-note">The loop. Ten turns at most, then it stops.</span></div>
     <div class="code-line is-focus"><span class="code-text">    reply = ask_model(MESSAGES)</span><span class="code-note">Ask.</span></div>
-    <div class="code-line is-focus"><span class="code-text">    try:</span><span class="code-note">Parse inside a try block, as on {{slide:parsing}}.</span></div>
+    <div class="code-line is-focus"><span class="code-text">    try:</span><span class="code-note">Parse inside a try block, as on {{ref:parsing|the parsing slide}}.</span></div>
     <div class="code-line is-focus"><span class="code-text">        decision = json.loads(reply)</span><span class="code-note">Read the reply as fields.</span></div>
     <div class="code-line is-focus"><span class="code-text">    except json.JSONDecodeError:</span><span class="code-note">A reply that is not JSON is caught here.</span></div>
     <div class="code-line is-focus"><span class="code-text">        decision = None</span><span class="code-note">Keep going with None instead of crashing.</span></div>
@@ -549,7 +549,7 @@ invoice_042.pdf</pre></div>
   <div class="code" data-lang="python">
     <div class="code-line"><span class="code-text">def list_cloud_files(folder):</span><span class="code-note">A tool like any other: a name, an input, a result.</span></div>
     <div class="code-line"><span class="code-text">    token = os.environ["CLOUD_TOKEN"]</span><span class="code-note">The credential comes from the environment, not from the prompt.</span></div>
-    <div class="code-line"><span class="code-text">    headers = {"Authorization": "Bearer " + token}</span><span class="code-note">The same header as {{slide:call}}. Same shape, different service.</span></div>
+    <div class="code-line"><span class="code-text">    headers = {"Authorization": "Bearer " + token}</span><span class="code-note">The same header as on {{ref:call|the call slide}}. Same shape, different service.</span></div>
     <div class="code-line"><span class="code-text">    request = urllib.request.Request(url_for(folder), headers=headers)</span><span class="code-note">An address and a header. That is the whole call.</span></div>
     <div class="code-line"><span class="code-text">    return json.loads(urllib.request.urlopen(request).read())</span><span class="code-note">The result is JSON again, so it goes back into the loop exactly like the mocked one.</span></div>
   </div>
@@ -679,12 +679,12 @@ invoice_042.pdf</pre></div>
   <div class="callout good"><p><b>Nothing in the loop changed.</b> The {{ref:loop|loop}} from {{ref:loop|the finished loop slide}} runs whichever tool is in its list, and {{ref:services|the external capabilities slide}} shows why every tool has the same shape.</p></div>
   <p>A <span class="kw">project file</span> such as CLAUDE.md or AGENTS.md is a plain text file the project leaves for the agent to read before it starts.</p>
   <div class="code" data-lang="python">
-    <div class="code-line"><span class="code-text">MESSAGES = [{&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You organize files. Reply with JSON only.&quot;}]</span><span class="code-note">Your instructions. Some APIs carry a separate system role; the script on {{slide:whole-program}} puts the same text in the first user message.</span></div>
+    <div class="code-line"><span class="code-text">MESSAGES = [{&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You organize files. Reply with JSON only.&quot;}]</span><span class="code-note">Your instructions. Some APIs carry a separate system role; the script on {{ref:whole-program|the whole program slide}} puts the same text in the first user message.</span></div>
     <div class="code-line"><span class="code-text">MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: open(&quot;CLAUDE.md&quot;).read()})</span><span class="code-note">A project file: read from disk, added as text.</span></div>
     <div class="code-line"><span class="code-text">MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: open(&quot;skills/tidy/SKILL.md&quot;).read()})</span><span class="code-note">A {{ref:where-text-goes|skill}}: a Markdown file, added when the harness decides it is relevant.</span></div>
     <div class="code-line"><span class="code-text">MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: open(&quot;memory/tidy-notes.md&quot;).read()})</span><span class="code-note">A {{ref:context|memory note}}: stored text, retrieved and pasted in.</span></div>
     <div class="code-line"><span class="code-text">MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Organize the files in Downloads.&quot;})</span><span class="code-note">Your request. The list is now ready to send.</span></div>
-    <div class="code-line"><span class="code-text">reply = ask_model(MESSAGES)</span><span class="code-note">The same function from {{slide:loop}}. No new code path.</span></div>
+    <div class="code-line"><span class="code-text">reply = ask_model(MESSAGES)</span><span class="code-note">The same function from {{ref:loop|the finished loop slide}}. No new code path.</span></div>
   </div>
   <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Kind of input</th><th>Where it lands</th><th>Who writes it</th></tr></thead><tbody>
     <tr><td data-label="Kind of input">Instructions you write</td><td data-label="Where it lands">A system message, or the first user turn in this script</td><td data-label="Who writes it">You</td></tr>
@@ -702,10 +702,10 @@ invoice_042.pdf</pre></div>
 <article data-key="context-grows" data-tip="Counts the message list as it grows on every turn and shows why each request carries more than the last." data-rail="The context keeps growing" data-note="Every turn sends the whole list again" class="slide" data-kicker="BUILD · THE GROWING LIST" data-title="The context keeps growing" data-subtitle="Every turn sends the whole list again, so each request is longer than the last.">
   <p class="lead">The {{ref:loop|loop}} from {{ref:loop|the finished loop slide}} adds to the list on every turn: the {{ref:model|model}}'s reply, then the {{ref:tool-result|tool result}}. Nothing is removed. The next call carries the whole history with it.</p>
   <div class="code" data-lang="python">
-    <div class="code-line"><span class="code-text">for turn in range(10):</span><span class="code-note">The loop from {{slide:loop}}, with one print added.</span></div>
+    <div class="code-line"><span class="code-text">for turn in range(10):</span><span class="code-note">The loop from {{ref:loop|the finished loop slide}}, with one print added.</span></div>
     <div class="code-line"><span class="code-text">    print(turn, len(MESSAGES), &quot;messages&quot;)</span><span class="code-note">Count what is about to be sent.</span></div>
     <div class="code-line"><span class="code-text">    reply = ask_model(MESSAGES)</span><span class="code-note">The whole list goes out again.</span></div>
-    <div class="code-line"><span class="code-text">    try:</span><span class="code-note">The same parse guard as on {{slide:loop}}.</span></div>
+    <div class="code-line"><span class="code-text">    try:</span><span class="code-note">The same parse guard as on {{ref:loop|the finished loop slide}}.</span></div>
     <div class="code-line"><span class="code-text">        decision = json.loads(reply)</span><span class="code-note">Read the reply as fields.</span></div>
     <div class="code-line"><span class="code-text">    except json.JSONDecodeError:</span><span class="code-note">A reply that is not JSON is caught here.</span></div>
     <div class="code-line"><span class="code-text">        decision = None</span><span class="code-note">Keep going with None instead of crashing.</span></div>
@@ -716,7 +716,7 @@ invoice_042.pdf</pre></div>
     <div class="code-line"><span class="code-text">    if wanted == &quot;done&quot;:</span><span class="code-note">The stopping condition.</span></div>
     <div class="code-line"><span class="code-text">        break</span></div>
     <div class="code-line"><span class="code-text">    fields = {k: v for k, v in decision.items() if k != &quot;action&quot;}</span><span class="code-note">Everything except the action name.</span></div>
-    <div class="code-line"><span class="code-text">    try:</span><span class="code-note">Protect the call, as on {{slide:loop}}.</span></div>
+    <div class="code-line"><span class="code-text">    try:</span><span class="code-note">Protect the call, as on {{ref:loop|the finished loop slide}}.</span></div>
     <div class="code-line"><span class="code-text">        result = TOOLS[wanted](**fields)</span><span class="code-note">Call the tool by name.</span></div>
     <div class="code-line"><span class="code-text">    except TypeError as error:</span><span class="code-note">An unexpected field is caught.</span></div>
     <div class="code-line"><span class="code-text">        result = {&quot;ok&quot;: False, &quot;error&quot;: str(error)}</span><span class="code-note">The error becomes a result.</span></div>

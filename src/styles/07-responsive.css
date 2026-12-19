@@ -100,6 +100,10 @@
          box and the desktop layout unchanged. */
       .slide-content .kw.ref { position: relative; }
       .slide-content .kw.ref::after { content: ""; position: absolute; inset: -6px; }
+      /* A phone panel cannot hold the 540px floor from the 1050 block, so the
+         whole map scales to the pane instead of scrolling sideways; the floor
+         stays for every width from 761px up. */
+      .concept-scroll svg { min-width: 0; }
     }
 /* The reduced-motion off-switch lives in 09-motion.css, which loads after this
    file and turns every animation and transition off outright. */

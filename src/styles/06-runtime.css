@@ -27,7 +27,9 @@
 .code-note { display: inline-block; max-width: 100%; margin-left: var(--s7); color: var(--ink-5); font: italic var(--fs-sm)/var(--leading-normal) var(--sans); }
 .code-note::before { content: "\2190  "; color: var(--hint-glyph); font-style: normal; }
 .code-note b { color: var(--ink-4); font-style: normal; font-weight: var(--weight-bold); }
-.code-line.is-focus .code-note, .code-line:hover .code-note, .code-line[data-block] .code-note, .code-line.is-preview .code-note { color: var(--ink-4); }
+/* The hover and focus lift skips the diff pair: on the --select fill ink-4
+   drops to 4.35:1 in dark, so the diff note keeps the ink-3 set above. */
+.code-line:not(.diff-add):not(.diff-del):hover .code-note, .code-line:not(.diff-add):not(.diff-del).is-focus .code-note, .code-line:not(.diff-add):not(.diff-del)[data-block] .code-note, .code-line:not(.diff-add):not(.diff-del).is-preview .code-note { color: var(--ink-4); }
 .code-line.is-focus .code-note b, .code-line:hover .code-note b, .code-line[data-block] .code-note b, .code-line.is-preview .code-note b { color: var(--ink-3); }
 .code-note code { font-style: normal; }
 /* Syntax tokens: one rule per class the highlighter emits, each reading its

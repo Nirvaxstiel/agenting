@@ -194,6 +194,14 @@
 
   const toggle = () => (isOpen() ? close() : open());
 
+  /* The Show all control sits in the listbox as one more option, so arrow
+     keys reach it and Enter runs the same path as its click. */
+  function showAllMatches() {
+    showAllPartial = true;
+    refresh(true);
+    input.focus();
+  }
+
   function refresh(keepExpanded) {
     const query = input.value.trim();
     const tokens = tokenize(query);
@@ -287,9 +295,12 @@
     if (previewed) {
       const showAll = document.createElement('button');
       showAll.type = 'button';
-      showAll.className = 'button button--ghost cmdk-empty';
+      showAll.className = 'cmdk-hit button button--ghost cmdk-empty';
+      showAll.setAttribute('role', 'option');
+      showAll.tabIndex = -1;
+      showAll.id = `cmdk-opt-${PARTIAL_PREVIEW}`;
       showAll.textContent = `Show all ${results.length} matches`;
-      showAll.addEventListener('click', () => { showAllPartial = true; refresh(true); input.focus(); });
+      showAll.addEventListener('click', showAllMatches);
       resultsEl.append(showAll);
     } else if (results.length > RESULT_LIMIT) {
       const more = document.createElement('p');
@@ -313,15 +324,18 @@
   }
 
   function move(delta) {
-    /* Wrap over the rendered rows, not the full result set: only the rows on
-       screen have buttons, so selection must never leave them. */
-    const visible = Math.min(results.length, isPartialPreview() ? PARTIAL_PREVIEW : RESULT_LIMIT);
-    if (!visible) return;
-    selected = (selected + delta + visible) % visible;
+    /* Wrap over the rendered controls, not the full result set: the previewed
+       rows plus the Show all option when partial matches are previewed. */
+    const previewed = isPartialPreview();
+    const rows = Math.min(results.length, previewed ? PARTIAL_PREVIEW : RESULT_LIMIT);
+    const total = rows + (previewed ? 1 : 0);
+    if (!total) return;
+    selected = (selected + delta + total) % total;
     updateSelection();
   }
 
   function pick(resultIndex) {
+    if (isPartialPreview() && resultIndex === PARTIAL_PREVIEW) { showAllMatches(); return; }
     const result = results[resultIndex];
     if (!result) return;
     close();
