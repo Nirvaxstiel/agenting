@@ -111,7 +111,6 @@
               <div class="diagram-row diagram-fan"><span class="arrow" aria-hidden="true">↙</span><span class="arrow" aria-hidden="true">↓</span></div>
               <div class="branch-grid"><div class="branch" data-node="again"><strong>Ask again</strong><span>with the result added, back to the first box</span></div><div class="branch" data-node="done"><strong>Done</strong><span>stop when the work is finished</span></div></div>
             </div>
-            <p>That repeat is the loop. The check decides which way it goes: round again, or stop.</p>
             <p>Following along is optional: install one of the AI apps below (a selection of the most widely used and best documented, not a full list) and open a copy of the example folder from {{ref:request|your first agent task}}. To skip the setup and keep reading, go on to {{ref:model|what a model does}}.</p>
             <p>In this example we use OpenCode: it has a desktop app and a free tier.</p>
             <h2>Which AI app?</h2>
@@ -139,7 +138,6 @@
             <p class="caption">Prices and plan details are as of Dec 2026. The <a href="https://opencode.ai/docs/console/models/" target="_blank" rel="noopener">Console page</a> lists current models and prices.</p>
             <div class="callout"><p><b>As of December 2026:</b> labels move between versions. If a control is missing, look for the same behavior under another name, such as “Open folder”.</p></div>
             <div class="callout good"><p><b>Expected result:</b> a window naming your copied folder with an empty conversation pane. A file list with nowhere to type is wrong.</p></div>
-            <p>The empty conversation needs someone to answer: {{ref:first-run-access|connect a model}}.</p>
           </article>
 
 <article data-key="first-run-access" data-tip="An API key is a credential the app presents to a provider, billed per token. It is the alternative to signing in through a browser." data-rail="First run: connect a model" data-note="A free offering, an existing account, or a gateway key" data-map="Connect a model" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Connect a model" data-subtitle="Three routes reach a model. Which one fits depends on what you already pay for and what the provider's data policy allows.">
@@ -532,8 +530,10 @@
             </table></div>
             <p>We recommend the first school, Subagents, as a starting point. That is a preference, not a finding. The tabs below describe the others as their users do, so you can pick the shape that fits how your work splits.</p>
             <p class="caption school-prefer">Where this guide starts: Subagents. One workable default, not the answer.</p>
-            <p>Worktree fan-out is not a school. It is a method for allocating a working directory to each worker, and it can be used inside any school above. {{ref:worktrees|Its own slide}} covers it.</p>
-            <h2>What every school needs</h2>
+            <p>So much parallel work needs a way to manage the workers and their conflicts. If you already know Git, {{ref:worktrees|worktrees}} are one answer: a separate working directory and branch for each worker. If you are not a developer, telling your agent to run <code class="inline-code box box--xs box--soft">git init</code> for a project and to use a worktree for each subagent already gets most of the benefit.</p>
+            <h2>What a school is</h2>
+            <p>A school is a convention people fall into, not a specification. Each carries its own opinions, and each bends to fit the work. This guide documents what each school is, who it suits, and what kind of work it solves for.</p>
+            <p>Three points hold whatever the school:</p>
             <ul class="plain-list">
               <li><b>A bounded task.</b> One outcome per worker, from the {{ref:plan|plan}}, small enough to describe in a sentence.</li>
               <li><b>Relevant {{ref:context|context}} and {{ref:tools|tools}}, not the whole project.</b> A worker in the same {{ref:harness|harness}} starts with no history.</li>
@@ -635,8 +635,8 @@
             <p class="lead">People assemble AI setups in a few recurring ways. This slide sets out the arrangements people actually use, and the costs that do not appear on the bill.</p>
             <h2>Five arrangements</h2>
             <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Arrangement</th><th>What you are buying</th><th>The trade</th></tr></thead><tbody>
-              <tr><td data-label="Arrangement">Several isolated agent subscriptions</td><td data-label="What you are buying">Separate products, each with its own agent and login</td><td data-label="The trade">Each works alone. You move context between them by hand</td></tr>
-              <tr><td data-label="Arrangement">One subscription with {{ref:delegation|subagent orchestration}}</td><td data-label="What you are buying">One {{ref:harness|harness}} starting workers under one coordinator</td><td data-label="The trade">Parallel work within one allowance. Coordination limited to that harness</td></tr>
+              <tr><td data-label="Arrangement">Several isolated agent subscriptions</td><td data-label="What you are buying">Separate products, each with its own agent and login</td><td data-label="The trade">Each works alone. You have to coordinate between them somehow, by hand or through another tool</td></tr>
+              <tr><td data-label="Arrangement">One subscription with {{ref:delegation|subagents}}</td><td data-label="What you are buying">One allowance, and a harness that lets you spawn subagents</td><td data-label="The trade">Parallel work within one allowance. Coordination limited to that harness</td></tr>
               <tr><td data-label="Arrangement">One harness, several {{ref:providers|providers}}</td><td data-label="What you are buying">A harness you choose, connected to more than one provider</td><td data-label="The trade">Model choice per task. You own configuration, credentials and fallback</td></tr>
               <tr><td data-label="Arrangement">Pay-per-use API access</td><td data-label="What you are buying">Metered calls, no flat fee</td><td data-label="The trade">No unused allowance. Cost follows retries and repeated context</td></tr>
               <tr><td data-label="Arrangement">A hybrid</td><td data-label="What you are buying">Subscription for interactive work, metered access for automation</td><td data-label="The trade">Fits different work. Two bills and two data policies to track</td></tr>
@@ -651,9 +651,20 @@
               <li><b>Integration and model switching:</b> moving a result between products, or {{ref:model-routing|changing models}}, loses some {{ref:context|context}} and needs checking.</li>
             </ul>
             <h2>Subscriptions as sources of capacity</h2>
-            <p>One way to look at it: a subscription is a source of model capacity, not a permanent attachment between one product and one agent. If you hold more than one, a harness that supports both can use one until its allowance is exhausted and then continue on another. The work stays in the same harness and the same {{ref:context|context}}. Only the endpoint that answers changes.</p>
-            <p>Whether that works is not up to the harness alone. The provider decides: it must support the sign-in, its subscription terms must allow this use, its usage limits must permit it, and the harness must be compatible.</p>
-            <p>The terms that let you chat in one app may not allow programmatic use, may limit which clients or runtimes can connect, and may exclude automated traffic. One provider's terms as of December 2026 say so, and the exact refusal varies (a 403, a 401, or a plan error). Check what the provider documents before relying on a second allowance. {{ref:first-run-access|The first run}} applies the same rule when connecting a model for the first time.</p>
+            <p>A subscription is a source of model capacity, not a permanent attachment between one product and one agent. If you hold more than one, a harness that supports both can use one until its allowance runs out, then continue on the other.</p>
+            <div class="two-col">
+              <div class="mini-card box box--md"><span class="tag">STAYS THE SAME</span><h2 class="sub-title">The work and its context</h2><p>The work stays in the same harness, with the same {{ref:context|context}}.</p></div>
+              <div class="mini-card box box--md"><span class="tag">CHANGES</span><h2 class="sub-title">The endpoint that answers</h2><p>Only the endpoint answering the request changes.</p></div>
+            </div>
+            <h2>The provider has to allow it</h2>
+            <p>Whether a second allowance can be used this way is not up to the harness alone. The provider decides, and the harness has to cooperate:</p>
+            <ul class="plain-list">
+              <li>The provider supports the sign-in.</li>
+              <li>Its subscription terms allow this use.</li>
+              <li>Its usage limits permit it.</li>
+              <li>The harness is compatible.</li>
+            </ul>
+            <div class="callout warning"><p><b>Chat terms are not always programmatic terms.</b> The terms that let you chat in one app may not allow programmatic use, may limit which clients or runtimes can connect, and may exclude automated traffic. One provider's terms as of December 2026 say so, and the exact refusal varies (a 403, a 401, or a plan error). Check what the provider documents before relying on a second allowance. {{ref:first-run-access|The first run}} applies the same rule when connecting a model for the first time.</p></div>
             <p>Compare what each arrangement lets a completed task cost, not the monthly headline. Measure a {{ref:model-capability|cost per task}} on your own work, and lower {{ref:reasoning-effort|reasoning effort}} before paying for a bigger plan. <button class="button button--accent" type="button" data-go="{{num:providers}}">Open {{slide:providers}}</button> for the conceptual choices underneath.</p>
           </article>
 
