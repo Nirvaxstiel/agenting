@@ -227,18 +227,19 @@
             <p>An API call sends a request to a {{ref:providers|provider}} and returns a response, billed per token or per request. A {{ref:subscription-economics|subscription}} pays for access through an app, often with limits on how much you can use. In both cases the provider owns the hardware, applies its terms, updates its models when it chooses, and generally can run models far {{ref:size|larger than a laptop holds}}. Your prompt and the material you include {{ref:data-edges|travel to that provider}} and are handled under its policy.</p>
             <h2>What local gives, and what it asks</h2>
             <div class="two-col">
-              <div class="mini-card box box--md"><span class="tag">YOU GAIN</span><h3>Control and independence</h3><p>Works without a network. No per-token bill. Text and files stay on your machine. No provider can change the model, its price, or its policy under you. The snapshot keeps working as long as the software does.</p></div>
+              <div class="mini-card box box--md"><span class="tag">YOU GAIN</span><h3>Control and independence</h3><p>Works without a network. No per-token bill. When the model, the harness and every tool it calls run locally, in theory nothing should leave your computer or your network. No provider can change the model, its price, or its policy under you. The snapshot keeps working as long as the software does.</p></div>
               <div class="mini-card box box--md"><span class="tag">YOU TAKE ON</span><h3>Hardware and upkeep</h3><p>You need a machine with enough memory. You install the {{ref:harness|runtime}}, choose a model and a {{ref:quantization|quantization}}, and manage updates. Speed depends on your hardware. Electricity and heat are real. There is no automatic fallback to a stronger model when a task exceeds this one.</p></div>
             </div>
             <p>A local model does not improve itself while you sleep; a newer model is something you find, compare, and download. Speed varies with context length, so a task that is quick at the start of a session can slow down later. And quality is yours to judge: a rented service may quietly use a better model for hard requests, while a local setup uses what you installed, every time.</p>
             <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Question</th><th>Rented inference</th><th>Local inference</th></tr></thead><tbody>
               <tr><td data-label="Question">Where computation runs</td><td data-label="Rented inference">The provider’s servers</td><td data-label="Local inference">Your CPU, GPU, or shared memory</td></tr>
               <tr><td data-label="Question">Cost shape</td><td data-label="Rented inference">Metered usage or a subscription</td><td data-label="Local inference">Hardware, electricity, your time</td></tr>
-              <tr><td data-label="Question">Data</td><td data-label="Rented inference">Sent to the provider under its policy</td><td data-label="Local inference">Remains on the machine</td></tr>
+              <tr><td data-label="Question">Data</td><td data-label="Rented inference">Sent to the provider under its policy</td><td data-label="Local inference">Stays on the machine if every stage is local</td></tr>
               <tr><td data-label="Question">Model choice</td><td data-label="Rented inference">What the provider offers today</td><td data-label="Local inference">Any model and quantization you can obtain and fit</td></tr>
               <tr><td data-label="Question">Updates</td><td data-label="Rented inference">Provided, sometimes without notice</td><td data-label="Local inference">Chosen and installed by you</td></tr>
               <tr><td data-label="Question">Ceiling</td><td data-label="Rented inference">Generally higher</td><td data-label="Local inference">What your hardware can hold</td></tr>
             </tbody></table></div>
+            <p class="caption">One trivia note on trust: some published model weights have been found to carry hidden behaviour. Running locally removes the provider from the path, not every reason to check what you downloaded.</p>
             <h2>Deciding for yourself</h2>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">1</span><div><p>Does the work need to function offline?</p></div></div>

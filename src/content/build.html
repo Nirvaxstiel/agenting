@@ -521,6 +521,7 @@ invoice_042.pdf</pre></div>
     <div class="mini-card box box--md"><span class="tag">WHAT YOU CAN CONTROL</span><h3>Before it leaves</h3><p>What you include in the message. Which provider you call. Whether a tool runs locally. What you redact first. Whether the action is allowed at all.</p></div>
     <div class="mini-card box box--md"><span class="tag">WHAT YOU CANNOT CONTROL AFTERWARDS</span><h3>Once it is sent</h3><p>Retention, logs, who processes it downstream, and whatever the provider's policy allows. You are relying on terms, not on architecture.</p></div>
   </div>
+  <div class="callout"><h3>The harness also keeps state on your machine</h3><p>Not everything stays in the folder you pointed at. A harness typically keeps some of its own state outside the project folder, such as a home config or log directory: session transcripts, approvals you saved, allow and deny rules, and memory notes. That is local storage on your machine, not a copy at the provider, though it can outlive the project folder you delete. Where it lives and what it keeps depend on the harness.</p></div>
   <div class="callout warning"><p><b>A common surprise:</b> a connector asks for access to all of your cloud storage when the task needs one folder. That is a <span class="kw">scope</span> decision made by whoever wrote the connector, not a technical requirement. Prefer read-only where it is enough, and prefer the narrowest folder the tool will accept.</p></div>
   <div class="callout good"><p><b>It is reasonable to decide differently for different folders.</b> A folder of invoices and a folder of medical records are not the same decision. Both choices are legitimate. The point is knowing which one you are making, rather than discovering it later.</p></div>
   <p class="caption">The provider slide in the running example covers how subscriptions and API keys differ. {{Slide:run-local}} of the Run locally section covers the other end: what changes when the model runs on your {{ref:run-local|own machine}}.</p>
@@ -544,6 +545,7 @@ invoice_042.pdf</pre></div>
     <tr><td>Credential scope</td><td>A key or token that can reach more than the task needs</td><td>A credential that was scoped well and shared badly</td></tr>
     <tr><td>Human gate</td><td>Anything irreversible you chose to flag</td><td>A human can approve the wrong thing at the end of a long day</td></tr>
   </tbody></table></div>
+  <p>Several of these layers are permissions, each acting at a different point: the allow-list and path checks are harness policy, the scoped credential limits a remote service, and the human gate is the approval prompt. The operating system's own folder permission sits outside the harness; {{slide:review}} sets all five mechanisms side by side.</p>
   <div class="callout"><h3>Intermediaries add a layer, and are one too</h3><p>Some {{ref:providers|providers}} and {{ref:model-routing|routing services}} let you define request-level rules: block certain patterns, strip personal data, restrict which upstream provider handles a request, cap spend. Use them where they fit. They are not a substitute for the layers above, and any intermediary is another party in the {{ref:data-edges|data path}}, so know what it logs.</p></div>
   <div class="steps">
               <div class="step-row box box--md"><span class="step-no">01</span><div><p>Pick one layer and say which mistake in the folder example it would have caught.</p></div></div>
@@ -612,7 +614,7 @@ invoice_042.pdf</pre></div>
   </tbody></table></div>
   <p>Products name and arrange these differently. The list keeps the same shape.</p>
   <div class="callout warning"><p><b>The roles label who wrote a message; they do not make its text trusted.</b> {{Slide:tool-result}} made the same point about tool results.</p></div>
-  <div class="callout good"><p><b>The {{ref:context-grows|whole list}} goes to the model on every call.</b></p></div>
+  <div class="callout good"><p><b>Everything in the list goes to the model provider on every call.</b> That includes project files, loaded skills, retrieved memory notes and tool results, so those leave your machine with the request, not only the question you typed. {{ref:data-edges|What leaves your machine}} lists the boundaries.</p></div>
 </article>
 
 <article data-key="context-grows" data-tip="Counts the message list as it grows on every turn and shows why each request carries more than the last." data-rail="The context keeps growing" data-note="Every turn sends the whole list again" class="slide" data-kicker="BUILD · THE GROWING LIST" data-title="The context keeps growing" data-subtitle="Every turn sends the whole list again, so each request is longer than the last.">

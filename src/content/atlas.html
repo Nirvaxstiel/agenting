@@ -166,7 +166,7 @@
               <li><b>Whether inputs are retained.</b></li>
               <li><b>What else they are used for.</b></li>
             </ul>
-            <p>Where the policy is unclear, keep confidential material out of the folder. Your copy holds harmless files for this reason. {{ref:data-edges|What leaves your machine}} lists what a call carries. A model never touches your files. A program you installed does, under {{ref:review|permissions}} you set, on a copy you can lose.</p>
+            <p>Where the policy is unclear, keep confidential material out of the folder. Your copy holds harmless files for this reason. {{ref:data-edges|What leaves your machine}} lists what a call carries. A model receives a request and returns text; text does not change files. A parser or program you installed reads that text and applies the change, under {{ref:review|permissions}} you set, on a copy you can lose.</p>
             <div class="callout good"><p><b>Expected result:</b> the app shows the connected model and accepts one short message without error.</p></div>
           </article>
 
@@ -210,14 +210,14 @@
             <div data-switches-mount>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Approvals before writes</h3><p>Keep the app asking before it creates, moves, or deletes a file. Automatic approval is reasonable only for a folder you can lose, such as the copy. Notice when the prompt stops appearing.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Allow and deny lists</h3><p>A short list of tools or commands the app may run, and ones it must refuse. Deny deletion for now. The request on {{slide:request}} already says no deletion. Lists are a boundary, not a guarantee. {{ref:safeguards|safeguards}} gives the layers and their limits.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Allow and deny lists</h3><p>A short list of tools or commands the app may run, and ones it must refuse. Deny deletion for now. The request on {{slide:request}} already says no deletion. This list is one of five controls often called permission; the operating system's folder grant, harness policy and credential scope are separate. Lists are a boundary, not a guarantee. {{ref:safeguards|safeguards}} gives the layers and their limits, and {{slide:review}} puts the five side by side.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">3</span><div><h3>The model picker</h3><p>Shows which model answers and lets you change it. A different model may come from a different provider, with different limits and a different data policy, as {{ref:providers|provider choice}} sets out.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">4</span><div><h3>Reasoning and tool steps</h3><p>Turn on reasoning blocks and visible tool calls. Reasoning is the model's intermediate text. Tool steps show what was read or run. Both expose part of the {{ref:context|context}} the harness assembled, though not all of it.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">4</span><div><h3>Reasoning and tool steps</h3><p>Turn on reasoning blocks and visible tool calls. A reasoning block shows a summary or trace of the model's working-out, not the whole of it. Tool steps show what was read or run. Both show only part of the {{ref:context|context}} the harness assembled.</p></div></div>
             </div>
             </div>
             <div class="callout good"><p><b>Expected result:</b> all four checks pass.</p><ul class="plain-list">
               <li>A write asks for {{ref:review|approval}}.</li>
-              <li>The deny list blocks something when you test it (ask the app to delete a scratch file in the copy and watch it refuse).</li>
+              <li>The deny list blocks something when you test it (ask the app to delete a scratch file in the copy and watch the harness refuse, not the operating system).</li>
               <li>The picker shows your connected {{ref:model|model}}.</li>
               <li>The app shows {{ref:reasoning-effort|reasoning}} or tool steps.</li>
             </ul></div>
@@ -341,6 +341,15 @@
               <div class="mini-card box box--md allowed"><span class="tag">ALLOWED</span><h3>Within the request</h3><p>Create destination folders, move clearly classified files, and report proposed renames after validation.</p></div>
               <div class="mini-card box box--md stop"><span class="tag">NOT ALLOWED</span><h3>Outside the request</h3><p>Delete files, overwrite existing files, or make uncertain changes without additional <span class="kw">approval</span>.</p></div>
             </div>
+            <h2>Five mechanisms called permission</h2>
+            <div class="table-wrap"><table><thead><tr><th>Mechanism</th><th>Who sets it</th><th>What it decides</th></tr></thead><tbody>
+              <tr><td>Operating system permission</td><td>The operating system</td><td>Whether the app may open the folder; a harness setting cannot widen it.</td></tr>
+              <tr><td>Harness policy</td><td>The harness (shipped or configured)</td><td>Which actions it will attempt, such as refusing deletion.</td></tr>
+              <tr><td>Allow and deny list</td><td>You, in the harness settings</td><td>Which tools and commands are allowed or refused.</td></tr>
+              <tr><td>Approval prompt</td><td>You, at the moment of action</td><td>Whether one change goes ahead after its details are shown.</td></tr>
+              <tr><td>Credential scope</td><td>Whoever issues the key or token</td><td>What a remote tool or account can reach.</td></tr>
+            </tbody></table></div>
+            <p>They stack, not substitute. The operating system boundary is outermost; inside it, harness policy and the lists decide what is attempted, the approval prompt asks before a permitted action runs, and credential scope limits anything that reaches a remote service. A list the harness does not enforce changes nothing; a prompt helps only if you read it.</p>
             <h2>Use deterministic checks</h2>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Validate the destination</h3><p>Confirm it is inside the folder the user selected.</p></div></div>
