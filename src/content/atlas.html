@@ -59,25 +59,27 @@
               </div>
               <p class="start-honesty">No sign-up, no affiliate links, no product ranking. This page reads nothing on your computer.</p>
             </div>
-            <p class="lead">You want to try AI agents. People use these words as though everyone already knows them: {{ref:model|models}}, {{ref:harness|harnesses}}, {{ref:tools|tools}}, {{ref:context|memory}}, {{ref:protocol|MCP}} and {{ref:delegation|subagents}}.</p>
+            <p class="lead">You want to try AI agents, but the entry point is confusing. People talk about these words as though everyone already knows how the pieces fit together: {{ref:model|models}}, {{ref:harness|harnesses}}, {{ref:tools|tools}}, {{ref:context|memory}}, {{ref:protocol|MCP}}, {{ref:delegation|subagents}}, {{ref:providers|gateways}}, {{ref:subscription-economics|subscriptions}}, {{ref:first-run-access|API keys}} and {{ref:delegation|swarms}}.</p>
             <div class="callout good" id="agent-definition">
               <h2 class="sub-title">First, what do we mean by “agent”?</h2>
-              <p><b>For this guide, an AI agent is a software system given an objective that uses a {{ref:model|model}} to choose what to do, uses {{ref:tools|tools}} to act on its environment, observes the results, and decides what to do next.</b> It continues until the task is complete, blocked, stopped, or handed back.</p>
+              <p><b>For this guide, an AI agent is a software system given an objective that uses a {{ref:model|model}} to help choose what to do, uses {{ref:tools|tools}} to act on its environment, observes the results, and decides what to do next.</b> It continues until the task is complete, blocked, stopped, or handed back to a person.</p>
               <p>It does not need consciousness or human-like independence. Here, <b>agency</b> means the practical ability to pursue an objective through decisions and actions.</p>
             </div>
             <div class="two-col">
-              <div class="mini-card box box--md"><span class="tag">THE SOFTWARE YOU OPEN</span><h2 class="sub-title">AI app</h2><p>The software you install and type into is the <b>AI app</b>. This guide uses AI app for it.</p></div>
-              <div class="mini-card box box--md"><span class="tag">THE MACHINERY INSIDE</span><h2 class="sub-title">Harness</h2><p>Open the app and the <b>harness</b> is the machinery behind the window: it gathers the context, calls the model, reads the reply, checks permissions, runs the tools, and keeps state. A terminal, a command line and a desktop app are the same harness behind different front ends.</p></div>
+              <div class="mini-card box box--md"><span class="tag">THE SOFTWARE YOU OPEN</span><h2 class="sub-title">AI app</h2><p>The software you install and type into is the <b>AI app</b>. This guide says AI app for the software you open.</p></div>
+              <div class="mini-card box box--md"><span class="tag">THE MACHINERY INSIDE</span><h2 class="sub-title">Harness</h2><p>The same thing under a different name. Open the app and the <b>harness</b> is the machinery behind the window: it gathers the context, calls the model, reads the reply, checks permissions, runs the tools, and keeps state. People usually call this system an <b>agent</b>. A terminal interface, a command line and a desktop app are the same harness behind a different front end.</p></div>
             </div>
             <p>If you already read code: here is the shape of a working agent, {{ref:bare-bones|a Python script}} of about ten lines. That is all an agent is, and all it is required to be.</p>
+            <p>This guide is for someone who wants one ordinary task done and is willing to learn the vocabulary. It assumes a computer you can install software on, an afternoon to read, and that you will check the result yourself.</p>
             <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Track</th><th>What it does</th></tr></thead><tbody>
               <tr><td data-label="Track">Understand</td><td data-label="What it does">Names the parts in one folder.</td></tr>
               <tr><td data-label="Track">Build</td><td data-label="What it does">Writes the agent described above, in code.</td></tr>
               <tr><td data-label="Track">Run locally</td><td data-label="What it does">Opens the model file.</td></tr>
             </tbody></table></div>
             <p class="caption">Each track stands alone. The whole map at the end is the index that ties them together, not a track.</p>
+            <div class="callout good"><p><b>The question this guide answers:</b> what has to exist between a request from a person and a useful change in the world?</p></div>
             <h2>Places an agent can show up</h2>
-            <p>They differ in where you type, where the work runs, and what you review afterwards. Hosted interfaces above process that platform's content under its terms, not in a folder on your computer.</p>
+            <p>Each can do the same job. They differ in where you type, where the work runs, and what you review afterwards. None is more an agent than another: an agent is a program that keeps asking, acting and checking, not a kind of window. The data model used later in the guide follows your local copy: in the hosted interfaces above, channel, repository or workspace content is processed on that platform's infrastructure under its terms, not in a folder on your computer.</p>
             <div class="iface-grid">
               <figure class="iface box box--md">
                 <pre class="iface-code" data-lang="python">while True:
@@ -90,19 +92,19 @@
               </figure>
               <figure class="iface box box--md">
                 <img src="assets/interfaces/terminal-codex-cli.webp" alt="A terminal window running Codex CLI: a prompt, an inline diff of a Python file, a test run and a passing result." loading="lazy">
-                <figcaption><b>A terminal: Codex CLI</b><span>Prompt, marked changes and output in one text stream.</span><a href="https://github.com/openai/codex" target="_blank" rel="noopener">Source: openai/codex</a></figcaption>
+                <figcaption><b>A terminal: Codex CLI</b><span>Prompt, marked changes and output in one text stream. Work happens on your machine.</span><a href="https://github.com/openai/codex" target="_blank" rel="noopener">Source: openai/codex</a></figcaption>
               </figure>
               <figure class="iface box box--md">
                 <img src="assets/interfaces/editor-vscode-copilot.webp" alt="A VS Code window with a web app open in the integrated browser and a chat panel on the right showing an agent session with completed steps and one changed file." loading="lazy">
-                <figcaption><b>An editor panel: VS Code with Copilot</b><span>An agent panel beside your editor, with changes as marked lines.</span><a href="https://code.visualstudio.com/docs/agents/quickstart" target="_blank" rel="noopener">Source: Microsoft docs</a></figcaption>
+                <figcaption><b>An editor panel: VS Code with Copilot</b><span>An agent panel beside your editor. Changes arrive as marked lines you can review.</span><a href="https://code.visualstudio.com/docs/agents/quickstart" target="_blank" rel="noopener">Source: Microsoft docs</a></figcaption>
               </figure>
               <figure class="iface box box--md">
                 <img src="assets/interfaces/desktop-codex-app.webp" alt="A desktop application window with a sidebar of threads and a conversation pane showing a request and an agent reply." loading="lazy">
-                <figcaption><b>A desktop app: Codex in the ChatGPT desktop app</b><span>A sidebar of threads and a conversation pane. The same loop in a window.</span><a href="https://openai.com/codex/" target="_blank" rel="noopener">Source: OpenAI</a></figcaption>
+                <figcaption><b>A desktop app: Codex in the ChatGPT desktop app</b><span>A sidebar of threads and a conversation pane. The same loop with a window around it.</span><a href="https://openai.com/codex/" target="_blank" rel="noopener">Source: OpenAI</a></figcaption>
               </figure>
               <figure class="iface box box--md">
                 <img src="assets/interfaces/chat-claude-slack.webp" alt="A Slack thread where a user mentions an assistant and it replies with a checklist of steps it ran and a link to open the session." loading="lazy">
-                <figcaption><b>A chat app: Claude in Slack</b><span>An agent in a Slack workspace: it reads allowed channels and posts what it did.</span><a href="https://claude.com/product/tag" target="_blank" rel="noopener">Source: Anthropic</a></figcaption>
+                <figcaption><b>A chat app: Claude in Slack</b><span>An agent connected to a Slack workspace: it reads allowed channels and posts what it did.</span><a href="https://claude.com/product/tag" target="_blank" rel="noopener">Source: Anthropic</a></figcaption>
               </figure>
               <figure class="iface box box--md">
                 <img src="assets/interfaces/cloud-copilot-app.webp" alt="A desktop session and a phone showing the same agent session, with the phone saying it is connected to the session." loading="lazy">
@@ -110,7 +112,7 @@
               </figure>
               <figure class="iface box box--md">
                 <img src="assets/interfaces/platform-github-issue.webp" alt="A GitHub issue page with a New session menu open, offering to start an agent session from the issue." loading="lazy">
-                <figcaption><b>A platform: a GitHub issue</b><span>A session started from a GitHub issue. It runs against that project, not a local folder.</span><a href="https://github.com/features/copilot" target="_blank" rel="noopener">Source: GitHub</a></figcaption>
+                <figcaption><b>A platform: a GitHub issue</b><span>A session started from a GitHub issue. It runs against that project, not a folder on your laptop.</span><a href="https://github.com/features/copilot" target="_blank" rel="noopener">Source: GitHub</a></figcaption>
               </figure>
             </div>
             <p class="caption">Screenshots as of December 2026. All {{num:interfaces}} run the same loop.</p>
