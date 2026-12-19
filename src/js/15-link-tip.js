@@ -38,12 +38,18 @@
   function place(link) {
     const linkRect = link.getBoundingClientRect();
     const tipRect = tip.getBoundingClientRect();
+    /* The tip is fixed to the viewport, so the reading column is the floor for
+       its left edge; otherwise it hangs over the navigation rail. */
+    const column = link.closest('.slide, .deck-card');
+    const columnLeft = column ? column.getBoundingClientRect().left : 0;
+    const rightEdge = window.innerWidth - tipRect.width - VIEWPORT_MARGIN;
+    const leftEdge = Math.min(Math.max(VIEWPORT_MARGIN, columnLeft + GAP), rightEdge);
     let left = linkRect.left + linkRect.width / 2 - tipRect.width / 2;
-    left = Math.max(VIEWPORT_MARGIN, Math.min(left, window.innerWidth - tipRect.width - VIEWPORT_MARGIN));
-    let top = linkRect.bottom + GAP;
-    if (top + tipRect.height > window.innerHeight - VIEWPORT_MARGIN) {
-      top = linkRect.top - tipRect.height - GAP;
-    }
+    left = Math.max(leftEdge, Math.min(left, rightEdge));
+    /* Above the link when it fits, so the lines the reader is still reading
+       below the link stay visible. */
+    let top = linkRect.top - tipRect.height - GAP;
+    if (top < VIEWPORT_MARGIN) top = linkRect.bottom + GAP;
     top = Math.max(VIEWPORT_MARGIN, Math.min(top, window.innerHeight - tipRect.height - VIEWPORT_MARGIN));
     tip.style.left = `${Math.round(left)}px`;
     tip.style.top = `${Math.round(top)}px`;

@@ -54,13 +54,20 @@
     };
     watchChildren();
 
+    /* Every class toggle inside the deck reaches this observer; coalescing
+       into one frame keeps it to one layout read per paint. */
+    let frame = 0;
+    const scheduleDraw = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => { frame = 0; draw(); });
+    };
     const mutationObserver = new MutationObserver((records) => {
       /* A pane whose children are replaced wholesale (the rail nav) drops the
          thumb with them, so put it back before drawing. */
       if (!scroller.contains(rail)) scroller.prepend(rail);
       if (records.every((record) => record.target === rail)) return;
       watchChildren();
-      draw();
+      scheduleDraw();
     });
     mutationObserver.observe(scroller, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
 

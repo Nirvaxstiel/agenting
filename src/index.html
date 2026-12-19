@@ -42,7 +42,7 @@
       <div class="rail-groups" id="railGroups" data-scroller></div>
     </nav>
 
-    <div class="mobile-controls card" aria-label="Guide brand">
+    <div class="mobile-controls card">
       <a class="brand" href="#slide-{{num:intro}}" aria-label="Your AI Subscription Can Do More, start">
         <img class="brand-mark" src="assets/favicon.svg" alt="" width="29" height="29"><span>Your AI Subscription Can Do More</span>
       </a>
@@ -76,6 +76,7 @@
           <div class="slide-meta"><span class="kicker" id="slideKicker"></span><span class="slide-count" id="slideCount"></span></div>
           <h1 id="slideTitle" tabindex="-1"></h1>
           <p class="slide-subtitle" id="slideSubtitle"></p>
+          <div id="slideAnnounce" role="status" aria-live="polite" aria-atomic="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap"></div>
         </header>
 
         <div class="slide-content">
@@ -83,7 +84,7 @@
         </div>
 
         <footer class="nav-controls">
-          <span class="caption">Use ← and → to move between slides. Open a folder in the left rail to jump to a topic. <kbd class="cmdk-key">Ctrl K</kbd> searches every track.</span>
+          <span class="caption">Use ← and → to move between slides, or Home and End for the first and last. Open a folder in the left rail to jump to a topic. <kbd class="cmdk-key">Ctrl K</kbd> searches every track.</span>
           <div class="control-buttons"><button class="control button" id="prevBtn" type="button">← Previous</button><button class="control primary button" id="nextBtn" type="button">Next →</button></div>
         </footer>
       </section>
@@ -100,7 +101,7 @@
       <div class="inspector-body" data-scroller>
         <section class="panel-view active" id="panel-related" role="tabpanel" aria-labelledby="tab-related"><p class="panel-intro">These ideas connect to the current slide. Select one to jump to its explanation.</p><div id="relatedList"></div></section>
         <section class="panel-view" id="panel-roadblocks" role="tabpanel" aria-labelledby="tab-roadblocks"><p class="panel-intro">Common things that interrupt this part of the work. Open one to see a cause and a practical response.</p><div id="roadblockList"></div><div id="roadblockDetail" aria-live="polite"></div></section>
-        <section class="panel-view" id="panel-state" role="tabpanel" aria-labelledby="tab-state"><p class="panel-intro">What exists at this point in the example. This changes as the story progresses.</p><div class="state-list" id="stateList"></div></section>
+        <section class="panel-view" id="panel-state" role="tabpanel" aria-labelledby="tab-state"><p class="panel-intro">Example, not your app: what exists at this point in the example. This changes as the story progresses.</p><div class="state-list" id="stateList"></div></section>
       </div>
       </aside>
       <section class="update-check card" id="updateCheck" aria-live="polite" hidden>
@@ -118,7 +119,7 @@
     <div class="cmdk card" role="dialog" aria-modal="true" aria-label="Search this guide">
       <div class="cmdk-head">
         <span class="cmdk-icon" aria-hidden="true">⌕</span>
-        <input id="cmdkInput" type="text" role="combobox" aria-expanded="false" aria-controls="cmdkResults" aria-autocomplete="list" placeholder="Search concepts, examples, roadblocks…" autocomplete="off" spellcheck="false">
+        <input id="cmdkInput" type="text" role="combobox" aria-label="Search this guide" aria-expanded="false" aria-controls="cmdkResults" aria-autocomplete="list" placeholder="Search concepts, examples, roadblocks…" autocomplete="off" spellcheck="false">
         <kbd>Esc</kbd>
       </div>
       <div class="cmdk-meta"><span id="cmdkMeta">Jump to a slide, or type to search every slide, callout, table cell and roadblock.</span><span id="cmdkCount"></span></div>
