@@ -37,7 +37,7 @@
    (--shadow-nested, 2px at the softer ink alpha), so a card never shares the
    casebar's exact drop. One list, one declaration. Palette rows take the same
    nested step; the overlay itself keeps the soft --shadow-pop. */
-.card .box--md, .inspector .panel-card, .inspector .state-item, .slide-content .callout, .slide-content .table-wrap, .slide-content .diagram, .slide-content .branch, .slide-content .code, .slide-content .concept-panel, .cmdk-hit { box-shadow: var(--shadow-nested); }
+.card .box--md, .inspector .panel-card, .inspector .state-item, .slide-content .callout, .slide-content .table-wrap, .slide-content .diagram, .slide-content .branch, .slide-content .code, .slide-content .runbox, .slide-content .concept-panel, .cmdk-hit { box-shadow: var(--shadow-nested); }
 /* One button primitive: the interactive control shell, declared once. --ghost
    drops the border and fill for tabs and palette rows. */
 .button { border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); cursor: pointer; }

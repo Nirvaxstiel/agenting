@@ -1,6 +1,6 @@
 <article data-key="bare-bones" data-tip="Strips an agent to a loop and its stored state, and explains why that pair can pause, resume, and stop." data-rail="The bare bones" data-note="What an agent is, with nothing added" class="slide" data-kicker="BUILD · THE BARE BONES" data-title="This is all an agent is" data-subtitle="A loop, the state it carries, and the layers every product adds around it.">
   <p class="lead">Strip an agent to its bare bones and two things remain: a loop that asks a {{ref:model|model}} what to do next, and the state it keeps between turns. That is the whole of it. Every product in this market starts from something this small.</p>
-  <div class="code shell" data-lang="python"><div class="window-head"><span>A working agent</span><span>Python</span></div><pre class="code-text">STATE = {"messages": MESSAGES, "step": 0}
+  <div class="code" data-lang="python"><div class="window-head"><span>A working agent</span><span>Python</span></div><pre class="code-text">STATE = {"messages": MESSAGES, "step": 0}
 
 while STATE["step"] < 10:                          # a limit, so it can stop
     reply = ask_model(STATE["messages"])           # 1. ask the model
@@ -35,7 +35,7 @@ while STATE["step"] < 10:                          # a limit, so it can stop
   <p>It is a lesson script: the provider address is a placeholder and the file tool is a mock, so it shows the whole shape without an account or a real folder.</p>
   <p>Read it for the shape: three <span class="kw">functions</span> at the top, a list of {{ref:tools|tools}}, and a {{ref:loop|loop}} at the bottom that asks, decides, acts and reports. Nothing in this track is required to use an agent. Everything from Understand stands on its own if you stop here.</p>
 <p class="code-legend">Shaded lines open the lesson that explains them: click a line, or hover one to preview it first.</p>
-  <div class="code shell" data-lang="python"><div class="window-head"><span>The whole script</span><span>Python</span></div>
+  <div class="code" data-lang="python"><div class="window-head"><span>The whole script</span><span>Python</span></div>
     <div class="code-line" id="blk-setup" data-block="setup" data-go="{{num:call}}" tabindex="0" role="button" aria-label="Setup: imports, the key, the model name, the conversation. Opens {{slide:call}}."><span class="code-text">import json, os, urllib.request</span><span class="code-note">Bring in three standard-library modules: json, os and urllib.request.</span></div>
     <div class="code-line" data-block="setup" data-go="{{num:call}}"><span class="code-text"> </span></div>
     <div class="code-line" data-block="setup" data-go="{{num:call}}"><span class="code-text">API_KEY = os.environ[&quot;API_KEY&quot;]</span><span class="code-note">The secret stays in the environment, not in the file.</span></div>
@@ -116,7 +116,7 @@ while STATE["step"] < 10:                          # a limit, so it can stop
     <div class="code-line"><span class="code-text">name = "Downloads"</span><span class="code-note">Keep the text in a name. The name is a label that points at a value.</span></div>
     <div class="code-line"><span class="code-text">print("Looking at", name)</span><span class="code-note">Display two things, separated by a comma.</span></div>
   </div>
-  <div class="runbox box box--md box--sunken"><div class="window-head"><span>What you see</span><span>scripted</span></div><pre class="runbox-body">Hello, folder
+  <div class="runbox"><div class="window-head"><span>What you see</span><span>scripted</span></div><pre class="runbox-body">Hello, folder
 Looking at Downloads</pre></div>
   <h2>Why this is the right place to start</h2>
   <p>Every concept later in this guide is made of these lines. A {{ref:call|model call}} is a line that sends text somewhere and puts the answer in a name. A {{ref:tools|tool}} is a named block of lines. A {{ref:loop|loop}} is a block that runs more than once.</p>
@@ -142,7 +142,7 @@ Looking at Downloads</pre></div>
   <p class="script-ref"><a class="button" href="#slide-{{num:whole-program}}~blk-loop">The same shape as the loop that starts at line 30 of the whole script</a></p>
   <p class="lead">You have {{word:files}} files in a folder. One way is {{word:files}} print statements, one per name. Another is to write the action once and hand it a list.</p>
   <div class="two-col">
-    <div class="runbox box box--md box--sunken">
+    <div class="runbox">
       <div class="window-head"><span>Repeated by hand</span><span>one line per file</span></div>
       <pre class="runbox-body" data-lang="python">print("found: invoice_042.pdf")
 print("found: IMG_2024_0821.jpg")
@@ -158,7 +158,7 @@ print("found: unknown.bin")
 print("found: duplicate_invoice.pdf")
 print("done")</pre>
     </div>
-    <div class="runbox box box--md box--sunken">
+    <div class="runbox">
       <div class="window-head"><span>One loop</span><span>one action</span></div>
       <pre class="runbox-body" data-lang="python">files = [
     "invoice_042.pdf", "IMG_2024_0821.jpg",
@@ -173,7 +173,7 @@ for name in files:
 print("done")</pre>
     </div>
   </div>
-  <div class="runbox box box--md box--sunken"><div class="window-head"><span>What you see</span><span>scripted</span></div><pre class="runbox-body">found: invoice_042.pdf
+  <div class="runbox"><div class="window-head"><span>What you see</span><span>scripted</span></div><pre class="runbox-body">found: invoice_042.pdf
 found: IMG_2024_0821.jpg
 found: scan_0007.pdf
 found: meeting-notes.docx
@@ -230,7 +230,7 @@ done</pre></div>
     <div class="code-line"><span class="code-text">data = json.loads(response.read())</span><span class="code-note">Turn the reply text back into fields.</span></div>
     <div class="code-line"><span class="code-text">text = data["choices"][0]["message"]["content"]</span><span class="code-note">The model's answer is nested inside the reply. Dig it out by name.</span></div>
   </div>
-  <div class="runbox box box--md box--sunken"><div class="window-head"><span>What comes back</span><span>scripted</span></div><pre class="runbox-body" data-lang="data">{
+  <div class="runbox"><div class="window-head"><span>What comes back</span><span>scripted</span></div><pre class="runbox-body" data-lang="data">{
   "choices": [
     { "message": { "role": "assistant",
                    "content": "1. invoices\n2. photographs\n3. spreadsheets" } }
@@ -260,13 +260,13 @@ done</pre></div>
 )</span><span class="code-note">The instruction now includes the shape you want back. Field names, in advance.</span></div>
   </div>
   <div class="two-col">
-    <div class="runbox box box--md box--sunken">
+    <div class="runbox">
       <div class="window-head"><span>What the model sent</span><span>one string</span></div>
       <pre class="runbox-body" data-lang="python">raw = data["choices"][0]["message"]["content"]
 print(raw)</pre>
       <pre class="runbox-body" data-lang="data">{"action": "move", "file": "invoice_042.pdf", "to": "Invoices"}</pre>
     </div>
-    <div class="runbox box box--md box--sunken">
+    <div class="runbox">
       <div class="window-head"><span>The same characters, as fields</span><span>json</span></div>
       <pre class="runbox-body" data-lang="python">decision = json.loads(raw)
 print(json.dumps(decision, indent=2))</pre>
@@ -283,7 +283,7 @@ print(json.dumps(decision, indent=2))</pre>
   <p class="caption">Both panes hold the same tokens. A quoted name before a colon is a field, the colon pairs it with its value, and a comma separates fields. Only the spaces and line breaks differ.</p>
   <h2>Why there is a [0] in the path</h2>
   <p>The provider wraps its answer in a list called <code class="inline-code box box--xs box--soft">choices</code>, one entry per candidate reply. <code class="inline-code box box--xs box--soft">[0]</code> reads the first.</p>
-  <div class="runbox box box--md box--sunken"><div class="window-head"><span>A reply with two candidates</span><span>dummy</span></div><pre class="runbox-body" data-lang="data">{
+  <div class="runbox"><div class="window-head"><span>A reply with two candidates</span><span>dummy</span></div><pre class="runbox-body" data-lang="data">{
   "choices": [
     { "message": { "role": "assistant", "content": "{\"action\": \"move\", ...}" } },
     { "message": { "role": "assistant", "content": "{\"action\": \"list\"}" } }
@@ -298,7 +298,7 @@ except json.JSONDecodeError:
     decision = None</span><span class="code-note">Try to read it as JSON. If it is not JSON, keep going with None instead of crashing.</span></div>
     <div class="code-line"><span class="code-text">print(decision)</span><span class="code-note">Now a dictionary you can look things up in: decision["action"].</span></div>
   </div>
-  <div class="runbox box box--md box--sunken"><div class="window-head"><span>Two runs, two outcomes</span><span>scripted</span></div><pre class="runbox-body" data-lang="data">{'action': 'move', 'file': 'invoice_042.pdf', 'to': 'Invoices'}
+  <div class="runbox"><div class="window-head"><span>Two runs, two outcomes</span><span>scripted</span></div><pre class="runbox-body" data-lang="data">{'action': 'move', 'file': 'invoice_042.pdf', 'to': 'Invoices'}
 
 None</pre></div>
   <p>The second run is the one that matters. The model answered with a polite sentence instead of JSON. The program did not crash. It got <code class="inline-code box box--xs box--soft">None</code> and can decide what to do: ask again, skip the file, or stop and report.</p>
@@ -358,7 +358,7 @@ else:
     <div class="code-line"><span class="code-text">    return {"ok": True, "moved": file, "to": to}</span><span class="code-note">Hand a value back to whoever called it. This is the tool result.</span></div>
     <div class="code-line"><span class="code-text">print(move_file("invoice_042.pdf", "Invoices"))</span><span class="code-note">Call it and print what comes back.</span></div>
   </div>
-  <div class="runbox box box--md box--sunken"><div class="window-head"><span>What you see</span><span>scripted</span></div><pre class="runbox-body" data-lang="data">{'ok': True, 'moved': 'invoice_042.pdf', 'to': 'Invoices'}</pre></div>
+  <div class="runbox"><div class="window-head"><span>What you see</span><span>scripted</span></div><pre class="runbox-body" data-lang="data">{'ok': True, 'moved': 'invoice_042.pdf', 'to': 'Invoices'}</pre></div>
   <h2>Why pretend first</h2>
   <div class="three-col">
     <div class="mini-card box box--md"><span class="tag">IT IS SAFE</span><h3>Nothing can break</h3><p>A mock cannot delete or overwrite. You can run the loop as often as you like while you learn its shape.</p></div>
@@ -398,7 +398,7 @@ else:
     <div class="code-line"><span class="code-text">MESSAGES.append({"role": "user", "content": json.dumps(result)})</span><span class="code-note">Add the result as the next message. JSON turns the dictionary back into text.</span></div>
     <div class="code-line"><span class="code-text">reply = ask_model(MESSAGES)</span><span class="code-note">The next request sends the {{ref:context-grows|whole list again}}, not just the new line.</span></div>
   </div>
-  <div class="runbox box box--md box--sunken"><div class="window-head"><span>What the second request contains</span><span>scripted</span></div><pre class="runbox-body" data-lang="data">[
+  <div class="runbox"><div class="window-head"><span>What the second request contains</span><span>scripted</span></div><pre class="runbox-body" data-lang="data">[
   {"role": "user",      "content": "Organize these files. Reply with JSON only."},
   {"role": "assistant", "content": "{\"action\": \"list\"}"},
   {"role": "user",      "content": "{\"files\": [\"invoice_042.pdf\", \"IMG_0821.jpg\"]}"}
@@ -416,7 +416,7 @@ else:
 <article data-key="loop" data-tip="Assembles the loop: ask, parse, check the action, run the tool, and stop at a step limit or a done signal." data-rail="The finished loop" data-note="The harness in {{word:script-lines}} lines" class="slide" data-kicker="BUILD · THE LOOP" data-title="The finished loop" data-subtitle="Each line of the loop, annotated: what it asks, what it parses, what it checks, and when it stops.">
   <p class="lead">Here is the {{ref:whole-program|script}} from {{slide:whole-program}} again, now that every part of it has been built. The loop at the bottom is the piece you assembled. The functions above it are the ones it uses.</p>
   <p>The last {{word:loop-lines}} lines are the loop, marked on the script you read at the start.</p>
-  <div class="code shell" data-lang="python"><div class="window-head"><span>The loop</span><span>Python</span></div>
+  <div class="code" data-lang="python"><div class="window-head"><span>The loop</span><span>Python</span></div>
     <div class="code-line is-focus"><span class="code-text">for turn in range(10):</span><span class="code-note">The loop. Ten turns at most, then it stops.</span></div>
     <div class="code-line is-focus"><span class="code-text">    reply = ask_model(MESSAGES)</span><span class="code-note">Ask.</span></div>
     <div class="code-line is-focus"><span class="code-text">    try:</span><span class="code-note">Parse inside a try block, as on {{slide:parsing}}.</span></div>
@@ -511,7 +511,7 @@ else:
 
 <article data-key="tool-basics" data-tip="Matches command-line programs to file manager actions, with Windows and macOS names side by side." data-rail="What a tool is" data-note="Command line and mouse" class="slide" data-kicker="BUILD · TOOLS AND THE COMMAND LINE" data-title="What a tool really is" data-subtitle="A command-line program is the same operation you click through in a window. For a model, text is the one thing it can work with directly.">
   <p class="lead">Before another API, meet the four commands that do what a file manager does. They are the plainest example of a tool: a named program, with <span class="kw">arguments</span>, that prints a result.</p>
-  <div class="code shell"><div class="window-head"><span>Command prompt</span><span>the Downloads folder</span></div><pre class="code-text"><span class="prompt">C:\Users\you\Downloads&gt; dir</span>
+  <div class="code"><div class="window-head"><span>Command prompt</span><span>the Downloads folder</span></div><pre class="code-text"><span class="prompt">C:\Users\you\Downloads&gt; dir</span>
 invoice_042.pdf   IMG_0821.jpg   notes.txt   budget.xlsx
 <span class="prompt">C:\Users\you\Downloads&gt; mkdir Invoices</span>
 <span class="prompt">C:\Users\you\Downloads&gt; move invoice_042.pdf Invoices\</span>
@@ -723,7 +723,7 @@ invoice_042.pdf</pre></div>
     <div class="code-line"><span class="code-text">    MESSAGES.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: reply})</span><span class="code-note">One more message.</span></div>
     <div class="code-line"><span class="code-text">    MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: json.dumps(result)})</span><span class="code-note">Two more. The list never shrinks.</span></div>
   </div>
-  <div class="runbox box box--md box--sunken"><div class="window-head"><span>What each request contains</span><span>scripted</span></div><pre class="runbox-body">turn 0   1 message    the request
+  <div class="runbox"><div class="window-head"><span>What each request contains</span><span>scripted</span></div><pre class="runbox-body">turn 0   1 message    the request
 turn 1   3 messages   + reply, + result
 turn 2   5 messages   + reply, + result
 turn 3   7 messages   + reply, + result
@@ -766,7 +766,7 @@ turn 4   9 messages   the reply says done; the loop stops</pre></div>
   </tbody></table></div>
   <h2>Why a diff is meaningful</h2>
   <p>A <span class="kw">diff</span> compares two versions and shows lines that were added and removed. For text that is the whole substance of the change, so a person can review it. A {{ref:version-control-storage|binary file}} (an image, a spreadsheet, a compiled program) generally offers no meaningful diff or merge: version control stores the new bytes and cannot say what changed inside.</p>
-  <div class="code shell" data-lang="diff"><div class="window-head"><span>The same line, changed</span><span>diff</span></div>
+  <div class="code" data-lang="diff"><div class="window-head"><span>The same line, changed</span><span>diff</span></div>
     <div class="code-line diff-del"><span class="code-text">- move invoice_042.pdf Invoices/</span><span class="code-note">The old line.</span></div>
     <div class="code-line diff-add"><span class="code-text">+ move invoice_042.pdf Invoices/2024/</span><span class="code-note">The new line. A reviewer sees what changed.</span></div>
   </div>

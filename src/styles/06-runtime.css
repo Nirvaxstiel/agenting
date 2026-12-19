@@ -38,7 +38,10 @@
 .tok-call { color: var(--tok-call); }
 .tok-const { color: var(--tok-const); }
 .tok-com { color: var(--tok-com); font-style: italic; }
-.runbox { margin: var(--s6) 0; overflow: hidden; }
+/* .runbox is the window surface itself: border, square corners and the sunken fill,
+   so a window is one class in the markup, a .window-head over one or more
+   .runbox-body blocks. */
+.runbox { margin: var(--s6) 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-sunken); }
 .window-head { display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s2) var(--s5); border-bottom: 1px solid var(--shell-line); background: var(--shell-head); color: var(--shell-head-ink); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
 .runbox-body { margin: 0; padding: var(--s5) var(--s5); color: var(--ink-2); font: var(--fs-md)/var(--leading-relaxed) var(--mono); white-space: pre-wrap; }
 .runbox-body .prompt { color: var(--accent-dark); }
@@ -47,11 +50,12 @@
    box (the code, then the value it prints) is separated by a hairline. */
 .two-col > .runbox { margin: 0; }
 .runbox-body + .runbox-body { border-top: 1px solid var(--line); }
-/* The shell bar over a code block: the head bleeds to the block edges and the
-   block border takes the shell line colour, so the code sits under a dark IDE
-   bar rather than in a bare sheet. */
-.code.shell { border-color: var(--shell-line); }
+/* The shell bar over a code block: the head bleeds to the block edges, and a
+   window with a head takes the shell line as its border whichever surface it is
+   (.runbox or .code), so the code sits under a dark IDE bar rather than in a
+   bare sheet. The .shell class is gone: the head in the markup is the marker. */
 .code > .window-head { margin: calc(-1 * var(--s4)) calc(-1 * var(--s5)) var(--s4); }
+.runbox:has(> .window-head), .code:has(> .window-head) { border-color: var(--shell-line); }
 .code .prompt { color: var(--accent-dark); }
 .loop-demo { margin: var(--s6) 0; padding: var(--s6); }
 .loop-demo-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); margin-bottom: var(--s5); }
