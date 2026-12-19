@@ -285,6 +285,38 @@ def load_switches():
                 raise BuildError(
                     f"{where}: startHere needs a date like 'as of Dec 2026'"
                 )
+        # A snippet is a config file shown as a window: data lines, not prose,
+        # so the shell-command scan does not apply to it.
+        snippet = harness.get("snippet")
+        if snippet is not None:
+            where = f"switch.data.js: harness '{harness_id}' snippet"
+            if not isinstance(snippet, dict):
+                raise BuildError(f"{where}: must be an object")
+            for field in ("title", "sub"):
+                if not isinstance(snippet.get(field), str) or not snippet[field].strip():
+                    raise BuildError(f"{where}: missing {field}")
+            lines = snippet.get("lines")
+            if not isinstance(lines, list) or not lines or not all(isinstance(line, str) for line in lines):
+                raise BuildError(f"{where}: lines must be a non-empty list of strings")
+        where_block = harness.get("where")
+        if where_block is not None:
+            where = f"switch.data.js: harness '{harness_id}' where"
+            if not isinstance(where_block, dict):
+                raise BuildError(f"{where}: must be an object")
+            if not isinstance(where_block.get("app"), str) or not where_block["app"].strip():
+                raise BuildError(f"{where}: missing app")
+            files = where_block.get("files")
+            if not isinstance(files, list) or not files:
+                raise BuildError(f"{where}: files must be a non-empty list")
+            for file_index, entry in enumerate(files, 1):
+                file_where = f"{where} file {file_index}"
+                if not isinstance(entry, dict):
+                    raise BuildError(f"{file_where}: must be an object")
+                for field in ("name", "macos", "linux", "windows"):
+                    if not isinstance(entry.get(field), str) or not entry[field].strip():
+                        raise BuildError(f"{file_where}: missing {field}")
+            if not isinstance(where_block.get("note"), str) or not where_block["note"].strip():
+                raise BuildError(f"{where}: missing note")
     return switches_data
 
 

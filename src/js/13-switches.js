@@ -71,6 +71,60 @@
     return block;
   }
 
+  function snippetBlock(snippet) {
+    if (!snippet || !Array.isArray(snippet.lines) || !snippet.lines.length) return null;
+    const box = createElement('div', 'runbox switch-snippet');
+    const head = createElement('div', 'window-head');
+    head.append(createElement('span', '', snippet.title || ''));
+    head.append(createElement('span', '', snippet.sub || ''));
+    box.append(head);
+    box.append(createElement('pre', 'runbox-body', snippet.lines.join('\n')));
+    return box;
+  }
+
+  function whereBlock(where) {
+    if (!where) return null;
+    const details = createElement('details', 'switch-where');
+    details.append(createElement('summary', '', 'Where these settings live'));
+    const body = createElement('div', 'switch-where-body');
+    if (where.app) {
+      const app = createElement('p', 'switch-where-app');
+      app.append(...richText(where.app));
+      body.append(app);
+    }
+    if (Array.isArray(where.files) && where.files.length) {
+      const wrap = createElement('div', 'table-wrap');
+      const table = createElement('table');
+      const head = createElement('thead');
+      const headRow = createElement('tr');
+      for (const label of ['File', 'macOS', 'Linux', 'Windows']) {
+        headRow.append(createElement('th', '', label));
+      }
+      head.append(headRow);
+      const rows = createElement('tbody');
+      for (const file of where.files) {
+        const row = createElement('tr');
+        const name = createElement('td');
+        name.append(createElement('code', 'step-code', file.name || ''));
+        row.append(name);
+        for (const os of ['macos', 'linux', 'windows']) {
+          row.append(createElement('td', '', file[os] || ''));
+        }
+        rows.append(row);
+      }
+      table.append(head, rows);
+      wrap.append(table);
+      body.append(wrap);
+    }
+    if (where.note) {
+      const note = createElement('p', 'switch-where-note caption');
+      note.append(...richText(where.note));
+      body.append(note);
+    }
+    details.append(body);
+    return details;
+  }
+
   function harnessEntry(harness) {
     const entry = createElement('div', 'switches-entry');
     const head = createElement('div', 'guides-head');
@@ -98,8 +152,12 @@
     const rows = createElement('div', 'switches');
     (harness.switches || []).forEach((item) => rows.append(switchRow(item)));
     entry.append(rows);
+    const snippet = snippetBlock(harness.snippet);
+    if (snippet) entry.append(snippet);
     const starter = starterBlock(harness.startHere);
     if (starter) entry.append(starter);
+    const where = whereBlock(harness.where);
+    if (where) entry.append(where);
     entry.append(createElement('p', 'guides-source caption', harness.date || ''));
     return entry;
   }
