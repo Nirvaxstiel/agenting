@@ -34,6 +34,8 @@ JS_KEY = re.compile(r'"\{\{num:([A-Za-z0-9_-]+)\}\}"(\s*:)')
 JS_NUM = re.compile(r'"\{\{num:([A-Za-z0-9_-]+)\}\}"')
 ARTICLE = re.compile(r"<article\b([^>]*)>(.*?)</article>", re.S)
 REF = re.compile(r"\{\{ref:([A-Za-z0-9_-]+)\|([^{}]*)\}\}")
+ATTR_VALUE = re.compile(r'="[^"]*"')
+ATTR_MARKUP = re.compile(r'="[^"]*<[A-Za-z/!][^"]*"')
 GUIDES = CONTENT / "install.data.js"
 GUIDE_OBJECT = re.compile(r"window\.DECK_GUIDES\s*=\s*(\{.*\})\s*;\s*$", re.S)
 SWITCHES = CONTENT / "switch.data.js"
@@ -484,7 +486,24 @@ def resolve_text(text, indexes, counts, where):
     return TOKEN.sub(replace_token, text)
 
 
+def check_ref_in_attribute(text, where):
+    """A {{ref:}} token expands to an anchor, and the anchor's quotes would
+    close the attribute it sits in; the build refuses the token at its source."""
+    for match in ATTR_VALUE.finditer(text):
+        if "{{ref:" in match.group(0):
+            raise BuildError(
+                f"{where}: a {{{{ref:}}}} token inside an attribute value would inject markup; write plain text there: {match.group(0)[:70]}"
+            )
+
+
+def check_no_markup_in_attributes(text, where):
+    match = ATTR_MARKUP.search(text)
+    if match:
+        raise BuildError(f"{where}: markup inside an attribute value: {match.group(0)[:90]}")
+
+
 def resolve_html(text, indexes, counts, where, refs=None):
+    check_ref_in_attribute(text, where)
     def ref_repl(match):
         key, label = match.group(1), match.group(2)
         if key not in indexes:
@@ -654,6 +673,7 @@ def main():
     html = IMAGE.sub(inline_image, html)
     html = FONT.sub(inline_font, html)
     check_inlined_output(html, icon_links(source_html))
+    check_no_markup_in_attributes(html, "dist/agenting.html")
 
     leftover = TOKEN.findall(html)
     if leftover:

@@ -54,7 +54,11 @@
   let lastTrack = null;
   let focusAfterStep = false;
   let focusAfterMobileNav = false;
+  let pointerNav = false;
   let tabsWired = false;
+  /* The guide name lives once, in the page <title>; a slide title is prefixed
+     to it so the tab reads "Slide title · Guide name". */
+  const guideName = document.title.split(' · ')[0];
 
   function navItem(item, withDesc) {
     const [slideNumber, label, desc] = item;
@@ -324,7 +328,7 @@
       dom.kicker.append(span);
     });
     dom.count.textContent = `Slide ${twoDigit(current)} · ${total} slides`;
-    document.title = `${slide.dataset.title} · Your AI Subscription Can Do More`;
+    document.title = `${slide.dataset.title} · ${guideName}`;
     /* The deck changes in place, so one short live-region line is the only
        thing a screen reader hears; keep it to number and title. */
     if (dom.announce) dom.announce.textContent = `Slide ${twoDigit(current)} of ${total}: ${slide.dataset.title}`;
@@ -364,10 +368,13 @@
       deckCard.classList.add('is-entering');
     }
     /* A keyword link or route item disappears with the slide that held it, so
-       the title takes focus instead of the reader being dropped on <body>. */
-    const takeTitleFocus = focusAfterStep || focusAfterMobileNav || focusWasInOutgoingSlide || focusWasOnCard;
+       the title takes focus instead of the reader being dropped on <body>. A
+       pointer click chose its target, so it leaves focus where the reader put it. */
+    const lostFocusInSlide = focusWasInOutgoingSlide && !pointerNav;
+    const takeTitleFocus = focusAfterStep || focusAfterMobileNav || lostFocusInSlide || focusWasOnCard;
     focusAfterStep = false;
     focusAfterMobileNav = false;
+    pointerNav = false;
     if (takeTitleFocus && dom.title) dom.title.focus({ preventScroll: true });
   }
 
@@ -396,6 +403,7 @@
         focusAfterMobileNav = true;
         dom.mobileNav.open = false;
       }
+      pointerNav = event.detail > 0;
       window.Route.goTo(Number(navButton.dataset.go), null);
       return;
     }
@@ -425,6 +433,8 @@
        same slide would reset the inspector tab and scroll for nothing. */
     if (event.key === 'ArrowRight' && current < lastSlide) { event.preventDefault(); window.Route.goTo(current + 1, null); }
     if (event.key === 'ArrowLeft' && current > 0) { event.preventDefault(); window.Route.goTo(current - 1, null); }
+    /* The map is a sideways scroller: Home and End scroll it, not the deck. */
+    if (target && target.closest && target.closest('.concept-scroll')) return;
     if (event.key === 'Home' && current > 0) { event.preventDefault(); window.Route.goTo(0, null); }
     if (event.key === 'End' && current < lastSlide) { event.preventDefault(); window.Route.goTo(lastSlide, null); }
   });
