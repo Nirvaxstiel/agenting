@@ -245,6 +245,24 @@ a[href^="http"]:hover::before { transform: translate(1px, -1px); }
 .route-begin { min-height: 44px; padding: var(--s3) var(--s6); border-width: 2px; border-color: var(--accent-dark); background: var(--accent-dark); color: var(--ink-inverse); font-size: var(--fs-md); font-weight: var(--weight-bold); box-shadow: var(--shadow-hard-press); }
 .route-card .route-begin::after { background: var(--accent); }
 .route-card .route-begin:hover { border-color: var(--accent-dark); color: var(--ink-inverse); }
+/* Start block at the top of slide 00: the route strip runs full width above
+   the lane grid so its six steps stay readable. The cards keep the mini-card
+   look; the tag reads as a quiet kicker, the links stay plain inline refs. */
+.start-block .route-steps { margin-bottom: var(--s4); }
+.start-route-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); margin: 0 0 var(--s6); }
+.slide-content .start-map { margin: 0; color: var(--ink-3); font-size: var(--fs-sm); }
+.start-lanes { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--s4); margin: 0 0 var(--s5); }
+.start-lanes .mini-card { display: flex; flex-direction: column; }
+.slide-content .start-lanes .tag { color: var(--ink-4); }
+.slide-content .start-lanes p { margin: var(--s2) 0 0; color: var(--ink-3); font-size: var(--fs-base); }
+.slide-content .start-links { margin-top: auto; padding-top: var(--s3); color: var(--ink-2); font-size: var(--fs-sm); overflow-wrap: anywhere; }
+.slide-content .start-honesty { margin: var(--s5) 0 0; color: var(--ink-4); font-size: var(--fs-sm); }
+@media (max-width: 1120px) {
+  .start-lanes { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 760px) {
+  .start-lanes { grid-template-columns: 1fr; }
+}
 /* Component titles that open an article before any section heading are H2 in
    the outline (page H1 -> H2) while keeping the H3 title look: same size,
    accent ink and margins, no section divider rule. */

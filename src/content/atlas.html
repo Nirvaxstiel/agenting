@@ -1,32 +1,83 @@
 <article data-key="intro" data-tip="Defines what an agent is for this guide and shows {{num:interfaces}} interfaces that run the same ask, act and check loop." data-rail="Your AI subscription can do more" data-note="The problem we're solving" class="slide active" data-kicker="UNDERSTAND · START HERE" data-title="Your AI subscription can do more" data-subtitle="AI agents are everywhere. Understanding what you're actually using is still harder than it should be.">
-            <p class="lead">You want to try AI agents, but the entry point is confusing. People talk about these words as though everyone already knows how the pieces fit together: {{ref:model|models}}, {{ref:harness|harnesses}}, {{ref:tools|tools}}, {{ref:context|memory}}, {{ref:protocol|MCP}}, {{ref:delegation|subagents}}, {{ref:providers|gateways}}, {{ref:subscription-economics|subscriptions}}, {{ref:first-run-access|API keys}} and {{ref:delegation|swarms}}.</p>
+            <div class="route-card start-block">
+              <h2 class="sub-title">Start here</h2>
+              <p class="route-intro">Follow the route in order, or pick the sentence that sounds like you.</p>
+              <div class="route-steps" data-route-mount></div>
+              <div class="start-route-bar">
+                <button type="button" class="button route-begin" data-go="{{num:request}}">Begin the route <span aria-hidden="true">→</span></button>
+                <p class="start-map">or {{ref:whole-map|see the whole map}}</p>
+              </div>
+              <div class="start-lanes">
+                <div class="mini-card box box--md">
+                  <span class="tag">LEARN</span>
+                  <h3>What is an agent?</h3>
+                  <p>Plain words first. The words come next.</p>
+                  <p class="start-links">{{ref:model|model}} {{ref:harness|harness}} {{ref:tools|tools}}</p>
+                </div>
+                <div class="mini-card box box--md">
+                  <span class="tag">LEARN</span>
+                  <h3>What do I buy, and what does it cost?</h3>
+                  <p>Nothing is sold as an agent: you pick an app and how it reaches a model, and pay the provider.</p>
+                  <p class="start-links">{{ref:subscription-economics|subscription}} {{ref:providers|providers}} {{ref:convenience-cost|convenience cost}} {{ref:starting-point|starting point}}</p>
+                </div>
+                <div class="mini-card box box--md">
+                  <span class="tag">TASK</span>
+                  <h3>Is it safe: my files, my data, my money?</h3>
+                  <p>What leaves the machine, what may run, and what it costs.</p>
+                  <p class="start-links">{{ref:data-edges|data edges}} {{ref:where-text-goes|where text goes}} {{ref:safeguards|safeguards}} {{ref:review|review}}</p>
+                </div>
+                <div class="mini-card box box--md">
+                  <span class="tag">TASK</span>
+                  <h3>How do I set one up?</h3>
+                  <p>Install one app, connect a model, check it works, set the switches.</p>
+                  <p class="start-links">{{ref:first-run-install|install}} {{ref:first-run-access|access}} {{ref:first-run-verify|verify}} {{ref:first-run-settings|settings}}</p>
+                </div>
+                <div class="mini-card box box--md">
+                  <span class="tag">TASK</span>
+                  <h3>How do I use one? I have one job.</h3>
+                  <p>Give it a folder task and follow the work: inspect, classify, plan, review, execute.</p>
+                  <p class="start-links">{{ref:request|request}} {{ref:inspect|inspect}} {{ref:classify|classify}} {{ref:plan|plan}} {{ref:review|review}} {{ref:execute|execute}}</p>
+                </div>
+                <div class="mini-card box box--md">
+                  <span class="tag">TASK</span>
+                  <h3>Why did the demo work and mine didn't?</h3>
+                  <p>The normal path has interruptions: context, integrations, permissions, cost.</p>
+                  <p class="start-links">{{ref:obstacles|obstacles}} {{ref:context|context}} {{ref:capabilities|capabilities}} {{ref:protocol|protocol}}</p>
+                </div>
+                <div class="mini-card box box--md">
+                  <span class="tag">TASK</span>
+                  <h3>I don't want my data in the cloud.</h3>
+                  <p>What stays local and what a local model can run.</p>
+                  <p class="start-links">{{ref:run-local|run locally}} {{ref:what-model-is|what a model is}} {{ref:weights|weights}} {{ref:quantization|quantization}}</p>
+                </div>
+                <div class="mini-card box box--md">
+                  <span class="tag">LEARN</span>
+                  <h3>What is a model, really?</h3>
+                  <p>Weights, matrices, quantization, size.</p>
+                  <p class="start-links">{{ref:what-model-is|what a model is}} {{ref:weights|weights}} {{ref:matmul|matmul}} {{ref:quantization|quantization}} {{ref:size|size}} {{ref:whole-map|whole map}}</p>
+                </div>
+              </div>
+              <p class="start-honesty">No sign-up, no affiliate links, no product ranking. This page reads nothing on your computer.</p>
+            </div>
+            <p class="lead">You want to try AI agents. People use these words as though everyone already knows them: {{ref:model|models}}, {{ref:harness|harnesses}}, {{ref:tools|tools}}, {{ref:context|memory}}, {{ref:protocol|MCP}} and {{ref:delegation|subagents}}.</p>
             <div class="callout good" id="agent-definition">
               <h2 class="sub-title">First, what do we mean by “agent”?</h2>
-              <p><b>For this guide, an AI agent is a software system given an objective that uses a {{ref:model|model}} to help choose what to do, uses {{ref:tools|tools}} to act on its environment, observes the results, and decides what to do next.</b> It continues until the task is complete, blocked, stopped, or handed back to a person.</p>
+              <p><b>For this guide, an AI agent is a software system given an objective that uses a {{ref:model|model}} to choose what to do, uses {{ref:tools|tools}} to act on its environment, observes the results, and decides what to do next.</b> It continues until the task is complete, blocked, stopped, or handed back.</p>
               <p>It does not need consciousness or human-like independence. Here, <b>agency</b> means the practical ability to pursue an objective through decisions and actions.</p>
             </div>
             <div class="two-col">
-              <div class="mini-card box box--md"><span class="tag">THE SOFTWARE YOU OPEN</span><h2 class="sub-title">AI app</h2><p>The software you install and type into is the <b>AI app</b>. This guide says AI app for the software you open.</p></div>
-              <div class="mini-card box box--md"><span class="tag">THE MACHINERY INSIDE</span><h2 class="sub-title">Harness</h2><p>The same thing under a different name. Open the app and the <b>harness</b> is the machinery behind the window: it gathers the context, calls the model, reads the reply, checks permissions, runs the tools, and keeps state. People usually call this system an <b>agent</b>. A terminal interface, a command line and a desktop app are the same harness behind a different front end.</p></div>
-            </div>
-            <div class="route-card">
-              <span class="tag">THE ROUTE</span>
-              <h2 class="sub-title">The steps in order</h2>
-              <p class="route-intro">The rest of this track explains each one.</p>
-              <div class="route-steps" data-route-mount></div>
-              <button type="button" class="button route-begin" data-go="{{num:request}}">Begin the route <span aria-hidden="true">→</span></button>
+              <div class="mini-card box box--md"><span class="tag">THE SOFTWARE YOU OPEN</span><h2 class="sub-title">AI app</h2><p>The software you install and type into is the <b>AI app</b>. This guide uses AI app for it.</p></div>
+              <div class="mini-card box box--md"><span class="tag">THE MACHINERY INSIDE</span><h2 class="sub-title">Harness</h2><p>Open the app and the <b>harness</b> is the machinery behind the window: it gathers the context, calls the model, reads the reply, checks permissions, runs the tools, and keeps state. A terminal, a command line and a desktop app are the same harness behind different front ends.</p></div>
             </div>
             <p>If you already read code: here is the shape of a working agent, {{ref:bare-bones|a Python script}} of about ten lines. That is all an agent is, and all it is required to be.</p>
-            <p>This guide is for someone who wants one ordinary task done and is willing to learn the vocabulary. It assumes a computer you can install software on, an afternoon to read, and that you will check the result yourself.</p>
             <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Track</th><th>What it does</th></tr></thead><tbody>
               <tr><td data-label="Track">Understand</td><td data-label="What it does">Names the parts in one folder.</td></tr>
               <tr><td data-label="Track">Build</td><td data-label="What it does">Writes the agent described above, in code.</td></tr>
               <tr><td data-label="Track">Run locally</td><td data-label="What it does">Opens the model file.</td></tr>
             </tbody></table></div>
             <p class="caption">Each track stands alone. The whole map at the end is the index that ties them together, not a track.</p>
-            <div class="callout good"><p><b>The question this guide answers:</b> what has to exist between a request from a person and a useful change in the world?</p></div>
             <h2>Places an agent can show up</h2>
-            <p>Each can do the same job. They differ in where you type, where the work runs, and what you review afterwards. None is more an agent than another: an agent is a program that keeps asking, acting and checking, not a kind of window. The data model used later in the guide follows your local copy: in the hosted interfaces above, channel, repository or workspace content is processed on that platform's infrastructure under its terms, not in a folder on your computer.</p>
+            <p>They differ in where you type, where the work runs, and what you review afterwards. Hosted interfaces above process that platform's content under its terms, not in a folder on your computer.</p>
             <div class="iface-grid">
               <figure class="iface box box--md">
                 <pre class="iface-code" data-lang="python">while True:
@@ -35,42 +86,41 @@
     if decision["action"] == "done":
         break
     result = TOOLS[decision["action"]](**fields)</pre>
-                <figcaption><b>A script you run</b><span>A file, a loop and a model call. No window. Build takes this shape apart.</span><button class="button button--accent" type="button" data-go="{{num:whole-program}}">Open {{slide:whole-program}}</button></figcaption>
+                <figcaption><b>A script you run</b><span>A file, a loop and a model call. Build takes this shape apart.</span><button class="button button--accent" type="button" data-go="{{num:whole-program}}">Open {{slide:whole-program}}</button></figcaption>
               </figure>
               <figure class="iface box box--md">
                 <img src="assets/interfaces/terminal-codex-cli.webp" alt="A terminal window running Codex CLI: a prompt, an inline diff of a Python file, a test run and a passing result." loading="lazy">
-                <figcaption><b>A terminal: Codex CLI</b><span>Prompt, marked changes and output in one text stream. Work happens on your machine.</span><a href="https://github.com/openai/codex" target="_blank" rel="noopener">Source: openai/codex</a></figcaption>
+                <figcaption><b>A terminal: Codex CLI</b><span>Prompt, marked changes and output in one text stream.</span><a href="https://github.com/openai/codex" target="_blank" rel="noopener">Source: openai/codex</a></figcaption>
               </figure>
               <figure class="iface box box--md">
                 <img src="assets/interfaces/editor-vscode-copilot.webp" alt="A VS Code window with a web app open in the integrated browser and a chat panel on the right showing an agent session with completed steps and one changed file." loading="lazy">
-                <figcaption><b>An editor panel: VS Code with Copilot</b><span>An agent panel beside your editor. Changes arrive as marked lines you can review.</span><a href="https://code.visualstudio.com/docs/agents/quickstart" target="_blank" rel="noopener">Source: Microsoft docs</a></figcaption>
+                <figcaption><b>An editor panel: VS Code with Copilot</b><span>An agent panel beside your editor, with changes as marked lines.</span><a href="https://code.visualstudio.com/docs/agents/quickstart" target="_blank" rel="noopener">Source: Microsoft docs</a></figcaption>
               </figure>
               <figure class="iface box box--md">
                 <img src="assets/interfaces/desktop-codex-app.webp" alt="A desktop application window with a sidebar of threads and a conversation pane showing a request and an agent reply." loading="lazy">
-                <figcaption><b>A desktop app: Codex in the ChatGPT desktop app</b><span>A sidebar of threads and a conversation pane. The same loop with a window around it.</span><a href="https://openai.com/codex/" target="_blank" rel="noopener">Source: OpenAI</a></figcaption>
+                <figcaption><b>A desktop app: Codex in the ChatGPT desktop app</b><span>A sidebar of threads and a conversation pane. The same loop in a window.</span><a href="https://openai.com/codex/" target="_blank" rel="noopener">Source: OpenAI</a></figcaption>
               </figure>
               <figure class="iface box box--md">
                 <img src="assets/interfaces/chat-claude-slack.webp" alt="A Slack thread where a user mentions an assistant and it replies with a checklist of steps it ran and a link to open the session." loading="lazy">
-                <figcaption><b>A chat app: Claude in Slack</b><span>An agent connected to a Slack workspace: it reads allowed channels and posts what it did.</span><a href="https://claude.com/product/tag" target="_blank" rel="noopener">Source: Anthropic</a></figcaption>
+                <figcaption><b>A chat app: Claude in Slack</b><span>An agent in a Slack workspace: it reads allowed channels and posts what it did.</span><a href="https://claude.com/product/tag" target="_blank" rel="noopener">Source: Anthropic</a></figcaption>
               </figure>
               <figure class="iface box box--md">
                 <img src="assets/interfaces/cloud-copilot-app.webp" alt="A desktop session and a phone showing the same agent session, with the phone saying it is connected to the session." loading="lazy">
-                <figcaption><b>A cloud session: GitHub Copilot app</b><span>The same <span class="kw">session</span> (one task the agent is working on) on desktop and phone: work is not tied to the window.</span><a href="https://github.com/features/copilot" target="_blank" rel="noopener">Source: GitHub</a></figcaption>
+                <figcaption><b>A cloud session: GitHub Copilot app</b><span>The same <span class="kw">session</span> (one task the agent is working on) on desktop and phone.</span><a href="https://github.com/features/copilot" target="_blank" rel="noopener">Source: GitHub</a></figcaption>
               </figure>
               <figure class="iface box box--md">
                 <img src="assets/interfaces/platform-github-issue.webp" alt="A GitHub issue page with a New session menu open, offering to start an agent session from the issue." loading="lazy">
-                <figcaption><b>A platform: a GitHub issue</b><span>A session started from a GitHub issue. It runs against that project, not a folder on your laptop.</span><a href="https://github.com/features/copilot" target="_blank" rel="noopener">Source: GitHub</a></figcaption>
+                <figcaption><b>A platform: a GitHub issue</b><span>A session started from a GitHub issue. It runs against that project, not a local folder.</span><a href="https://github.com/features/copilot" target="_blank" rel="noopener">Source: GitHub</a></figcaption>
               </figure>
             </div>
-            <p class="caption">Screenshots as of December 2026. All {{num:interfaces}} run the same loop shown above.</p>
+            <p class="caption">Screenshots as of December 2026. All {{num:interfaces}} run the same loop.</p>
             <h2>What you should get out of it</h2>
             <div class="steps">
-              <div class="step-row box box--md"><span class="step-no">01</span><div><p>Understand what an AI model does, and what it does not do.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">02</span><div><p>Understand the AI app that connects a model to tools and real work.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">03</span><div><p>Recognize where context, memory, permissions, and {{ref:delegation|orchestration}} fit.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">04</span><div><p>Make a sensible choice about what to install, subscribe to, or connect.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">01</span><div><p>What an AI model does, and does not do.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">02</span><div><p>The AI app that connects a model to tools and real work.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">03</span><div><p>Where context, memory, permissions, and {{ref:delegation|orchestration}} fit.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">04</span><div><p>A sensible choice about what to install, subscribe to, or connect.</p></div></div>
             </div>
-            <p>The running example shows why the pieces become necessary. You do not need to be a developer: ordinary computer tasks come first, and technical terms appear only when they help.</p>
           </article>
 
 <article data-key="request" data-tip="Sets out the messy folder task and the four acceptance checks that define a good outcome." data-rail="Your first agent task" data-note="Organize a messy folder" class="slide" data-kicker="UNDERSTAND · THE REQUEST" data-title="Your first agent task: organize a messy folder" data-subtitle="A folder you already want sorted, with no software terms until the task needs one.">
