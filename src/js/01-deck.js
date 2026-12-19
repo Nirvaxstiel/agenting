@@ -31,12 +31,89 @@
   const dom = {
     title: byId('slideTitle'), subtitle: byId('slideSubtitle'), kicker: byId('slideKicker'), count: byId('slideCount'), announce: byId('slideAnnounce'),
     prev: byId('prevBtn'), next: byId('nextBtn'),
+    pathName: byId('pathName'), pathList: byId('pathList'), pathSwitch: document.querySelector('.path-switch'),
     caseTitle: byId('caseTitle'), caseNote: byId('caseNote'), caseStatus: byId('caseStatus'), phaseTrack: byId('phaseTrack'), phaseCurrent: byId('phaseCurrent'),
     railGroups: byId('railGroups'), mobileList: byId('mobileNavList'), mobileNav: byId('mobileNav'), mobileSummary: byId('mobileNavSummary'),
     related: byId('relatedList'), roadblocks: byId('roadblockList'), roadblockDetail: byId('roadblockDetail'), stateList: byId('stateList'),
   };
 
   let current = 0;
+  /* The path is the Next/Prev order; numbers stay as pagination. */
+  const PATH_KEY = 'agenting.path';
+  const allPaths = () => window.DECK_PATHS || [];
+  const pathById = (id) => allPaths().find((path) => path.id === id) || null;
+  function storedPath() {
+    try { return localStorage.getItem(PATH_KEY) || null; } catch (error) { return null; }
+  }
+  function persistPath(id) {
+    try { localStorage.setItem(PATH_KEY, id); } catch (error) { /* the choice still holds for this page view */ }
+  }
+  let activePath = 'whole';
+  const chosenPath = storedPath();
+  if (chosenPath && pathById(chosenPath)) activePath = chosenPath;
+
+  function navState(slideNumber) {
+    const onWhole = { prevDisabled: slideNumber === 0, prevLabel: '← Previous', nextDisabled: slideNumber === lastSlide, nextLabel: slideNumber === lastSlide ? 'You are at the end' : 'Next →' };
+    const path = activePath === 'whole' ? null : pathById(activePath);
+    if (!path || !Array.isArray(path.items) || !path.items.length) return onWhole;
+    const items = path.items;
+    const position = items.indexOf(slideNumber);
+    if (position === -1) return { prevDisabled: false, prevLabel: '← Previous', nextDisabled: false, nextLabel: 'Next →' };
+    const atFirst = position === 0;
+    const atLast = position === items.length - 1;
+    return {
+      prevDisabled: atFirst && slideNumber === 0,
+      prevLabel: atFirst && slideNumber !== 0 ? 'Back to the start' : '← Previous',
+      nextDisabled: false,
+      nextLabel: atLast ? 'Back to the start' : 'Next →',
+    };
+  }
+
+  function applyNavState(slideNumber) {
+    const state = navState(slideNumber);
+    if (dom.prev) { dom.prev.disabled = state.prevDisabled; dom.prev.textContent = state.prevLabel; }
+    if (dom.next) { dom.next.disabled = state.nextDisabled; dom.next.textContent = state.nextLabel; }
+    document.querySelectorAll('[data-step]').forEach((button) => {
+      const delta = Number(button.dataset.step);
+      if (delta < 0) { button.disabled = state.prevDisabled; button.textContent = state.prevLabel; }
+      else { button.disabled = state.nextDisabled; button.textContent = state.nextLabel; }
+    });
+  }
+
+  function renderPath() {
+    const active = pathById(activePath);
+    if (dom.pathName) dom.pathName.textContent = active ? active.name : 'The whole guide';
+    if (!dom.pathList) return;
+    dom.pathList.replaceChildren();
+    allPaths().forEach((path) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'path-option';
+      const name = document.createElement('strong');
+      name.textContent = path.name;
+      const sentence = document.createElement('span');
+      sentence.textContent = path.sentence;
+      button.append(name, sentence);
+      if (path.id === activePath) button.setAttribute('aria-current', 'true');
+      button.addEventListener('click', () => {
+        if (!setPath(path.id)) return;
+        const first = path.items && path.items.length ? path.items[0] : 0;
+        window.Route.goTo(first, null);
+        if (dom.pathSwitch) dom.pathSwitch.open = false;
+      });
+      dom.pathList.append(button);
+    });
+  }
+
+  function setPath(id) {
+    const path = pathById(id);
+    if (!path) return false;
+    activePath = path.id;
+    persistPath(activePath);
+    renderPath();
+    applyNavState(current);
+    return true;
+  }
 
   function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -332,17 +409,7 @@
     /* The deck changes in place, so one short live-region line is the only
        thing a screen reader hears; keep it to number and title. */
     if (dom.announce) dom.announce.textContent = `Slide ${twoDigit(current)} of ${total}: ${slide.dataset.title}`;
-    dom.prev.disabled = current === 0;
-    dom.next.disabled = current === lastSlide;
-    dom.next.textContent = current === lastSlide ? 'You are at the end' : 'Next →';
-    document.querySelectorAll('[data-step]').forEach((button) => {
-      const delta = Number(button.dataset.step);
-      if (delta < 0) button.disabled = current === 0;
-      else {
-        button.disabled = current === lastSlide;
-        button.textContent = current === lastSlide ? 'You are at the end' : 'Next →';
-      }
-    });
+    applyNavState(current);
     document.querySelectorAll('.nav-item').forEach((button) => {
       if (Number(button.dataset.go) === current) button.setAttribute('aria-current', 'step');
       else button.removeAttribute('aria-current');
@@ -380,10 +447,23 @@
 
   function step(delta) {
     focusAfterStep = true;
-    window.Route.goTo(current + delta, null);
+    const path = activePath === 'whole' ? null : pathById(activePath);
+    if (!path || !Array.isArray(path.items) || !path.items.length) {
+      window.Route.goTo(current + delta, null);
+      return;
+    }
+    const items = path.items;
+    const position = items.indexOf(current);
+    let target;
+    if (position === -1) target = items[0];
+    else if (delta > 0) target = position < items.length - 1 ? items[position + 1] : 0;
+    else target = position > 0 ? items[position - 1] : 0;
+    window.Route.goTo(target, null);
   }
 
   renderNav();
+  renderPath();
+  applyNavState(current);
   selectPanel('related');
   document.addEventListener('DOMContentLoaded', () => selectPanel(currentPanel));
   dom.mobileNav.addEventListener('toggle', () => {
@@ -391,6 +471,13 @@
     revealActiveNav();
     window.requestAnimationFrame(revealActiveNav);
   });
+
+  /* A start card names the path it stands for; record it before the link's
+     own navigation runs, so the next/prev order follows the card. */
+  document.addEventListener('click', (event) => {
+    const holder = event.target && event.target.closest ? event.target.closest('[data-path]') : null;
+    if (holder && holder.dataset.path) setPath(holder.dataset.path);
+  }, true);
 
   document.addEventListener('click', (event) => {
     const stepButton = event.target.closest('[data-step]');
@@ -431,8 +518,8 @@
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
     /* At the first or last slide there is nowhere to go: re-rendering the
        same slide would reset the inspector tab and scroll for nothing. */
-    if (event.key === 'ArrowRight' && current < lastSlide) { event.preventDefault(); window.Route.goTo(current + 1, null); }
-    if (event.key === 'ArrowLeft' && current > 0) { event.preventDefault(); window.Route.goTo(current - 1, null); }
+    if (event.key === 'ArrowRight' && !navState(current).nextDisabled) { event.preventDefault(); step(1); }
+    if (event.key === 'ArrowLeft' && !navState(current).prevDisabled) { event.preventDefault(); step(-1); }
     /* The map is a sideways scroller: Home and End scroll it, not the deck. */
     if (target && target.closest && target.closest('.concept-scroll')) return;
     if (event.key === 'Home' && current > 0) { event.preventDefault(); window.Route.goTo(0, null); }
@@ -443,5 +530,7 @@
     slides, go, selectPanel, escapeHtml, trackLabel, openRoadblock, pad: twoDigit,
     refsFor, labelOfSlide, numberForKey: (key) => numberByKey[key],
     current: () => current,
+    path: () => activePath,
+    setPath,
   };
 })();
