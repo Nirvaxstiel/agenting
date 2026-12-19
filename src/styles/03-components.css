@@ -70,7 +70,7 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
    the box on purpose. */
 .step-row .tick { position: relative; display: inline-block; flex: none; width: .95em; height: .95em; margin-top: .32em; border: 2px solid var(--accent-dark); background: var(--surface); font-size: inherit; line-height: 1; pointer-events: none; user-select: none; }
 .step-row .tick--done::after { content: ""; position: absolute; left: .28em; top: -.3em; width: .46em; height: .92em; border-right: 3px solid var(--accent-dark); border-bottom: 3px solid var(--accent-dark); transform: rotate(38deg); }
-.diagram { --diagram-cols: minmax(0,1fr) 1.6rem minmax(0,1fr) 1.6rem minmax(0,1fr); display: grid; grid-template-columns: minmax(0,1fr); gap: 1.15rem; margin: var(--s6) 0; padding: var(--s7); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-soft); }
+.diagram { --diagram-cols: minmax(0,1fr) 1.6rem minmax(0,1fr) 1.6rem minmax(0,1fr); display: grid; grid-template-columns: minmax(0,1fr); gap: 1.6rem; margin: var(--s6) 0; padding: var(--s7); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-soft); }
 .diagram.cols-2 { --diagram-cols: minmax(0,1fr) 1.6rem minmax(0,1fr); }
 /* A box nested in a branch sits centred under its label (the model inside
    the inference engine). */
@@ -87,7 +87,7 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .diagram-fan > .arrow { justify-self: center; }
 .diagram .branch-grid { margin: 0; }
 .diagram-key { margin: var(--s3) 0 var(--s5); color: var(--ink-4); font-size: var(--fs-sm); }
-.diagram-box { width: 100%; max-width: 240px; min-width: 0; min-height: 88px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .18rem; padding: var(--s5) var(--s6); border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); text-align: center; }
+.diagram-box { width: 100%; max-width: 240px; min-width: 0; min-height: 96px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .3rem; padding: var(--s6) var(--s6); border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); text-align: center; }
 .diagram-box strong { font-size: var(--fs-md); }
 .diagram-box.emphasis { border: 1px solid var(--accent); background: var(--select); }
 .diagram-box.emphasis span { color: var(--ink-3); }
@@ -126,7 +126,7 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
      ring on interaction. */
 .slide-content .kw { color: var(--accent-dark); font-weight: var(--weight-semibold); }
 .slide-content .kw.ref { text-decoration: underline; text-decoration-color: var(--marker); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-.pill-row { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s4) 0; }
+.pill-row { display: flex; flex-wrap: wrap; gap: var(--s3); margin: var(--s5) 0; }
 .pill { display: inline-flex; align-items: center; gap: var(--s1); padding: var(--s1) var(--s3); color: var(--ink-3); font-size: var(--fs-xs); font-weight: var(--weight-semibold); }
 .pill.active { border-color: var(--select-line); background: var(--select); color: var(--accent-dark); }
 .pill.fallback { border-color: var(--warning-border); background: var(--warning-soft); color: var(--warning-ink); }
@@ -202,9 +202,9 @@ td { color: var(--ink-3); }
 /* The in-prose jump button: one look for the code-block anchor (.script-ref)
    and the slide jump. Accent text on the shared .button shell. */
 .button--accent, .script-ref a { padding: var(--s1) var(--s4); color: var(--accent-dark); font-size: var(--fs-md); font-weight: var(--weight-bold); }
-.branch-grid { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: var(--s4); margin: var(--s6) 0; }
-.branch { padding: var(--s5); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
-.branch strong { display: block; margin-bottom: .2rem; font-size: var(--fs-lg); }
+.branch-grid { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: var(--s5); margin: var(--s6) 0; }
+.branch { padding: var(--s6); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+.branch strong { display: block; margin-bottom: .35rem; font-size: var(--fs-lg); }
 
 /* Interface strip on slide 00: real screenshots of the same loop in different windows. */
 .iface-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); margin: var(--s5) 0 var(--s4); align-items: start; }
