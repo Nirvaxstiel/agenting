@@ -31,7 +31,7 @@ while STATE["step"] < 10:                          # a limit, so it can stop
 </article>
 
 <article data-key="whole-program" data-tip="The whole program is the complete teaching script, shown before each part is built. It uses a placeholder provider address and a mock file tool." data-rail="The whole program" data-note="Read the script before the pieces" class="slide" data-kicker="BUILD · THE WHOLE PROGRAM" data-title="The whole program, before the pieces" data-subtitle="{{Word:script-lines}} lines that call a model, run a tool and loop. The shape comes first. Every part is then built on its own.">
-  <p class="lead">This is the finished <span class="kw">script</span>. You are not expected to understand every line yet. This track needs no app from the First run. You only need Python, which {{ref:hello|the hello world slide}} shows you how to install.</p>
+  <p class="lead">This is the finished <span class="kw">script</span>, and you are not expected to understand every line yet. This track needs no app from the First run, only Python, which {{ref:hello|the hello world slide}} shows you how to install.</p>
   <p>It is a lesson script: the provider address is a placeholder and the file tool is a mock, so it shows the whole shape without an account or a real folder.</p>
   <p>Read it for the shape: three <span class="kw">functions</span> at the top, a list of {{ref:tools|tools}}, and a {{ref:loop|loop}} at the bottom that asks, decides, acts and reports. Nothing in this track is required to use an agent-harness. Everything from Understand stands on its own if you stop here.</p>
 <p class="code-legend">Shaded lines open the lesson that explains them: click a line, or hover one to preview it first.</p>
@@ -124,7 +124,7 @@ Looking at Downloads</pre></div>
     <div class="mini-card box box--md"><span class="tag">A FILE</span><h3>Instructions, written down</h3><p>Plain text. You can open it in any editor, read it, change it, and run it again.</p></div>
     <div class="mini-card box box--md"><span class="tag">AN ORDER</span><h3>Top to bottom</h3><p>Line two runs after line one. Order is part of the meaning, not a formatting preference.</p></div>
   </div>
-  <div class="callout"><h3>What this has to do with the agent-harness</h3><p>The {{ref:harness|agent-harness}} is also a program: a file of instructions run in order. One of those instructions asks a language {{ref:model|model}} for text. The rest decide what to do with the answer. Nothing about the harness is outside this model of the world.</p></div>
+  <div class="callout"><h3>What this has to do with the agent-harness</h3><p>The {{ref:harness|agent-harness}} is also a program: a file of instructions run in order. One of those instructions asks a language {{ref:model|model}} for text, and the rest decide what to do with the answer. Nothing about the harness is outside this model of the world.</p></div>
   <div class="callout warning"><p><b>The computer does what you wrote, not what you meant.</b> A missing quote, a wrong name, a line in the wrong place: each is an error the interpreter reports or, worse, a different behavior it silently carries out. Reading carefully is the skill.</p></div>
   <h2>Before you type it: Python on Windows</h2>
   <p>To run the lines above yourself, install Python from <a href="https://www.python.org/" target="_blank" rel="noopener">python.org</a>. Download the official Windows installer, run it, and tick the box that adds Python to your PATH on the first screen. Then open a terminal and check the version with <code class="inline-code box box--xs box--soft">python --version</code>.</p>
@@ -440,7 +440,7 @@ else:
     <div class="code-line is-focus"><span class="code-text">    MESSAGES.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: reply})</span><span class="code-note">Keep the model reply so the history reads in order.</span></div>
     <div class="code-line is-focus"><span class="code-text">    MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: json.dumps(result)})</span><span class="code-note">The result goes back in. The next turn starts here.</span></div>
   </div>
-  <div class="callout"><p><b>Read it as five steps.</b> Ask the {{ref:model|model}}. Read the reply. Decide whether to act. Act. Report what happened. Then do it again. The short mnemonic from the start of the guide, ask, act and check, is the same loop seen at a wider zoom.</p></div>
+  <div class="callout"><p><b>Read it as five steps.</b> Ask the {{ref:model|model}}, read the reply, decide whether to act, act, and report what happened. Then do it again. The short mnemonic from the start of the guide, ask, act and check, is the same loop seen at a wider zoom.</p></div>
   <div class="mini-card box box--md"><span class="tag">HOW TO READ THESE LINES</span><h2 class="subhead">Python shapes in this script</h2>
     <p><b>A dictionary</b> is a lookup from a name to a value: <code class="inline-code box box--xs box--soft">TOOLS</code> maps each action name to the function that does it.</p>
     <p><b><code class="inline-code box box--xs box--soft">**fields</code></b> unpacks a dictionary into named arguments: <code class="inline-code box box--xs box--soft">TOOLS[wanted](**fields)</code> calls a tool with the fields as its arguments. If the model added a field the function does not accept, that call raises <code class="inline-code box box--xs box--soft">TypeError</code>. The <code class="inline-code box box--xs box--soft">try</code> and <code class="inline-code box box--xs box--soft">except</code> around it turn that into an error result the model reads on the next turn.</p>
@@ -487,10 +487,10 @@ else:
     <div class="diagram-return"><span class="arrow">↩</span><span>The {{ref:loop|loop}} from {{ref:loop|the finished loop slide}} covers <b>Inspect, Act and Verify</b>. <b>Classify, Plan and Review</b> are small additions you make around it.</span></div>
   </div>
   <div class="three-col">
-    <div class="mini-card box box--md"><span class="tag">INSPECT</span><h2 class="subhead">list_folder, a tool</h2><p>Returns the names in the folder. In the walkthrough it is a two-file mock. A real one lists the folder's {{word:files}} files.</p><p>Reads {{ref:inspect|metadata}} first. Cheap, and nothing leaves the machine.</p></div>
-    <div class="mini-card box box--md"><span class="tag">CLASSIFY</span><h2 class="subhead">The model's reply</h2><p>Constrained to a small set of labels. It can be confidently wrong. Keep a <code class="inline-code box box--xs box--soft">review</code> label instead of forcing a guess.</p></div>
+    <div class="mini-card box box--md"><span class="tag">INSPECT</span><h2 class="subhead">list_folder, a tool</h2><p>Returns the names in the folder. In the walkthrough it is a two-file mock, and a real one lists the folder's {{word:files}} files.</p><p>Reads {{ref:inspect|metadata}} first: cheap, and nothing leaves the machine.</p></div>
+    <div class="mini-card box box--md"><span class="tag">CLASSIFY</span><h2 class="subhead">The model's reply</h2><p>Constrained to a small set of labels, so it can be confidently wrong. Keep a <code class="inline-code box box--xs box--soft">review</code> label instead of forcing a guess.</p></div>
     <div class="mini-card box box--md"><span class="tag">PLAN</span><h2 class="subhead">A list of actions</h2><p>A reply containing a list of actions. Validate the whole list before running any of it.</p></div>
-    <div class="mini-card box box--md"><span class="tag">REVIEW</span><h2 class="subhead">A human at the keyboard</h2><p>Print the plan, then read one line from the keyboard. This is the call you would add. It is a function call, not a prompt. The answer comes from the person at the keyboard, not from the model.</p></div>
+    <div class="mini-card box box--md"><span class="tag">REVIEW</span><h2 class="subhead">A human at the keyboard</h2><p>Print the plan, then read one line from the keyboard. This is the call you would add: a function call, not a prompt, because the answer comes from the person at the keyboard, not from the model.</p></div>
     <div class="mini-card box box--md"><span class="tag">ACT</span><h2 class="subhead">move_file, with checks</h2><p>With the checks from {{ref:mock-tool|the mock tool slide}}: name listed, inside the base folder, destination free. Refuse an unlisted name or a path outside the folder. Refuse to overwrite. Never delete.</p></div>
     <div class="mini-card box box--md"><span class="tag">VERIFY</span><h2 class="subhead">list_folder, again</h2><p>Call <code class="inline-code box box--xs box--soft">list_folder</code> again afterwards. Do not accept the model's claim that it worked.</p></div>
   </div>
@@ -535,7 +535,7 @@ invoice_042.pdf</pre></div>
     <div class="mini-card box box--md"><span class="tag">WHAT THE COMMAND LINE IS GOOD FOR HERE</span><h3>One call per action</h3><p>Easy to log, easy to allow-list, easy to run with limited permissions, cheap per step.</p></div>
     <div class="mini-card box box--md"><span class="tag">WHAT IT IS NOT</span><h3>Safe by default</h3><p><code class="inline-code box box--xs box--soft">rm -rf</code> deletes files with no confirmation, and an agent-harness that can run commands can make that mistake. A {{ref:safeguards|permission layer}} is not optional if the tool can delete.</p></div>
   </div>
-  <div class="callout warning"><p><b>The commands differ by system.</b> In PowerShell, <code class="inline-code box box--xs box--soft">ls</code> works as an alias. If a command "is not found", that is the usual reason.</p></div>
+  <div class="callout warning"><p><b>The commands differ by system.</b> In PowerShell, <code class="inline-code box box--xs box--soft">ls</code> works as an alias, which is the usual reason a command "is not found".</p></div>
   <div class="callout good"><p>You can learn the {{ref:loop|loop}} in an afternoon, and the fundamentals do not expire when a product changes its interface. That is a cheaper thing to own than fluency in one vendor's buttons.</p></div>
 </article>
 
@@ -555,7 +555,7 @@ invoice_042.pdf</pre></div>
   </div>
   <p>{{ref:protocol|The protocol slide}} covers why this becomes a {{ref:protocol|standard}}.</p>
   <div class="two-col">
-    <div class="mini-card box box--md"><span class="tag">WHAT THE MODEL SEES</span><h2 class="subhead">A list of tool descriptions</h2><p>Names, what each does, and what inputs it takes. It chooses from that list. It never sees your token.</p></div>
+    <div class="mini-card box box--md"><span class="tag">WHAT THE MODEL SEES</span><h2 class="subhead">A list of tool descriptions</h2><p>Names, what each does, and what inputs it takes. It chooses from that list and never sees your token.</p></div>
     <div class="mini-card box box--md"><span class="tag">WHAT THE CONNECTOR HOLDS</span><h2 class="subhead">The credential</h2><p>A token, an OAuth grant, a client secret. Whoever holds it can do what it allows.</p></div>
   </div>
   <div class="callout stop"><p><b>The {{ref:providers|token}} is the authority.</b> A token scoped to one folder can read one folder. A token scoped to an entire account can read an entire account. Scope it as narrowly as the task needs, and if the connector asks for read access you do not need, that is the moment to stop and read why.</p></div>
@@ -606,7 +606,7 @@ invoice_042.pdf</pre></div>
     <div class="step-row layer-row box box--md"><span class="step-no">1</span><div><h2 class="subhead">Cap the {{ref:loop|loop}}</h2><p>Count the iterations and stop at ten. A {{ref:model|model}} that never says "done" then costs you ten calls, not a weekend.</p></div></div>
     <div class="step-row layer-row box box--md"><span class="step-no">2</span><div><h2 class="subhead">Allow-list and path checks</h2><p>The checks you built on {{ref:tool-request|the tool request slide}} and {{ref:mock-tool|the mock tool slide}}: only listed tools, listed files, and destinations inside the folder.</p></div></div>
     <div class="step-row layer-row box box--md"><span class="step-no">3</span><div><h2 class="subhead">Redact before you send</h2><p>Patterns for email addresses, card numbers, long digit strings. Replace them with a placeholder, and accept that a pattern will miss things.</p></div></div>
-    <div class="step-row layer-row box box--md"><span class="step-no">4</span><div><h2 class="subhead">Scope the credential</h2><p>Read-only if read-only is enough. One folder rather than an account. A separate key for the agent-harness rather than your personal one.</p></div></div>
+    <div class="step-row layer-row box box--md"><span class="step-no">4</span><div><h2 class="subhead">Scope the credential</h2><p>Read-only if read-only is enough, one folder rather than an account, and a separate key for the agent-harness rather than your personal one.</p></div></div>
     <div class="step-row layer-row box box--md"><span class="step-no">5</span><div><h2 class="subhead">Put the command in a sandbox</h2><p>The operating system limits what a running command can touch, so a mistake stays inside a limited area. It is distinct from the approval prompt (which asks you before a command runs) and the allow and deny rule (which decides which commands may run at all). In some harnesses it is off until you enable it. It reduces accidents; it is not a guarantee.</p></div></div>
     <div class="step-row layer-row box box--md"><span class="step-no">6</span><div><h2 class="subhead">Put a human at the door</h2><p>Print the plan and read one line from the keyboard before anything irreversible. One <code class="inline-code box box--xs box--soft">input</code> call, as on {{ref:folder-loop|the folder loop slide}}. The answer comes from the person, not from the model.</p></div></div>
   </div>
@@ -674,7 +674,7 @@ invoice_042.pdf</pre></div>
   <p>A skill is a reusable package of {{ref:where-text-goes|instructions}} and procedures, plus optional scripts and reference files. It adds no {{ref:model|model}}, no agent-harness and no tool. It changes how an existing agent-harness approaches a class of task.</p>
   <p>Skills are usually written in Markdown, plain text that people and models both read: a <code class="inline-code box box--xs box--soft">SKILL.md</code> file with a name, a short description and the instructions, and optional scripts or reference files beside it. The agent-harness finds them by convention, for example a folder such as <code class="inline-code box box--xs box--soft">skills/&lt;name&gt;/</code>, filenames the harness reads, or a text search with a tool like <code class="inline-code box box--xs box--soft">grep</code>.</p>
   <p>Loading is staged using {{ref:capabilities|progressive disclosure}}.</p>
-  <p>A skill is not a smaller agent-harness. It carries task knowledge. The agent-harness is the system that pursues the objective.</p>
+  <p>A skill is not a smaller agent-harness: it carries task knowledge, while the agent-harness is the system that pursues the objective.</p>
   <div class="callout warning"><p><b>A skill is text supplied in context.</b> Instructions you did not write are still untrusted input, the prompt injection case named on {{ref:review|the review slide}}: text from outside that tries to steer the model, whether it arrives in a skill, a project file or a tool result. A skill that ships scripts asks you to trust code. A script is still a resource the harness has to permit and run, so the layers on {{ref:safeguards|the safeguards slide}} apply.</p></div>
   <div class="callout good"><p><b>Nothing in the loop changed.</b> The {{ref:loop|loop}} from {{ref:loop|the finished loop slide}} runs whichever tool is in its list, and {{ref:services|the external capabilities slide}} shows why every tool has the same shape.</p></div>
   <p>A <span class="kw">project file</span> such as CLAUDE.md or AGENTS.md is a plain text file the project leaves for the agent-harness to read before it starts.</p>
@@ -695,7 +695,7 @@ invoice_042.pdf</pre></div>
     <tr><td data-label="Kind of input">Retrieved documents</td><td data-label="Where it lands">A user turn, from the search or retrieval step</td><td data-label="Who writes it">Your program</td></tr>
   </tbody></table></div>
   <p>Products name and arrange these differently. The list keeps the same shape.</p>
-  <div class="callout warning"><p><b>The roles label who wrote a message. They do not make its text trusted.</b> Prompt injection does not care which role carries it. {{ref:tool-result|The tool result slide}} made the same point about tool results.</p></div>
+  <div class="callout warning"><p><b>The roles label who wrote a message, and they do not make its text trusted.</b> Prompt injection does not care which role carries it, and {{ref:tool-result|the tool result slide}} made the same point about tool results.</p></div>
   <div class="callout good"><p><b>Everything in the list goes to the model provider on every call.</b> That includes project files, loaded skills, retrieved memory notes and tool results, so those leave your machine with the request, not only the question you typed. {{ref:data-edges|What leaves your machine}} lists the boundaries.</p></div>
 </article>
 
@@ -737,7 +737,7 @@ turn 4   9 messages   the reply says done; the loop stops</pre></div>
   <p class="lead">You gave the same detailed instructions last week: rename these files, move the ones with a date, leave the scans alone, check nothing was overwritten. The model may follow every step, or five of six. A procedure in prose is a request. Written as a program, it runs the same way every time.</p>
   <h2>Questions before you automate</h2>
   <div class="three-col">
-    <div class="mini-card box box--md"><span class="tag">RECURRING?</span><h3>When it repeats</h3><p>Once is a task. Twice is a signal. The tenth time is a cost you keep paying.</p></div>
+    <div class="mini-card box box--md"><span class="tag">RECURRING?</span><h3>When it repeats</h3><p>Once is a task, twice is a signal, and the tenth time is a cost you keep paying.</p></div>
     <div class="mini-card box box--md"><span class="tag">PREDICTABLE?</span><h3>Conditions, not judgement</h3><p>If the steps can be written as conditions, a script can hold them. If each case needs judgement, the {{ref:model|model}} keeps that part.</p></div>
     <div class="mini-card box box--md"><span class="tag">RELIABLE?</span><h3>Same input, same result</h3><p>Fixed rules, no drift between runs. That is the reason to move work into code.</p></div>
   </div>
@@ -750,7 +750,7 @@ turn 4   9 messages   the reply says done; the loop stops</pre></div>
     <tr><td data-label="Part">Tool</td><td data-label="Responsibility">Accesses external capabilities.</td></tr>
     <tr><td data-label="Part">Harness</td><td data-label="Responsibility">Checks permissions and execution.</td></tr>
   </tbody></table></div>
-  <div class="callout"><h3>The principle</h3><p>Use {{ref:model|models}} for interpretation and ambiguity. Use deterministic code for predictable operations. Moving work to the right row is most of the design.</p></div>
+  <div class="callout"><h3>The principle</h3><p>Use {{ref:model|models}} for interpretation and ambiguity, and deterministic code for predictable operations. Moving work to the right row is most of the design.</p></div>
   <h2>Available is not loaded</h2>
   <p>A script or tool is available until the agent-harness reads the {{ref:where-text-goes|instructions}} describing it, which is {{ref:capabilities|progressive disclosure}}. A skill says when to use the script, its inputs and how to check the output, and the implementation stays in code.</p>
   <div class="callout warning"><p><b>Deterministic does not mean correct.</b> A script still needs validation, error handling, {{ref:review|permissions}} and tests. The safeguards on {{ref:safeguards|the safeguards slide}} and the checks from {{ref:mock-tool|the mock tool slide}} apply to code as they do to a model's request.</p></div>

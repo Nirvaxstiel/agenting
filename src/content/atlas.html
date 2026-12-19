@@ -230,7 +230,7 @@
               <li><b>Pick a model the key covers.</b> The model list then appears. The key stays in the app's settings, not in the copy folder.</li>
             </ul><p class="caption">Page and label wording is as of Dec 2026.</p></div>
             <p>A model can also run on your own machine. For a first run that is an ordeal of hardware and upkeep, and the {{ref:run-local|Local vs rented}} slide in the Run locally track sets out what it gives and what it takes on.</p>
-            <div class="callout"><p><b>No account anywhere yet?</b> With no account, take the first route. It is enough for this run. Find a free service you can trust, get an account, and go from there.</p><p>In this example we use OpenCode: <a href="https://opencode.ai/docs/models/">its model catalog</a>, a <a href="https://opencode.ai/docs/console/models/">Console page where some models are marked Free for a limited time</a>, and <a href="https://opencode.ai/docs/console/go/">Go</a>. The prices and free offers are as of Dec 2026. Most providers follow the same browser sign-in the app just asked for.</p></div>
+            <div class="callout"><p><b>No account anywhere yet?</b> Take the first route. With no account, it is enough for this run: find a free service you can trust, get an account, and go from there.</p><p>In this example we use OpenCode: <a href="https://opencode.ai/docs/models/">its model catalog</a>, a <a href="https://opencode.ai/docs/console/models/">Console page where some models are marked Free for a limited time</a>, and <a href="https://opencode.ai/docs/console/go/">Go</a>. The prices and free offers are as of Dec 2026. Most providers follow the same browser sign-in the app just asked for.</p></div>
             <div class="callout warning"><p><b>The pattern behind all three:</b> what you pay for is tied to one app and a list of models. A consumer subscription is not automatically a key that another app can use. One provider's terms as of December 2026 tie its free models to its own app. In that arrangement another harness may be refused even with a key. The exact error varies:</p><ul class="plain-list"><li><b>401</b> means the key is missing or wrong.</li><li><b>403</b> means the key is valid but this model or app is not allowed.</li><li><b>429</b> means too many requests for now.</li><li><b>A plain plan error</b> is another case.</li></ul><p>Check your own provider's terms. {{ref:providers|Providers and what your plan allows}} covers the boundary. When one of these appears, the <a href="#slide-{{num:first-run-access}}~rb-{{num:first-run-access}}-2">401, 403 and 429 roadblock</a> says what to try for each.</p></div>
             <h2>Check the data policy before anything private</h2>
             <p>Every route sends the request, and whatever the {{ref:harness|agent-harness}} includes with it, to a model provider. Before pointing a model at anything private, read that provider's data policy:</p>
@@ -239,7 +239,7 @@
               <li><b>Whether inputs are retained.</b></li>
               <li><b>What else they are used for.</b></li>
             </ul>
-            <p>Where the policy is unclear, keep confidential material out of the folder. Your copy holds harmless files for this reason. {{ref:data-edges|What leaves your machine}} lists what a call carries. A model receives a request and returns text. Text does not change files. A parser or program you installed reads that text and applies the change, under {{ref:review|permissions}} you set, on a copy you can lose.</p>
+            <p>Where the policy is unclear, keep confidential material out of the folder. Your copy holds harmless files for this reason. {{ref:data-edges|What leaves your machine}} lists what a call carries. A model receives a request and returns text, and text does not change files: a parser or program you installed reads that text and applies the change, under {{ref:review|permissions}} you set, on a copy you can lose.</p>
             <div class="callout good"><p><b>Expected result:</b> the app shows the connected model and accepts one short message without error.</p></div>
           </article>
 
@@ -268,7 +268,7 @@
             </ul>
             <p>The same spine appears later in the guide as {{ref:review|review before action}} and {{ref:execute|executing and verifying}}.</p>
             <h2>Undo it</h2>
-            <p>Reverse the change: delete the new file, or remove the added line. Do it in the app if it offers that. If the app has no <span class="kw">undo</span>, use your file manager. The copy makes mistakes free. Then confirm the folder is back the way it was. A change you can read and reverse is the whole success condition. Prose describing the work is not.</p>
+            <p>Reverse the change: delete the new file, or remove the added line, in the app if it offers that. If the app has no <span class="kw">undo</span>, use your file manager. The copy makes mistakes free, so confirm the folder is back the way it was. A change you can read and reverse is the whole success condition, and prose describing the work is not.</p>
             <div class="callout warning"><p><b>If the app cannot see the folder, the permission is the cause.</b> Check that the copy was selected and that the operating system granted access when it asked. Grant only that folder. Do not widen access to the whole computer to make the message disappear.</p></div>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">✓</span><div><p>The change appears in a diff you can read.</p></div></div>
@@ -288,7 +288,7 @@
               <tr><td data-label="AI app">OpenAI Codex</td><td data-label="Built-in default">The app defaults to Approve for me. The CLI starts read-only on a folder it does not trust</td><td data-label="The one change">Choose Ask for approval, or run <code class="step-code">codex -a on-request -s workspace-write</code></td></tr>
               <tr><td data-label="AI app">Hermes Agent</td><td data-label="Built-in default">Approvals default to smart, which auto-approves low-risk commands</td><td data-label="The one change">Set <code class="step-code">/approvals manual</code>, or <code class="step-code">approvals.mode</code> to <code class="step-code">manual</code></td></tr>
             </tbody></table></div>
-            <p>Skip for now: the deny list and the visibility toggles. Both can wait until after one task. Each app already ships defaults of its own. First run needs only the approval change and a quick look at the model picker.</p>
+            <p>Skip for now: the deny list and the visibility toggles. Both can wait until after one task, because each app already ships defaults of its own. First run needs only the approval change and a quick look at the model picker.</p>
             <p>The table below gives the app route and the command line route for each {{ref:harness|agent-harness}} listed. Pick yours, or choose All to compare.</p>
             <div data-switches-mount>
             <div class="steps">
@@ -305,7 +305,7 @@
             <p>The rest of the guide runs on the same folder. Keep the copy open and follow along with it. When a slide describes a task or a change, try it there. The next slides explain what the app did when you ran that first small change.</p>
           </article>
 
-<article data-key="model" data-tip="A model turns a request into text. It interprets, classifies or proposes. The app around it supplies access to files and actions." data-rail="What a model does" data-note="And what it cannot do alone" class="slide" data-kicker="UNDERSTAND · THE MODEL" data-title="What the model does, and what it cannot do alone" data-subtitle="The model can interpret the request and propose actions. It does not automatically have access to your computer.">
+<article data-key="model" data-tip="A model turns a request into text. It interprets, classifies or proposes, while the app around it supplies access to files and actions." data-rail="What a model does" data-note="And what it cannot do alone" class="slide" data-kicker="UNDERSTAND · THE MODEL" data-title="What the model does, and what it cannot do alone" data-subtitle="The model can interpret the request and propose actions, but it does not automatically have access to your computer.">
             <p class="lead">A language <span class="kw">model</span> receives information and produces a response. That response might be an explanation, a {{ref:classify|classification}}, a {{ref:plan|plan}}, or a request to use a {{ref:tools|tool}}.</p>
             <div class="diagram" data-edges="request>model,model>response"><div class="diagram-row"><div class="diagram-box" data-node="request"><strong>Your request</strong><span>“Organize these files”</span></div><span class="arrow">→</span><div class="diagram-box emphasis" data-node="model"><strong>Model</strong><span>Interprets and proposes</span></div><span class="arrow">→</span><div class="diagram-box" data-node="response"><strong>Response</strong><span>Text or structured action request</span></div></div></div>
             <div class="two-col">
@@ -379,7 +379,7 @@
             <p class="diagram-key">An AI app may ship the agent-harness inside it, or be a thin interface to one already running elsewhere. Either way one system does the work, and one boundary separates it from the model.</p>
             <p>Two agent-harnesses using the same model can behave very differently, because they assemble context, expose tools, enforce permissions, and run the loop differently. If you only need text back, a chat app is the right tool. This guide is about needing a change in a folder.</p>
             <p>In the Build section, the {{ref:whole-program|program}} you write is the agent-harness.</p>
-            <div class="callout good"><p><b>The division of labor:</b> the model proposes. The agent-harness decides what is allowed and runs it. Tools are what touch the outside world.</p><ul class="plain-list">
+            <div class="callout good"><p><b>The division of labor:</b> the model proposes, the agent-harness decides what is allowed and runs it, and tools are what touch the outside world.</p><ul class="plain-list">
               <li><b>Without the agent-harness,</b> a proposal changes nothing.</li>
               <li><b>Without the model,</b> the agent-harness has nothing to decide.</li>
               <li><b>Without tools,</b> nothing outside the AI app changes.</li>
@@ -412,7 +412,7 @@
               <tr><td data-label="File"><code class="inline-code box box--xs box--soft">invoice_042.pdf</code></td><td data-label="What we can learn cheaply">PDF type, page count</td><td data-label="Possible next step">Extract selected text if {{ref:classify|classification}} needs it</td></tr>
               <tr><td data-label="File"><code class="inline-code box box--xs box--soft">unknown.bin</code></td><td data-label="What we can learn cheaply">Unrecognized extension</td><td data-label="Possible next step">Leave untouched for {{ref:review|review}}</td></tr>
             </tbody></table></div>
-            <p>Metadata may be enough for obvious cases. Other files need text extraction or visual inspection. An image-only scan may not contain machine-readable text at all.</p>
+            <p>Metadata may be enough for obvious cases, but other files need text extraction or visual inspection, and an image-only scan may not contain machine-readable text at all.</p>
             <div class="callout"><p>The {{ref:model|model}} can only reason from {{ref:context|information it receives}}. The harness should select relevant information rather than sending the entire folder indiscriminately.</p></div>
             <p class="caption">As the example progresses: the folder has been inventoried, but no files have been moved, renamed, or deleted.</p>
           </article>
@@ -420,7 +420,7 @@
 <article data-key="classify" data-tip="Classification is sorting files into a fixed set of labels. Plain rules settle obvious cases, and a model is used only where meaning has to be inferred." data-rail="Classify and decide" data-note="Rules, models, and uncertainty" class="slide" data-kicker="UNDERSTAND · CLASSIFICATION" data-title="Classify what you can, and keep uncertainty visible" data-subtitle="An ordinary rule settles obvious facts. A model earns its place only where meaning has to be inferred.">
             <p class="lead">A file extension is often enough to identify a broad type. A {{ref:model|model}} becomes useful when the app needs to infer meaning: is this PDF an invoice, a contract, a statement, or something else?</p>
             <div class="two-col">
-              <div class="mini-card box box--md"><span class="tag">DETERMINISTIC CODE</span><h2 class="sub-title">Use rules for known facts</h2><p><span class="kw">Deterministic</span> means the same input always gives the same output, with no judgement involved. A <code class="inline-code box box--xs box--soft">.jpg</code> file is an image format. A file's size can be read directly. No language model is needed for those checks.</p></div>
+              <div class="mini-card box box--md"><span class="tag">DETERMINISTIC CODE</span><h2 class="sub-title">Use rules for known facts</h2><p><span class="kw">Deterministic</span> means the same input always gives the same output, with no judgement involved. A <code class="inline-code box box--xs box--soft">.jpg</code> file is an image format and a file's size can be read directly, so no language model is needed for those checks.</p></div>
               <div class="mini-card box box--md"><span class="tag">MODEL-BASED INTERPRETATION</span><h2 class="sub-title">Use a {{ref:model|model}} for meaning</h2><p>Document text may indicate that a PDF is an invoice or that a scanned page is a receipt.</p></div>
             </div>
             <h2>A small decision model can return a bounded answer</h2>
@@ -431,7 +431,7 @@
               <div class="mini-card box box--md"><span class="tag">CONFIDENCE</span><h3>High confidence proceeds</h3><p>Classifier models often return a confidence level with the label. High confidence can start the next step. Low confidence prompts more questions, asks the model again, or sends the file to <span class="pill box box--pill fallback inline">REVIEW</span>.</p><div class="pill-row"><span class="pill box box--pill active">INVOICE 0.94</span><span class="pill box box--pill active">DOCUMENT 0.41</span></div><p class="caption">A clear invoice scored 0.94 and proceeds. A scan scored 0.41 and asks again.</p></div>
             </div>
             <p>The {{ref:harness|harness}} can then route each result through ordinary application code. A fixed set of labels makes the response easier to validate and use.</p>
-            <div class="callout warning"><p><b>A constrained answer is not a guaranteed correct answer.</b> The model can still choose the wrong category. Confidence scores can help prioritize review, but they are not proof. Keep ambiguous files in a {{ref:review|review}} queue rather than forcing a guess.</p></div>
+            <div class="callout warning"><p><b>A constrained answer is not a guaranteed correct answer.</b> The model can still choose the wrong category, and confidence scores can help prioritize review without being proof. Keep ambiguous files in a {{ref:review|review}} queue rather than forcing a guess.</p></div>
             <h2>Illustrative result</h2>
             <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Outcome</th><th>Count</th><th>Next step</th></tr></thead><tbody><tr><td data-label="Outcome">Likely category is clear</td><td data-label="Count">9</td><td data-label="Next step">Prepare a proposed destination</td></tr><tr><td data-label="Outcome">Scan has unclear contents</td><td data-label="Count">1</td><td data-label="Next step">Human review</td></tr><tr><td data-label="Outcome">Unknown file type</td><td data-label="Count">1</td><td data-label="Next step">Leave untouched</td></tr><tr><td data-label="Outcome">Possible naming conflict</td><td data-label="Count">1</td><td data-label="Next step">Check before moving</td></tr></tbody></table></div>
           </article>
@@ -460,7 +460,7 @@
               <div class="mini-card box box--md"><span class="tag">PLANNING MODEL</span><h3>Draft the work</h3><p>A capable {{ref:model|model}} can turn the request into tasks, dependencies, and completion conditions.</p></div>
               <div class="mini-card box box--md"><span class="tag">DECISION MODEL</span><h3>Help choose a branch</h3><p>A smaller {{ref:classify|classifier}} can select a known route, rank likely causes, or identify which branch deserves attention first.</p></div>
             </div>
-            <div class="callout"><p><b>Best case:</b> the available evidence points clearly to one useful path. <b>Worst case:</b> several plausible branches need to be checked. The graph makes the options visible. It does not guarantee that the first choice is correct.</p></div>
+            <div class="callout"><p><b>Best case:</b> the available evidence points clearly to one useful path. <b>Worst case:</b> several plausible branches need to be checked. The graph makes the options visible, and it does not guarantee that the first choice is correct.</p></div>
             <div class="callout warning"><p><b>The graph is a plan, not permission.</b> The next step is to validate it and decide what the user must {{ref:review|approve}}.</p></div>
           </article>
 
@@ -522,7 +522,7 @@
           </article>
 
 <article data-key="context" data-tip="Context is what the model can see in one request. Memory is text the harness keeps for later, such as notes, summaries or search results, and adds when it matters." data-rail="Context and memory" data-note="What to keep and retrieve" class="slide" data-kicker="UNDERSTAND · CONTEXT AND MEMORY" data-title="Context is what the model can see" data-subtitle="Memory helps retrieve what matters. The context itself is not an unlimited storage bin.">
-            <p class="lead">The {{ref:model|model}} can only use information included in the request it receives. The {{ref:harness|harness}} decides what information is relevant enough to include. That assembled information is the model's <span class="kw">context</span>. The context has a fixed maximum length, called the context window. When it is full, something must be dropped or summarized.</p>
+            <p class="lead">The {{ref:model|model}} can only use information included in the request it receives, so the {{ref:harness|harness}} decides what information is relevant enough to include. That assembled information is the model's <span class="kw">context</span>. The context has a fixed maximum length, called the context window, and when it is full, something must be dropped or summarized.</p>
             <div class="two-col">
               <div class="mini-card box box--md"><span class="tag">CONTEXT</span><h2 class="sub-title">What the model sees now</h2><p>The current request, selected filenames, relevant document excerpts, task rules, and recent tool results.</p></div>
               <div class="mini-card box box--md"><span class="tag">MEMORY</span><h2 class="sub-title">Information kept for later</h2><p>Preferences, project facts, prior decisions, or records that a memory system can retrieve when useful.</p></div>
@@ -530,7 +530,7 @@
             <div class="diagram" data-edges="memory>retrieve,retrieve>context">
               <div class="diagram-row"><div class="diagram-box" data-node="memory"><strong>Memory</strong><span>Conversation history · earlier summary · stored notes · database</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box" data-node="retrieve"><strong>Retrieval</strong><span>The selection step: picks what fits this task</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box emphasis" data-node="context"><strong>Context</strong><span>The assembled request: your request, selected memory, recent results</span></div></div>
             </div>
-            <p class="diagram-key">Memory holds the material. Retrieval selects from it. Context is only what that selection put into this request.</p>
+            <p class="diagram-key">Memory holds the material and retrieval selects from it, but context is only what that selection put into this request.</p>
             <h2>How an AI app remembers</h2>
             <p><span class="kw">Memory</span> is a set of mechanisms, not one feature. An AI app can use any of them:</p>
             <ul class="plain-list">
@@ -549,7 +549,7 @@
               <tr><td data-label="Stage">First proposal back</td><td data-label="Before: no saved note">Folders and names that ignore the rule until you restate it in the conversation.</td><td data-label="After: a note saved and retrieved">Folders and names that follow the rule, taken from the note.</td></tr>
             </tbody></table></div>
             <p class="caption">Illustrative. Saving the note changes what the harness can put into a later request; it does not change the model file.</p>
-            <div class="callout warning"><p><b>Persistence is not truth.</b> A stored note can be stale, incomplete, irrelevant or wrong. A summary can lose the detail that mattered. Retrieval is a guess about relevance, so the model receives what was kept and retrieved, not a record of what happened.</p></div>
+            <div class="callout warning"><p><b>Persistence is not truth.</b> A stored note can be stale, incomplete, irrelevant or wrong, and a summary can lose the detail that mattered. Retrieval is a guess about relevance, so the model receives what was kept and retrieved, not a record of what happened.</p></div>
             <h2>Retrieval should match the problem</h2>
             <p>Sometimes a filename search or a plain text search with a {{ref:tool-basics|tool}} such as <code class="inline-code box box--xs box--soft">grep</code> is enough. For code, a search that understands structure can find matches. Full-text search, databases, or a retrieval method that matches on meaning may help when the information is harder to locate.</p>
             <p>Retrieval-augmented generation (RAG) is one useful pattern: retrieve relevant information and supply it to the model. It is not a mandatory layer for every AI app.</p>
@@ -582,7 +582,7 @@
           </article>
 
 <article data-key="capabilities" data-tip="A capability is an addition that extends what an agent-harness can do, grouped as instructions, access, or coordination. Whether it adds to the context depends on what it does, so agent-harnesses use progressive disclosure and load them in stages." data-rail="Every capability has a cost" data-note="What gets added, and what it costs" class="slide" data-kicker="UNDERSTAND · CAPABILITIES" data-title="A capability you add may change the context" data-subtitle="A capability can make the agent more useful and make its next decision harder.">
-            <p class="lead">An {{ref:harness|agent-harness}} can be extended in three groups. Each extension adds a capability: here, an addition to the agent-harness. Whether it changes the {{ref:context|context}} depends on what it does. Some are cosmetic or change how you work with it. Some add to the session itself. Either way it adds text, rules and decisions for the harness to manage.</p>
+            <p class="lead">An {{ref:harness|agent-harness}} can be extended in three groups. Each extension adds a capability: here, an addition to the agent-harness. Whether it changes the {{ref:context|context}} depends on what it does. Some are cosmetic or change how you work with it, and some add to the session itself. Either way it adds text, rules and decisions for the harness to manage.</p>
             <h2>What a capability adds</h2>
             <div class="three-col">
               <div class="mini-card box box--md"><span class="tag">INSTRUCTIONS</span><h3>Custom instructions and skills</h3><p>Custom rules and {{ref:where-text-goes|skills}}, a reusable file of procedures. Standing rules and procedures the agent may load for a task.</p></div>
@@ -639,7 +639,7 @@
               <div class="step-row box box--md"><span class="step-no">D</span><div><h3>Use another inference provider or gateway</h3><p>Services such as cloud model platforms or aggregators may offer compatible models, different prices, and different data policies.</p></div></div>
             </div>
             <div class="callout"><p><b>For example:</b> Anthropic offers Claude Code, an AI app and the agent-harness behind it, and it prompts a browser login. An agent-harness that supports a provider integration can sign you in the same way and holds the token behind the scenes. Other times you open the provider or gateway site, such as OpenRouter, create an API key in its settings, and paste it into the harness. When both are offered, the browser sign-in is the friendlier route. It is the same flow that {{ref:first-run-access|the connect-a-model slide}} describes.</p></div>
-            <div class="callout warning"><p><b>Do not assume one credential works everywhere.</b> An ID token identifies a login. An access token authorizes specified access. Here a token means a credential string, not the unit of text a model is billed in. Neither is automatically a universal API key. Use supported sign-in and credential flows rather than copying private session access tokens.</p></div>
+            <div class="callout warning"><p><b>Do not assume one credential works everywhere.</b> An ID token identifies a login, and an access token authorizes specified access. Here a token means a credential string, not the unit of text a model is billed in, and neither is automatically a universal API key. Use supported sign-in and credential flows rather than copying private session access tokens.</p></div>
             <h2>Compare the whole task cost</h2>
             <p>A flat {{ref:subscription-economics|subscription}} can be good value for heavy usage. Metered API pricing can be more flexible when usage is occasional or you want to choose cheaper models for routine work and stronger models only when needed.</p>
             <p>Compare total task cost, quality, latency (waiting time), limits, and data handling, not just the price of one token (a token is a small piece of text: the unit a model is billed in). {{ref:subscription-economics|Paying for agents}} covers the arrangements people assemble from these parts.</p>
@@ -701,7 +701,7 @@
               <h2 class="subhead">Index and benchmark</h2>
               <div class="switch-cols">
                 <div class="switch-cell"><span class="switch-cell-label">INDEX</span><p>A small set of tests chosen by someone else, run at settings that may not match yours. The {{ref:reasoning-effort|effort}} setting alone can move a score a long way.</p></div>
-                <div class="switch-cell"><span class="switch-cell-label">BENCHMARK</span><p>A standard test set run against many models. A benchmark can rule a model out. Only your own task can rule one in.</p></div>
+                <div class="switch-cell"><span class="switch-cell-label">BENCHMARK</span><p>A standard test set run against many models. A benchmark can rule a model out, but only your own task can rule one in.</p></div>
               </div>
             </div>
             <h2>One strong indicator: cost per completed task</h2>
@@ -709,7 +709,7 @@
             <ul class="plain-list">
               <li><b>Start in the middle.</b> Pick a mid-priced model, not the cheapest or the top.</li>
               <li><b>Run your own task.</b> Use a few real examples and record pass or fail and the spend.</li>
-              <li><b>Move up while it fails, down while it passes.</b> This works while a stronger model passes more often. If a step down costs no passes, take it. Stop at the cheapest model that clears your bar.</li>
+              <li><b>Move up while it fails, down while it passes.</b> This works while a stronger model passes more often. If a step down costs no passes, take it, and stop at the cheapest model that clears your bar.</li>
               <li><b>Write your bar down once.</b> If you want a number, label it illustrative, for example nine of ten runs passing (illustrative).</li>
             </ul>
             <p>That number is what {{ref:model-routing|routing}} compares between models, and what {{ref:subscription-economics|a subscription}} has to beat.</p>
@@ -830,6 +830,6 @@
           </article>
 
 <article data-key="starting-point" data-tip="The starting point is one app tried on one real task, judged by what it made possible and what it cost." data-rail="Choose a starting point" data-note="What to try next" class="slide" data-kicker="UNDERSTAND · CHOOSE A STARTING POINT" data-title="Start with one app and one real task" data-subtitle="One app and one real task are enough to begin. The rest can wait for a reason.">
-            <p class="lead">The previous slide set out {{ref:convenience-cost|three postures}}: delegate, understand, automate. If you are delegating a first task, the question is which app to hand it to. {{ref:harness|AI apps}} change often. One that is new this year may be ordinary next year. No single AI app is best at everything. {{ref:first-run-install|The options table}} names the ones whose current docs this guide could check.</p>
+            <p class="lead">The previous slide set out {{ref:convenience-cost|three postures}}: delegate, understand, automate. If you are delegating a first task, the question is which app to hand it to. {{ref:harness|AI apps}} change often: one that is new this year may be ordinary next year, and no single AI app is best at everything. {{ref:first-run-install|The options table}} names the ones whose current docs this guide could check.</p>
             <div class="callout good"><p><b>You have enough to begin.</b> Pick one option for one task, and judge it on what it made possible and what it cost you. The Build track starts from the {{ref:hello|simplest working program}}.</p></div>
           </article>
