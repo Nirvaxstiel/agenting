@@ -317,7 +317,20 @@
           </article>
 
 <article data-key="harness" data-tip="The agent-harness is one system: the loop and plumbing that call a model, use tools, and reach the outside world. Harness names its machinery, agent names its goal-directed behaviour." data-rail="The agent-harness" data-note="One system, two names" class="slide" data-kicker="UNDERSTAND · THE AGENT-HARNESS" data-title="The agent-harness: one system, two names" data-subtitle="Harness and agent are two descriptions of one system. An AI app is the packaging you open to reach it. The model is served by an inference engine outside it.">
-            <p class="lead">An <span class="kw">agent-harness</span> is one system. It prepares {{ref:context|context}} (the information the {{ref:model|model}} receives for one call), calls the model, interprets {{ref:parsing|structured responses}}, checks {{ref:review|permissions}}, invokes {{ref:tools|tools}}, records results (its state: what has been done and what is left), and decides whether to continue. <b>Harness</b> names that machinery. <b>Agent</b> names the same system by its behaviour, which is pursuing the objective you set. There is one system, not two. Electricity and magnetism are one field seen from two sides.</p>
+            <p class="lead">An <span class="kw">agent-harness</span> is one system. <b>Harness</b> names its machinery. <b>Agent</b> names the same system by its behaviour, which is pursuing the objective you set. There is one system, not two. Electricity and magnetism are one field seen from two sides.</p>
+            <h2>One request becomes a controlled {{ref:loop|loop}}</h2>
+            <p>The agent-harness repeatedly calls the {{ref:model|model}}. One call may not finish the task, so it sends the result back to the model and continues until the work is done.</p>
+            <div class="diagram" data-edges="ask>act,act>check,check>again,check>done,again>ask" data-edge-labels="again>ask:next pass">
+              <div class="diagram-row"><div class="diagram-box" data-node="ask"><strong>Ask the model</strong><span>what to do next</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box emphasis" data-node="act"><strong>Act on the answer</strong><span>the agent-harness applies it</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box" data-node="check"><strong>Check the result</strong><span>what actually happened</span></div></div>
+              <div class="diagram-row diagram-fan"><span class="arrow" aria-hidden="true">↙</span><span class="arrow" aria-hidden="true">↓</span></div>
+              <div class="branch-grid"><div class="branch" data-node="again"><strong>Ask again</strong><span>with the result added, back to the first box</span></div><div class="branch" data-node="done"><strong>Done</strong><span>stop when the work is finished</span></div></div>
+            </div>
+            <div class="steps">
+              <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Prepare the request</h3><p>The agent-harness assembles the {{ref:context|context}}: your instructions, plus the relevant project or folder information.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Ask the model</h3><p>The model returns a {{ref:parsing|structured response}}, perhaps requesting a specific tool operation.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">3</span><div><h3>Check the proposal</h3><p>The agent-harness checks whether the tool exists, whether its arguments and paths are valid, and whether it is {{ref:review|permitted}}. This check is the control boundary between a proposal and anything real happening. It is not an infallible guardian: a check can contain a bug and a policy can miss a case, so it reduces risk and cannot guarantee correctness.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">4</span><div><h3>Run and observe</h3><p>The agent-harness invokes the {{ref:tools|tool}}, receives its result, retries or stops when a step fails, updates its running record of what has been done and what is left (the task state), and decides what happens next.</p></div></div>
+            </div>
             <div class="diagram" data-edges="app>harness,harness>engine" data-edge-labels="harness>engine:inference API">
               <div class="diagram-row solo">
                 <div class="branch" data-node="app">
@@ -366,19 +379,6 @@
             <p class="diagram-key">An AI app may ship the agent-harness inside it, or be a thin interface to one already running elsewhere. Either way one system does the work, and one boundary separates it from the model.</p>
             <p>Two agent-harnesses using the same model can behave very differently, because they assemble context, expose tools, enforce permissions, and run the loop differently. If you only need text back, a chat app is the right tool. This guide is about needing a change in a folder.</p>
             <p>In the Build section, the {{ref:whole-program|program}} you write is the agent-harness.</p>
-            <h2>One request becomes a controlled {{ref:loop|loop}}</h2>
-            <p>The agent-harness repeatedly calls the {{ref:model|model}}. One call may not finish the task, so it sends the result back to the model and continues until the work is done.</p>
-            <div class="diagram" data-edges="ask>act,act>check,check>again,check>done,again>ask" data-edge-labels="again>ask:next pass">
-              <div class="diagram-row"><div class="diagram-box" data-node="ask"><strong>Ask the model</strong><span>what to do next</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box emphasis" data-node="act"><strong>Act on the answer</strong><span>the agent-harness applies it</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box" data-node="check"><strong>Check the result</strong><span>what actually happened</span></div></div>
-              <div class="diagram-row diagram-fan"><span class="arrow" aria-hidden="true">↙</span><span class="arrow" aria-hidden="true">↓</span></div>
-              <div class="branch-grid"><div class="branch" data-node="again"><strong>Ask again</strong><span>with the result added, back to the first box</span></div><div class="branch" data-node="done"><strong>Done</strong><span>stop when the work is finished</span></div></div>
-            </div>
-            <div class="steps">
-              <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Prepare the request</h3><p>The agent-harness combines your instructions with the relevant project or folder information.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Ask the model</h3><p>The model returns a response, perhaps requesting a specific tool operation.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">3</span><div><h3>Check the proposal</h3><p>The agent-harness checks whether the tool exists, whether its arguments and paths are valid, and whether it is permitted. This check is the control boundary between a proposal and anything real happening. It is not an infallible guardian: a check can contain a bug and a policy can miss a case, so it reduces risk and cannot guarantee correctness.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">4</span><div><h3>Run and observe</h3><p>The agent-harness invokes the tool, receives its result, retries or stops when a step fails, updates its running record of what has been done and what is left (the task state), and decides what happens next.</p></div></div>
-            </div>
             <div class="callout good"><p><b>The division of labor:</b> the model proposes. The agent-harness decides what is allowed and runs it. Tools are what touch the outside world.</p><ul class="plain-list">
               <li><b>Without the agent-harness,</b> a proposal changes nothing.</li>
               <li><b>Without the model,</b> the agent-harness has nothing to decide.</li>
