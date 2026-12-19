@@ -8,6 +8,7 @@
   const text = document.getElementById('codeToastText');
   const code = slide.querySelector('.code');
   const lines = [...slide.querySelectorAll('.code-line[data-block]')];
+  if (!code || !tag || !text) return;
   const defaultText = text.textContent;
 
   function lesson(slideIndex) {

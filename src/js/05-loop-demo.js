@@ -6,6 +6,9 @@
   const turnEl = document.getElementById('loopTurn');
   const stepBtn = document.getElementById('loopStep');
   const resetBtn = document.getElementById('loopReset');
+  /* One missing control in the markup would otherwise throw here and stop
+     every later module, including boot. */
+  if (![stagesEl, payloadEl, turnEl, stepBtn, resetBtn].every(Boolean)) return;
 
   const STAGES = [
     ['ASK', 'Send the messages'],
