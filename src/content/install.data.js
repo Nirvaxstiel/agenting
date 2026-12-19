@@ -3,7 +3,7 @@
    The object is strict JSON on purpose so tools/build.py can load it and
    reject a shell command that leaks into prose: every command line lives in a
    step's commands list as [when, command], and the step text never carries
-   one. Facts are dated 2026-12-17; steps are capabilities, not rankings.
+   one. Facts seen 19 Dec 2026; steps are capabilities, not rankings.
    Each entry leads with the window the vendor ships (desktop app, editor
    agent mode or web) and keeps the command line as a labelled alternative.
    Key order is the order the tabs and the All view use. */
@@ -11,9 +11,8 @@ window.DECK_GUIDES = {
   "opencode": {
     "id": "opencode",
     "name": "OpenCode",
-    "recommended": true,
     "platform": "Desktop app for macOS, Windows and Linux, plus a terminal interface on the same machines. The desktop app needs macOS 13.0 or newer, Windows 10 1803 or newer, or glibc 2.31 or newer on Linux.",
-    "date": "as of December 2026",
+    "date": "as of Dec 2026",
     "steps": [
       {
         "label": "Install the desktop app",
@@ -26,12 +25,14 @@ window.DECK_GUIDES = {
       },
       {
         "label": "Pick a model",
-        "text": "Open the model picker: free models need no provider, and Settings then Providers or `/connect` adds another."
+        "text": "Open the model picker. Free models need no sign-in to an external service; another provider is added on the command line below, or in Settings then Providers."
       },
       {
         "label": "Or use the command line",
-        "text": "The terminal interface is a second client: same folder, same configuration, so it does not replace the app. As of December 2026 no command opens the desktop app from a terminal.",
+        "text": "The terminal interface is a second client: same folder, same configuration, so it does not replace the app. Start it with `opencode` inside the copy, then `/connect` adds another provider.",
         "commands": [
+          ["The copy", "opencode"],
+          ["In a session", "/connect"],
           ["macOS, Linux", "curl -fsSL https://opencode.ai/v2/install | bash"],
           ["macOS, Homebrew", "brew install anomalyco/tap/opencode-v2"],
           ["Any, Node.js", "npm install -g @opencode/cli"]
@@ -39,7 +40,7 @@ window.DECK_GUIDES = {
       }
     ],
     "lookFor": "`Open project`, a `Local Server` indicator, and a `Getting started` card offering `Connect provider`; third-party labels, not official docs.",
-    "caveat": "Some Console models are marked Free for a limited time and require the OpenCode app; Console bills pay-as-you-go credits, and Go is $10 a month. Desktop v2.6.0 (December 2026) replaced Electron with a Rune runtime and breaking changes.",
+    "caveat": "Some Console models are marked Free for a limited time and require the OpenCode app; Console bills pay-as-you-go credits, and Go is $10 a month. Desktop v2.6.0 (Dec 2026) replaced Electron with a Rune runtime and breaking changes.",
     "website": "https://opencode.ai/desktop",
     "stepsPage": "https://opencode.ai/docs/"
   },
@@ -47,7 +48,7 @@ window.DECK_GUIDES = {
     "id": "claude-code",
     "name": "Claude Code",
     "platform": "Desktop app for macOS and Windows, with Linux in beta, plus a command line tool for macOS, Linux, WSL and native Windows PowerShell. The desktop app needs no Node.js and no command line tool. Windows without WSL has no sandboxing, while WSL 2 supports it.",
-    "date": "as of December 2026",
+    "date": "as of Dec 2026",
     "steps": [
       {
         "label": "Install the Claude desktop app",
@@ -78,7 +79,7 @@ window.DECK_GUIDES = {
       },
       {
         "label": "Open the same folder in the desktop app",
-        "text": "The command line and the desktop app are not either/or: they share configuration and can run at once on the same project. From the copy, this opens the app on it (Claude Code v2.1.285 or newer, subscription account).",
+        "text": "The command line and the desktop app are not either/or: they share configuration and can run at once on the same project. From the copy, this opens the app on it. This works on macOS and x64 Windows only, not Linux, and not with an API key or a cloud provider (Bedrock, Google Cloud, Foundry). It needs Claude Code v2.1.285 or newer and a subscription account.",
         "commands": [["The copy", "claude --desktop"]]
       }
     ],
@@ -91,7 +92,7 @@ window.DECK_GUIDES = {
     "id": "copilot",
     "name": "GitHub Copilot",
     "platform": "Desktop app for macOS, Windows and Linux, agent mode inside VS Code, Visual Studio, JetBrains, Eclipse and Xcode, plus a command line tool that needs Node.js 22 or newer for the package manager install.",
-    "date": "as of December 2026",
+    "date": "as of Dec 2026",
     "steps": [
       {
         "label": "Install the GitHub Copilot app",
@@ -130,7 +131,7 @@ window.DECK_GUIDES = {
     "id": "codex",
     "name": "OpenAI Codex",
     "platform": "Desktop app for macOS and Windows as the Codex view in the ChatGPT desktop app, plus a command line tool for macOS, Linux and Windows.",
-    "date": "as of December 2026",
+    "date": "as of Dec 2026",
     "steps": [
       {
         "label": "Install the Codex desktop app",
@@ -162,19 +163,19 @@ window.DECK_GUIDES = {
       }
     ],
     "lookFor": "A first-run sign-in choice. On the command line: a prompt inside the current folder.",
-    "caveat": "The free route is the desktop app only: a free account includes Codex in the desktop app with a limited model set, subject to rollout. The command line and the IDE extension are listed from paid plans, and the cloud variant is not included with free accounts.",
+    "caveat": "The free route is the desktop app only: a free account includes Codex in the desktop app with a limited model set, subject to rollout. The command line and the IDE extension are listed from paid plans, and the cloud variant is not included with free accounts. This is per the pricing page; the help centre wording is broader and has moved.",
     "website": "https://developers.openai.com/codex",
     "stepsPage": "https://developers.openai.com/codex/quickstart"
   },
   "hermes": {
     "id": "hermes",
     "name": "Hermes Agent",
-    "platform": "Desktop bundle for Windows 11 22H2 or newer and macOS 13 or newer on Apple Silicon, plus a browser workspace; a command line on Linux, macOS and WSL2, and on Android or Termux.",
-    "date": "as of December 2026",
+    "platform": "Desktop bundle for Windows 11 22H2 or newer and macOS 13 or newer on Apple Silicon, plus a browser workspace; a command line on Linux, macOS, Windows (PowerShell or WSL2) and Android or Termux.",
+    "date": "as of Dec 2026",
     "steps": [
       {
         "label": "Install the desktop bundle",
-        "text": "On Windows, use the Microsoft Store or the `.appinstaller` package (Windows 11 22H2 or newer). On macOS, use the DMG (Apple Silicon, macOS 13 or newer)."
+        "text": "On Windows, use the Microsoft Store or the `.appinstaller` package (Windows 11 22H2 or newer). On macOS, use the DMG (Apple Silicon, macOS 13 or newer). The download links, and the source installer for older systems, are on the installation page linked above."
       },
       {
         "label": "Choose a provider",
@@ -186,7 +187,7 @@ window.DECK_GUIDES = {
       },
       {
         "label": "Or use the command line",
-        "text": "The command line runs on Linux, macOS and WSL2; on Windows use PowerShell.",
+        "text": "The command line runs on Linux, macOS and Windows, natively through PowerShell or through WSL2.",
         "commands": [
           ["Linux, macOS, WSL2", "curl -fsSL https://hermesagent.com/install.sh | bash"],
           ["Windows PowerShell", "iex (irm https://hermesagent.com/install.ps1)"]

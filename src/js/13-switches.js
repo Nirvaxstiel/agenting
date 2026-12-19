@@ -56,7 +56,7 @@
       scope.append(...richText(harness.scope));
       head.append(scope);
     }
-    const links = [['guides-site', 'Docs', harness.docs], ['', 'Setup guide', harness.setup]]
+    const links = [['guides-site', harness.docsLabel || 'Docs', harness.docs], ['', harness.setupLabel || 'Setup guide', harness.setup]]
       .filter(([, , href]) => href);
     if (links.length) {
       const row = createElement('p', 'guides-links');

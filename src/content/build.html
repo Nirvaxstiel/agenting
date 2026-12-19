@@ -416,7 +416,7 @@ else:
     <div class="diagram-return"><span class="arrow">↩</span><span>The {{ref:loop|loop}} from {{slide:loop}} covers <b>Inspect, Act and Verify</b>. <b>Classify, Plan and Review</b> are small additions you make around it.</span></div>
   </div>
   <div class="three-col">
-    <div class="mini-card box box--md"><span class="tag">INSPECT</span><h3>list_folder, a tool</h3><p>Returns names, types and sizes. In the walkthrough it is a two-file mock; a real one lists the folder's {{word:files}} files.</p><p>Reads {{ref:inspect|metadata}} first. Cheap, and nothing leaves the machine.</p></div>
+    <div class="mini-card box box--md"><span class="tag">INSPECT</span><h3>list_folder, a tool</h3><p>Returns the names in the folder. In the walkthrough it is a two-file mock; a real one lists the folder's {{word:files}} files.</p><p>Reads {{ref:inspect|metadata}} first. Cheap, and nothing leaves the machine.</p></div>
     <div class="mini-card box box--md"><span class="tag">CLASSIFY</span><h3>The model's reply</h3><p>Constrained to a small set of labels. It can be confidently wrong. Keep a <code class="inline-code box box--xs box--soft">review</code> label instead of forcing a guess.</p></div>
     <div class="mini-card box box--md"><span class="tag">PLAN</span><h3>A list of actions</h3><p>A reply containing a list of actions. Validate the whole list before running any of it.</p></div>
     <div class="mini-card box box--md"><span class="tag">REVIEW</span><h3>A human at the keyboard</h3><p>Print the plan, then read one line from the keyboard. This is the call you would add. It is a function call, not a prompt. The answer comes from the person at the keyboard, not from the model.</p></div>

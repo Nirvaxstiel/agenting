@@ -98,7 +98,6 @@ window.DeckChooser = function createChooser(mount, options) {
     tab.setAttribute('aria-selected', 'false');
     tab.tabIndex = -1;
     tab.dataset.choice = id;
-    if (id !== ALL && data[id].recommended) tab.title = 'Recommended starting point';
     tabs[id] = tab;
     tablist.append(tab);
 
