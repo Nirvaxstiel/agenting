@@ -23,6 +23,7 @@ jobs:
           fetch-depth: 0
       - run: python3 tools/build.py
       - run: python3 tools/lint.py
+      - run: python3 tools/lint.py --fresh
       - run: cp dist/agenting.html dist/index.html
       - uses: actions/configure-pages@v5
         with:
