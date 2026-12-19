@@ -142,7 +142,20 @@
 
 <article data-key="first-run-access" data-tip="An API key is a credential the app presents to a provider, billed per token. It is the alternative to signing in through a browser." data-rail="First run: connect a model" data-note="A free offering, an existing account, or a gateway key" data-map="Connect a model" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Connect a model" data-subtitle="Three routes reach a model. Which one fits depends on what you already pay for and what the provider's data policy allows.">
             <p class="lead">{{ref:first-run-install|The app you installed}} typically prompts you to connect a model the first time you open it. Follow those instructions. Usually that means a browser sign-in: the app opens a page, you log in or approve the request, and the app then lists the models you can use. That is the same whether you use OpenCode, OpenAI, Anthropic, Nous, OpenRouter or whatever you already pay for.</p>
-            <p>A provider is the company that runs the model. A key is a long password the app sends so the company can bill the account. An <span class="kw">API</span> is the set of calls or actions a service offers. A provider's API is what the app calls to reach its models. On the provider's website you create a key in its account settings. It looks like a long random string.</p>
+            <div class="switch-row box box--md">
+              <h2 class="subhead">Provider</h2>
+              <div class="switch-cols">
+                <div class="switch-cell"><span class="switch-cell-label">THE COMPANY</span><p>The company that runs the model.</p></div>
+                <div class="switch-cell"><span class="switch-cell-label">WHAT THE APP CALLS</span><p>Its <span class="kw">API</span>: the set of calls or actions the service offers. A provider's API is what the app calls to reach its models.</p></div>
+              </div>
+            </div>
+            <div class="switch-row box box--md">
+              <h2 class="subhead">Key</h2>
+              <div class="switch-cols">
+                <div class="switch-cell"><span class="switch-cell-label">WHAT IT IS</span><p>A long password the app sends so the company can bill the account.</p></div>
+                <div class="switch-cell"><span class="switch-cell-label">WHERE IT COMES FROM</span><p>You create it on the provider's website, in its account settings. It looks like a long random string.</p></div>
+              </div>
+            </div>
             <div class="three-col">
               <div class="mini-card box box--md"><span class="tag">NO SUBSCRIPTION, NO EXTERNAL SIGN-IN</span><h2 class="sub-title">Use what the app's company offers</h2><p>The company behind the app may offer free models, a free tier or a trial inside the app. What is free, the limits and the region depend on the company and can change. It is enough for this run on the copy.</p></div>
               <div class="mini-card box box--md"><span class="tag">AN ACCOUNT YOU ALREADY PAY FOR</span><h2 class="sub-title">Connect it if the app supports it</h2><p>If you already pay for a provider, connect that account instead of buying anything. What a {{ref:subscription-economics|subscription}} grants is set by the provider's terms, not the app.</p></div>
