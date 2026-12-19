@@ -176,7 +176,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "In a combined product",
-    "The harness routes to separate models"
+    "The agent-harness routes to separate models"
    ]
   ],
   "roadblocks": [

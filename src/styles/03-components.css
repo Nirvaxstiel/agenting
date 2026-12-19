@@ -74,9 +74,6 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .diagram.cols-2 { --diagram-cols: minmax(0,1fr) 1.6rem minmax(0,1fr); }
 .diagram.cols-4 { --diagram-cols: minmax(0,1fr) 1.6rem minmax(0,1fr) 1.6rem minmax(0,1fr) 1.6rem minmax(0,1fr); }
 .diagram-row { display: grid; grid-template-columns: var(--diagram-cols); align-items: center; justify-items: center; column-gap: .5rem; min-width: 0; }
-.diagram-row.from-2 > :nth-child(1) { grid-column: 3; }
-.diagram-row.from-2 > :nth-child(2) { grid-column: 4; }
-.diagram-row.from-2 > :nth-child(3) { grid-column: 5; }
 .diagram-row.from-3 > :nth-child(1) { grid-column: 5; }
 .diagram-row.from-3 > :nth-child(2) { grid-column: 6; }
 .diagram-row.from-3 > :nth-child(3) { grid-column: 7; }
@@ -91,6 +88,10 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .diagram-box strong { font-size: var(--fs-md); }
 .diagram-box.emphasis { border: 1px solid var(--accent); background: var(--select); }
 .diagram-box.emphasis span { color: var(--ink-3); }
+/* The model blob inside the inference-engine box: an inline SVG shape with
+   the weight numbers as text. Three rules, no new component. */
+.blob { display: block; margin: var(--s3) auto var(--s2); }
+.blob text { font-family: var(--mono); font-size: var(--fs-sm); fill: var(--tok-num); font-variant-numeric: tabular-nums; }
 .arrow { color: var(--ink-5); font-size: var(--fs-lg); font-weight: var(--weight-bold); }
 /* A diff: removed lines on the danger family, added lines on the good (select)
    family, each with a sign, the line, and an inlay hint that says what the

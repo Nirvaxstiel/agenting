@@ -1,4 +1,4 @@
-<article data-key="intro" data-tip="An agent is the harness itself: the loop and plumbing that turn a query into a pursuit. In popular use, agent names the shell around a harness, a TUI or GUI that makes the machinery easier for a person to drive." data-rail="Your AI subscription can do more" data-note="The problem we're solving" class="slide active" data-kicker="UNDERSTAND · START HERE" data-title="Your AI subscription can do more" data-subtitle="AI agents are everywhere. Understanding what you're actually using is still harder than it should be.">
+<article data-key="intro" data-tip="The agent-harness is one system: the loop and plumbing that turn a query into a pursuit. Harness names its machinery, agent names its goal-directed behaviour. An AI app is the packaging you open to reach it." data-rail="Your AI subscription can do more" data-note="The problem we're solving" class="slide active" data-kicker="UNDERSTAND · START HERE" data-title="Your AI subscription can do more" data-subtitle="AI agents are everywhere. Understanding what you're actually using is still harder than it should be.">
             <div class="route-card start-block">
               <h2 class="sub-title">Start here</h2>
               <p class="route-intro">Follow the route in order, answer {{word:questions}} questions to find the profile that fits you, or pick one of the profiles below.</p>
@@ -14,7 +14,7 @@
                   <h3>What is an agent?</h3>
                   <p class="caption">The Curious Bystander</p>
                   <p>Plain words first. The words come next.</p>
-                  <p class="start-links">{{ref:model|model}}, {{ref:harness|harness}}, {{ref:tools|tools}}</p>
+                  <p class="start-links">{{ref:model|model}}, {{ref:harness|agent-harness}}, {{ref:tools|tools}}</p>
                 </div>
                 <div class="mini-card box box--md" data-path="cost">
                   <span class="tag">LEARN</span>
@@ -75,27 +75,27 @@
               </div>
               <p class="caption">No sign-up, no affiliate links, no product ranking. This page reads nothing on your computer.</p>
             </div>
-            <p class="lead">You want to try AI agents, but the entry point is confusing. People talk about these words as though everyone already knows how the pieces fit together: {{ref:model|models}}, {{ref:harness|harnesses}}, {{ref:tools|tools}}, {{ref:context|memory}}, {{ref:protocol|MCP}}, {{ref:delegation|subagents}}, {{ref:providers|gateways}}, {{ref:subscription-economics|subscriptions}}, {{ref:first-run-access|API keys}} and {{ref:delegation|swarms}}.</p>
+            <p class="lead">You want to try AI agents, but the entry point is confusing. People talk about these words as though everyone already knows how the pieces fit together: {{ref:model|models}}, {{ref:harness|agent-harnesses}}, {{ref:tools|tools}}, {{ref:context|memory}}, {{ref:protocol|MCP}}, {{ref:delegation|subagents}}, {{ref:providers|gateways}}, {{ref:subscription-economics|subscriptions}}, {{ref:first-run-access|API keys}} and {{ref:delegation|swarms}}.</p>
             <div class="callout good">
-              <h2 class="sub-title">First, what do we mean by “agent”?</h2>
-              <p><b>For this guide, an AI agent is a software system given an objective that uses a {{ref:model|model}} to help choose what to do, uses {{ref:tools|tools}} to act on its environment, observes the results, and decides what to do next.</b> It continues until the task is complete, blocked, stopped, or handed back to a person.</p>
-              <p>It does not need consciousness or human-like independence. Here, <b>agency</b> means the practical ability to pursue an objective through decisions and actions.</p>
+              <h2 class="sub-title">First, what do we mean by “agent-harness”?</h2>
+              <p><b>For this guide, an agent-harness is one system: it is given an objective, it assembles what the {{ref:model|model}} can see, it calls the model, it acts through {{ref:tools|tools}}, it observes the results, and it decides what to do next.</b> It continues until the task is complete, blocked, stopped, or handed back to a person.</p>
+              <p><b>Harness</b> names its machinery. <b>Agent</b> names the same system by its goal-directed behaviour. There is one system, not two: electricity and magnetism describe one field from two sides, and these two words describe one machine from two sides. It does not need consciousness or human-like independence. Here, <b>agency</b> means the practical ability to pursue an objective through decisions and actions.</p>
             </div>
             <div class="two-col">
-              <div class="mini-card box box--md"><span class="tag">THE SOFTWARE YOU OPEN</span><h2 class="sub-title">AI app</h2><p>The software you install and type into is the <b>AI app</b>. This guide says AI app for the software you open.</p></div>
-              <div class="mini-card box box--md"><span class="tag">THE MACHINERY INSIDE</span><h2 class="sub-title">Harness</h2><p>The same thing under a different name. Open the app and the <b>harness</b> is the machinery behind the window: it gathers the context, calls the model, reads the reply, checks permissions, runs the tools, and keeps state. People usually call this system an <b>agent</b>. A terminal interface, a command line and a desktop app are the same harness behind a different front end.</p></div>
+              <div class="mini-card box box--md"><span class="tag">THE PACKAGING YOU OPEN</span><h2 class="sub-title">AI app</h2><p>A command line, a terminal interface, a web page, a desktop window. The <b>AI app</b> is how you reach the system. It is a way in, not a second system behind the glass, and one agent-harness can sit behind several of them.</p></div>
+              <div class="mini-card box box--md"><span class="tag">THE SYSTEM THAT DOES THE WORK</span><h2 class="sub-title">Agent-harness</h2><p>One system under two descriptions. The <b>harness</b> is its machinery: it gathers the context, calls the model, reads the reply, checks permissions, runs the tools, and keeps state. The <b>agent</b> is that same system named for what it does: it pursues the objective you set. Two words, one thing, not two parts to install.</p></div>
             </div>
-            <p>If you already read code: here is the shape of a working agent, {{ref:bare-bones|a Python script}} of about ten lines. That is all an agent is, and all it is required to be.</p>
+            <p>If you already read code: here is the shape of a working agent-harness, {{ref:bare-bones|a Python script}} of about ten lines. That is all an agent-harness is, and all it is required to be.</p>
             <p>This guide is for someone who wants one ordinary task done and is willing to learn the vocabulary. It assumes a computer you can install software on, an afternoon to read, and that you will check the result yourself.</p>
             <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Track</th><th>What it does</th></tr></thead><tbody>
               <tr><td data-label="Track">Understand</td><td data-label="What it does">Names the parts in one folder.</td></tr>
-              <tr><td data-label="Track">Build</td><td data-label="What it does">Writes the agent described above, in code.</td></tr>
+              <tr><td data-label="Track">Build</td><td data-label="What it does">Writes the agent-harness described above, in code.</td></tr>
               <tr><td data-label="Track">Run locally</td><td data-label="What it does">Opens the model file.</td></tr>
             </tbody></table></div>
             <p class="caption">Each track stands alone. The whole map at the end is the index that ties them together, not a track.</p>
             <div class="callout good"><p><b>The question this guide answers:</b> what has to exist between a request from a person and a useful change in the world?</p></div>
-            <h2>Places an agent can show up</h2>
-            <p>Each can do the same job. They differ in where you type, where the work runs, and what you review afterwards. None is more an agent than another: an agent is a program that keeps asking, acting and checking, not a kind of window. The data model used later in the guide follows your local copy: in the hosted interfaces above, channel, repository or workspace content is processed on that platform's infrastructure under its terms, not in a folder on your computer.</p>
+            <h2>Places an agent-harness can show up</h2>
+            <p>Each can do the same job. They differ in where you type, where the work runs, and what you review afterwards. None is more an agent-harness than another: an agent-harness is a program that keeps asking, acting and checking, not a kind of window. The data model used later in the guide follows your local copy: in the hosted interfaces above, channel, repository or workspace content is processed on that platform's infrastructure under its terms, not in a folder on your computer.</p>
             <div class="iface-grid">
               <figure class="iface box box--md">
                 <pre class="iface-code" data-lang="python">while True:
@@ -172,15 +172,15 @@
             <p class="caption">This is a teaching example. The filenames and eventual outcome are illustrative. No files on your computer are accessed or changed by this page. To try the task yourself, recreate these {{word:files}} files, or a smaller set of your own, in a scratch folder. Any scratch folder with a few files works just as well. The first run starts with {{ref:first-run-install|installing one AI app on that folder}}.</p>
           </article>
 
-<article data-key="first-run-install" data-tip="An AI app is the generally acceptable face of a harness: usually a web or desktop app you install, with a finished interface and settings that pass down the chain. It is mostly a shell, so the difference from an agent is almost cosmetic." data-rail="First run: install" data-note="Make a scratch folder and open it" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Install one AI app and open a folder" data-subtitle="The first run needs one AI app, a scratch folder you can lose, and a window that shows both.">
-            <p class="lead">This slide is the setup: install one AI app, make a scratch folder you can lose, and open that folder in the app. The loop the app runs on the folder is {{ref:harness|on the harness slide}}.</p>
+<article data-key="first-run-install" data-tip="An AI app is the packaging you open: a command line, a terminal interface, a web page or a desktop window. Each is a way into the agent-harness behind it." data-rail="First run: install" data-note="Make a scratch folder and open it" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Install one AI app and open a folder" data-subtitle="The first run needs one AI app, a scratch folder you can lose, and a window that shows both.">
+            <p class="lead">This slide is the setup: install one AI app, make a scratch folder you can lose, and open that folder in the app. The loop the app runs on the folder is {{ref:harness|on the agent-harness slide}}.</p>
             <p>Following along is optional: install one of the AI apps below (a selection of the most widely used and best documented, not a full list) and make a scratch folder for {{ref:request|your first agent task}}. The files there are examples you may recreate, at a smaller scale if you wish. To skip the setup and keep reading, go on to {{ref:model|what a model does}}.</p>
             <h2>Which AI app?</h2>
             <p>The names below are the ones whose current docs this guide could check. The list is not exhaustive. They are examples of a kind of thing, not a ranking.</p>
             <div class="callout"><p><b>How to read the table:</b> read the left column, which is the part that stays true, and treat the middle column as a snapshot as of December 2026.</p></div>
             <div class="table-wrap table-wrap--stack"><table><thead><tr><th>What you want</th><th>Options worth investigating</th><th>Why start there</th></tr></thead><tbody>
               <tr><td data-label="What you want">A packaged desktop experience</td><td data-label="Options worth investigating">OpenAI Codex in the ChatGPT desktop app, Claude Code in the Claude desktop app (guides below)</td><td data-label="Why start there">Streamlined setup. Useful for learning the workflow before changing components.</td></tr>
-              <tr><td data-label="What you want">A flexible harness with model choice</td><td data-label="Options worth investigating">OpenCode (guide below)</td><td data-label="Why start there">A useful place to explore separating the harness from the {{ref:providers|provider}}, the company that runs the model.</td></tr>
+              <tr><td data-label="What you want">A flexible agent-harness with model choice</td><td data-label="Options worth investigating">OpenCode (guide below)</td><td data-label="Why start there">A useful place to explore separating the harness from the {{ref:providers|provider}}, the company that runs the model.</td></tr>
               <tr><td data-label="What you want">A provider-led coding workflow</td><td data-label="Options worth investigating">Claude Code, OpenAI Codex, GitHub Copilot (guides below)</td><td data-label="Why start there">Integrated coding workflows with provider-specific capabilities and constraints.</td></tr>
               <tr><td data-label="What you want">A more persistent, extensible assistant</td><td data-label="Options worth investigating">Hermes Agent (guide below)</td><td data-label="Why start there">Worth investigating when you want longer-lived workflows, integrations, or broader {{ref:delegation|coordination across several workers}}.</td></tr>
               <tr><td data-label="What you want">Something else</td><td data-label="Options worth investigating">and similar provider apps (no guide here)</td><td data-label="Why start there">The same pattern applies. Check the vendor's own documentation for current steps and limits.</td></tr>
@@ -195,8 +195,8 @@
             <div class="callout warning"><p><b>Never point a first run at your Downloads folder.</b> The point is that nothing in the copy matters, so a wrong move costs nothing.</p></div>
             <h2>Install, launch, open</h2>
             <div class="guides" data-guides-mount>
-              <p class="caption">Detailed install steps for each harness appear here when the script runs.</p>
-              <noscript><p class="caption">The steps need JavaScript. Official docs for the example harness: <a href="https://opencode.ai/docs/">opencode.ai/docs</a>.</p></noscript>
+              <p class="caption">Detailed install steps for each AI app appear here when the script runs.</p>
+              <noscript><p class="caption">The steps need JavaScript. Official docs for the example app: <a href="https://opencode.ai/docs/">opencode.ai/docs</a>.</p></noscript>
             </div>
             <p class="caption">Prices and plan details are as of Dec 2026. The <a href="https://opencode.ai/docs/console/models/" target="_blank" rel="noopener">Console page</a> lists current models and prices.</p>
             <div class="callout"><p><b>As of December 2026:</b> labels move between versions. If a control is missing, look for the same behavior under another name, such as “Open folder”.</p></div>
@@ -234,7 +234,7 @@
             <div class="callout"><p><b>No account anywhere yet?</b> With no account, take the first route. It is enough for this run. Find a free service you can trust, get an account, and go from there.</p><p>In this example we use OpenCode: <a href="https://opencode.ai/docs/models/">its model catalog</a>, a <a href="https://opencode.ai/docs/console/models/">Console page where some models are marked Free for a limited time</a>, and <a href="https://opencode.ai/docs/console/go/">Go</a>. The prices and free offers are as of Dec 2026. Most providers follow the same browser sign-in the app just asked for.</p></div>
             <div class="callout warning"><p><b>The pattern behind all three:</b> what you pay for is tied to one app and a list of models. A consumer subscription is not automatically a key that another app can use. One provider's terms as of December 2026 tie its free models to its own app. In that arrangement another harness may be refused even with a key. The exact error varies:</p><ul class="plain-list"><li><b>401</b> means the key is missing or wrong.</li><li><b>403</b> means the key is valid but this model or app is not allowed.</li><li><b>429</b> means too many requests for now.</li><li><b>A plain plan error</b> is another case.</li></ul><p>Check your own provider's terms. {{ref:providers|Providers and what your plan allows}} covers the boundary. When one of these appears, the <a href="#slide-{{num:first-run-access}}~rb-{{num:first-run-access}}-2">401, 403 and 429 roadblock</a> says what to try for each.</p></div>
             <h2>Check the data policy before anything private</h2>
-            <p>Every route sends the request, and whatever the {{ref:harness|harness}} includes with it, to a model provider. Before pointing a model at anything private, read that provider's data policy:</p>
+            <p>Every route sends the request, and whatever the {{ref:harness|agent-harness}} includes with it, to a model provider. Before pointing a model at anything private, read that provider's data policy:</p>
             <ul class="plain-list">
               <li><b>Who processes requests.</b></li>
               <li><b>Whether inputs are retained.</b></li>
@@ -278,29 +278,29 @@
             </div>
           </article>
 
-<article data-key="first-run-settings" data-tip="Settings are the switches that decide what the agent may change and how much you can see. The first run changes one: make a write ask for approval." data-rail="First run: set the switches" data-note="Defaults, the one change, optional switches" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Set the switches before you follow along" data-subtitle="A few settings decide what the agent may change and how much you can see while it works.">
+<article data-key="first-run-settings" data-tip="Settings are the switches that decide what the agent-harness may change and how much you can see. The first run changes one: make a write ask for approval." data-rail="First run: set the switches" data-note="Defaults, the one change, optional switches" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Set the switches before you follow along" data-subtitle="A few settings decide what the agent may change and how much you can see while it works.">
             <p class="lead">The app now answers and changes files. The switches below are its defaults, the one change worth making before the first task, and the settings that can wait.</p>
             <h2>Just start: accept the defaults</h2>
             <p>Most defaults are fine for a first run. The one change that matters is making a write ask for approval. Defaults as of Dec 2026:</p>
-            <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Harness</th><th>Built-in default</th><th>The one change</th></tr></thead><tbody>
-              <tr><td data-label="Harness">OpenCode</td><td data-label="Built-in default">Allows every action, but asks on <code class="step-code">.env</code> and <code class="step-code">.env.*</code> reads</td><td data-label="The one change">Add a <code class="step-code">permissions</code> rule for edits set to <code class="step-code">ask</code> in <code class="step-code">opencode.jsonc</code> (the snippet is in the OpenCode tab)</td></tr>
-              <tr><td data-label="Harness">Claude Code</td><td data-label="Built-in default">Starts in Auto mode and runs without routine prompts (v2.1.283 and later)</td><td data-label="The one change">Choose Manual, or set <code class="step-code">permissions.defaultMode</code> to <code class="step-code">default</code></td></tr>
-              <tr><td data-label="Harness">GitHub Copilot</td><td data-label="Built-in default">A new session starts in Manual or Assisted, depending on what is configured. Check with <code class="step-code">/permissions show</code></td><td data-label="The one change">Choose Ask every time, or run <code class="step-code">/permissions manual</code></td></tr>
-              <tr><td data-label="Harness">OpenAI Codex</td><td data-label="Built-in default">The app defaults to Approve for me. The CLI starts read-only on a folder it does not trust</td><td data-label="The one change">Choose Ask for approval, or run <code class="step-code">codex -a on-request -s workspace-write</code></td></tr>
-              <tr><td data-label="Harness">Hermes Agent</td><td data-label="Built-in default">Approvals default to smart, which auto-approves low-risk commands</td><td data-label="The one change">Set <code class="step-code">/approvals manual</code>, or <code class="step-code">approvals.mode</code> to <code class="step-code">manual</code></td></tr>
+            <div class="table-wrap table-wrap--stack"><table><thead><tr><th>AI app</th><th>Built-in default</th><th>The one change</th></tr></thead><tbody>
+              <tr><td data-label="AI app">OpenCode</td><td data-label="Built-in default">Allows every action, but asks on <code class="step-code">.env</code> and <code class="step-code">.env.*</code> reads</td><td data-label="The one change">Add a <code class="step-code">permissions</code> rule for edits set to <code class="step-code">ask</code> in <code class="step-code">opencode.jsonc</code> (the snippet is in the OpenCode tab)</td></tr>
+              <tr><td data-label="AI app">Claude Code</td><td data-label="Built-in default">Starts in Auto mode and runs without routine prompts (v2.1.283 and later)</td><td data-label="The one change">Choose Manual, or set <code class="step-code">permissions.defaultMode</code> to <code class="step-code">default</code></td></tr>
+              <tr><td data-label="AI app">GitHub Copilot</td><td data-label="Built-in default">A new session starts in Manual or Assisted, depending on what is configured. Check with <code class="step-code">/permissions show</code></td><td data-label="The one change">Choose Ask every time, or run <code class="step-code">/permissions manual</code></td></tr>
+              <tr><td data-label="AI app">OpenAI Codex</td><td data-label="Built-in default">The app defaults to Approve for me. The CLI starts read-only on a folder it does not trust</td><td data-label="The one change">Choose Ask for approval, or run <code class="step-code">codex -a on-request -s workspace-write</code></td></tr>
+              <tr><td data-label="AI app">Hermes Agent</td><td data-label="Built-in default">Approvals default to smart, which auto-approves low-risk commands</td><td data-label="The one change">Set <code class="step-code">/approvals manual</code>, or <code class="step-code">approvals.mode</code> to <code class="step-code">manual</code></td></tr>
             </tbody></table></div>
-            <p>Skip for now: the deny list and the visibility toggles. Both can wait until after one task. Each harness already ships defaults of its own. First run needs only the approval change and a quick look at the model picker.</p>
-            <p>The table below gives the app route and the command line route for each {{ref:harness|harness}} listed. Pick your harness, or choose All to compare.</p>
+            <p>Skip for now: the deny list and the visibility toggles. Both can wait until after one task. Each app already ships defaults of its own. First run needs only the approval change and a quick look at the model picker.</p>
+            <p>The table below gives the app route and the command line route for each {{ref:harness|agent-harness}} listed. Pick yours, or choose All to compare.</p>
             <div data-switches-mount>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">1</span><div><h3>First run: approvals before writes</h3><p>Make the app ask before it creates, moves, or deletes a file. This is the one change from the defaults. Automatic approval is reasonable only for a folder you can lose, such as the copy. Notice when the prompt stops appearing.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">2</span><div><h3>When you are ready: allow and deny lists</h3><p>An option you can explore, not a first-run step. Most harnesses already ship their own defaults. Add a short list of tools or commands the app may run, and ones it must refuse, if you want more.</p><p>A list is a boundary, not a guarantee. {{ref:safeguards|safeguards}} gives the layers and their limits, and {{ref:review|the review slide}} puts the five controls called permission side by side.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">2</span><div><h3>When you are ready: allow and deny lists</h3><p>An option you can explore, not a first-run step. Most agent-harnesses already ship their own defaults. Add a short list of tools or commands the app may run, and ones it must refuse, if you want more.</p><p>A list is a boundary, not a guarantee. {{ref:safeguards|safeguards}} gives the layers and their limits, and {{ref:review|the review slide}} puts the five controls called permission side by side.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">3</span><div><h3>First run: the model picker</h3><p>Shows which model answers and lets you change it. A different model may come from a different provider, with different limits and a different data policy, as {{ref:providers|provider choice}} sets out.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">4</span><div><h3>When you are ready: reasoning and tool steps</h3><p>Optional. Turn on reasoning blocks and visible tool calls. A reasoning block shows a summary or trace of the model's working-out, not the whole of it. Tool steps show what was read or run. Both show only part of the {{ref:context|context}} the harness assembled.</p></div></div>
             </div>
             </div>
             <div class="callout good"><p><b>Expected result:</b> after the one change, a write asks for {{ref:review|approval}}, and the picker shows your connected {{ref:model|model}}.</p><p><b>Optional checks, for when you are ready:</b> these are not pass or fail for the first run.</p><ul class="plain-list">
-              <li>The deny list blocks something when you test it (ask the app to delete a scratch file in the copy and watch the harness refuse, not the operating system).</li>
+              <li>The deny list blocks something when you test it (ask the app to delete a scratch file in the copy and watch the agent-harness refuse, not the operating system).</li>
               <li>The app shows {{ref:reasoning-effort|reasoning}} or tool steps.</li>
             </ul></div>
             <p>The rest of the guide runs on the same folder. Keep the copy open and follow along with it. When a slide describes a task or a change, try it there. The next slides explain what the app did when you ran that first small change.</p>
@@ -316,37 +316,76 @@
             <div class="callout warning"><p><b>Important distinction:</b> a model can describe an action without having performed it. Always distinguish a proposed action, an attempted action, and a {{ref:execute|verified result}}.</p></div>
           </article>
 
-<article data-key="harness" data-tip="A harness is the bare-bones infrastructure with all the plumbing to connect to a model, use tools, and reach the outside world. It can already turn a query into a pursuit, so in that sense it is an agent on its own." data-rail="The harness" data-note="The machine under the shell" class="slide" data-kicker="UNDERSTAND · THE HARNESS" data-title="The harness: the operating system for the model" data-subtitle="The harness is the machinery that connects a model to tools and the outside world. What people call an agent or an AI app is mostly the shell around it.">
-            <p class="lead">The <span class="kw">harness</span> is the bare-bones machinery: it prepares {{ref:context|context}} (the information the {{ref:model|model}} receives for one call), calls the model, interprets {{ref:parsing|structured responses}}, checks {{ref:review|permissions}}, invokes {{ref:tools|tools}}, records results (its state: what has been done and what is left), and decides whether to continue. That loop can already turn a query into a pursuit, so in that sense the harness is an agent on its own. The names people use most often point at the shell around it: an agent is the familiar name for the interface, and an {{ref:first-run-install|AI app}} is the finished web or desktop shell you install, with settings that pass down the chain.</p>
-            <p>Two AI apps using the same model can behave very differently, because their harnesses assemble context, expose tools, enforce permissions, and run the loop differently. If you only need text back, a chat app is the right tool. This guide is about needing a change in a folder.</p>
-            <p>In the Build section, the {{ref:whole-program|program}} you write is the harness.</p>
-            <div class="diagram diagram-harness" data-edges="you>agent,agent<>model,agent>tools,tools<>files">
-              <div class="diagram-row"><div class="diagram-box" data-node="you"><strong>You</strong><span>Request and constraints</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box emphasis" data-node="agent"><strong>Harness</strong><span>The machine under the shell</span></div><span class="arrow" aria-hidden="true">↔</span><div class="diagram-box" data-node="model"><strong>Model</strong><span>Generates proposals</span></div></div>
-              <div class="diagram-row diagram-link"><span class="arrow" aria-hidden="true">↓</span></div>
-              <div class="diagram-row from-2"><div class="diagram-box" data-node="tools"><strong>Tools</strong><span>Read, create, move, verify</span></div><span class="arrow" aria-hidden="true">↔</span><div class="diagram-box" data-node="files"><strong>Your files</strong><span>The real environment</span></div></div>
+<article data-key="harness" data-tip="The agent-harness is one system: the loop and plumbing that call a model, use tools, and reach the outside world. Harness names its machinery, agent names its goal-directed behaviour." data-rail="The agent-harness" data-note="One system, many front ends" class="slide" data-kicker="UNDERSTAND · THE AGENT-HARNESS" data-title="The agent-harness: one system, many front ends" data-subtitle="Harness and agent are two descriptions of one system. An AI app is the packaging you open to reach it. The model is served by an inference engine outside it.">
+            <p class="lead">An <span class="kw">agent-harness</span> is one system. It prepares {{ref:context|context}} (the information the {{ref:model|model}} receives for one call), calls the model, interprets {{ref:parsing|structured responses}}, checks {{ref:review|permissions}}, invokes {{ref:tools|tools}}, records results (its state: what has been done and what is left), and decides whether to continue. <b>Harness</b> names that machinery. <b>Agent</b> names the same system by what it does: it pursues the objective you set. There is one system, not two, the way there is no separate electricity and magnetism.</p>
+            <div class="diagram" data-edges="cli>harness,tui>harness,web>harness,desktop>harness,harness>engine" data-edge-labels="harness>engine:inference API">
+              <div class="diagram-row solo">
+                <div class="branch" data-node="app">
+                  <strong>AI app</strong>
+                  <span>The packaging you open. Four ways in, one system behind them.</span>
+                  <div class="branch-grid">
+                    <div class="branch" data-node="cli"><strong>CLI</strong><span>one command, one answer</span></div>
+                    <div class="branch" data-node="tui"><strong>Terminal</strong><span>a full-screen interface</span></div>
+                    <div class="branch" data-node="web"><strong>Web or GUI</strong><span>a window in a browser</span></div>
+                    <div class="branch" data-node="desktop"><strong>Desktop</strong><span>an installed app</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="diagram-row solo">
+                <div class="branch emphasis" data-node="harness">
+                  <strong>Agent-harness</strong>
+                  <span>The system that does the work.</span>
+                  <div class="pill-row">
+                    <span class="pill box box--pill">execution loop</span>
+                    <span class="pill box box--pill">context and state</span>
+                    <span class="pill box box--pill">tools</span>
+                    <span class="pill box box--pill">memory</span>
+                    <span class="pill box box--pill">permissions</span>
+                    <span class="pill box box--pill">orchestration</span>
+                  </div>
+                </div>
+              </div>
+              <div class="diagram-row solo">
+                <div class="branch" data-node="engine">
+                  <strong>Inference engine</strong>
+                  <span>The software that runs the model, reached over an API. A local engine on your machine, or a model hosted in the cloud.</span>
+                  <svg class="blob" width="150" height="112" viewBox="0 0 150 112" aria-hidden="true">
+                    <path d="M77 4c30-2 57 14 63 37 5 24-14 48-47 58-29 9-63 3-77-15C2 65 11 33 34 17 46 9 61 5 77 4Z" fill="var(--select)" stroke="var(--accent)" stroke-width="2"/>
+                    <text x="46" y="50">0.24</text>
+                    <text x="88" y="50">−0.91</text>
+                    <text x="46" y="72">1.07</text>
+                    <text x="88" y="72">0.38</text>
+                  </svg>
+                  <strong>Model</strong>
+                  <span>Weights and learned capability. One request in, one answer out, nothing kept between calls.</span>
+                </div>
+              </div>
             </div>
+            <p class="diagram-key">One agent-harness, not one per front end. An AI app may ship the agent-harness inside it, or be a thin interface to one already running elsewhere. Either way one system does the work, and one boundary separates it from the model.</p>
+            <p>Two agent-harnesses using the same model can behave very differently, because they assemble context, expose tools, enforce permissions, and run the loop differently. If you only need text back, a chat app is the right tool. This guide is about needing a change in a folder.</p>
+            <p>In the Build section, the {{ref:whole-program|program}} you write is the agent-harness.</p>
             <h2>One request becomes a controlled {{ref:loop|loop}}</h2>
-            <p>The harness repeatedly calls the {{ref:model|model}}. One call may not finish the task, so the harness sends the result back to the model and continues until the work is done.</p>
+            <p>The agent-harness repeatedly calls the {{ref:model|model}}. One call may not finish the task, so it sends the result back to the model and continues until the work is done.</p>
             <div class="diagram" data-edges="ask>act,act>check,check>again,check>done,again>ask" data-edge-labels="again>ask:next pass">
-              <div class="diagram-row"><div class="diagram-box" data-node="ask"><strong>Ask the model</strong><span>what to do next</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box emphasis" data-node="act"><strong>Act on the answer</strong><span>the harness applies it</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box" data-node="check"><strong>Check the result</strong><span>what actually happened</span></div></div>
+              <div class="diagram-row"><div class="diagram-box" data-node="ask"><strong>Ask the model</strong><span>what to do next</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box emphasis" data-node="act"><strong>Act on the answer</strong><span>the agent-harness applies it</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box" data-node="check"><strong>Check the result</strong><span>what actually happened</span></div></div>
               <div class="diagram-row diagram-fan"><span class="arrow" aria-hidden="true">↙</span><span class="arrow" aria-hidden="true">↓</span></div>
               <div class="branch-grid"><div class="branch" data-node="again"><strong>Ask again</strong><span>with the result added, back to the first box</span></div><div class="branch" data-node="done"><strong>Done</strong><span>stop when the work is finished</span></div></div>
             </div>
             <div class="steps">
-              <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Prepare the request</h3><p>The harness combines your instructions with the relevant project or folder information.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Prepare the request</h3><p>The agent-harness combines your instructions with the relevant project or folder information.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Ask the model</h3><p>The model returns a response, perhaps requesting a specific tool operation.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">3</span><div><h3>Check the proposal</h3><p>The harness checks whether the tool exists, whether its arguments and paths are valid, and whether it is permitted. This check is the control boundary between a proposal and anything real happening. It is not an infallible guardian: a check can contain a bug and a policy can miss a case, so it reduces risk and cannot guarantee correctness.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">4</span><div><h3>Run and observe</h3><p>The harness invokes the tool, receives its result, retries or stops when a step fails, updates its running record of what has been done and what is left (the task state), and decides what happens next.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">3</span><div><h3>Check the proposal</h3><p>The agent-harness checks whether the tool exists, whether its arguments and paths are valid, and whether it is permitted. This check is the control boundary between a proposal and anything real happening. It is not an infallible guardian: a check can contain a bug and a policy can miss a case, so it reduces risk and cannot guarantee correctness.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">4</span><div><h3>Run and observe</h3><p>The agent-harness invokes the tool, receives its result, retries or stops when a step fails, updates its running record of what has been done and what is left (the task state), and decides what happens next.</p></div></div>
             </div>
-            <div class="callout good"><p><b>The division of labor:</b> the model proposes. The harness decides what is allowed and runs it. Tools are what touch the outside world.</p><ul class="plain-list">
-              <li><b>Without the harness,</b> a proposal changes nothing.</li>
-              <li><b>Without the model,</b> the harness has nothing to decide.</li>
+            <div class="callout good"><p><b>The division of labor:</b> the model proposes. The agent-harness decides what is allowed and runs it. Tools are what touch the outside world.</p><ul class="plain-list">
+              <li><b>Without the agent-harness,</b> a proposal changes nothing.</li>
+              <li><b>Without the model,</b> the agent-harness has nothing to decide.</li>
               <li><b>Without tools,</b> nothing outside the AI app changes.</li>
             </ul></div>
-            <p>Whether an AI app suggests or acts is a configuration, not a category: it depends on the tools the harness exposes and the permissions you grant.</p>
+            <p>Whether an AI app suggests or acts is a configuration, not a category: it depends on the tools the agent-harness exposes and the permissions you grant.</p>
           </article>
 
-<article data-key="tools" data-tip="A tool is an interface the harness calls to act in the world, such as listing files or running a command. Having a tool is separate from being allowed to use it." data-rail="Tools and access" data-note="How software reaches your files" class="slide" data-kicker="UNDERSTAND · TOOLS AND ACCESS" data-title="Tools are how the AI app interacts with the world" data-subtitle="A tool is a capability exposed through an interface. The harness decides when and how to call it.">
+<article data-key="tools" data-tip="A tool is an interface the agent-harness calls to act in the world, such as listing files or running a command. Having a tool is separate from being allowed to use it." data-rail="Tools and access" data-note="How software reaches your files" class="slide" data-kicker="UNDERSTAND · TOOLS AND ACCESS" data-title="Tools are how the AI app interacts with the world" data-subtitle="A tool is a capability exposed through an interface. The agent-harness decides when and how to call it.">
             <p class="lead">For the folder task, the AI app needs {{ref:capabilities|capabilities}} such as listing files, reading selected content, creating folders, moving files, and checking the result. Those capabilities are exposed as <span class="kw">tools</span>.</p>
             <div class="three-col">
               <div class="mini-card box box--md"><span class="tag">READ</span><h2 class="sub-title">List and inspect</h2><p>Find filenames, file types, sizes, and selected contents.</p></div>
@@ -526,7 +565,7 @@
           </article>
 
 <article data-key="prompting" data-tip="Prompting is writing the request: the goal, the material, the limits, and a pass or fail check." data-rail="Writing the request" data-note="Goal, material, limits, check" class="slide" data-kicker="UNDERSTAND · INSTRUCTIONS" data-title="How to ask for the result you want" data-subtitle="A clear goal, the limits that matter and a check to pass do more than a longer request.">
-            <p class="lead">An agent sees the {{ref:request|request}} and whatever files and tools the {{ref:harness|harness}} gives it. Four things it cannot infer: the goal, the material it cannot see, the boundaries, and the check that says the result passed. Anthropic's Claude Code guide (December 2026) names the same parts.</p>
+            <p class="lead">The agent-harness sees the {{ref:request|request}} and whatever files and tools it is given. Four things it cannot infer: the goal, the material it cannot see, the boundaries, and the check that says the result passed. Anthropic's Claude Code guide (December 2026) names the same parts.</p>
             <h2>Examples over adjectives</h2>
             <p>Google's prompt design guide says a prompt without examples is less effective, and clear examples can replace instructions. "Be careful" names no condition; "do not delete anything" does. OpenAI's guide (December 2026) says general models need explicit instructions, while reasoning models do better with a high-level goal, like a senior coworker (one vendor's analogy, not a rule).</p>
             <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Instead of</th><th>Try</th><th>What it adds</th></tr></thead><tbody>
@@ -540,8 +579,8 @@
             <p>The loop: ask for a plan, run one small step, compare with the check, correct, retry. Anthropic's agent guidance (December 2024) says the agent needs ground truth from the environment at each step. Retrying identical wording is not a correction: change the material, the limit or the example, or move the rule into a script ({{ref:instructions-to-software|instructions-to-software}}). A rule that cannot bend belongs in a hook or a deny rule ({{ref:review|review}}). A request that works twice can become a skill ({{ref:where-text-goes|where text goes}}).</p>
           </article>
 
-<article data-key="capabilities" data-tip="A capability is an addition that extends what a harness can do, grouped as instructions, access, or coordination. Whether it adds to the context depends on what it does, so harnesses use progressive disclosure and load them in stages." data-rail="Every capability has a cost" data-note="What gets added, and what it costs" class="slide" data-kicker="UNDERSTAND · CAPABILITIES" data-title="A capability you add may change the context" data-subtitle="A capability can make the agent more useful and make its next decision harder.">
-            <p class="lead">A {{ref:harness|harness}} can be extended in three groups. Each extension adds a capability: here, an addition to the harness. Whether it changes the {{ref:context|context}} depends on what it does. Some are cosmetic or change how you work with it. Some add to the session itself. Either way it adds text, rules and decisions for the harness to manage.</p>
+<article data-key="capabilities" data-tip="A capability is an addition that extends what an agent-harness can do, grouped as instructions, access, or coordination. Whether it adds to the context depends on what it does, so agent-harnesses use progressive disclosure and load them in stages." data-rail="Every capability has a cost" data-note="What gets added, and what it costs" class="slide" data-kicker="UNDERSTAND · CAPABILITIES" data-title="A capability you add may change the context" data-subtitle="A capability can make the agent more useful and make its next decision harder.">
+            <p class="lead">An {{ref:harness|agent-harness}} can be extended in three groups. Each extension adds a capability: here, an addition to the agent-harness. Whether it changes the {{ref:context|context}} depends on what it does. Some are cosmetic or change how you work with it. Some add to the session itself. Either way it adds text, rules and decisions for the harness to manage.</p>
             <h2>What a capability adds</h2>
             <div class="three-col">
               <div class="mini-card box box--md"><span class="tag">INSTRUCTIONS</span><h3>Custom instructions and skills</h3><p>Custom rules and {{ref:where-text-goes|skills}}, a reusable file of procedures. Standing rules and procedures the agent may load for a task.</p></div>
@@ -557,9 +596,9 @@
               <tr><td data-label="Cost">More chances of unexpected behavior</td><td data-label="What happens">Every new tool, plugin and instruction is another path not tested with the others.</td></tr>
             </tbody></table></div>
             <h2>Available is not the same as loaded</h2>
-            <p>A capability can be available to the harness without being in every request.</p>
+            <p>A capability can be available to the agent-harness without being in every request.</p>
             <div class="three-col">
-              <div class="mini-card box box--md"><span class="tag">A PATTERN</span><h3><span class="kw">Progressive disclosure</span></h3><p>Some harnesses use this pattern: keep the name or description in context and load the full details only when the task needs them.</p></div>
+              <div class="mini-card box box--md"><span class="tag">A PATTERN</span><h3><span class="kw">Progressive disclosure</span></h3><p>Some agent-harnesses use this pattern: keep the name or description in context and load the full details only when the task needs them.</p></div>
               <div class="mini-card box box--md"><span class="tag">DOCUMENTS AND MEMORY</span><h3>Selective retrieval</h3><p>Fetch the few items that match this request instead of everything that exists.</p></div>
               <div class="mini-card box box--md"><span class="tag">THE GENERAL DISCIPLINE</span><h3>Deliberate context management</h3><p>Decide what enters each call, what stays out, and what is written for later.</p></div>
             </div>
@@ -580,7 +619,7 @@
           </article>
 
 <article data-key="providers" data-tip="A provider is the company that runs a model, and a gateway is a service in the middle that forwards requests to it and handles authentication, routing, and billing. Inference is the model's output, computed from the input." data-rail="Models, providers, money" data-note="Subscriptions and API access" class="slide" data-kicker="UNDERSTAND · PROVIDERS AND ECONOMICS" data-title="The model, the provider, the harness, and the bill" data-subtitle="An AI app, a model, and the service that hosts the model are not the same product.">
-            <p class="lead">A {{ref:harness|harness}} sends a request to a model endpoint and gets back an inference response. That endpoint may be operated by the model vendor, a cloud platform, an aggregator, or a {{ref:run-local|local service}} on your own machine. A {{ref:first-run-access|gateway}} or aggregator is a service in the middle that forwards requests to a model provider and may handle billing.</p>
+            <p class="lead">An agent-harness sends a request to a model endpoint and gets back an inference response. The software that serves the model behind that endpoint is the <span class="kw">inference engine</span>: the model vendor, a cloud platform, an aggregator, or a {{ref:run-local|local engine}} on your own machine. A {{ref:first-run-access|gateway}} or aggregator is a service in the middle that forwards requests to a model provider and may handle billing.</p>
             <div class="switch-row box box--md">
               <h2 class="subhead">Endpoint and inference response</h2>
               <div class="switch-cols">
@@ -588,7 +627,7 @@
                 <div class="switch-cell"><span class="switch-cell-label">INFERENCE RESPONSE</span><p>The output the model computes from the input, without changing the model.</p></div>
               </div>
             </div>
-            <div class="diagram" data-edges="harness>gateway,gateway>model"><div class="diagram-row"><div class="diagram-box" data-node="harness"><strong>Your harness</strong><span>Application and tools</span></div><span class="arrow">→</span><div class="diagram-box emphasis" data-node="gateway"><strong>Provider or gateway</strong><span>Authentication · routing · billing</span></div><span class="arrow">→</span><div class="diagram-box" data-node="model"><strong>Model</strong><span>Inference response</span></div></div></div>
+            <div class="diagram" data-edges="harness>gateway,gateway>model"><div class="diagram-row"><div class="diagram-box" data-node="harness"><strong>Your agent-harness</strong><span>Application and tools</span></div><span class="arrow">→</span><div class="diagram-box emphasis" data-node="gateway"><strong>Provider or gateway</strong><span>Authentication · routing · billing</span></div><span class="arrow">→</span><div class="diagram-box" data-node="model"><strong>Model</strong><span>Inference response</span></div></div></div>
             <h2>Already paying for a provider?</h2>
             <p>You may be able to use an existing subscription or identity with another client, but the provider has to support that connection. Common arrangements include:</p>
             <div class="steps">
@@ -597,7 +636,7 @@
               <div class="step-row box box--md"><span class="step-no">C</span><div><h3>Use documented API or OAuth credentials</h3><p>A key issued for a program, or OAuth, a sign-in that lets a website ask you to approve another app. Some providers let an independent harness authenticate directly. A credential is only useful where the provider allows that key to be used and what it may charge to it.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">D</span><div><h3>Use another inference provider or gateway</h3><p>Services such as cloud model platforms or aggregators may offer compatible models, different prices, and different data policies.</p></div></div>
             </div>
-            <div class="callout"><p><b>For example:</b> Anthropic offers Claude Code, a {{ref:harness|harness}}, and it prompts a browser login. A harness that supports a provider integration can sign you in the same way and holds the token behind the scenes. Other times you open the provider or gateway site, such as OpenRouter, create an API key in its settings, and paste it into the harness. When both are offered, the browser sign-in is the friendlier route. It is the same flow that {{ref:first-run-access|the connect-a-model slide}} describes.</p></div>
+            <div class="callout"><p><b>For example:</b> Anthropic offers Claude Code, an AI app and the agent-harness behind it, and it prompts a browser login. An agent-harness that supports a provider integration can sign you in the same way and holds the token behind the scenes. Other times you open the provider or gateway site, such as OpenRouter, create an API key in its settings, and paste it into the harness. When both are offered, the browser sign-in is the friendlier route. It is the same flow that {{ref:first-run-access|the connect-a-model slide}} describes.</p></div>
             <div class="callout warning"><p><b>Do not assume one credential works everywhere.</b> An ID token identifies a login. An access token authorizes specified access. Here a token means a credential string, not the unit of text a model is billed in. Neither is automatically a universal API key. Use supported sign-in and credential flows rather than copying private session access tokens.</p></div>
             <h2>Compare the whole task cost</h2>
             <p>A flat {{ref:subscription-economics|subscription}} can be good value for heavy usage. Metered API pricing can be more flexible when usage is occasional or you want to choose cheaper models for routine work and stronger models only when needed.</p>
@@ -728,19 +767,19 @@
             <p>For endpoints, <button class="button button--accent" type="button" data-go="{{num:providers}}">Open {{slide:providers}}</button>. For the cost of holding them, <button class="button button--accent" type="button" data-go="{{num:subscription-economics}}">Open {{slide:subscription-economics}}</button>.</p>
           </article>
 
-<article data-key="subscription-economics" data-tip="A subscription is a recurring fee for an AI product with usage limits. It pays for one harness and its allowance, not for a worker." data-rail="Paying for agents" data-note="Arrangements and their real costs" class="slide" data-kicker="UNDERSTAND · ROUTING AND ECONOMICS" data-title="What a subscription buys" data-subtitle="Count the products you pay for separately from the work your system can coordinate.">
+<article data-key="subscription-economics" data-tip="A subscription is a recurring fee for an AI product with usage limits. It pays for one agent-harness and its allowance, not for a worker." data-rail="Paying for agents" data-note="Arrangements and their real costs" class="slide" data-kicker="UNDERSTAND · ROUTING AND ECONOMICS" data-title="What a subscription buys" data-subtitle="Count the products you pay for separately from the work your system can coordinate.">
             <p class="lead">People assemble AI setups in a few recurring ways. This slide sets out the arrangements people actually use, and the costs that do not appear on the bill.</p>
             <h2>The arrangements</h2>
             <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Arrangement</th><th>What you are buying</th><th>The trade</th></tr></thead><tbody>
-              <tr><td data-label="Arrangement">One subscription</td><td data-label="What you are buying">The provider's own app, or a harness you like plugged into that subscription. A harness that supports it can spawn {{ref:delegation|subagents}}</td><td data-label="The trade">Parallel work inside one allowance. Coordination stays in that harness</td></tr>
-              <tr><td data-label="Arrangement">Several subscriptions, one flexible {{ref:harness|harness}}</td><td data-label="What you are buying">A harness that accepts more than one provider's subscription, using each model as you paid for it</td><td data-label="The trade">The harness that fits your workflow. More accounts, terms and credentials to keep straight</td></tr>
+              <tr><td data-label="Arrangement">One subscription</td><td data-label="What you are buying">The provider's own app, or an agent-harness you like plugged into that subscription. An agent-harness that supports it can spawn {{ref:delegation|subagents}}</td><td data-label="The trade">Parallel work inside one allowance. Coordination stays in that harness</td></tr>
+              <tr><td data-label="Arrangement">Several subscriptions, one flexible {{ref:harness|agent-harness}}</td><td data-label="What you are buying">An agent-harness that accepts more than one provider's subscription, using each model as you paid for it</td><td data-label="The trade">The agent-harness that fits your workflow. More accounts, terms and credentials to keep straight</td></tr>
               <tr><td data-label="Arrangement">A gateway or aggregator account</td><td data-label="What you are buying">One subscription or key with a service that routes requests to the providers behind it, on a plan or metered</td><td data-label="The trade">More flexible and usually cheaper than a plan per provider. One more middleman with its own terms</td></tr>
               <tr><td data-label="Arrangement">Pay-per-use API access</td><td data-label="What you are buying">Metered calls, no flat fee</td><td data-label="The trade">No unused allowance. Cost follows retries and repeated context</td></tr>
               <tr><td data-label="Arrangement">A hybrid</td><td data-label="What you are buying">Subscription for interactive work, metered access for automation</td><td data-label="The trade">Fits different work. Two bills and two data policies to track</td></tr>
             </tbody></table></div>
             <h2>What a subscription is</h2>
-            <p>A subscription is a recurring fee for one AI product: the app or harness, plus the allowance behind it. It is not a worker. If the harness supports {{ref:delegation|subagents}}, one subscription already runs parallel work inside that harness.</p>
-            <p>The common misconception is to read one subscription as one agent, buy several, and call the result a swarm. Then the obvious question arrives: how do those separate products coordinate? By hand, or through a gateway or another tool. The table above is about that question.</p>
+            <p>A subscription is a recurring fee for one AI product: an AI app or the agent-harness behind it, plus the allowance. It is not a worker. If the agent-harness supports {{ref:delegation|subagents}}, one subscription already runs parallel work inside it.</p>
+            <p>The common misconception is to read one subscription as one agent-harness, buy several, and call the result a swarm. Then the obvious question arrives: how do those separate products coordinate? By hand, or through a gateway or another tool. The table above is about that question.</p>
             <h2>What actually costs more</h2>
             <ul class="plain-list">
               <li><b>Context duplication:</b> each worker and each product needs its own copy of the instructions and files that matter.</li>
@@ -749,9 +788,9 @@
               <li><b>Integration and model switching:</b> moving a result between products, or {{ref:model-routing|changing models}}, loses some {{ref:context|context}} and needs checking.</li>
             </ul>
             <h2>Subscriptions as sources of capacity</h2>
-            <p>A subscription is a source of model capacity, not a permanent attachment between one product and one agent. If you hold more than one, a harness that supports both can use one until its allowance runs out, then continue on the other.</p>
+            <p>A subscription is a source of model capacity, not a permanent attachment between one product and one agent-harness. If you hold more than one, an agent-harness that supports both can use one until its allowance runs out, then continue on the other.</p>
             <div class="two-col">
-              <div class="mini-card box box--md"><span class="tag">STAYS THE SAME</span><h2 class="sub-title">The work and its context</h2><p>The work stays in the same harness, with the same {{ref:context|context}}.</p></div>
+              <div class="mini-card box box--md"><span class="tag">STAYS THE SAME</span><h2 class="sub-title">The work and its context</h2><p>The work stays in the same agent-harness, with the same {{ref:context|context}}.</p></div>
               <div class="mini-card box box--md"><span class="tag">CHANGES</span><h2 class="sub-title">The endpoint that answers</h2><p>Only the endpoint answering the request changes.</p></div>
             </div>
             <h2>The provider has to allow it</h2>
@@ -760,7 +799,7 @@
               <li>The provider supports the sign-in.</li>
               <li>Its subscription terms allow this use.</li>
               <li>Its usage limits permit it.</li>
-              <li>The harness is compatible.</li>
+              <li>The agent-harness is compatible.</li>
             </ul>
             <div class="callout warning"><p><b>Chat terms are not always programmatic terms.</b> The terms that let you chat in one app may not allow programmatic use, may limit which clients or runtimes can connect, and may exclude automated traffic. One provider's terms as of December 2026 say so, and the exact refusal varies (a 403, a 401, or a plan error). Check what the provider documents before relying on a second allowance. {{ref:first-run-access|The first run}} applies the same rule when connecting a model for the first time.</p></div>
             <p>Compare what each arrangement lets a completed task cost, not the monthly headline. Measure a {{ref:model-capability|cost per task}} on your own work, and lower {{ref:reasoning-effort|reasoning effort}} before paying for a bigger plan. <button class="button button--accent" type="button" data-go="{{num:providers}}">Open {{slide:providers}}</button> for the conceptual choices underneath.</p>
@@ -789,6 +828,6 @@
           </article>
 
 <article data-key="starting-point" data-tip="The starting point is one app tried on one real task, judged by what it made possible and what it cost." data-rail="Choose a starting point" data-note="What to try next" class="slide" data-kicker="UNDERSTAND · CHOOSE A STARTING POINT" data-title="Start with one app and one real task" data-subtitle="One app and one real task are enough to begin. The rest can wait for a reason.">
-            <p class="lead">The previous slide set out {{ref:convenience-cost|three postures}}: delegate, understand, automate. If you are delegating a first task, the question is which app to hand it to. {{ref:harness|Harnesses}} change often. An app that is new this year may be ordinary next year. No single AI app is best at everything. {{ref:first-run-install|The options table}} names the ones whose current docs this guide could check.</p>
+            <p class="lead">The previous slide set out {{ref:convenience-cost|three postures}}: delegate, understand, automate. If you are delegating a first task, the question is which app to hand it to. {{ref:harness|AI apps}} change often. One that is new this year may be ordinary next year. No single AI app is best at everything. {{ref:first-run-install|The options table}} names the ones whose current docs this guide could check.</p>
             <div class="callout good"><p><b>You have enough to begin.</b> Pick one option for one task, and judge it on what it made possible and what it cost you. The Build track starts from the {{ref:hello|simplest working program}}.</p></div>
           </article>

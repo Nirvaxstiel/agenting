@@ -240,7 +240,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "What exists",
-    "A working harness in {{word:script-lines}} lines"
+    "A working agent-harness in {{word:script-lines}} lines"
    ],
    [
     "What is missing",
@@ -341,7 +341,7 @@ Object.assign(window.DECK_SLIDES, {
    [
     "The token works in one tool and not another",
     "Different scope, audience, or client registration.",
-    "Check what the token was issued for and request a narrower one for the agent."
+    "Check what the token was issued for and request a narrower one for the agent-harness."
    ]
   ]
  },
@@ -416,7 +416,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "What it buys",
-    "One harness, many tool servers"
+    "One agent-harness, many tool servers"
    ],
    [
     "What it does not buy",
@@ -424,19 +424,19 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "What a skill is",
-    "Instructions and files, not a new agent"
+    "Instructions and files, not a new agent-harness"
    ]
   ],
   "roadblocks": [
    [
     "The tool server works but the harness ignores it",
     "The tool list was not passed, or names collide.",
-    "Check the tools the harness advertises before the call; rename on collision."
+    "Check the tools the agent-harness advertises before the call; rename on collision."
    ],
    [
     "The agent ignores the skill",
-    "Only the name and description were loaded, or the folder is outside the paths the harness scans.",
-    "Check where the harness looks and whether the description matches the task."
+    "Only the name and description were loaded, or the folder is outside the paths the agent-harness scans.",
+    "Check where the agent-harness looks and whether the description matches the task."
    ]
   ]
  },
@@ -488,7 +488,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "What a skill adds",
-    "Instructions only: no model, no agent, no tool"
+    "Instructions only: no model, no agent-harness, no tool"
    ],
    [
     "What happens next",
@@ -503,8 +503,8 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "A skill looks like a new capability",
-    "A skill is text. It has no model, no agent and no tool of its own.",
-    "Look for the tool the skill tells the agent to call. The tool is what does the work."
+    "A skill is text. It has no model, no agent-harness and no tool of its own.",
+    "Look for the tool the skill tells the agent-harness to call. The tool is what does the work."
    ]
   ]
  },
@@ -527,7 +527,7 @@ Object.assign(window.DECK_SLIDES, {
     "Every reply and every tool result"
    ],
    [
-    "What real harnesses add",
+    "What real agent-harnesses add",
     "A choice about what goes in"
    ]
   ],
@@ -607,7 +607,7 @@ Object.assign(window.DECK_SLIDES, {
    [
     "The agent changed files and I cannot tell what it did",
     "Changes were made without a checkpoint, so there is no earlier version to compare.",
-    "Commit before the agent starts; then review the diff and revert to the checkpoint if the result is wrong."
+    "Commit before the agent-harness starts; then review the diff and revert to the checkpoint if the result is wrong."
    ],
    [
     "A merge wants me to choose between two versions of the same lines",

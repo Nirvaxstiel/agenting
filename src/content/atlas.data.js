@@ -27,7 +27,7 @@ Object.assign(window.DECK_SLIDES, {
    [
     "I do not know where to begin",
     "The ecosystem presents products and acronyms before the basic problem is clear.",
-    "Start with one ordinary task and use the model/harness distinction to understand what each product supplies."
+    "Start with one ordinary task and use the model/agent-harness distinction to understand what each product supplies."
    ],
    [
     "I do not want to use a terminal",
@@ -75,7 +75,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "Application",
-    "One harness installed"
+    "One agent-harness installed"
    ],
    [
     "Folder",
@@ -148,7 +148,7 @@ Object.assign(window.DECK_SLIDES, {
     "Connect a provider or paste a key, then reload the list. If it stays empty, check the provider's status and pricing pages before changing anything in the app."
    ],
    [
-    "The same free model is refused in another harness",
+    "The same free model is refused in another agent-harness",
     "A free allowance can be tied to one AI app. Another client receives an access error even with a key.",
     "Treat entitlements as per app and per model. Use a supported sign-in or a key issued for programmatic use."
    ],
@@ -226,7 +226,7 @@ Object.assign(window.DECK_SLIDES, {
   "roadblocks": [
    [
     "The app writes without asking",
-    "Some harnesses start in a mode that allows writes without a prompt, or the folder was trusted earlier.",
+    "Some agent-harnesses start in a mode that allows writes without a prompt, or the folder was trusted earlier.",
     "Make the one approval change on the slide, or move the work into the copy before continuing."
    ],
    [
@@ -241,7 +241,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "I do not know which setting to change first",
-    "Built-in defaults differ by harness, and most harnesses start in a mode that lets writes through without asking.",
+    "Built-in defaults differ by agent-harness, and most start in a mode that lets writes through without asking.",
     "Accept the defaults and make the single approval change on the slide first. Add a deny list or change visibility later, when a task needs it."
    ]
   ]
@@ -307,9 +307,9 @@ Object.assign(window.DECK_SLIDES, {
     "Compare those responsibilities rather than assuming the model name tells you everything."
    ],
    [
-    "The harness let a bad action through",
-    "The harness is code and settings written by people. A check can have a bug, a policy can have a gap, and a path can be read differently than expected.",
-    "Treat the harness as a control boundary that reduces risk, not proof of correctness. Keep independent checks and read the results."
+    "The agent-harness let a bad action through",
+    "The agent-harness is code and settings written by people. A check can have a bug, a policy can have a gap, and a path can be read differently than expected.",
+    "Treat the agent-harness as a control boundary that reduces risk, not proof of correctness. Keep independent checks and read the results."
    ]
   ]
  },
@@ -550,7 +550,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "The error message is unfamiliar",
-    "It may come from the operating system, the tool, the provider, or the harness.",
+    "It may come from the operating system, the tool, the provider, or the agent-harness.",
     "Identify which boundary returned the error before choosing a fix. Do not paste unknown commands or disable protections just to make it disappear."
    ]
   ]
@@ -581,7 +581,7 @@ Object.assign(window.DECK_SLIDES, {
   "roadblocks": [
    [
     "The prompt is getting too large",
-    "The harness may be including irrelevant history or too much source material.",
+    "The agent-harness may be including irrelevant history or too much source material.",
     "Retrieve only relevant information, summarize stable facts, and keep task state separate from bulky raw content."
    ],
    [
@@ -657,7 +657,7 @@ Object.assign(window.DECK_SLIDES, {
   ],
   "roadblocks": [
    [
-    "My subscription login does not work in another harness",
+    "My subscription login does not work in another agent-harness",
     "The provider may restrict which clients, scopes, or runtime integrations can use that identity.",
     "Check documented third-party authentication or runtime support. Otherwise use a separately supported API or another provider."
    ],
@@ -838,7 +838,7 @@ Object.assign(window.DECK_SLIDES, {
   "roadblocks": [
    [
     "Another subscription did not add capacity for this task",
-    "A second product brings its own agent, its own context and its own login. It does not add workers to the system you already run.",
+    "A second product brings its own agent-harness, its own context and its own login. It does not add workers to the system you already run.",
     "Ask whether the new product coordinates with the first or only sits beside it. Add a worker inside one architecture before adding a bill."
    ],
    [
@@ -856,7 +856,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "Inventory",
-    "The agent can run the whole task"
+    "The agent-harness can run the whole task"
    ],
    [
     "Classification",

@@ -1,4 +1,4 @@
-/* Install guides as data: one entry per harness, rendered by js/12-guides.js
+/* Install guides as data: one entry per AI app, rendered by js/12-guides.js
    into the guide chooser on the first-run-install slide.
    The object is strict JSON on purpose so tools/build.py can load it and
    reject a shell command that leaks into prose: every command line lives in a
@@ -206,7 +206,7 @@ window.DECK_GUIDES = {
       },
       {
         "label": "Open the app or the browser workspace from the terminal",
-        "text": "The CLI, the desktop app and the browser workspace are the same agent behind one gateway: same configuration, same keys, same sessions. A session started in one can be resumed in another, and installing one does not exclude the others; either command opens the workspace the desktop app shows.",
+        "text": "The CLI, the desktop app and the browser workspace are the same agent-harness behind one gateway: same configuration, same keys, same sessions. A session started in one can be resumed in another, and installing one does not exclude the others; either command opens the workspace the desktop app shows.",
         "commands": [["Any, desktop app", "hermes desktop"], ["Any, browser tab", "hermes webapp"]]
       }
     ],

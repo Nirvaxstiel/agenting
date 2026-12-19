@@ -21,8 +21,8 @@ Object.assign(window.DECK_SLIDES, {
   ],
   "roadblocks": [
    [
-    "The script runs but the agent never uses it",
-    "A script in a folder is available, not loaded. Nothing tells the agent it exists or when it applies.",
+    "The script runs but the agent-harness never uses it",
+    "A script in a folder is available, not loaded. Nothing tells the agent-harness it exists or when it applies.",
     "Write the short skill from step 4: when to use it, its inputs, how to run it and how to check the result. Keep the implementation in code."
    ],
    [
