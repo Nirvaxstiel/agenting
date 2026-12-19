@@ -32,7 +32,6 @@
 .box--pill { border-radius: var(--r-pill); }
 .box--soft { background: var(--surface-soft); }
 .box--sunken { background: var(--surface-sunken); }
-.box--code { background: var(--code-bg); }
 /* Nested elevation: blocks inside a card sit one rung down the ladder
    (--shadow-nested, 2px at the softer ink alpha), so a card never shares the
    casebar's exact drop. One list, one declaration. Palette rows take the same
@@ -81,7 +80,7 @@
 .nav-item[aria-current="step"] { background: var(--accent-dark); color: var(--ink-inverse); box-shadow: inset 0 0 0 1px var(--accent-dark); }
 /* NieR-style left rule on the active item: a short geometric bar, not a slab. */
 .nav-item[aria-current="step"]::before { content: ""; position: absolute; left: var(--s2); top: var(--s3); bottom: var(--s3); width: 3px; border-radius: var(--r-pill); background: var(--ink-inverse); }
-.nav-num { padding-top: .07rem; color: var(--ink-5); font: var(--weight-bold) var(--fs-xs) var(--mono); }
+.nav-num { padding-top: .07rem; color: var(--ink-4); font: var(--weight-bold) var(--fs-xs) var(--mono); }
 .nav-item[aria-current="step"] .nav-num { color: var(--on-accent-muted); }
 .nav-label { font-size: var(--fs-md); font-weight: var(--weight-semibold); line-height: var(--leading-tight); }
 .nav-desc { display: block; margin-top: .12rem; font-weight: var(--weight-regular); }
