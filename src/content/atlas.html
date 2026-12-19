@@ -20,13 +20,13 @@
             <p>This guide is for someone who wants one ordinary task done and is willing to learn the vocabulary. It assumes a computer you can install software on, an afternoon to read, and that you will check the result yourself.</p>
             <div class="table-wrap"><table><thead><tr><th>Track</th><th>What it does</th></tr></thead><tbody>
               <tr><td>Understand</td><td>Names the parts in one folder.</td></tr>
-              <tr><td>Build</td><td>Writes the loop.</td></tr>
+              <tr><td>Build</td><td>Writes the agent described above, in code.</td></tr>
               <tr><td>Run locally</td><td>Opens the model file.</td></tr>
             </tbody></table></div>
             <p class="caption">Each track stands alone. The whole map at the end is the index that ties them together, not a track.</p>
             <div class="callout good"><p><b>The question this guide answers:</b> what has to exist between a request from a person and a useful change in the world?</p></div>
             <h2>{{Word:interfaces}} places an agent can show up</h2>
-            <p>Each can do the same job. They differ in where you type, where the work runs, and what you review afterwards. None is more an agent than another: an agent is a program with a loop, not a kind of window.</p>
+            <p>Each can do the same job. They differ in where you type, where the work runs, and what you review afterwards. None is more an agent than another: an agent is a program that keeps asking, acting and checking, not a kind of window.</p>
             <div class="iface-grid">
               <figure class="iface box box--md">
                 <pre class="iface-code" data-lang="python">while True:
@@ -39,11 +39,11 @@
               </figure>
               <figure class="iface box box--md">
                 <img src="assets/interfaces/terminal-codex-cli.webp" alt="A terminal window running Codex CLI: a prompt, an inline diff of a Python file, a test run and a passing result." loading="lazy">
-                <figcaption><b>A terminal: Codex CLI</b><span>Prompt, diff and output in one text stream. Work happens on your machine.</span><a href="https://github.com/openai/codex" target="_blank" rel="noopener">Source: openai/codex</a></figcaption>
+                <figcaption><b>A terminal: Codex CLI</b><span>Prompt, marked changes and output in one text stream. Work happens on your machine.</span><a href="https://github.com/openai/codex" target="_blank" rel="noopener">Source: openai/codex</a></figcaption>
               </figure>
               <figure class="iface box box--md">
                 <img src="assets/interfaces/editor-vscode-copilot.webp" alt="A VS Code window with a web app open in the integrated browser and a chat panel on the right showing an agent session with completed steps and one changed file." loading="lazy">
-                <figcaption><b>An editor panel: VS Code with Copilot</b><span>An agent panel beside your editor. Changes arrive as a diff.</span><a href="https://code.visualstudio.com/docs/agents/quickstart" target="_blank" rel="noopener">Source: Microsoft docs</a></figcaption>
+                <figcaption><b>An editor panel: VS Code with Copilot</b><span>An agent panel beside your editor. Changes arrive as marked lines you can review.</span><a href="https://code.visualstudio.com/docs/agents/quickstart" target="_blank" rel="noopener">Source: Microsoft docs</a></figcaption>
               </figure>
               <figure class="iface box box--md">
                 <img src="assets/interfaces/desktop-codex-app.webp" alt="A desktop application window with a sidebar of threads and a conversation pane showing a request and an agent reply." loading="lazy">
@@ -62,7 +62,7 @@
                 <figcaption><b>A platform: a GitHub issue</b><span>A session started from a GitHub issue. It runs against that project, not a folder on your laptop.</span><a href="https://github.com/features/copilot" target="_blank" rel="noopener">Source: GitHub</a></figcaption>
               </figure>
             </div>
-            <p class="caption">Screenshots as of December 2026. All {{num:interfaces}} run the same loop defined above.</p>
+            <p class="caption">Screenshots as of December 2026. All {{num:interfaces}} run the same loop shown above.</p>
             <h2>What you should get out of it</h2>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">01</span><div><p>Understand what an AI model does, and what it does not do.</p></div></div>
@@ -117,9 +117,9 @@
             <div class="callout"><p><b>How to read the table:</b> read the left column, which is the part that stays true, and treat the middle column as a snapshot as of December 2026.</p></div>
             <div class="table-wrap table-wrap--stack"><table><thead><tr><th>What you want</th><th>Options worth investigating</th><th>Why start there</th></tr></thead><tbody>
               <tr><td data-label="What you want">A packaged desktop experience</td><td data-label="Options worth investigating">OpenAI Codex in the ChatGPT desktop app, Claude Code in the Claude desktop app (guides below)</td><td data-label="Why start there">Streamlined setup. Useful for learning the workflow before changing components.</td></tr>
-              <tr><td data-label="What you want">A flexible harness with model choice</td><td data-label="Options worth investigating">OpenCode (guide below)</td><td data-label="Why start there">A useful place to explore separating the harness from the inference {{ref:providers|provider}}, the company that runs the model.</td></tr>
+              <tr><td data-label="What you want">A flexible harness with model choice</td><td data-label="Options worth investigating">OpenCode (guide below)</td><td data-label="Why start there">A useful place to explore separating the harness from the {{ref:providers|provider}}, the company that runs the model.</td></tr>
               <tr><td data-label="What you want">A provider-led coding workflow</td><td data-label="Options worth investigating">Claude Code, OpenAI Codex, GitHub Copilot (guides below)</td><td data-label="Why start there">Integrated coding workflows with provider-specific capabilities and constraints.</td></tr>
-              <tr><td data-label="What you want">A more persistent, extensible assistant</td><td data-label="Options worth investigating">Hermes Agent (guide below)</td><td data-label="Why start there">Worth investigating when you want longer-lived workflows, integrations, or broader {{ref:delegation|orchestration}}.</td></tr>
+              <tr><td data-label="What you want">A more persistent, extensible assistant</td><td data-label="Options worth investigating">Hermes Agent (guide below)</td><td data-label="Why start there">Worth investigating when you want longer-lived workflows, integrations, or broader {{ref:delegation|coordination across several workers}}.</td></tr>
               <tr><td data-label="What you want">Something else</td><td data-label="Options worth investigating">and similar provider apps (no guide here)</td><td data-label="Why start there">The same pattern applies. Check the vendor's own documentation for current steps and limits.</td></tr>
             </tbody></table></div>
             <p class="caption">Install steps below cover OpenCode, Claude Code, GitHub Copilot, OpenAI Codex and Hermes Agent. Other apps are worth investigating too. These are starting points to investigate, not a guarantee of current plan features.</p>
@@ -141,7 +141,7 @@
           </article>
 
 <article data-key="first-run-access" data-tip="An API key is a credential the app presents to a provider, billed per token. It is the alternative to signing in through a browser." data-rail="First run: connect a model" data-note="A free offering, an existing account, or a gateway key" data-map="Connect a model" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Connect a model" data-subtitle="Three routes reach a model. Which one fits depends on what you already pay for and what the provider's data policy allows.">
-            <p class="lead">{{ref:first-run-install|The app you installed}} typically prompts you to connect a provider the first time you open it. Follow those instructions. Usually that means a browser sign-in: the app opens a page, you log in or approve the request, and the app then lists the models you can use. That is the same whether you use OpenCode, OpenAI, Anthropic, Nous, OpenRouter or whatever you already pay for.</p>
+            <p class="lead">{{ref:first-run-install|The app you installed}} typically prompts you to connect a model the first time you open it. Follow those instructions. Usually that means a browser sign-in: the app opens a page, you log in or approve the request, and the app then lists the models you can use. That is the same whether you use OpenCode, OpenAI, Anthropic, Nous, OpenRouter or whatever you already pay for.</p>
             <p>A provider is the company that runs the model. A key is a long password the app sends so the company can bill the account. An <span class="kw">API</span> is the set of calls or actions a service offers. A provider's API is what the app calls to reach its models. On the provider's website you create a key in its account settings. It looks like a long random string.</p>
             <div class="three-col">
               <div class="mini-card box box--md"><span class="tag">NO SUBSCRIPTION, NO EXTERNAL SIGN-IN</span><h2 class="sub-title">Use what the app's company offers</h2><p>The company behind the app may offer free models, a free tier or a trial inside the app. What is free, the limits and the region depend on the company and can change. It is enough for this run on the copy.</p></div>
@@ -156,7 +156,7 @@
             </ul><p class="caption">Page and label wording is as of Dec 2026.</p></div>
             <p>A model can also run on your own machine. For a first run that is an ordeal of hardware and upkeep, and the {{ref:run-local|Local vs rented}} slide in the Run locally track sets out what it gives and what it takes on.</p>
             <div class="callout"><p><b>No account anywhere yet?</b> With no account, take the first route. It is enough for this run. Find a free service you can trust, get an account, and go from there.</p><p>In this example we use OpenCode: <a href="https://opencode.ai/docs/models/">its model catalog</a>, a <a href="https://opencode.ai/docs/console/models/">Console page where some models are marked Free for a limited time</a>, and <a href="https://opencode.ai/docs/console/go/">Go</a>. The prices and free offers are as of Dec 2026. Most providers follow the same browser sign-in the app just asked for.</p></div>
-            <div class="callout warning"><p><b>The pattern behind all three:</b> what you pay for is tied to one app and a list of models. A consumer subscription is not automatically a key that another app can use. One provider's terms as of December 2026 tie its free models to its own app. In that arrangement another harness may be refused even with a key. The exact error varies:</p><ul class="plain-list"><li><b>401</b> means the key is missing or wrong.</li><li><b>403</b> means the key is valid but this model or app is not allowed.</li><li><b>429</b> means too many requests for now.</li><li><b>A plain plan error</b> is another case.</li></ul><p>Check your own provider's terms. {{ref:providers|Providers and entitlements}} covers the boundary.</p></div>
+            <div class="callout warning"><p><b>The pattern behind all three:</b> what you pay for is tied to one app and a list of models. A consumer subscription is not automatically a key that another app can use. One provider's terms as of December 2026 tie its free models to its own app. In that arrangement another harness may be refused even with a key. The exact error varies:</p><ul class="plain-list"><li><b>401</b> means the key is missing or wrong.</li><li><b>403</b> means the key is valid but this model or app is not allowed.</li><li><b>429</b> means too many requests for now.</li><li><b>A plain plan error</b> is another case.</li></ul><p>Check your own provider's terms. {{ref:providers|Providers and what your plan allows}} covers the boundary.</p></div>
             <h2>Check the data policy before anything private</h2>
             <p>Every route sends the request, and whatever the {{ref:harness|harness}} includes with it, to a model provider. Before pointing a model at anything private, read that provider's data policy:</p>
             <ul class="plain-list">
@@ -176,17 +176,17 @@
               <div class="step-row box box--md"><span class="tick tick--done" aria-hidden="true"></span><div><p>Your copy is open.</p></div></div>
               <div class="step-row box box--md"><span class="tick" aria-hidden="true"></span><div><p>Issue one tiny command.</p></div></div>
             </div>
-            <p>Now give one tiny task that leaves a visible mark. The app reads the folder, proposes a change, and waits for you to approve it. You approve, it changes one file, and you read the diff.</p>
-            <p>That is one turn of the {{ref:loop|loop}} the guide describes later in Build. This is not the full folder request yet. It only proves that the AI app can read your folder, propose an action, and change something under your review.</p>
+            <p>Now give one tiny task that leaves a visible mark. The app reads the folder, proposes a change, and waits for you to approve it. You approve, it changes one file, and you read what changed.</p>
+            <p>That is one pass through the {{ref:loop|loop}} the guide describes later in Build. This is not the full folder request yet. It only proves that the AI app can read your folder, propose an action, and change something under your review.</p>
             <h2>One tiny task</h2>
             <div class="callout"><p>“Create a file named hello.txt in this folder with one line of text, then tell me what you changed.” Any equally small task works, such as adding a line to an existing note in the copy.</p></div>
-            <p>A diff for hello.txt looks like this:</p>
+            <p>A {{ref:version-control|diff}} shows the lines a change adds or removes. For hello.txt it looks like this:</p>
             <div class="code diff">
               <div class="diff-line diff-del"><span class="diff-sign">-</span><span class="diff-text">Hello</span><span class="diff-hint">the line the file has now</span></div>
               <div class="diff-line diff-add"><span class="diff-sign">+</span><span class="diff-text">Hello from the first run</span><span class="diff-hint">the line after the change</span></div>
             </div>
             <h2>Read the change</h2>
-            <p>A {{ref:version-control|diff}} shows the lines a change adds or removes. Read it before accepting anything:</p>
+            <p>Read it before accepting anything:</p>
             <ul class="plain-list">
               <li><b>The path</b> is inside your copy.</li>
               <li><b>The content</b> is what you asked for.</li>
