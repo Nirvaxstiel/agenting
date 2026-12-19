@@ -65,7 +65,13 @@
       <div class="casebar card card--bar">
         <div class="casebar-top">
           <div class="case-title"><strong id="caseTitle">Running example</strong><span id="caseNote"></span></div>
-          <span class="case-status" id="caseStatus" aria-live="polite"></span>
+          <div class="casebar-right">
+            <span class="case-status" id="caseStatus" aria-live="polite"></span>
+            <details class="profile-menu" id="profileMenu">
+              <summary id="profileSummary">Path: The whole guide</summary>
+              <div class="profile-panel" id="profilePanel"></div>
+            </details>
+          </div>
         </div>
         <div class="phase-current" id="phaseCurrent"></div>
         <div class="phase-track" id="phaseTrack"></div>
@@ -73,7 +79,7 @@
 
       <section class="deck-card card card--scroll" id="deckCard" tabindex="-1" data-scroller aria-label="Slide">
         <header class="slide-head">
-          <div class="slide-meta"><span class="kicker" id="slideKicker"></span><details class="path-switch"><summary>Path: <span id="pathName">The whole guide</span></summary><div class="path-list" id="pathList"></div></details><span class="slide-count" id="slideCount"></span></div>
+          <div class="slide-meta"><span class="kicker" id="slideKicker"></span><span class="slide-count" id="slideCount"></span></div>
           <h1 id="slideTitle" tabindex="-1"></h1>
           <p class="slide-subtitle" id="slideSubtitle"></p>
           <div id="slideAnnounce" class="visually-hidden" role="status"></div>

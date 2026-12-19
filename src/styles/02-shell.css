@@ -130,26 +130,33 @@
 .kicker-group { color: var(--ink-1); font-weight: var(--weight-heavy); background: var(--nav-tint); border-bottom: 2px solid var(--accent); padding: .1em .5em .16em; letter-spacing: var(--tracking-wide); text-shadow: none; }
 .slide-count, .loop-demo-head span { color: var(--ink-4); font: var(--weight-bold) var(--fs-xs) var(--mono); }
 .slide-count { letter-spacing: var(--tracking-wider); text-shadow: var(--shadow-label); text-transform: uppercase; }
-/* Path indicator and switcher: the active path names the Next/Prev order;
-   the numbers beside it stay as pagination. */
-.path-switch { position: relative; flex: 0 1 auto; min-width: 0; }
-.path-switch > summary { display: inline-flex; align-items: baseline; gap: var(--s2); max-width: 100%; cursor: pointer; color: var(--ink-3); font-size: var(--fs-xs); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wide); list-style: none; }
-.path-switch > summary::-webkit-details-marker { display: none; }
-.path-switch > summary::after { content: "▾"; color: var(--accent); }
-.path-switch[open] > summary { color: var(--accent-dark); }
-.path-switch #pathName { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.path-list { position: absolute; z-index: 25; top: calc(100% + var(--s2)); left: 0; display: grid; gap: var(--s1); width: min(24rem, calc(100vw - 3rem)); max-height: 60vh; overflow: auto; padding: var(--s2); border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); box-shadow: var(--shadow-pop); }
-.path-option { display: grid; gap: 2px; width: 100%; padding: var(--s2) var(--s3); border: 1px solid transparent; border-radius: var(--r-sm); background: transparent; color: var(--ink-1); text-align: left; cursor: pointer; }
-.path-option strong { font-size: var(--fs-sm); font-weight: var(--weight-bold); }
-.path-option span { color: var(--ink-4); font-size: var(--fs-xs); }
-.path-option:hover { background: var(--hover); }
-.path-option[aria-current="true"] { border-color: var(--select-line); background: var(--select); }
-.path-option:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Profile control in the case bar: one chip showing the stored profile or
+   the active path, with the reset and the lane list in its panel. Works from
+   any slide; the numbers in the slide head stay as pagination. */
+.casebar-right { display: flex; align-items: center; gap: var(--s4); flex: 0 0 auto; max-width: 100%; }
+.profile-menu { position: relative; flex: 0 1 auto; min-width: 0; }
+.profile-menu > summary { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; color: var(--ink-3); font-size: var(--fs-xs); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wide); list-style: none; }
+.profile-menu > summary::-webkit-details-marker { display: none; }
+.profile-menu > summary::after { content: " ▾"; color: var(--accent); }
+.profile-menu[open] > summary { color: var(--accent-dark); }
+.profile-menu > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.profile-panel { position: absolute; z-index: 25; top: calc(100% + var(--s2)); right: 0; display: grid; gap: var(--s2); width: min(24rem, calc(100vw - 3rem)); max-height: 60vh; overflow: auto; padding: var(--s2); border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); box-shadow: var(--shadow-pop); }
+.profile-now { display: grid; gap: var(--s1); justify-items: start; padding: var(--s2) var(--s3); border: 1px solid var(--select-line); border-left: 3px solid var(--accent); border-radius: var(--r-sm); background: var(--select); }
+.profile-now strong { color: var(--ink-1); font-size: var(--fs-sm); font-weight: var(--weight-bold); }
+.profile-now span { color: var(--ink-3); font-size: var(--fs-xs); }
+.profile-reset { margin-top: var(--s1); padding: var(--s1) var(--s3); font-size: var(--fs-xs); font-weight: var(--weight-bold); }
+.profile-lanes-title { color: var(--ink-4); font-size: var(--fs-xs); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
+.profile-lanes { display: grid; gap: var(--s1); }
+.profile-lane { display: block; width: 100%; padding: var(--s2) var(--s3); border: 1px solid transparent; border-radius: var(--r-sm); background: transparent; color: var(--ink-1); font-size: var(--fs-sm); font-weight: var(--weight-semibold); text-align: left; cursor: pointer; }
+.profile-lane:hover { background: var(--hover); }
+.profile-lane[aria-current="true"] { border-color: var(--select-line); background: var(--select); }
+.profile-lane:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 760px) {
   .slide-meta { flex-wrap: wrap; column-gap: var(--s3); row-gap: var(--s2); }
-  .path-switch { order: 3; flex: 1 1 100%; }
-  .path-switch > summary { white-space: normal; }
-  .path-list { position: static; width: 100%; min-width: 0; max-height: 55vh; margin-top: var(--s2); box-shadow: var(--shadow-nested); }
+  .casebar .casebar-top { flex-wrap: wrap; row-gap: var(--s1); }
+  .casebar .casebar-right { flex: 1 1 100%; flex-wrap: wrap; min-width: 0; }
+  .profile-menu { flex: 1 1 100%; }
+  .profile-panel { position: static; width: 100%; min-width: 0; max-height: 55vh; margin-top: var(--s2); box-shadow: var(--shadow-nested); }
 }
 /* Sentence case stays; the title gets a short underline rule instead of the
    pen's uppercase display face. */

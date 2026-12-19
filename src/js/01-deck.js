@@ -31,7 +31,7 @@
   const dom = {
     title: byId('slideTitle'), subtitle: byId('slideSubtitle'), kicker: byId('slideKicker'), count: byId('slideCount'), announce: byId('slideAnnounce'),
     prev: byId('prevBtn'), next: byId('nextBtn'),
-    pathName: byId('pathName'), pathList: byId('pathList'), pathSwitch: document.querySelector('.path-switch'),
+    profileMenu: byId('profileMenu'), profileSummary: byId('profileSummary'), profilePanel: byId('profilePanel'),
     caseTitle: byId('caseTitle'), caseNote: byId('caseNote'), caseStatus: byId('caseStatus'), phaseTrack: byId('phaseTrack'), phaseCurrent: byId('phaseCurrent'),
     railGroups: byId('railGroups'), mobileList: byId('mobileNavList'), mobileNav: byId('mobileNav'), mobileSummary: byId('mobileNavSummary'),
     related: byId('relatedList'), roadblocks: byId('roadblockList'), roadblockDetail: byId('roadblockDetail'), stateList: byId('stateList'),
@@ -40,13 +40,28 @@
   let current = 0;
   /* The path is the Next/Prev order; numbers stay as pagination. */
   const PATH_KEY = 'agenting.path';
+  const PROFILE_KEY = 'agenting.profile';
   const allPaths = () => window.DECK_PATHS || [];
   const pathById = (id) => allPaths().find((path) => path.id === id) || null;
+  const allProfiles = () => (window.DECK_PROFILES || {}).profiles || [];
+  const profileById = (id) => allProfiles().find((profile) => profile.id === id) || null;
   function storedPath() {
     try { return localStorage.getItem(PATH_KEY) || null; } catch (error) { return null; }
   }
   function persistPath(id) {
     try { localStorage.setItem(PATH_KEY, id); } catch (error) { /* the choice still holds for this page view */ }
+  }
+  function storedProfile() {
+    try {
+      const value = localStorage.getItem(PROFILE_KEY);
+      return value && profileById(value) ? value : null;
+    } catch (error) { return null; }
+  }
+  function persistProfile(id) {
+    try {
+      if (id) localStorage.setItem(PROFILE_KEY, id);
+      else localStorage.removeItem(PROFILE_KEY);
+    } catch (error) { /* the choice still holds for this page view */ }
   }
   let activePath = 'whole';
   const chosenPath = storedPath();
@@ -80,29 +95,59 @@
     });
   }
 
-  function renderPath() {
+  /* One control for both saved states: the summary names the stored profile
+     when there is one, otherwise the active path; the panel carries the reset
+     and every lane so the profile can be seen and changed on any slide. */
+  function closeProfileMenu() {
+    if (dom.profileMenu) dom.profileMenu.open = false;
+  }
+
+  function renderProfileMenu() {
+    const profile = profileById(storedProfile());
     const active = pathById(activePath);
-    if (dom.pathName) dom.pathName.textContent = active ? active.name : 'The whole guide';
-    if (!dom.pathList) return;
-    dom.pathList.replaceChildren();
+    if (dom.profileSummary) dom.profileSummary.textContent = profile ? `Your profile: ${profile.name}` : `Path: ${active ? active.name : 'The whole guide'}`;
+    if (!dom.profilePanel) return;
+    dom.profilePanel.replaceChildren();
+    if (profile) {
+      const now = document.createElement('div');
+      now.className = 'profile-now';
+      const name = document.createElement('strong');
+      name.textContent = profile.name;
+      const sentence = document.createElement('span');
+      sentence.textContent = profile.sentence;
+      const reset = document.createElement('button');
+      reset.type = 'button';
+      reset.className = 'button profile-reset';
+      reset.textContent = 'Reset profile';
+      reset.addEventListener('click', () => {
+        persistProfile(null);
+        window.Deck.setPath('whole');
+        closeProfileMenu();
+      });
+      now.append(name, sentence, reset);
+      dom.profilePanel.append(now);
+    }
+    const heading = document.createElement('span');
+    heading.className = 'profile-lanes-title';
+    heading.textContent = 'Switch lane';
+    const lanes = document.createElement('div');
+    lanes.className = 'profile-lanes';
     allPaths().forEach((path) => {
+      const laneProfile = profileById(path.id);
+      if (path.id !== 'whole' && path.id !== 'route' && !laneProfile) return;
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = 'path-option';
-      const name = document.createElement('strong');
-      name.textContent = path.name;
-      const sentence = document.createElement('span');
-      sentence.textContent = path.sentence;
-      button.append(name, sentence);
+      button.className = 'profile-lane';
+      button.textContent = laneProfile ? `${path.name} - ${laneProfile.name}` : path.name;
       if (path.id === activePath) button.setAttribute('aria-current', 'true');
       button.addEventListener('click', () => {
-        if (!setPath(path.id)) return;
-        const first = path.items && path.items.length ? path.items[0] : 0;
-        window.Route.goTo(first, null);
-        if (dom.pathSwitch) dom.pathSwitch.open = false;
+        persistProfile(laneProfile ? laneProfile.id : null);
+        window.Deck.setPath(path.id);
+        closeProfileMenu();
       });
-      dom.pathList.append(button);
+      lanes.append(button);
     });
+    dom.profilePanel.append(heading, lanes);
   }
 
   function setPath(id) {
@@ -110,7 +155,7 @@
     if (!path) return false;
     activePath = path.id;
     persistPath(activePath);
-    renderPath();
+    renderProfileMenu();
     applyNavState(current);
     return true;
   }
@@ -462,7 +507,7 @@
   }
 
   renderNav();
-  renderPath();
+  renderProfileMenu();
   applyNavState(current);
   selectPanel('related');
   document.addEventListener('DOMContentLoaded', () => selectPanel(currentPanel));
@@ -472,11 +517,15 @@
     window.requestAnimationFrame(revealActiveNav);
   });
 
-  /* A start card names the path it stands for; record it before the link's
-     own navigation runs, so the next/prev order follows the card. */
+  /* A start card names the path it stands for; record the matching profile
+     and the path before the link's own navigation runs, so the next/prev
+     order and the case bar chip follow the card. */
   document.addEventListener('click', (event) => {
     const holder = event.target && event.target.closest ? event.target.closest('[data-path]') : null;
-    if (holder && holder.dataset.path) setPath(holder.dataset.path);
+    if (holder && holder.dataset.path) {
+      persistProfile(profileById(holder.dataset.path) ? holder.dataset.path : null);
+      setPath(holder.dataset.path);
+    }
   }, true);
 
   document.addEventListener('click', (event) => {
