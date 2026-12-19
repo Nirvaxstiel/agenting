@@ -25,7 +25,7 @@
 
 <article data-key="weights" data-tip="Describes what a model file contains, why a single weight change barely shows, and why the file can run offline." data-rail="Weights" data-note="A file full of numbers" class="slide" data-kicker="RUN LOCALLY · WEIGHTS" data-title="A model is a file full of numbers" data-subtitle="The word “weights” describes ordinary numerical data on disk, which is why a model can be copied, backed up, and run without a network.">
             <p class="lead">Under the interface, a {{ref:what-model-is|model is a file}}. “Weights” and “<span class="kw">parameters</span>” name the numbers inside it, and their size explains most of the hardware questions that follow.</p>
-            <h2>One number per parameter</h2>
+            <h2>A number per parameter</h2>
             <p>A parameter is a single stored number. Weights is the everyday name for the same thing. A model carries billions of them, arranged in structured groups, and the file that holds them is usually several gigabytes, sometimes hundreds.</p>
             <p>Very large models are split across several files, but the idea is unchanged: numbers, saved, with a small amount of configuration describing how they are arranged. A name such as 7B states the count directly: roughly seven billion parameters. The count is a size label, not a quality score. Two models with the same count can differ in training, data, and design.</p>
             <div class="table-wrap"><table><thead><tr><th>Part of a download</th><th>What it holds</th><th>Readable as text?</th></tr></thead><tbody>
@@ -180,7 +180,7 @@
             <h2>Text generation, one token at a time</h2>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">1</span><div><h3>The prompt is processed</h3><p>The whole prompt is read in one pass, building the state the model will use for every following token.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">2</span><div><h3>One token is scored and chosen</h3><p>The model produces scores for the next token, and a selection rule (the sampling setting) picks one.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">2</span><div><h3>A token is scored and chosen</h3><p>The model produces scores for the next token, and a selection rule (the sampling setting) picks one.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">3</span><div><h3>The token is appended and the process repeats</h3><p>The new token joins the input. The model runs again to choose the next one.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">4</span><div><h3>Generation stops</h3><p>A stop token, a length limit, or your {{ref:harness|harness}} ends the answer. Each token after the first required its own pass through the model.</p></div></div>
             </div>
@@ -225,7 +225,7 @@
             <p>If a voice answer is wrong, check which stage failed: the speech-to-text may have misheard a name, the language model may have ignored it, or the text-to-speech may only be pronouncing it oddly. Each has a different fix.</p>
           </article>
 
-<article data-key="run-local" data-tip="Compares rented and local inference on cost, data, updates and control, and lists four questions to decide." data-rail="Local vs rented" data-note="What you gain and what you take on" class="slide" data-kicker="RUN LOCALLY · RUNNING IT YOURSELF" data-title="Running it locally instead of renting inference" data-subtitle="Renting gives you a stronger model without owning hardware. Running locally gives you control without a service. Neither is automatically right.">
+<article data-key="run-local" data-tip="Compares rented and local inference on cost, data, updates and control, and lists four questions to decide." data-rail="Local vs rented" data-note="What you gain and what you take on" class="slide" data-kicker="RUN LOCALLY · RUNNING IT YOURSELF" data-title="Running it locally instead of renting inference" data-subtitle="Renting gives you a stronger model without owning hardware. Running locally gives you control without a service.">
             <p class="lead">Renting <span class="kw">inference</span> means each request is computed on someone else’s hardware and paid for. Running locally means the {{ref:model|model}} is on your machine and the work happens there. Both arrangements are legitimate, and each takes something back in return.</p>
             <h2>What renting looks like</h2>
             <p>An API call sends a request to a {{ref:providers|provider}} and returns a response, billed per token or per request. A {{ref:subscription-economics|subscription}} pays for access through an app, often with limits on how much you can use. In both cases the provider owns the hardware, applies its terms, updates its models when it chooses, and generally can run models far {{ref:size|larger than a laptop holds}}. Your prompt and the material you include {{ref:data-edges|travel to that provider}} and are handled under its policy.</p>
