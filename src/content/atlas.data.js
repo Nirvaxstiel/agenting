@@ -212,11 +212,11 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "Allow and deny",
-    "Deletion denied"
+    "Optional: edit when ready"
    ],
    [
     "Visibility",
-    "Reasoning and tool steps shown"
+    "Optional: turn on when ready"
    ],
    [
     "Folder",
@@ -226,18 +226,23 @@ Object.assign(window.DECK_SLIDES, {
   "roadblocks": [
    [
     "The app writes without asking",
-    "Automatic approval is on, or the folder was trusted earlier.",
-    "Turn approvals back on for writes, or move the work into the copy before continuing."
+    "Some harnesses start in a mode that allows writes without a prompt, or the folder was trusted earlier.",
+    "Make the one approval change on the slide, or move the work into the copy before continuing."
    ],
    [
     "Every step asks for permission and the session stalls",
-    "Each tool call waits for a prompt, which is the intended default for writes.",
+    "Each tool call waits for a prompt, which is what the approval change asks for.",
     "Approve the specific action after reading it. Do not switch to automatic approval for a folder that holds real files."
    ],
    [
     "I cannot tell what the agent did",
     "Reasoning and tool-call display are off, so only the final reply is visible.",
     "Turn on reasoning blocks and visible tool steps. Treat the reasoning text as a partial view, not a full record."
+   ],
+   [
+    "I do not know which setting to change first",
+    "Built-in defaults differ by harness, and most harnesses start in a mode that lets writes through without asking.",
+    "Accept the defaults and make the single approval change on the slide first. Add a deny list or change visibility later, when a task needs it."
    ]
   ]
  },
