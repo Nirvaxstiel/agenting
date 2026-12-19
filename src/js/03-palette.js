@@ -217,7 +217,7 @@
     if (!results.length) {
       const empty = document.createElement('p');
       empty.className = 'cmdk-empty';
-      empty.textContent = `No matches for “${input.value.trim()}”. Try one concept: harness, permissions, context, cost.`;
+      empty.textContent = `No matches for “${input.value.trim()}”. Try one concept: harness, permissions, context, prompt injection, cost.`;
       resultsEl.append(empty);
       input.removeAttribute('aria-activedescendant');
       return;

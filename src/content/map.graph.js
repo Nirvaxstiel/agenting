@@ -13,11 +13,11 @@ window.DECK_GRAPH = {
   {
    "id": "loop",
    "label": "The loop",
-   "sub": "ask, decide, act",
+   "sub": "ask, act, check",
    "slide": "{{num:loop}}",
    "x": 85,
    "y": 66,
-   "note": "Ask the model, read the reply, decide, act, report. Repeat until done."
+   "note": "Ask the model, read the reply, decide, act, report. Repeat until done. The same loop as ask, act and check, at five steps."
   },
   {
    "id": "context",
