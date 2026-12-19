@@ -157,10 +157,16 @@
   const countEl = document.getElementById('cmdkCount');
   const metaEl = document.getElementById('cmdkMeta');
   const RESULT_LIMIT = 60;
+  const PARTIAL_PREVIEW = 5;
   let results = [];
   let selected = 0;
   let partial = false;
+  let showAllPartial = false;
   let lastFocus = null;
+
+  /* A natural-language query falls back to partial matches, which can run to
+     thousands of rows: show the best few until the reader asks for the rest. */
+  const isPartialPreview = () => partial && !showAllPartial && results.length > PARTIAL_PREVIEW;
 
   const isOpen = () => !palette.hidden;
 
@@ -188,12 +194,14 @@
 
   const toggle = () => (isOpen() ? close() : open());
 
-  function refresh() {
+  function refresh(keepExpanded) {
     const query = input.value.trim();
     const tokens = tokenize(query);
     selected = 0;
+    if (!keepExpanded) showAllPartial = false;
     if (!tokens.length) {
       results = index.filter((entry) => entry.kind === 'slide').map((entry) => ({ entry, occurrences: 0 }));
+      partial = false;
       countEl.textContent = `${slides.length} slides`;
     } else {
       results = runSearch(tokens, true);
@@ -202,12 +210,17 @@
         results = runSearch(tokens, false);
         partial = results.length > 0;
       }
+      const hits = results.reduce((sum, item) => sum + item.occurrences, 0);
       countEl.textContent = results.length
-        ? `${results.length} match${results.length === 1 ? '' : 'es'} · ${results.reduce((sum, item) => sum + item.occurrences, 0)} hits`
+        ? isPartialPreview()
+          ? `${PARTIAL_PREVIEW} of ${results.length} matches · ${hits} hits`
+          : `${results.length} match${results.length === 1 ? '' : 'es'} · ${hits} hits`
         : '';
     }
     metaEl.textContent = tokens.length
-      ? (partial ? 'No passage contains every term, so these are partial matches.' : `Searching ${index.length} passages across ${slides.length} slides.`)
+      ? (partial
+        ? (isPartialPreview() ? `Showing the ${PARTIAL_PREVIEW} best partial matches. Try fewer words for exact matches.` : 'No passage contains every term, so these are partial matches.')
+        : `Searching ${index.length} passages across ${slides.length} slides.`)
       : 'Jump to a slide, or type to search every slide, callout, table cell and roadblock.';
     render(tokens);
   }
@@ -222,7 +235,8 @@
       input.removeAttribute('aria-activedescendant');
       return;
     }
-    results.slice(0, RESULT_LIMIT).forEach((result, i) => {
+    const previewed = isPartialPreview();
+    results.slice(0, previewed ? PARTIAL_PREVIEW : RESULT_LIMIT).forEach((result, i) => {
       const entry = result.entry;
       const button = document.createElement('button');
       button.type = 'button';
@@ -270,7 +284,14 @@
       button.addEventListener('click', () => pick(i));
       resultsEl.append(button);
     });
-    if (results.length > RESULT_LIMIT) {
+    if (previewed) {
+      const showAll = document.createElement('button');
+      showAll.type = 'button';
+      showAll.className = 'button button--ghost cmdk-empty';
+      showAll.textContent = `Show all ${results.length} matches`;
+      showAll.addEventListener('click', () => { showAllPartial = true; refresh(true); input.focus(); });
+      resultsEl.append(showAll);
+    } else if (results.length > RESULT_LIMIT) {
       const more = document.createElement('p');
       more.className = 'cmdk-empty';
       more.textContent = `+ ${results.length - RESULT_LIMIT} more matches. Narrow the query to see the rest.`;
@@ -292,9 +313,9 @@
   }
 
   function move(delta) {
-    /* Wrap over the rendered rows, not the full result set: only the first
-       RESULT_LIMIT entries have buttons, so selection must never leave them. */
-    const visible = Math.min(results.length, RESULT_LIMIT);
+    /* Wrap over the rendered rows, not the full result set: only the rows on
+       screen have buttons, so selection must never leave them. */
+    const visible = Math.min(results.length, isPartialPreview() ? PARTIAL_PREVIEW : RESULT_LIMIT);
     if (!visible) return;
     selected = (selected + delta + visible) % visible;
     updateSelection();
@@ -307,7 +328,7 @@
     window.Route.goTo(result.entry.slide, result.entry.anchor || null);
   }
 
-  input.addEventListener('input', refresh);
+  input.addEventListener('input', () => refresh(false));
   input.addEventListener('keydown', (event) => {
     if (event.key === 'Tab') { event.preventDefault(); input.focus(); return; }
     if ((event.ctrlKey || event.metaKey) && (event.key || '').toLowerCase() === 'k') { event.preventDefault(); event.stopPropagation(); close(); return; }

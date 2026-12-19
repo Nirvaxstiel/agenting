@@ -29,7 +29,7 @@
 
   const byId = (id) => document.getElementById(id);
   const dom = {
-    title: byId('slideTitle'), subtitle: byId('slideSubtitle'), kicker: byId('slideKicker'), count: byId('slideCount'),
+    title: byId('slideTitle'), subtitle: byId('slideSubtitle'), kicker: byId('slideKicker'), count: byId('slideCount'), announce: byId('slideAnnounce'),
     prev: byId('prevBtn'), next: byId('nextBtn'),
     caseTitle: byId('caseTitle'), caseNote: byId('caseNote'), caseStatus: byId('caseStatus'), phaseTrack: byId('phaseTrack'), phaseCurrent: byId('phaseCurrent'),
     railGroups: byId('railGroups'), mobileList: byId('mobileNavList'), mobileNav: byId('mobileNav'), mobileSummary: byId('mobileNavSummary'),
@@ -53,6 +53,7 @@
   let currentPanel = 'related';
   let lastTrack = null;
   let focusAfterStep = false;
+  let focusAfterMobileNav = false;
   let tabsWired = false;
 
   function navItem(item, withDesc) {
@@ -302,10 +303,15 @@
      through Route.goTo, so this runs exactly once per change and the memo is
      always captured before the DOM swap. */
   function go(slideNumber) {
+    /* Read focus before the outgoing slide is hidden: display:none blurs the
+       focused child synchronously, which would drop the reader to <body>. */
+    const activeBefore = document.activeElement;
     const targetSlide = Math.max(0, Math.min(lastSlide, Number(slideNumber)));
     current = targetSlide;
     slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
     const slide = slides[current];
+    const focusWasInOutgoingSlide = !!activeBefore && slides.some((item, i) => i !== current && item.contains(activeBefore));
+    const focusWasOnCard = activeBefore === deckCard;
     dom.title.textContent = slide.dataset.title;
     dom.subtitle.textContent = slide.dataset.subtitle;
     /* The kicker is "TRACK · GROUP": the group is a section label, not a keyword, so it gets .kicker-group. */
@@ -318,6 +324,10 @@
       dom.kicker.append(span);
     });
     dom.count.textContent = `Slide ${twoDigit(current)} · ${total} slides`;
+    document.title = `${slide.dataset.title} · Your AI Subscription Can Do More`;
+    /* The deck changes in place, so one short live-region line is the only
+       thing a screen reader hears; keep it to number and title. */
+    if (dom.announce) dom.announce.textContent = `Slide ${twoDigit(current)} of ${total}: ${slide.dataset.title}`;
     dom.prev.disabled = current === 0;
     dom.next.disabled = current === lastSlide;
     dom.next.textContent = current === lastSlide ? 'You are at the end' : 'Next →';
@@ -353,10 +363,12 @@
       void deckCard.offsetWidth;
       deckCard.classList.add('is-entering');
     }
-    if (focusAfterStep) {
-      focusAfterStep = false;
-      dom.title.focus({ preventScroll: true });
-    }
+    /* A keyword link or route item disappears with the slide that held it, so
+       the title takes focus instead of the reader being dropped on <body>. */
+    const takeTitleFocus = focusAfterStep || focusAfterMobileNav || focusWasInOutgoingSlide || focusWasOnCard;
+    focusAfterStep = false;
+    focusAfterMobileNav = false;
+    if (takeTitleFocus && dom.title) dom.title.focus({ preventScroll: true });
   }
 
   function step(delta) {
@@ -378,7 +390,12 @@
     if (stepButton) { step(Number(stepButton.dataset.step)); return; }
     const navButton = event.target.closest('[data-go]');
     if (navButton) {
-      if (dom.mobileList && dom.mobileList.contains(navButton)) dom.mobileNav.open = false;
+      /* Closing the mobile list hides the button before the router runs, so
+         the focus intent is recorded here rather than read from activeElement. */
+      if (dom.mobileList && dom.mobileList.contains(navButton)) {
+        focusAfterMobileNav = true;
+        dom.mobileNav.open = false;
+      }
       window.Route.goTo(Number(navButton.dataset.go), null);
       return;
     }
@@ -408,6 +425,8 @@
        same slide would reset the inspector tab and scroll for nothing. */
     if (event.key === 'ArrowRight' && current < lastSlide) { event.preventDefault(); window.Route.goTo(current + 1, null); }
     if (event.key === 'ArrowLeft' && current > 0) { event.preventDefault(); window.Route.goTo(current - 1, null); }
+    if (event.key === 'Home' && current > 0) { event.preventDefault(); window.Route.goTo(0, null); }
+    if (event.key === 'End' && current < lastSlide) { event.preventDefault(); window.Route.goTo(lastSlide, null); }
   });
 
   window.Deck = {

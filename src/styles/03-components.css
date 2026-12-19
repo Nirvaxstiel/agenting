@@ -25,7 +25,10 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 /* Amber status marker at the top-right corner of a warning block, inside the
    padding so it never touches the text. */
 .callout.warning::after { content: ""; position: absolute; top: var(--s3); right: var(--s3); width: 7px; height: 7px; background: var(--marker); }
-.good { border-color: var(--select-line); border-left-color: var(--good-line); background: var(--select); }
+.callout.good { border-color: var(--good-border); border-left-color: var(--good-line); background: var(--good-soft); }
+.callout.good p { color: var(--good-ink); }
+.callout.good b { color: var(--good-ink-deep); }
+.callout.good h3 { color: var(--good-ink-deep); }
 /* The consequential boundary: a forbidden-action card takes the danger fill and
    bar; its permitted twin takes only the good bar, so red stays the scarce
    signal and the pair reads as a boundary, not decoration. */
@@ -92,6 +95,7 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .diagram-box { width: 100%; max-width: 240px; min-width: 0; min-height: 88px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .18rem; padding: var(--s5) var(--s6); border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); text-align: center; }
 .diagram-box strong { font-size: var(--fs-md); }
 .diagram-box.emphasis { border: 1px solid var(--accent); background: var(--select); }
+.diagram-box.emphasis span { color: var(--ink-3); }
 .arrow { color: var(--ink-5); font-size: var(--fs-lg); font-weight: var(--weight-bold); }
 /* A diff: removed lines on the danger family, added lines on the good (select)
    family, each with a sign, the line, and an inlay hint that says what the

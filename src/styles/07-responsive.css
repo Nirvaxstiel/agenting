@@ -93,8 +93,13 @@
       .inspector { margin-top: var(--s5); }
       .inspector-body { max-height: none; }
       .nav-controls { display: none; }
-      .tool-button, .chooser-tab, .control, .phase-step, .inspector-tab { min-height: 44px; }
-      .tool-button.icon { min-width: 44px; }
+      .tool-button, .chooser-tab, .control, .phase-step, .inspector-tab, .button--accent, .code-line { min-height: 44px; }
+      .tool-button.icon, .chooser-tab { min-width: 44px; }
+      /* An invisible hit area around an inline keyword link: the absolutely
+         positioned ::after widens the target by 6px a side and leaves the line
+         box and the desktop layout unchanged. */
+      .slide-content .kw.ref { position: relative; }
+      .slide-content .kw.ref::after { content: ""; position: absolute; inset: -6px; }
     }
 /* The reduced-motion off-switch lives in 09-motion.css, which loads after this
    file and turns every animation and transition off outright. */

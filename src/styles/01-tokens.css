@@ -37,8 +37,8 @@
      review or something unresolved; good (green) marks what is permitted or
      verified; accent is identity and normal activity. Danger is a scarce signal,
      never a generic warning colour. Selection and hover are separate families:
-     --select (active nav, selected palette row and inspector tab, good callout,
-     focused code line) with --select-line as its green border; --hover is a neutral
+     --select (active nav, selected palette row and inspector tab, focused code
+     line) with --select-line as its green border; --hover is a neutral
      tan (light) or blue-grey (dark) hover wipe; --nav-tint is a faint group ground.
      Hover never borrows the select green. */
 
@@ -69,8 +69,8 @@
   /* nav rail: the open group sits on a faint ground just off the card so the
     active slab stays the only strong block. Hover is a neutral tan from the paper
     family, never the select green; selection is the reverse-video slab plus
-    --t-select for the palette row, selected tab, good callout and focused code
-    line, bordered by --t-select-line. */
+    --t-select for the palette row, selected tab and focused code line, bordered
+    by --t-select-line. */
   --t-nav-tint: #f6f1e5; --t-hover: #eae2cf; --t-select: #dfeae2; --t-select-line: #a6c1b6;
   /* NieR-inspired structure: one warm-ink hard-offset elevation ladder, a
     low-alpha scanline and dashed grid on the page, a geometric bar rule under
@@ -97,11 +97,12 @@
   --t-warning-line: #a2711e; --t-good-line: #6d8f5c;
   /* accent: ink teal, muted against the paper */
   --t-accent: #2f6b63; --t-accent-dark: #1f524b; --t-accent-muted: #4f6f65;
-  /* warning: amber that sits on paper; the good callout shares --t-select */
+  /* warning: amber that sits on paper; the good callout takes the good family */
   --t-warning-soft: #f5e9cf; --t-warning-ink: #5d4f30; --t-warning-ink-deep: #4d3d1c;
   /* good: permitted or allowed. The same four-part shape as the danger family
      (border, soft fill, ink, deep ink) so allowed and refused read as a pair;
-     ink 6.64 and deep ink 9.40 on the soft fill. */
+     ink 6.64 and deep ink 9.40 on the soft fill. The good callout and the
+     allowed mini-card share this family. */
   --t-good-border: #b9cfae; --t-good-soft: #e7f0e1;
   --t-good-ink: #3d5a30; --t-good-ink-deep: #2c4222;
   /* danger: the consequential boundary - rejected, failed, prohibited, stop.

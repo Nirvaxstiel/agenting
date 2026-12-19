@@ -117,27 +117,29 @@ window.DeckChooser = function createChooser(mount, options) {
 
   let selected = stored() || DEFAULT;
 
-  function select(value, moveFocus) {
+  function select(value, moveFocus, persist) {
     const id = value === ALL || ids.includes(value) ? value : DEFAULT;
     window.DeckTabs.sync(order.map((key) => tabs[key]), (tab) => tab.dataset.choice, id);
     order.forEach((key) => { panels[key].hidden = key !== id; });
     selected = id;
-    remember(id);
+    /* The construction call only applies the stored choice; opening a slide
+       must not write a stored value the reader never picked. */
+    if (persist) remember(id);
     if (moveFocus) tabs[id].focus();
   }
 
   tablist.addEventListener('click', (event) => {
     const tab = event.target.closest('[data-choice]');
-    if (tab) select(tab.dataset.choice, false);
+    if (tab) select(tab.dataset.choice, false, true);
   });
 
   window.DeckTabs.wire(tablist, {
     valueOf: (tab) => tab.dataset.choice,
     getSelected: () => selected,
-    select: (value) => select(value, false),
+    select: (value) => select(value, false, true),
   });
 
   mount.replaceChildren(widget);
-  select(selected, false);
-  return { select: (value) => select(value, false), selected: () => selected, ids };
+  select(selected, false, false);
+  return { select: (value) => select(value, false, true), selected: () => selected, ids };
 };

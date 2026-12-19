@@ -25,7 +25,13 @@
   function parseHash(hash) {
     const match = /^#slide-(\d+)(?:~(.+))?$/.exec(hash || '');
     if (!match) return { slide: 0, anchor: null };
-    return { slide: Number(match[1]), anchor: match[2] ? decodeURIComponent(match[2]) : null };
+    return { slide: Number(match[1]), anchor: match[2] ? safeDecode(match[2]) : null };
+  }
+
+  /* A hand-edited or truncated hash can hold a broken escape sequence; the
+     URIError would abort the route and leave every slide hidden. */
+  function safeDecode(value) {
+    try { return decodeURIComponent(value); } catch (error) { return value; }
   }
 
   function flashTarget(element, smooth) {
@@ -38,7 +44,10 @@
       element.scrollIntoView({ block: 'center' });
       styled.style.scrollBehavior = previous;
     } else {
-      element.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      /* 09-motion.css can only turn off CSS scroll-behavior; a JS jump asks
+         for its own animation and must check the reader's preference. */
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      element.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
     }
     element.classList.remove('search-hit');
     void element.offsetWidth;
