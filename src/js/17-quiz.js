@@ -1,0 +1,200 @@
+/* Profile quiz: five single-choice situation questions scored against the
+   profile registry (content/profiles.data.js). The top match and the close
+   ones are shown with their percentages, and choosing a profile sets the
+   active path through Deck.setPath and is kept across visits. */
+(() => {
+  const registry = window.DECK_PROFILES;
+  const mount = document.querySelector('[data-quiz-mount]');
+  if (!registry || !mount) return;
+  const profiles = registry.profiles || [];
+  const questions = registry.questions || [];
+  if (!profiles.length || !questions.length) return;
+
+  const STORAGE_KEY = 'agenting.profile';
+  const CLOSE_PCT = 30;
+  const CLOSE_MAX = 3;
+
+  const el = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  const profileById = (id) => profiles.find((profile) => profile.id === id) || null;
+
+  function stored() {
+    try {
+      const value = localStorage.getItem(STORAGE_KEY);
+      return value && profileById(value) ? value : null;
+    } catch (error) {
+      return null; /* storage can be blocked on file:// or in private modes */
+    }
+  }
+
+  function persist(id) {
+    try { localStorage.setItem(STORAGE_KEY, id); } catch (error) { /* the choice still holds for this page view */ }
+  }
+
+  const details = el('details', 'profile-quiz');
+  const summary = el('summary');
+  const body = el('div', 'quiz-body');
+  const result = el('div', 'quiz-result');
+  result.tabIndex = -1;
+  result.hidden = true;
+  const form = el('form', 'quiz-form');
+
+  const submit = el('button', 'button quiz-submit', 'See your profile');
+  submit.type = 'submit';
+
+  questions.forEach((question, questionIndex) => {
+    const fieldset = el('fieldset', 'quiz-question');
+    fieldset.append(el('legend', '', `${questionIndex + 1}. ${question.text}`));
+    (question.answers || []).forEach((answer, answerIndex) => {
+      const label = el('label', 'quiz-answer');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = `quiz-${question.id}`;
+      input.value = String(answerIndex);
+      input.required = true;
+      label.append(input, el('span', '', answer.text));
+      fieldset.append(label);
+    });
+    form.append(fieldset);
+  });
+  form.append(submit);
+
+  body.append(result, form);
+  details.append(summary, body);
+
+  function setSummary(id) {
+    const profile = profileById(id);
+    summary.textContent = profile ? `Your profile: ${profile.name} - change` : 'Not sure which one you are? Five questions.';
+  }
+
+  function checkedInput(question) {
+    return form.querySelector(`input[name="quiz-${question.id}"]:checked`);
+  }
+
+  function syncSubmit() {
+    const answered = questions.filter((question) => checkedInput(question)).length;
+    submit.disabled = answered < questions.length;
+  }
+
+  function tally() {
+    const scores = {};
+    profiles.forEach((profile) => { scores[profile.id] = 0; });
+    questions.forEach((question) => {
+      const checked = checkedInput(question);
+      if (!checked) return;
+      const answer = question.answers[Number(checked.value)];
+      if (!answer) return;
+      Object.keys(answer.weights || {}).forEach((id) => {
+        if (Object.prototype.hasOwnProperty.call(scores, id)) scores[id] += answer.weights[id];
+      });
+    });
+    return scores;
+  }
+
+  function actionRow(topProfile, others) {
+    const row = el('div', 'quiz-actions');
+    const start = el('button', 'button primary quiz-start', `Start as ${topProfile.name}`);
+    start.type = 'button';
+    start.addEventListener('click', () => startAs(topProfile.id));
+    row.append(start);
+    others.forEach((entry) => {
+      const profile = entry.profile || entry;
+      const button = el('button', 'button quiz-switch', `Switch to ${profile.name}`);
+      button.type = 'button';
+      button.addEventListener('click', () => switchTo(profile.id));
+      row.append(button);
+    });
+    return row;
+  }
+
+  function profileLines(profile) {
+    return [el('p', 'quiz-sentence', profile.sentence), el('p', 'quiz-description', profile.description)];
+  }
+
+  function renderScored(scores) {
+    const ranked = profiles
+      .map((profile, order) => ({ profile, order, score: scores[profile.id] || 0 }))
+      .sort((a, b) => b.score - a.score || a.order - b.order);
+    const top = ranked[0];
+    const best = top.score || 1;
+    const others = ranked.slice(1)
+      .map((entry) => ({ profile: entry.profile, pct: Math.round(100 * entry.score / best) }))
+      .filter((entry) => entry.pct >= CLOSE_PCT)
+      .slice(0, CLOSE_MAX);
+
+    const verdict = el('p', 'quiz-verdict');
+    verdict.append('You sound most like ', el('strong', '', top.profile.name), ` (${Math.round(100 * top.score / best)}%)`);
+    const nodes = [verdict, ...profileLines(top.profile)];
+    if (others.length) {
+      const also = el('p', 'quiz-also');
+      also.append('Also close: ', el('span', '', others.map((entry) => `${entry.profile.name} ${entry.pct}%`).join(', ')));
+      nodes.push(also);
+    }
+    nodes.push(el('p', 'quiz-rough', 'A rough match, not a personality test.'));
+    nodes.push(actionRow(top.profile, others));
+
+    result.replaceChildren(...nodes);
+    result.hidden = false;
+    summary.textContent = `Your profile: ${top.profile.name} - change`;
+    return true;
+  }
+
+  function renderStored(id) {
+    const top = profileById(id);
+    if (!top) return false;
+    const verdict = el('p', 'quiz-verdict');
+    verdict.append('Your profile: ', el('strong', '', top.name));
+    const others = profiles.filter((profile) => profile.id !== id).map((profile) => ({ profile }));
+    result.replaceChildren(
+      verdict,
+      ...profileLines(top),
+      el('p', 'quiz-also', 'Or switch to another profile:'),
+      actionRow(top, others)
+    );
+    result.hidden = false;
+    setSummary(id);
+    return true;
+  }
+
+  function choose(id) {
+    const profile = profileById(id);
+    if (!profile) return false;
+    persist(id);
+    if (window.Deck && typeof window.Deck.setPath === 'function') window.Deck.setPath(id);
+    renderStored(id);
+    return true;
+  }
+
+  function switchTo(id) {
+    if (!choose(id)) return;
+    result.focus();
+  }
+
+  function startAs(id) {
+    if (!choose(id)) return;
+    details.open = false;
+    const path = (window.DECK_PATHS || []).find((entry) => entry.id === id);
+    if (!path || !Array.isArray(path.items) || !path.items.length) return;
+    const first = path.items[0];
+    if (window.Route) window.Route.goTo(first, null);
+    else if (window.Deck) window.Deck.go(first);
+  }
+
+  form.addEventListener('change', syncSubmit);
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    renderScored(tally());
+    result.focus();
+  });
+
+  mount.replaceChildren(details);
+  syncSubmit();
+  const saved = stored();
+  if (saved) renderStored(saved);
+  else setSummary(null);
+})();
