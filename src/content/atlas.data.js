@@ -130,7 +130,22 @@ Object.assign(window.DECK_SLIDES, {
    [
     "The first message fails with an error",
     "A free model may be rate limited, unavailable in your region, or tied to one app; a key may be missing or out of credit.",
-    "Try another model in the picker, check the provider sign-in inside the app, or use a gateway key. Read the error before changing settings."
+    "Try another model in the picker, check the provider sign-in inside the app, or use a gateway key. Read the code in the error before changing settings."
+   ],
+   [
+    "I have a key and cannot find where to paste it",
+    "A key is a string the app sends to the provider's API (the set of calls the provider offers) on your behalf. Keys are made in the provider's dashboard, and there is no field for one in the chat box.",
+    "Create a key in the provider's dashboard, open the app's provider settings (in OpenCode, Settings then Providers, or /connect in a terminal), paste it there, then pick a model the key covers."
+   ],
+   [
+    "The error shows 401, 403 or 429",
+    "These are numbers the provider returns with its refusal. 401 means the key is missing, wrong or expired. 403 means the key is valid but not allowed to use that model or action. 429 means too many requests, or no credit left for now.",
+    "401: paste the key again or make a new one. 403: pick a model the account or key covers, or check the provider's billing. 429: wait, or switch model or provider. The number narrows it down before you change any other setting."
+   ],
+   [
+    "The model list is empty",
+    "No provider is connected, the key was not accepted, or the connected provider offers no models to that account or in that region.",
+    "Connect a provider or paste a key, then reload the list. If it stays empty, check the provider's status and pricing pages before changing anything in the app."
    ],
    [
     "The same free model is refused in another harness",
@@ -139,7 +154,7 @@ Object.assign(window.DECK_SLIDES, {
    ],
    [
     "I am not sure what happens to the files I send",
-    "Each provider and model has its own data policy, and a gateway in the middle has one too.",
+    "Each provider has its own data policy, and a gateway in the middle has one too.",
     "Read the policy before sending anything private, and keep confidential material out of the folder while it is unclear."
    ]
   ]
@@ -889,7 +904,7 @@ Object.assign(window.DECK_SLIDES, {
   ],
   "roadblocks": [
    [
-    "I already pay for a tool",
+    "I already pay for an app",
     "You may already have enough capability to begin, or the subscription may be limited to its own app/runtime.",
     "Try the existing product on one small task. Explore supported integrations before paying for another layer."
    ]
