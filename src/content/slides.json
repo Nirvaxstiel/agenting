@@ -8,7 +8,7 @@
       "groups": [
         { "name": "Start here", "slides": ["intro", "request", "first-run-install", "first-run-access", "first-run-verify", "first-run-settings"] },
         { "name": "Understand the moving parts", "slides": ["model", "harness", "tools", "inspect", "classify", "plan", "review", "execute"] },
-        { "name": "Go further", "slides": ["obstacles", "context", "capabilities", "providers", "delegation"] },
+        { "name": "Go further", "slides": ["obstacles", "context", "prompting", "capabilities", "catalog", "providers", "delegation"] },
         { "name": "Routing and economics", "slides": ["model-capability", "model-routing", "reasoning-effort", "subscription-economics"] },
         { "name": "Choose a starting point", "slides": ["convenience-cost", "starting-point"] }
       ]
@@ -31,7 +31,7 @@
       "note": "What a model is made of, and what changes when it runs on your machine.",
       "source": "local.html",
       "groups": [
-        { "name": "What a model is made of", "slides": ["what-model-is", "weights", "matmul", "quantization", "size"] },
+        { "name": "What a model is made of", "slides": ["what-model-is", "weights", "open-weights", "matmul", "quantization", "size", "hardware"] },
         { "name": "Modalities and trade-offs", "slides": ["modalities", "generation", "audio", "run-local"] }
       ]
     },
@@ -81,7 +81,7 @@
       "id": "setup",
       "name": "How do I set one up?",
       "sentence": "Install, connect, verify, set the switches.",
-      "keys": ["first-run-install", "first-run-access", "first-run-verify", "first-run-settings", "capabilities"]
+      "keys": ["first-run-install", "first-run-access", "first-run-verify", "first-run-settings", "capabilities", "catalog"]
     },
     {
       "id": "one-job",
@@ -99,19 +99,19 @@
       "id": "better",
       "name": "Why is my colleague's result better than mine?",
       "sentence": "Same tool, different results: instructions, context, capabilities, iteration.",
-      "keys": ["capabilities", "instructions-to-software", "where-text-goes", "context", "review", "delegation"]
+      "keys": ["capabilities", "prompting", "instructions-to-software", "where-text-goes", "context", "review", "delegation"]
     },
     {
       "id": "local",
       "name": "I do not want my data in the cloud.",
       "sentence": "What stays local and what a local model can run.",
-      "keys": ["what-model-is", "weights", "quantization", "size", "run-local"]
+      "keys": ["what-model-is", "weights", "open-weights", "quantization", "size", "hardware", "run-local"]
     },
     {
       "id": "weeds",
       "name": "What is a model, really?",
       "sentence": "Weights, matrices, quantization, size.",
-      "keys": ["what-model-is", "weights", "matmul", "quantization", "size"]
+      "keys": ["what-model-is", "weights", "open-weights", "matmul", "quantization", "size"]
     }
   ]
 }
