@@ -331,14 +331,13 @@ def load_schools():
 
 
 def load_labels(articles, indexes, counts):
-    """Each <article> names itself with data-rail (short rail label), data-note
-    (one-line note under it) and data-map (whole-map index label, defaulting
-    to data-rail)."""
+    """Each <article> names itself with data-rail (short rail label) and
+    data-note (one-line note under it)."""
     labels = {}
     for key, article in articles.items():
         head = article.split(">", 1)[0]
         values = {}
-        for name in ("rail", "note", "map"):
+        for name in ("rail", "note"):
             match = re.search(r'\bdata-' + name + r'="([^"]*)"', head)
             values[name] = match.group(1) if match else ""
         where = f"slide '{key}'"
@@ -349,7 +348,6 @@ def load_labels(articles, indexes, counts):
         labels[key] = {
             "rail": resolve_text(values["rail"], indexes, counts, where),
             "note": resolve_text(values["note"], indexes, counts, where),
-            "map": resolve_text(values["map"] or values["rail"], indexes, counts, where),
         }
     seen_slugs = {}
     for key, value in labels.items():
@@ -566,6 +564,12 @@ def main():
     empty_refs = [key for key, _, _ in order if not refs_by_slide.get(key)]
     if empty_refs:
         raise BuildError("article has no ref tokens: " + ", ".join(empty_refs))
+
+    if any("<!--@index-->" in html_piece for html_piece in slides_html):
+        raise BuildError(
+            "the <!--@index--> marker was removed with the generated index; "
+            "the contents rail lists every slide"
+        )
 
     refs_js = ["window.DECK_REFS = {"]
     for key, _, _ in order:
