@@ -331,14 +331,13 @@ def load_schools():
 
 
 def load_labels(articles, indexes, counts):
-    """Each <article> names itself with data-rail (short rail label), data-note
-    (one-line note under it) and data-map (whole-map index label, defaulting
-    to data-rail)."""
+    """Each <article> names itself with data-rail (short rail label) and
+    data-note (one-line note under it)."""
     labels = {}
     for key, article in articles.items():
         head = article.split(">", 1)[0]
         values = {}
-        for name in ("rail", "note", "map"):
+        for name in ("rail", "note"):
             match = re.search(r'\bdata-' + name + r'="([^"]*)"', head)
             values[name] = match.group(1) if match else ""
         where = f"slide '{key}'"
@@ -349,7 +348,6 @@ def load_labels(articles, indexes, counts):
         labels[key] = {
             "rail": resolve_text(values["rail"], indexes, counts, where),
             "note": resolve_text(values["note"], indexes, counts, where),
-            "map": resolve_text(values["map"] or values["rail"], indexes, counts, where),
         }
     seen_slugs = {}
     for key, value in labels.items():
@@ -365,23 +363,6 @@ def track_note(track, indexes, counts, field="note"):
     if not isinstance(note, str) or not note.strip():
         raise BuildError(f"slides.json: track '{track.get('id')}' needs a note")
     return resolve_text(note, indexes, counts, f"slides.json track '{track['id']}'")
-
-
-def render_index(tracks, labels, indexes, counts):
-    lines = []
-    for track in tracks:
-        lines.append(f"  <h2>{escape_html(track['label'], quote=False)}</h2>")
-        lines.append(f'  <p class="caption">{track_note(track, indexes, counts, "indexNote")}</p>')
-        for group in track["groups"]:
-            lines.append(f'    <p class="kicker"><span class="kicker-group">{escape_html(group["name"], quote=False)}</span></p>')
-            lines.append('    <div class="concept-links">')
-            for key in group["slides"]:
-                lines.append(
-                    f'      <button class="button button--accent" type="button" data-go="{indexes[key]}">'
-                    f'{escape_html(labels[key]["map"], quote=False)}</button>'
-                )
-            lines.append("    </div>")
-    return "\n".join(lines)
 
 
 def nav_js(tracks, labels, indexes, counts):
@@ -584,11 +565,11 @@ def main():
     if empty_refs:
         raise BuildError("article has no ref tokens: " + ", ".join(empty_refs))
 
-    index_html = render_index(tracks, labels, indexes, counts)
-    for i, html_piece in enumerate(slides_html):
-        slides_html[i] = html_piece.replace("<!--@index-->", index_html)
     if any("<!--@index-->" in html_piece for html_piece in slides_html):
-        raise BuildError("unresolved index marker left in output")
+        raise BuildError(
+            "the <!--@index--> marker was removed with the generated index; "
+            "the contents rail lists every slide"
+        )
 
     refs_js = ["window.DECK_REFS = {"]
     for key, _, _ in order:
