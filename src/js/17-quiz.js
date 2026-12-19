@@ -70,7 +70,7 @@
   details.append(summary, body);
 
   function setSummary() {
-    summary.textContent = 'Not sure which one you are? Five questions.';
+    summary.textContent = 'Find your curriculum: five questions.';
   }
 
   /* The result stays readable while the questions collapse behind a Retake
@@ -211,6 +211,7 @@
   });
 
   mount.replaceChildren(details);
+  details.open = true;
   syncSubmit();
   const saved = stored();
   if (saved) renderStored(saved);
