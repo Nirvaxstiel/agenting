@@ -11,8 +11,8 @@
             </div>
             <div class="route-card">
               <span class="tag">THE ROUTE</span>
-              <h2 class="sub-title">The route: Start here, in order</h2>
-              <p class="route-intro">Follow them in order. The rest of this track is the explanation.</p>
+              <h2 class="sub-title">The steps in order</h2>
+              <p class="route-intro">The rest of this track explains each one.</p>
               <div class="route-steps" data-route-mount></div>
               <button type="button" class="button route-begin" data-go="{{num:request}}">Begin the route <span aria-hidden="true">→</span></button>
             </div>
@@ -112,7 +112,6 @@
               <div class="branch-grid"><div class="branch" data-node="again"><strong>Ask again</strong><span>with the result added, back to the first box</span></div><div class="branch" data-node="done"><strong>Done</strong><span>stop when the work is finished</span></div></div>
             </div>
             <p>Following along is optional: install one of the AI apps below (a selection of the most widely used and best documented, not a full list) and open a copy of the example folder from {{ref:request|your first agent task}}. To skip the setup and keep reading, go on to {{ref:model|what a model does}}.</p>
-            <p>In this example we use OpenCode: it has a desktop app and a free tier.</p>
             <h2>Which AI app?</h2>
             <p>The names below are the ones whose current docs this guide could check. The list is not exhaustive. They are examples of a kind of thing, not a ranking.</p>
             <div class="callout"><p><b>How to read the table:</b> read the left column, which is the part that stays true, and treat the middle column as a snapshot as of December 2026.</p></div>
@@ -124,6 +123,7 @@
               <tr><td data-label="What you want">Something else</td><td data-label="Options worth investigating">and similar provider apps (no guide here)</td><td data-label="Why start there">The same pattern applies. Check the vendor's own documentation for current steps and limits.</td></tr>
             </tbody></table></div>
             <p class="caption">Install steps below cover OpenCode, Claude Code, GitHub Copilot, OpenAI Codex and Hermes Agent. Other apps are worth investigating too. These are starting points to investigate, not a guarantee of current plan features.</p>
+            <p>In this example we use OpenCode: it has a desktop app and a free tier.</p>
             <h2>If you want to follow along</h2>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Make a copy of a folder you can lose</h3><p>The route follows one folder from start to finish. The {{word:files}} example files from {{ref:request|your first agent task}} give you the same story, and any scratch folder with a few files in it works just as well: that many files is not a rule.</p></div></div>
@@ -189,7 +189,7 @@
               <div class="step-row box box--md"><span class="tick tick--done" aria-hidden="true"></span><div><p>Your copy is open.</p></div></div>
               <div class="step-row box box--md"><span class="tick" aria-hidden="true"></span><div><p>Issue one tiny command.</p></div></div>
             </div>
-            <p>Now give one tiny task that leaves a visible mark. The app reads the folder, proposes a change, and waits for you to approve it. You approve, it changes one file, and you read what changed.</p>
+            <p>One tiny task that leaves a visible mark is the check. The app reads the folder, proposes a change, and waits for you to approve it. You approve, it changes one file, and you read what changed.</p>
             <p>That is one pass through the {{ref:loop|loop}} the guide describes later in Build. This is not the full folder request yet. It only proves that the AI app can read your folder, propose an action, and change something under your review.</p>
             <h2>One tiny task</h2>
             <div class="callout"><p>“Create a file named hello.txt in this folder with the line ‘Hello from the first run’, then tell me what you changed.” Any equally small task works, such as adding a line to an existing note in the copy.</p></div>
@@ -216,7 +216,7 @@
           </article>
 
 <article data-key="first-run-settings" data-tip="Shows built-in defaults per harness, the one approval change, and {{num:settings}} settings to explore when ready." data-rail="First run: set the switches" data-note="Defaults, the one change, optional switches" data-map="Set the switches" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Set the switches before you follow along" data-subtitle="A few settings decide what the agent may change and how much you can see while it works.">
-            <p class="lead">The app now answers and changes files. Accept the defaults and make one change, or work through the {{num:settings}} settings when ready.</p>
+            <p class="lead">The app now answers and changes files. The switches below are its defaults, the one change worth making before the first task, and the settings that can wait.</p>
             <h2>Just start: accept the defaults</h2>
             <p>Most defaults are fine for a first run. The one change that matters is making a write ask for approval. Defaults as of Dec 2026:</p>
             <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Harness</th><th>Built-in default</th><th>The one change</th></tr></thead><tbody>
@@ -292,7 +292,7 @@
             <div class="callout warning"><p><b>Common roadblock:</b> the AI app says it cannot access the folder. This may mean it was not granted {{ref:review|permission}}, the wrong directory was selected, or the operating system blocked the operation. The answer is not to bypass the restriction. Check the selected path and grant only the access needed.</p></div>
           </article>
 
-<article data-key="inspect" data-tip="Shows how an inventory of names, types, and sizes lets the app decide which files need a closer look." data-rail="Inspect and understand" data-note="Context and file contents" class="slide" data-kicker="UNDERSTAND · INSPECTION" data-title="First inspect the folder" data-subtitle="The AI app needs enough information to make useful decisions, but not every file needs to be read in full.">
+<article data-key="inspect" data-tip="Shows how an inventory of names, types, and sizes lets the app decide which files need a closer look." data-rail="Inspect and understand" data-note="Context and file contents" class="slide" data-kicker="UNDERSTAND · INSPECTION" data-title="Inspecting the folder" data-subtitle="The AI app needs enough information to make useful decisions, but not every file needs to be read in full.">
             <p class="lead">The first sensible operation is an <span class="kw">inventory</span>. The {{ref:harness|harness}} asks a filesystem {{ref:tools|tool}} for filenames, file types, sizes, and other basic <span class="kw">metadata</span>. That creates a map of what is present before anything changes.</p>
             <div class="diagram" data-edges="folder>inventory,inventory>next"><div class="diagram-row"><div class="diagram-box" data-node="folder"><strong>Folder</strong><span>{{word:files}} files</span></div><span class="arrow">→</span><div class="diagram-box emphasis" data-node="inventory"><strong>Inventory</strong><span>Name · type · size · date</span></div><span class="arrow">→</span><div class="diagram-box" data-node="next"><strong>Next step</strong><span>Choose what needs inspection</span></div></div></div>
             <h2>Different files need different treatment</h2>
@@ -360,7 +360,7 @@
               <div class="mini-card box box--md allowed"><span class="tag">ALLOWED</span><h2 class="sub-title">Within the request</h2><p>Create destination folders, move clearly classified files, and report proposed renames after validation.</p></div>
               <div class="mini-card box box--md stop"><span class="tag">NOT ALLOWED</span><h2 class="sub-title">Outside the request</h2><p>Delete files, overwrite existing files, or make uncertain changes without additional <span class="kw">approval</span>.</p></div>
             </div>
-            <h2>Five mechanisms called permission</h2>
+            <h2>Mechanisms called permission</h2>
             <div class="table-wrap"><table><thead><tr><th>Mechanism</th><th>Who sets it</th><th>What it decides</th></tr></thead><tbody>
               <tr><td>Operating system permission</td><td>The operating system</td><td>Whether the app may open the folder. A harness setting cannot widen it.</td></tr>
               <tr><td>Harness policy</td><td>The harness (shipped or configured)</td><td>Which actions it will attempt, such as refusing deletion.</td></tr>
@@ -483,7 +483,7 @@
             <div class="callout good"><p><b>The question:</b> does this capability improve the result enough to justify the additional complexity? <button class="button button--accent" type="button" data-go="{{num:context-grows}}">Open {{slide:context-grows}}</button> shows the list growing.</p></div>
           </article>
 
-<article data-key="providers" data-tip="A gateway is a service in the middle: it forwards requests to a model provider and handles authentication, routing and billing, often with one key for several providers." data-rail="Models, providers, money" data-note="Subscriptions and API access" class="slide" data-kicker="UNDERSTAND · PROVIDERS AND ECONOMICS" data-title="The model, provider, harness, and bill are separate choices" data-subtitle="An AI app, a model, and the service that hosts the model are not the same product.">
+<article data-key="providers" data-tip="A gateway is a service in the middle: it forwards requests to a model provider and handles authentication, routing and billing, often with one key for several providers." data-rail="Models, providers, money" data-note="Subscriptions and API access" class="slide" data-kicker="UNDERSTAND · PROVIDERS AND ECONOMICS" data-title="The model, the provider, the harness, and the bill" data-subtitle="An AI app, a model, and the service that hosts the model are not the same product.">
             <p class="lead">A {{ref:harness|harness}} sends a request to a model endpoint and gets back an inference response. That endpoint may be operated by the model vendor, a cloud platform, an aggregator, or a {{ref:run-local|local service}} on your own machine. A {{ref:first-run-access|gateway}} or aggregator is a service in the middle that forwards requests to a model provider and may handle billing.</p>
             <div class="switch-row box box--md">
               <h2 class="subhead">Endpoint and inference response</h2>
@@ -558,7 +558,7 @@
               <tr><td>Arena (formerly LMArena)</td><td>Pairwise votes on anonymous answers, with style control.</td><td>It measures preference, not correctness.</td></tr>
               <tr><td><a href="https://openrouter.ai/models" target="_blank" rel="noopener">OpenRouter</a></td><td>Prices per model and per provider, throughput (tokens per second), context and supported parameters (settings a request can change), plus free variants.</td><td>A catalog with live prices, not an evaluation.</td></tr>
             </tbody></table></div>
-            <h2>Scores are guides, not verdicts</h2>
+            <h2>Reading a score</h2>
             <div class="switch-row box box--md">
               <h2 class="subhead">Index and benchmark</h2>
               <div class="switch-cols">
@@ -577,7 +577,7 @@
             <p>That number is what {{ref:model-routing|routing}} compares between models, and what {{ref:subscription-economics|a subscription}} has to beat.</p>
           </article>
 
-<article data-key="reasoning-effort" data-tip="Explains what the effort setting changes, how hidden reasoning tokens are billed, and why more thinking can hurt." data-rail="The reasoning effort dial" data-note="What more thinking costs, and when it hurts" class="slide" data-kicker="UNDERSTAND · REASONING EFFORT" data-title="The effort dial changes what an answer costs" data-subtitle="More thinking helps until it does not. The right level is the lowest one that passes your task.">
+<article data-key="reasoning-effort" data-tip="Explains what the effort setting changes, how hidden reasoning tokens are billed, and why more thinking can hurt." data-rail="The reasoning effort dial" data-note="What more thinking costs, and when it hurts" class="slide" data-kicker="UNDERSTAND · REASONING EFFORT" data-title="The reasoning effort dial" data-subtitle="More thinking helps until it does not. The right level is the lowest one that passes your task.">
             <p class="lead">Before a model answers, it can work through the problem privately. The <span class="kw">reasoning effort</span> setting decides how much of that work it does, and on most providers every token of it is on the bill.</p>
             <h2>The names differ by provider and app</h2>
             <p>The common ladder is none, minimal, low, medium and high, with extra tiers at the top sold as maximum or ultra. Some providers accept a <span class="kw">token budget</span> instead of a name. Each model supports a subset, so read the provider's list for the model you chose. A gateway can normalize the names for you.</p>
@@ -669,10 +669,10 @@
             <p>Compare what each arrangement lets a completed task cost, not the monthly headline. Measure a {{ref:model-capability|cost per task}} on your own work, and lower {{ref:reasoning-effort|reasoning effort}} before paying for a bigger plan. <button class="button button--accent" type="button" data-go="{{num:providers}}">Open {{slide:providers}}</button> for the conceptual choices underneath.</p>
           </article>
 
-<article data-key="convenience-cost" data-tip="Sets out three postures for a task (delegate, understand, automate) and the failure modes convenience does not cover." data-rail="Convenience and understanding" data-note="Delegate, understand, automate" class="slide" data-kicker="UNDERSTAND · CONVENIENCE AND UNDERSTANDING" data-title="Convenience is real, and so is its cost" data-subtitle="An agent can run the whole task without you understanding any of it. Decide when that is what you want.">
+<article data-key="convenience-cost" data-tip="Sets out three postures for a task (delegate, understand, automate) and the failure modes convenience does not cover." data-rail="Convenience and understanding" data-note="Delegate, understand, automate" class="slide" data-kicker="UNDERSTAND · CONVENIENCE AND UNDERSTANDING" data-title="What convenience costs" data-subtitle="An agent can run the whole task without you understanding any of it. What you give up is the ability to judge, correct or adapt it.">
             <p class="lead">A current agent can {{ref:inspect|inspect}} the environment, install dependencies, configure a {{ref:tools|tool}}, run a {{ref:tool-basics|command}}, retry when it fails and verify the result. None of that requires the person asking to understand a step. That is the convenience, and it is real.</p>
             <p>For a one-off, doing the task by hand is often faster than setting up an agent.</p>
-            <h2>Three postures for the same task</h2>
+            <h2>Postures for the same task</h2>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Delegate it</h3><p>Describe the outcome, hand the whole task to one agent, and review the result. This is the typical way to use an agent. You spend supervision and you trust an interpretation you did not make.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Understand it</h3><p>Do the task once, or follow closely while the agent does. You spend time now and gain the ability to judge, correct and adapt it.</p></div></div>
