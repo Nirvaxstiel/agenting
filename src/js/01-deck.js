@@ -577,6 +577,12 @@
       if (dom.profileMenu.contains(event.target)) return;
       closeProfileMenu(false);
     });
+    /* Tabbing out of the listbox closes it, like the search palette. */
+    dom.profileMenu.addEventListener('focusout', (event) => {
+      if (!dom.profileMenu.open) return;
+      if (event.relatedTarget && dom.profileMenu.contains(event.relatedTarget)) return;
+      closeProfileMenu(false);
+    });
   }
   dom.mobileNav.addEventListener('toggle', () => {
     if (!dom.mobileNav.open) return;
