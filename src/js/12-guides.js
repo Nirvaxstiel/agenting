@@ -62,7 +62,7 @@
   }
 
   const recommendedId = Object.keys(guides).find((id) => guides[id].recommended === true);
-  const chooser = window.DeckChooser(mount, {
+  window.DeckChooser(mount, {
     data: guides,
     label: 'Install guides',
     rememberKey: 'agenting-guide',
@@ -70,5 +70,4 @@
     preferred: recommendedId,
     renderEntry: guideEntry
   });
-  if (chooser) window.Guides = chooser;
 })();

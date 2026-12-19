@@ -1,6 +1,9 @@
 # Build output. Regenerate with: python tools/build.py
 dist/
 
+# Python bytecode from the tool tests
+__pycache__/
+
 # OS and editor noise
 .DS_Store
 Thumbs.db

@@ -251,14 +251,13 @@
     return button;
   }
 
-  /* One group component: the rail, the mobile list and the intro route card all
-     render the same group markup from the manifest. */
-  function navGroup(track, group, open) {
+  /* One group component: the rail and the mobile list render the same group
+     markup from the manifest. */
+  function navGroup(track, group) {
     const details = document.createElement('details');
     details.className = 'nav-group';
     details.dataset.track = track.track;
     if (group.route) details.classList.add('is-route');
-    details.open = !!open;
     const summary = document.createElement('summary');
     summary.className = 'nav-group-label row';
     const glyph = document.createElement('span');
@@ -292,16 +291,9 @@
         span.textContent = track.note || '';
         head.append(strong, span);
         target.append(head);
-        (track.groups || []).forEach((group) => target.append(navGroup(track, group, false)));
+        (track.groups || []).forEach((group) => target.append(navGroup(track, group)));
       });
     });
-    const routeMount = document.querySelector('[data-route-mount]');
-    if (routeMount) {
-      routeMount.replaceChildren();
-      (window.DECK_NAV || []).forEach((track) => (track.groups || []).forEach((group) => {
-        if (group.route) routeMount.append(navGroup(track, group, true));
-      }));
-    }
   }
 
   /* The case bar's phase track shows the active path's steps, or the track's
@@ -693,7 +685,6 @@
     slides, go, selectPanel, escapeHtml, trackLabel, openRoadblock, pad: twoDigit,
     refsFor, labelOfSlide, numberForKey: (key) => numberByKey[key],
     current: () => current,
-    path: () => activePath,
     setPath,
   };
 })();

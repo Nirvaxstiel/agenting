@@ -62,10 +62,6 @@ class BuildError(Exception):
     pass
 
 
-def one_line(text):
-    return " ".join(text.split())
-
-
 def inline_image(match):
     path = SRC / match.group(2)
     if not path.exists():

@@ -70,6 +70,5 @@
     const preferredTab = recommendedId && [...mount.querySelectorAll('.chooser-tab')]
       .find((tab) => tab.dataset.choice === recommendedId);
     if (preferredTab) preferredTab.classList.add('is-preferred');
-    window.Schools = chooser;
   }
 })();

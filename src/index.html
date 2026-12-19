@@ -29,7 +29,7 @@
 <body>
   <a class="skip-link" href="#deckCard" id="skipLink">Skip to slide</a>
   <div class="app-shell">
-    <nav class="side-nav card" aria-label="Guide navigation" id="desktopNav">
+    <nav class="side-nav card" aria-label="Guide navigation">
       <div class="rail-head">
         <a class="brand" href="#slide-{{num:intro}}" aria-label="Your AI Subscription Can Do More, start">
           <img class="brand-mark" src="assets/favicon.svg" alt="" width="29" height="29"><span>Your AI Subscription Can Do More</span>
@@ -54,15 +54,15 @@
       <button class="control button" type="button" data-step="-1">← Prev</button>
       <button class="control primary button" type="button" data-step="1">Next →</button>
       <button class="tool-button icon search-open" id="mCmdkOpen" type="button" data-search-open title="Search every slide, callout, table cell and roadblock (Ctrl K)" aria-keyshortcuts="Control+K Meta+K" aria-label="Search"><span class="search-glyph" aria-hidden="true">⌕</span></button>
-      <button class="tool-button icon theme-toggle" id="mThemeToggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-glyph" aria-hidden="true">☀</span></button>
+      <button class="tool-button icon theme-toggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-glyph" aria-hidden="true">☀</span></button>
     </div>
 
     <main class="deck-column">
       <div class="casebar card card--bar">
         <div class="casebar-top">
           <div class="rail-actions">
-            <button class="tool-button search-open" id="cmdkOpen" type="button" data-search-open title="Search every slide, callout, table cell and roadblock (Ctrl K)" aria-keyshortcuts="Control+K Meta+K" aria-label="Search every slide, callout, table cell and roadblock (Ctrl K)"><span class="search-glyph" aria-hidden="true">⌕</span><span class="search-label">Search</span><kbd class="cmdk-key">Ctrl K</kbd></button>
-            <button class="tool-button icon theme-toggle" id="themeToggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-glyph" aria-hidden="true">☀</span></button>
+            <button class="tool-button search-open" type="button" data-search-open title="Search every slide, callout, table cell and roadblock (Ctrl K)" aria-keyshortcuts="Control+K Meta+K" aria-label="Search every slide, callout, table cell and roadblock (Ctrl K)"><span class="search-glyph" aria-hidden="true">⌕</span><span class="search-label">Search</span><kbd class="cmdk-key">Ctrl K</kbd></button>
+            <button class="tool-button icon theme-toggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-glyph" aria-hidden="true">☀</span></button>
           </div>
           <div class="control-buttons">
             <details class="profile-menu" id="profileMenu">
@@ -110,7 +110,7 @@
         <p class="update-title"><span class="update-dot" aria-hidden="true"></span><strong id="updateCount"></strong></p>
         <p class="update-note">You opened this page before they landed. Refresh to read the latest.</p>
         <div class="update-actions">
-          <button class="button primary update-refresh" id="updateRefresh" type="button">Refresh</button>
+          <button class="button primary" id="updateRefresh" type="button">Refresh</button>
           <details class="update-log"><summary>What changed</summary><ul id="updateList"></ul></details>
         </div>
       </section>
