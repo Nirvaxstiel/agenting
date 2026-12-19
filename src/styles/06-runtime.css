@@ -2,6 +2,10 @@
 /* .code is a nested block inside the slide card: hairline border, panel radius,
    code sheet fill and the nested elevation rung (listed in 02-shell.css). */
 .code { margin: var(--s6) 0; padding: var(--s4) var(--s5) var(--s4) var(--s5); overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--code-bg); }
+/* The resting instruction above a code block whose shaded lines open a lesson:
+   says what the shading means before any pointer arrives (and on touch). */
+.slide-content .code-legend { margin: 0; color: var(--ink-4); font-size: var(--fs-sm); }
+.code-legend + .code { margin-top: var(--s3); }
 .code-line { display: block; padding: .06rem var(--s3) .06rem var(--s2); border-radius: var(--r-xs); font: var(--fs-md)/var(--leading-relaxed) var(--mono); }
 .code-line:hover { background: var(--code-hover); }
 .code-line.is-focus { background: var(--code-focus); box-shadow: inset 2px 0 0 var(--accent); }
@@ -49,7 +53,7 @@
 .loop-stage.active { border-color: var(--select-line); background: var(--select); }
 .loop-stage.active strong { color: var(--accent-dark); }
 .loop-payload { margin-top: var(--s5); padding: var(--s5) var(--s5); }
-.loop-payload h4 { margin: 0 0 var(--s2); color: var(--accent-dark); font-size: var(--fs-md); }
+.loop-payload h3 { margin: 0 0 var(--s2); color: var(--accent-dark); font-size: var(--fs-md); }
 .loop-payload pre { margin: 0; color: var(--ink-2); font: var(--fs-md)/var(--leading-relaxed) var(--mono); white-space: pre-wrap; }
 .loop-note { margin: var(--s3) 0 0; color: var(--ink-3); font-size: var(--fs-sm); line-height: var(--leading-normal); }
 .loop-controls { display: flex; gap: var(--s2); margin-top: var(--s5); }

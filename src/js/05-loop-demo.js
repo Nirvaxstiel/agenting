@@ -34,7 +34,7 @@
   let position = -1;
 
   function payloadNodes(title, body) {
-    const heading = document.createElement('h4');
+    const heading = document.createElement('h3');
     heading.textContent = title;
     const pre = document.createElement('pre');
     pre.textContent = body;
