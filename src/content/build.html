@@ -55,19 +55,19 @@ while STATE["step"] < 10:                          # a limit, so it can stop
     <div class="code-line" data-block="ask" data-go="{{num:call}}"><span class="code-text">    return data[&quot;choices&quot;][0][&quot;message&quot;][&quot;content&quot;]</span><span class="code-note">The answer is text, nothing more.</span></div>
     <div class="code-line"><span class="code-text"> </span></div>
     <div class="code-line"><span class="code-text"> </span></div>
-    <div class="code-line" id="blk-tools" data-block="tools" data-go="{{num:tool-request}}" tabindex="0" role="button" aria-label="Tools and the allow-list. Opens {{slide:tool-request}}."><span class="code-text">def list_folder(folder=None):</span><span class="code-note">A tool you wrote. The folder argument is optional.</span></div>
+    <div class="code-line" id="blk-tools" data-block="tools" data-go="{{num:tool-request}}" tabindex="0" role="button" aria-label="The tools: list_folder and the allow-list. Opens {{slide:tool-request}}."><span class="code-text">def list_folder(folder=None):</span><span class="code-note">A tool you wrote. The folder argument is optional.</span></div>
     <div class="code-line" data-block="tools" data-go="{{num:tool-request}}"><span class="code-text">    return {&quot;files&quot;: [&quot;invoice_042.pdf&quot;, &quot;IMG_0821.jpg&quot;]}</span></div>
     <div class="code-line" data-block="tools" data-go="{{num:tool-request}}"><span class="code-text"> </span></div>
     <div class="code-line" data-block="tools" data-go="{{num:tool-request}}"><span class="code-text"> </span></div>
-    <div class="code-line" data-block="tools" data-go="{{num:tool-request}}"><span class="code-text">def move_file(file, to):</span><span class="code-note">Another tool. Same shape. The argument names match the reply fields.</span></div>
-    <div class="code-line" data-block="tools" data-go="{{num:tool-request}}"><span class="code-text">    return {&quot;ok&quot;: True, &quot;moved&quot;: file, &quot;to&quot;: to}</span></div>
-    <div class="code-line" data-block="tools" data-go="{{num:tool-request}}"><span class="code-text"> </span></div>
-    <div class="code-line" data-block="tools" data-go="{{num:tool-request}}"><span class="code-text"> </span></div>
+    <div class="code-line" id="blk-move" data-block="move" data-go="{{num:mock-tool}}" tabindex="0" role="button" aria-label="The mock move_file tool. Opens {{slide:mock-tool}}."><span class="code-text">def move_file(file, to):</span><span class="code-note">Another tool. Same shape. The argument names match the reply fields.</span></div>
+    <div class="code-line" data-block="move" data-go="{{num:mock-tool}}"><span class="code-text">    return {&quot;ok&quot;: True, &quot;moved&quot;: file, &quot;to&quot;: to}</span></div>
+    <div class="code-line" data-block="move" data-go="{{num:mock-tool}}"><span class="code-text"> </span></div>
+    <div class="code-line" data-block="move" data-go="{{num:mock-tool}}"><span class="code-text"> </span></div>
     <div class="code-line" data-block="tools" data-go="{{num:tool-request}}"><span class="code-text">TOOLS = {&quot;list&quot;: list_folder, &quot;move&quot;: move_file}</span><span class="code-note">The allow-list. Only these two names can be called.</span></div>
     <div class="code-line"><span class="code-text"> </span></div>
-    <div class="code-line" id="blk-loop" data-block="loop" data-go="{{num:loop}}" tabindex="0" role="button" aria-label="The loop, its stop condition and the parse. Opens {{slide:loop}}."><span class="code-text">for turn in range(10):</span><span class="code-note">The loop. Ten turns at most, then it stops.</span></div>
+    <div class="code-line" id="blk-loop" data-block="loop" data-go="{{num:loop}}" tabindex="0" role="button" aria-label="The loop and its stop condition. Opens {{slide:loop}}."><span class="code-text">for turn in range(10):</span><span class="code-note">The loop. Ten turns at most, then it stops.</span></div>
     <div class="code-line" data-block="loop" data-go="{{num:loop}}"><span class="code-text">    reply = ask_model(MESSAGES)</span><span class="code-note">Ask.</span></div>
-    <div class="code-line" data-block="loop" data-go="{{num:loop}}"><span class="code-text">    decision = json.loads(reply)</span><span class="code-note">Read the reply as fields.</span></div>
+    <div class="code-line" id="blk-parse" data-block="parse" data-go="{{num:parsing}}" tabindex="0" role="button" aria-label="The parse step: read the reply as fields. Opens {{slide:parsing}}."><span class="code-text">    decision = json.loads(reply)</span><span class="code-note">Read the reply as fields.</span></div>
     <div class="code-line" data-block="loop" data-go="{{num:loop}}"><span class="code-text">    if decision[&quot;action&quot;] == &quot;done&quot;:</span><span class="code-note">The stopping condition.</span></div>
     <div class="code-line" data-block="loop" data-go="{{num:loop}}"><span class="code-text">        break</span></div>
     <div class="code-line" id="blk-check" data-block="check" data-go="{{num:tool-request}}" tabindex="0" role="button" aria-label="The allow-list check. Opens {{slide:tool-request}}."><span class="code-text">    if decision[&quot;action&quot;] not in TOOLS:</span><span class="code-note">Refuse anything that is not a tool you wrote.</span></div>
@@ -238,7 +238,7 @@ done</pre></div>
 </article>
 
 <article data-key="parsing" data-tip="Asks the model for JSON fields and parses them, including what to do when the reply is not valid JSON." data-rail="Structured output" data-note="Text into fields" class="slide" data-kicker="BUILD · PARSING" data-title="Turn text into structured data" data-subtitle="Free text is hard to act on. A JSON object with agreed field names is easy, and you can ask the model to produce one.">
-  <p class="script-ref"><a class="button" href="#slide-{{num:whole-program}}~blk-loop">The parse step, lines 31 and 32 of the whole script</a></p>
+  <p class="script-ref"><a class="button" href="#slide-{{num:whole-program}}~blk-parse">The parse step, line 32 of the whole script</a></p>
   <p class="lead">You do not want a paragraph. You want a decision your program can branch on: which action, which file, which destination. That means fields with names.</p>
   <div class="code" data-lang="python">
     <div class="code-line"><span class="code-text">MESSAGES[0]["content"] = (
@@ -267,7 +267,7 @@ None</pre></div>
 </article>
 
 <article data-key="tool-request" data-tip="Shows a dictionary mapping action names to your own functions, which acts as an allow-list for the model's requests." data-rail="A tool request" data-note="Allow-listing what the model can ask for" class="slide" data-kicker="BUILD · TOOL REQUESTS" data-title="Interpret that object as a tool request" data-subtitle="Once the reply has fields, your program can look up what the model asked for and decide whether to do it.">
-  <p class="script-ref"><a class="button" href="#slide-{{num:whole-program}}~blk-tools">Lines 20 to 28</a> and <a class="button" href="#slide-{{num:whole-program}}~blk-check">lines 35 to 37</a> of the whole script</p>
+  <p class="script-ref"><a class="button" href="#slide-{{num:whole-program}}~blk-tools">Lines 20 to 21 and line 28</a> and <a class="button" href="#slide-{{num:whole-program}}~blk-check">lines 35 to 37</a> of the whole script</p>
   <p class="lead">A tool request is not a special kind of message. It is a <span class="kw">data structure</span> your program chooses to honour, and the choice happens in ordinary code.</p>
   <div class="code" data-lang="python">
     <div class="code-line"><span class="code-text">def list_folder(folder=None):
@@ -295,7 +295,7 @@ else:
 </article>
 
 <article data-key="mock-tool" data-tip="Builds a pretend tool as a function that returns a fake result, so the loop can run before anything real is touched." data-rail="Mock the tool" data-note="Pretend first, then make it real" class="slide" data-kicker="BUILD · THE TOOL" data-title="Mock the tool before you make it real" data-subtitle="A tool is a function with a name, an input and an output. Pretend to do the work first, so failures are free.">
-  <p class="script-ref"><a class="button" href="#slide-{{num:whole-program}}~blk-tools">Lines 20 to 28 of the whole script</a></p>
+  <p class="script-ref"><a class="button" href="#slide-{{num:whole-program}}~blk-move">Lines 24 and 25 of the whole script</a></p>
   <p class="lead">Before a {{ref:tools|tool}} touches your files, it should return a result that looks like one. That lets you finish the {{ref:loop|loop}}, watch it work, and see exactly what the model asked for before anything can go wrong.</p>
   <div class="code" data-lang="python">
     <div class="code-line"><span class="code-text">def move_file(file, to):</span><span class="code-note"><b>def</b> defines a function: a named block of code you can call later. <b>file</b> and <b>to</b> are its inputs.</span></div>

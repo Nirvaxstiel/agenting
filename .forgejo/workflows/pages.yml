@@ -1,0 +1,32 @@
+name: pages
+
+# Codeberg Pages deploy, mirroring .github/workflows/pages.yml.
+# Uses the git-pages Forgejo Action (Codeberg Pages migrated from the legacy
+# v2 server to git-pages; see https://docs.codeberg.org/codeberg-pages/forgejo-actions/).
+# One-time setup: enable Actions in the Codeberg repository settings
+# (Settings > Units > Overview > Actions). The automatic forgejo.token is
+# recognised by git-pages because the site URL matches this repository
+# (https://<owner>.codeberg.page/<repo>/); no secret is needed.
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: codeberg-tiny
+    steps:
+      - uses: https://code.forgejo.org/actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 tools/build.py
+      - run: python3 tools/lint.py
+      - run: python3 tools/lint.py --fresh
+      - run: cp dist/agenting.html dist/index.html
+      - uses: https://codeberg.org/git-pages/action@v2
+        with:
+          site: https://${{ forgejo.event.repository.owner.username }}.codeberg.page/${{ forgejo.event.repository.name }}/
+          token: ${{ forgejo.token }}
+          source: dist/
+          comment: ${{ forgejo.sha }}

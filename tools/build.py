@@ -367,23 +367,6 @@ def track_note(track, indexes, counts, field="note"):
     return resolve_text(note, indexes, counts, f"slides.json track '{track['id']}'")
 
 
-def render_index(tracks, labels, indexes, counts):
-    lines = []
-    for track in tracks:
-        lines.append(f"  <h2>{escape_html(track['label'], quote=False)}</h2>")
-        lines.append(f'  <p class="caption">{track_note(track, indexes, counts, "indexNote")}</p>')
-        for group in track["groups"]:
-            lines.append(f'    <p class="kicker"><span class="kicker-group">{escape_html(group["name"], quote=False)}</span></p>')
-            lines.append('    <div class="concept-links">')
-            for key in group["slides"]:
-                lines.append(
-                    f'      <button class="button button--accent" type="button" data-go="{indexes[key]}">'
-                    f'{escape_html(labels[key]["map"], quote=False)}</button>'
-                )
-            lines.append("    </div>")
-    return "\n".join(lines)
-
-
 def nav_js(tracks, labels, indexes, counts):
     track_entries = []
     for track_index, track in enumerate(tracks):
@@ -583,12 +566,6 @@ def main():
     empty_refs = [key for key, _, _ in order if not refs_by_slide.get(key)]
     if empty_refs:
         raise BuildError("article has no ref tokens: " + ", ".join(empty_refs))
-
-    index_html = render_index(tracks, labels, indexes, counts)
-    for i, html_piece in enumerate(slides_html):
-        slides_html[i] = html_piece.replace("<!--@index-->", index_html)
-    if any("<!--@index-->" in html_piece for html_piece in slides_html):
-        raise BuildError("unresolved index marker left in output")
 
     refs_js = ["window.DECK_REFS = {"]
     for key, _, _ in order:
