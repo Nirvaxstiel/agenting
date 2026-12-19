@@ -1,4 +1,4 @@
-<article data-key="intro" data-tip="Defines what an agent is for this guide and shows {{num:interfaces}} interfaces that run the same ask, act and check loop." data-rail="Your AI subscription can do more" data-note="The problem we're solving" data-map="The problem we're solving" class="slide active" data-kicker="UNDERSTAND · START HERE" data-title="Your AI subscription can do more" data-subtitle="AI agents are everywhere. Understanding what you're actually using is still harder than it should be.">
+<article data-key="intro" data-tip="Defines what an agent is for this guide and shows {{num:interfaces}} interfaces that run the same ask, act and check loop." data-rail="Your AI subscription can do more" data-note="The problem we're solving" class="slide active" data-kicker="UNDERSTAND · START HERE" data-title="Your AI subscription can do more" data-subtitle="AI agents are everywhere. Understanding what you're actually using is still harder than it should be.">
             <p class="lead">You want to try AI agents, but the entry point is confusing. People talk about these words as though everyone already knows how the pieces fit together: {{ref:model|models}}, {{ref:harness|harnesses}}, {{ref:tools|tools}}, {{ref:context|memory}}, {{ref:protocol|MCP}}, {{ref:delegation|subagents}}, {{ref:providers|gateways}}, {{ref:subscription-economics|subscriptions}}, {{ref:first-run-access|API keys}} and {{ref:delegation|swarms}}.</p>
             <div class="callout good" id="agent-definition">
               <h2 class="sub-title">First, what do we mean by “agent”?</h2>
@@ -16,12 +16,12 @@
               <div class="route-steps" data-route-mount></div>
               <button type="button" class="button route-begin" data-go="{{num:request}}">Begin the route <span aria-hidden="true">→</span></button>
             </div>
-            <p>If you already read code: here is an extremely bare-bones, working agent, {{ref:bare-bones|a Python script}} of about ten lines. That is all an agent is, and all it is required to be.</p>
+            <p>If you already read code: here is the shape of a working agent, {{ref:bare-bones|a Python script}} of about ten lines. That is all an agent is, and all it is required to be.</p>
             <p>This guide is for someone who wants one ordinary task done and is willing to learn the vocabulary. It assumes a computer you can install software on, an afternoon to read, and that you will check the result yourself.</p>
-            <div class="table-wrap"><table><thead><tr><th>Track</th><th>What it does</th></tr></thead><tbody>
-              <tr><td>Understand</td><td>Names the parts in one folder.</td></tr>
-              <tr><td>Build</td><td>Writes the agent described above, in code.</td></tr>
-              <tr><td>Run locally</td><td>Opens the model file.</td></tr>
+            <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Track</th><th>What it does</th></tr></thead><tbody>
+              <tr><td data-label="Track">Understand</td><td data-label="What it does">Names the parts in one folder.</td></tr>
+              <tr><td data-label="Track">Build</td><td data-label="What it does">Writes the agent described above, in code.</td></tr>
+              <tr><td data-label="Track">Run locally</td><td data-label="What it does">Opens the model file.</td></tr>
             </tbody></table></div>
             <p class="caption">Each track stands alone. The whole map at the end is the index that ties them together, not a track.</p>
             <div class="callout good"><p><b>The question this guide answers:</b> what has to exist between a request from a person and a useful change in the world?</p></div>
@@ -104,7 +104,7 @@
             <p class="caption">This is a teaching example. The filenames and eventual outcome are illustrative. No files on your computer are accessed or changed by this page. To try the task yourself, the first run starts with {{ref:first-run-install|installing one harness on a copy of this folder}}.</p>
           </article>
 
-<article data-key="first-run-install" data-tip="Steps through installing one AI app, opening a copy of the folder, and comparing the common options." data-rail="First run: install" data-note="Open a copy of the example folder" data-map="Install one harness" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Install one harness and open a folder" data-subtitle="The first run needs one AI app, one copy of a folder you can lose, and a window that shows both.">
+<article data-key="first-run-install" data-tip="Steps through installing one AI app, opening a copy of the folder, and comparing the common options." data-rail="First run: install" data-note="Open a copy of the example folder" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Install one harness and open a folder" data-subtitle="The first run needs one AI app, one copy of a folder you can lose, and a window that shows both.">
             <p class="lead">A {{ref:harness|harness}} repeatedly calls the {{ref:model|model}} in the cloud. One call may not finish the task. The harness sends the result back to the model and continues until the work is done.</p>
             <div class="diagram" data-edges="ask>act,act>check,check>again,check>done,again>ask" data-edge-labels="again>ask:next pass">
               <div class="diagram-row"><div class="diagram-box" data-node="ask"><strong>Ask the model</strong><span>what to do next</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box emphasis" data-node="act"><strong>Act on the answer</strong><span>the harness applies it</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box" data-node="check"><strong>Check the result</strong><span>what actually happened</span></div></div>
@@ -140,7 +140,7 @@
             <div class="callout good"><p><b>Expected result:</b> a window naming your copied folder with an empty conversation pane. A file list with nowhere to type is wrong.</p></div>
           </article>
 
-<article data-key="first-run-access" data-tip="An API key is a credential the app presents to a provider, billed per token. It is the alternative to signing in through a browser." data-rail="First run: connect a model" data-note="A free offering, an existing account, or a gateway key" data-map="Connect a model" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Connect a model" data-subtitle="Three routes reach a model. Which one fits depends on what you already pay for and what the provider's data policy allows.">
+<article data-key="first-run-access" data-tip="An API key is a credential the app presents to a provider, billed per token. It is the alternative to signing in through a browser." data-rail="First run: connect a model" data-note="A free offering, an existing account, or a gateway key" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Connect a model" data-subtitle="Three routes reach a model. Which one fits depends on what you already pay for and what the provider's data policy allows.">
             <p class="lead">{{ref:first-run-install|The app you installed}} typically prompts you to connect a model the first time you open it. Follow those instructions. Usually that means a browser sign-in: the app opens a page, you log in or approve the request, and the app then lists the models you can use. That is the same whether you use OpenCode, OpenAI, Anthropic, Nous, OpenRouter or whatever you already pay for.</p>
             <div class="switch-row box box--md">
               <h2 class="subhead">Provider</h2>
@@ -169,7 +169,7 @@
             </ul><p class="caption">Page and label wording is as of Dec 2026.</p></div>
             <p>A model can also run on your own machine. For a first run that is an ordeal of hardware and upkeep, and the {{ref:run-local|Local vs rented}} slide in the Run locally track sets out what it gives and what it takes on.</p>
             <div class="callout"><p><b>No account anywhere yet?</b> With no account, take the first route. It is enough for this run. Find a free service you can trust, get an account, and go from there.</p><p>In this example we use OpenCode: <a href="https://opencode.ai/docs/models/">its model catalog</a>, a <a href="https://opencode.ai/docs/console/models/">Console page where some models are marked Free for a limited time</a>, and <a href="https://opencode.ai/docs/console/go/">Go</a>. The prices and free offers are as of Dec 2026. Most providers follow the same browser sign-in the app just asked for.</p></div>
-            <div class="callout warning"><p><b>The pattern behind all three:</b> what you pay for is tied to one app and a list of models. A consumer subscription is not automatically a key that another app can use. One provider's terms as of December 2026 tie its free models to its own app. In that arrangement another harness may be refused even with a key. The exact error varies:</p><ul class="plain-list"><li><b>401</b> means the key is missing or wrong.</li><li><b>403</b> means the key is valid but this model or app is not allowed.</li><li><b>429</b> means too many requests for now.</li><li><b>A plain plan error</b> is another case.</li></ul><p>Check your own provider's terms. {{ref:providers|Providers and what your plan allows}} covers the boundary.</p></div>
+            <div class="callout warning"><p><b>The pattern behind all three:</b> what you pay for is tied to one app and a list of models. A consumer subscription is not automatically a key that another app can use. One provider's terms as of December 2026 tie its free models to its own app. In that arrangement another harness may be refused even with a key. The exact error varies:</p><ul class="plain-list"><li><b>401</b> means the key is missing or wrong.</li><li><b>403</b> means the key is valid but this model or app is not allowed.</li><li><b>429</b> means too many requests for now.</li><li><b>A plain plan error</b> is another case.</li></ul><p>Check your own provider's terms. {{ref:providers|Providers and what your plan allows}} covers the boundary. When one of these appears, the <a href="#slide-{{num:first-run-access}}~rb-{{num:first-run-access}}-2">401, 403 and 429 roadblock</a> says what to try for each.</p></div>
             <h2>Check the data policy before anything private</h2>
             <p>Every route sends the request, and whatever the {{ref:harness|harness}} includes with it, to a model provider. Before pointing a model at anything private, read that provider's data policy:</p>
             <ul class="plain-list">
@@ -181,7 +181,7 @@
             <div class="callout good"><p><b>Expected result:</b> the app shows the connected model and accepts one short message without error.</p></div>
           </article>
 
-<article data-key="first-run-verify" data-tip="Walks through one small change, reading its diff, and undoing it to prove the setup works." data-rail="First run: check it works" data-note="One small change, read and undone" data-map="Prove it works" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Check the setup with one small change" data-subtitle="Success is a change you can read and reverse, not a convincing reply.">
+<article data-key="first-run-verify" data-tip="Walks through one small change, reading its diff, and undoing it to prove the setup works." data-rail="First run: check it works" data-note="One small change, read and undone" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Check the setup with one small change" data-subtitle="Success is a change you can read and reverse, not a convincing reply.">
             <p class="lead">Three steps are done. One box is empty.</p>
             <div class="steps">
               <div class="step-row box box--md"><span class="tick tick--done" aria-hidden="true"></span><div><p>One AI app is installed.</p></div></div>
@@ -215,7 +215,7 @@
             </div>
           </article>
 
-<article data-key="first-run-settings" data-tip="Shows built-in defaults per harness, the one approval change, and {{num:settings}} settings to explore when ready." data-rail="First run: set the switches" data-note="Defaults, the one change, optional switches" data-map="Set the switches" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Set the switches before you follow along" data-subtitle="A few settings decide what the agent may change and how much you can see while it works.">
+<article data-key="first-run-settings" data-tip="Shows built-in defaults per harness, the one approval change, and {{num:settings}} settings to explore when ready." data-rail="First run: set the switches" data-note="Defaults, the one change, optional switches" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Set the switches before you follow along" data-subtitle="A few settings decide what the agent may change and how much you can see while it works.">
             <p class="lead">The app now answers and changes files. The switches below are its defaults, the one change worth making before the first task, and the settings that can wait.</p>
             <h2>Just start: accept the defaults</h2>
             <p>Most defaults are fine for a first run. The one change that matters is making a write ask for approval. Defaults as of Dec 2026:</p>
@@ -231,7 +231,7 @@
             <div data-switches-mount>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">1</span><div><h3>First run: approvals before writes</h3><p>Make the app ask before it creates, moves, or deletes a file. This is the one change from the defaults. Automatic approval is reasonable only for a folder you can lose, such as the copy. Notice when the prompt stops appearing.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">2</span><div><h3>When you are ready: allow and deny lists</h3><p>An option you can explore, not a first-run step. Most harnesses already ship their own defaults. Add a short list of tools or commands the app may run, and ones it must refuse, if you want more.</p><p>This list is one of five controls often called permission. The operating system's folder grant, harness policy and credential scope are separate. Lists are a boundary, not a guarantee. {{ref:safeguards|safeguards}} gives the layers and their limits, and {{slide:review}} puts the five side by side.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">2</span><div><h3>When you are ready: allow and deny lists</h3><p>An option you can explore, not a first-run step. Most harnesses already ship their own defaults. Add a short list of tools or commands the app may run, and ones it must refuse, if you want more.</p><p>This list is one of five controls often called permission. The operating system's folder grant, harness policy and credential scope are separate. Lists are a boundary, not a guarantee. {{ref:safeguards|safeguards}} gives the layers and their limits, and {{ref:review|the review slide}} puts the five side by side.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">3</span><div><h3>First run: the model picker</h3><p>Shows which model answers and lets you change it. A different model may come from a different provider, with different limits and a different data policy, as {{ref:providers|provider choice}} sets out.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">4</span><div><h3>When you are ready: reasoning and tool steps</h3><p>Optional. Turn on reasoning blocks and visible tool calls. A reasoning block shows a summary or trace of the model's working-out, not the whole of it. Tool steps show what was read or run. Both show only part of the {{ref:context|context}} the harness assembled.</p></div></div>
             </div>
@@ -323,7 +323,7 @@
             <p>The {{ref:harness|harness}} can then route each result through ordinary application code. A fixed set of labels makes the response easier to validate and use.</p>
             <div class="callout warning"><p><b>A constrained answer is not a guaranteed correct answer.</b> The model can still choose the wrong category. Confidence scores can help prioritize review, but they are not proof. Keep ambiguous files in a {{ref:review|review}} queue rather than forcing a guess.</p></div>
             <h2>Illustrative result</h2>
-            <div class="table-wrap"><table><thead><tr><th>Outcome</th><th>Count</th><th>Next step</th></tr></thead><tbody><tr><td>Likely category is clear</td><td>9</td><td>Prepare a proposed destination</td></tr><tr><td>Scan has unclear contents</td><td>1</td><td>Human review</td></tr><tr><td>Unknown file type</td><td>1</td><td>Leave untouched</td></tr><tr><td>Possible naming conflict</td><td>1</td><td>Check before moving</td></tr></tbody></table></div>
+            <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Outcome</th><th>Count</th><th>Next step</th></tr></thead><tbody><tr><td data-label="Outcome">Likely category is clear</td><td data-label="Count">9</td><td data-label="Next step">Prepare a proposed destination</td></tr><tr><td data-label="Outcome">Scan has unclear contents</td><td data-label="Count">1</td><td data-label="Next step">Human review</td></tr><tr><td data-label="Outcome">Unknown file type</td><td data-label="Count">1</td><td data-label="Next step">Leave untouched</td></tr><tr><td data-label="Outcome">Possible naming conflict</td><td data-label="Count">1</td><td data-label="Next step">Check before moving</td></tr></tbody></table></div>
           </article>
 
 <article data-key="plan" data-tip="Shows a task graph of dependencies drawn before any file moves, and why a cycle has to be rejected or repaired." data-rail="Make a plan" data-note="DAGs and task dependencies" class="slide" data-kicker="UNDERSTAND · PLANNING" data-title="Make a plan before doing the work" data-subtitle="A task graph shows which jobs exist, what depends on what, and which branches can proceed independently.">
@@ -361,12 +361,12 @@
               <div class="mini-card box box--md stop"><span class="tag">NOT ALLOWED</span><h2 class="sub-title">Outside the request</h2><p>Delete files, overwrite existing files, or make uncertain changes without additional <span class="kw">approval</span>.</p></div>
             </div>
             <h2>Mechanisms called permission</h2>
-            <div class="table-wrap"><table><thead><tr><th>Mechanism</th><th>Who sets it</th><th>What it decides</th></tr></thead><tbody>
-              <tr><td>Operating system permission</td><td>The operating system</td><td>Whether the app may open the folder. A harness setting cannot widen it.</td></tr>
-              <tr><td>Harness policy</td><td>The harness (shipped or configured)</td><td>Which actions it will attempt, such as refusing deletion.</td></tr>
-              <tr><td>Allow and deny list</td><td>You, in the harness settings</td><td>Which tools and commands are allowed or refused.</td></tr>
-              <tr><td>Approval prompt</td><td>You, at the moment of action</td><td>Whether one change goes ahead after its details are shown.</td></tr>
-              <tr><td>Credential scope</td><td>Whoever issues the key or token</td><td>What a remote tool or account can reach.</td></tr>
+            <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Mechanism</th><th>Who sets it</th><th>What it decides</th></tr></thead><tbody>
+              <tr><td data-label="Mechanism">Operating system permission</td><td data-label="Who sets it">The operating system</td><td data-label="What it decides">Whether the app may open the folder. A harness setting cannot widen it.</td></tr>
+              <tr><td data-label="Mechanism">Harness policy</td><td data-label="Who sets it">The harness (shipped or configured)</td><td data-label="What it decides">Which actions it will attempt, such as refusing deletion.</td></tr>
+              <tr><td data-label="Mechanism">Allow and deny list</td><td data-label="Who sets it">You, in the harness settings</td><td data-label="What it decides">Which tools and commands are allowed or refused.</td></tr>
+              <tr><td data-label="Mechanism">Approval prompt</td><td data-label="Who sets it">You, at the moment of action</td><td data-label="What it decides">Whether one change goes ahead after its details are shown.</td></tr>
+              <tr><td data-label="Mechanism">Credential scope</td><td data-label="Who sets it">Whoever issues the key or token</td><td data-label="What it decides">What a remote tool or account can reach.</td></tr>
             </tbody></table></div>
             <p>They stack, not substitute. The operating system boundary is outermost. Inside it, harness policy and the lists decide what is attempted, the approval prompt asks before a permitted action runs, and credential scope limits anything that reaches a remote service. A list the harness does not enforce changes nothing. A prompt helps only if you read it.</p>
             <h2>Use deterministic checks</h2>
@@ -382,7 +382,7 @@
 
 <article data-key="execute" data-tip="Follows the approved work through tool calls and checks the result on disk instead of trusting the model's claim." data-rail="Execute and verify" data-note="The loop in real life" class="slide" data-kicker="UNDERSTAND · EXECUTION AND VERIFICATION" data-title="Now the harness performs the approved work" data-subtitle="Tool calls change the real folder. Their results update what has been done so far. Verification checks what actually happened.">
             <p class="lead">Once the {{ref:plan|plan}} passes validation and any required {{ref:review|approval}} is received, the {{ref:harness|harness}} starts invoking the filesystem {{ref:tools|tools}}. It does not trust the {{ref:model|model}}'s statement that the job is complete.</p>
-            <div class="callout good"><p><b>Try it in your copy:</b> paste the request from {{slide:request}} into the app and compare what it does with the six slides above.</p></div>
+            <div class="callout good"><p><b>Try it in your copy:</b> paste the request from {{ref:request|your first agent task}} into the app and compare what it does with the six slides above.</p></div>
             <p>Verification means inspecting the resulting folder or checking {{ref:tool-result|tool results}}, not just asking the model whether it thinks the job succeeded.</p>
             <div class="diagram cols-4" data-edges="propose>checks,checks>runs,runs>result,result>verify">
               <div class="diagram-row"><div class="diagram-box" data-node="propose"><strong>Model proposes</strong><span>Move file A to Invoices</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box emphasis" data-node="checks"><strong>Harness checks</strong><span>Path · permission · collision</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box" data-node="runs"><strong>Tool runs</strong><span>Operating system changes file</span></div></div>
@@ -433,10 +433,10 @@
             </ul>
             <p>The surrounding AI app decides what gets supplied. It chooses which history, notes or retrieved items enter the next request, and the model sees only that selection. Products differ in what they offer and what they call it.</p>
             <h2>Before and after a saved note</h2>
-            <div class="table-wrap"><table><thead><tr><th></th><th>Before: no saved note</th><th>After: a note saved and retrieved</th></tr></thead><tbody>
-              <tr><td>Start of a new session</td><td>You type the naming preference again, because this request contains only what you sent now and the turns since.</td><td>You ask for the same kind of task. Retrieval selects the saved note and puts it into the request.</td></tr>
-              <tr><td>What the model sees</td><td>Your request and this session's messages, with no record of the rule you gave last week.</td><td>Your request, this session's messages, and the note holding the naming rule.</td></tr>
-              <tr><td>First proposal back</td><td>Folders and names that ignore the rule until you restate it in the conversation.</td><td>Folders and names that follow the rule, taken from the note.</td></tr>
+            <div class="table-wrap table-wrap--stack"><table><thead><tr><th></th><th>Before: no saved note</th><th>After: a note saved and retrieved</th></tr></thead><tbody>
+              <tr><td data-label="Stage">Start of a new session</td><td data-label="Before: no saved note">You type the naming preference again, because this request contains only what you sent now and the turns since.</td><td data-label="After: a note saved and retrieved">You ask for the same kind of task. Retrieval selects the saved note and puts it into the request.</td></tr>
+              <tr><td data-label="Stage">What the model sees</td><td data-label="Before: no saved note">Your request and this session's messages, with no record of the rule you gave last week.</td><td data-label="After: a note saved and retrieved">Your request, this session's messages, and the note holding the naming rule.</td></tr>
+              <tr><td data-label="Stage">First proposal back</td><td data-label="Before: no saved note">Folders and names that ignore the rule until you restate it in the conversation.</td><td data-label="After: a note saved and retrieved">Folders and names that follow the rule, taken from the note.</td></tr>
             </tbody></table></div>
             <p class="caption">Illustrative. Saving the note changes what the harness can put into a later request; it does not change the model file.</p>
             <div class="callout warning"><p><b>Persistence is not truth.</b> A stored note can be stale, incomplete, irrelevant or wrong. A summary can lose the detail that mattered. Retrieval is a guess about relevance, so the model receives what was kept and retrieved, not a record of what happened.</p></div>
@@ -465,12 +465,12 @@
               <div class="mini-card box box--md"><span class="tag">COORDINATION</span><h3>Memory, retrieval, subagents</h3><p>{{ref:context|Memory}}, retrieved documents, and {{ref:delegation|subagents}}, helpers the agent can start. More information to read, more steps to track, more workers to connect.</p></div>
             </div>
             <h2>What it costs</h2>
-            <div class="table-wrap"><table><thead><tr><th>Cost</th><th>What happens</th></tr></thead><tbody>
-              <tr><td>Larger and noisier {{ref:context|context}}</td><td>Every extra rule competes for attention with what this task needs.</td></tr>
-              <tr><td>Duplicated or conflicting instructions</td><td>Two sources may say different things. Which one wins depends on position and the harness, not on intent.</td></tr>
-              <tr><td>Stale or irrelevant information</td><td>A stored note or a retrieved document may have been right for another task.</td></tr>
-              <tr><td>Discovery and coordination overhead</td><td>The agent, and you, must find, choose and sequence the right capability for each step.</td></tr>
-              <tr><td>More chances of unexpected behavior</td><td>Every new tool, plugin and instruction is another path not tested with the others.</td></tr>
+            <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Cost</th><th>What happens</th></tr></thead><tbody>
+              <tr><td data-label="Cost">Larger and noisier {{ref:context|context}}</td><td data-label="What happens">Every extra rule competes for attention with what this task needs.</td></tr>
+              <tr><td data-label="Cost">Duplicated or conflicting instructions</td><td data-label="What happens">Two sources may say different things. Which one wins depends on position and the harness, not on intent.</td></tr>
+              <tr><td data-label="Cost">Stale or irrelevant information</td><td data-label="What happens">A stored note or a retrieved document may have been right for another task.</td></tr>
+              <tr><td data-label="Cost">Discovery and coordination overhead</td><td data-label="What happens">The agent, and you, must find, choose and sequence the right capability for each step.</td></tr>
+              <tr><td data-label="Cost">More chances of unexpected behavior</td><td data-label="What happens">Every new tool, plugin and instruction is another path not tested with the others.</td></tr>
             </tbody></table></div>
             <h2>Available is not the same as loaded</h2>
             <p>A capability can be available to the harness without being in every request.</p>
@@ -553,10 +553,10 @@
             <p>An advertised {{ref:context|context window}} is a ceiling, not a guarantee. In several public evaluations accuracy falls as the input grows, even on simple tasks, and further when the input carries irrelevant material.</p>
             <p>One 2025 paper calls the usable span the <span class="kw">effective context window</span>, which can fall far below the advertised maximum (<a href="https://doi.org/10.48550/arxiv.2509.21361" target="_blank" rel="noopener">Maximum Effective Context Window</a>). Treat the usable window as smaller than the headline and split long work.</p>
             <h2>Where the comparison numbers come from</h2>
-            <div class="table-wrap"><table><thead><tr><th>Source</th><th>What it measures</th><th>What to remember</th></tr></thead><tbody>
-              <tr><td><a href="https://artificialanalysis.ai/" target="_blank" rel="noopener">Artificial Analysis</a></td><td>A composite intelligence index, cost per task and time per task. Cost per task includes reasoning tokens.</td><td>Compare scores only within one index version.</td></tr>
-              <tr><td>Arena (formerly LMArena)</td><td>Pairwise votes on anonymous answers, with style control.</td><td>It measures preference, not correctness.</td></tr>
-              <tr><td><a href="https://openrouter.ai/models" target="_blank" rel="noopener">OpenRouter</a></td><td>Prices per model and per provider, throughput (tokens per second), context and supported parameters (settings a request can change), plus free variants.</td><td>A catalog with live prices, not an evaluation.</td></tr>
+            <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Source</th><th>What it measures</th><th>What to remember</th></tr></thead><tbody>
+              <tr><td data-label="Source"><a href="https://artificialanalysis.ai/" target="_blank" rel="noopener">Artificial Analysis</a></td><td data-label="What it measures">A composite intelligence index, cost per task and time per task. Cost per task includes reasoning tokens.</td><td data-label="What to remember">Compare scores only within one index version.</td></tr>
+              <tr><td data-label="Source">Arena (formerly LMArena)</td><td data-label="What it measures">Pairwise votes on anonymous answers, with style control.</td><td data-label="What to remember">It measures preference, not correctness.</td></tr>
+              <tr><td data-label="Source"><a href="https://openrouter.ai/models" target="_blank" rel="noopener">OpenRouter</a></td><td data-label="What it measures">Prices per model and per provider, throughput (tokens per second), context and supported parameters (settings a request can change), plus free variants.</td><td data-label="What to remember">A catalog with live prices, not an evaluation.</td></tr>
             </tbody></table></div>
             <h2>Reading a score</h2>
             <div class="switch-row box box--md">
@@ -620,12 +620,12 @@
             <h2>Fallback and provider diversity</h2>
             <p>Fallback defines a second route: another model or {{ref:providers|provider}}, used when the first is unavailable, rate limited or over budget. Provider diversity holds more than one provider, so an outage or an exhausted allowance does not stop the work. Each adds behavior to test, because a fallback can read the same instructions differently.</p>
             <h2>What a route trades away</h2>
-            <div class="table-wrap"><table><thead><tr><th>Attribute</th><th>What changes with the route</th><th>What to check</th></tr></thead><tbody>
-              <tr><td>{{ref:model-capability|Quality}}</td><td>A stronger model interprets and recovers better</td><td>Weaker models fail quietly on open-ended steps</td></tr>
-              <tr><td>Latency</td><td>Small models answer faster</td><td>Extra retries can erase the gain</td></tr>
-              <tr><td>{{ref:subscription-economics|Billing}}</td><td>Flat allowances and metered calls differ</td><td>Compare cost per completed task</td></tr>
-              <tr><td>Data policy</td><td>Providers differ in retention and input use</td><td>Read the terms for each provider you add</td></tr>
-              <tr><td>Credential scope</td><td>Each provider has its own key and terms</td><td>Keep credentials separate and scoped</td></tr>
+            <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Attribute</th><th>What changes with the route</th><th>What to check</th></tr></thead><tbody>
+              <tr><td data-label="Attribute">{{ref:model-capability|Quality}}</td><td data-label="What changes with the route">A stronger model interprets and recovers better</td><td data-label="What to check">Weaker models fail quietly on open-ended steps</td></tr>
+              <tr><td data-label="Attribute">Latency</td><td data-label="What changes with the route">Small models answer faster</td><td data-label="What to check">Extra retries can erase the gain</td></tr>
+              <tr><td data-label="Attribute">{{ref:subscription-economics|Billing}}</td><td data-label="What changes with the route">Flat allowances and metered calls differ</td><td data-label="What to check">Compare cost per completed task</td></tr>
+              <tr><td data-label="Attribute">Data policy</td><td data-label="What changes with the route">Providers differ in retention and input use</td><td data-label="What to check">Read the terms for each provider you add</td></tr>
+              <tr><td data-label="Attribute">Credential scope</td><td data-label="What changes with the route">Each provider has its own key and terms</td><td data-label="What to check">Keep credentials separate and scoped</td></tr>
             </tbody></table></div>
             <div class="callout warning"><p><b>A router is another component that can fail.</b> A fallback may be answering while you believe the first choice did. Record which model served each step and test every route.</p></div>
             <p>For endpoints, <button class="button button--accent" type="button" data-go="{{num:providers}}">Open {{slide:providers}}</button>. For the cost of holding them, <button class="button button--accent" type="button" data-go="{{num:subscription-economics}}">Open {{slide:subscription-economics}}</button>.</p>
@@ -676,7 +676,7 @@
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Delegate it</h3><p>Describe the outcome, hand the whole task to one agent, and review the result. This is the typical way to use an agent. You spend supervision and you trust an interpretation you did not make.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Understand it</h3><p>Do the task once, or follow closely while the agent does. You spend time now and gain the ability to judge, correct and adapt it.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">3</span><div><h3>Automate it</h3><p>Once the sequence is known, write it down as {{ref:instructions-to-software|deterministic steps}}. The Build track takes this route from {{slide:whole-program}}.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">3</span><div><h3>Automate it</h3><p>Once the sequence is known, write it down as {{ref:instructions-to-software|deterministic steps}}. The Build track takes this route from {{ref:whole-program|the whole program}}.</p></div></div>
             </div>
             <p>The goal is not to discourage delegating. Handing the whole task to one agent is the typical way to delegate, and it is often the right posture, especially for a one-off task or one you cannot yet judge. Splitting the work across several workers is an advanced way to delegate. The {{ref:delegation|multi-worker delegation}} slide sets out when that pays for its coordination cost.</p>
             <p>The point is to recognize when you are paying for intelligence you no longer need. Interpretation and adaptation need a {{ref:model|model}}. A known sequence of deterministic steps does not.</p>
@@ -691,7 +691,7 @@
             <div class="callout"><p><b>When understanding is worth the cost:</b> when the task will repeat, when a failure would be expensive, or when you must decide what to trust. <button class="button button--accent" type="button" data-go="{{num:starting-point}}">Open {{slide:starting-point}}</button> is about choosing where to begin.</p></div>
           </article>
 
-<article data-key="starting-point" data-tip="Suggests trying one app on one real task and judging it by what it made possible and what it cost." data-rail="Choose a starting point" data-note="What to try next" data-map="Start with one app and one real task" class="slide" data-kicker="UNDERSTAND · CHOOSE A STARTING POINT" data-title="Start with one app and one real task" data-subtitle="One app and one real task are enough to begin. The rest can wait for a reason.">
+<article data-key="starting-point" data-tip="Suggests trying one app on one real task and judging it by what it made possible and what it cost." data-rail="Choose a starting point" data-note="What to try next" class="slide" data-kicker="UNDERSTAND · CHOOSE A STARTING POINT" data-title="Start with one app and one real task" data-subtitle="One app and one real task are enough to begin. The rest can wait for a reason.">
             <p class="lead">The previous slide set out {{ref:convenience-cost|three postures}}: delegate, understand, automate. If you are delegating a first task, the question is which app to hand it to. {{ref:harness|Harnesses}} change often. An app that is new this year may be ordinary next year. No single AI app is best at everything. {{ref:first-run-install|The options table}} names the ones whose current docs this guide could check.</p>
             <div class="callout good"><p><b>You have enough to begin.</b> Pick one option for one task, and judge it on what it made possible and what it cost you. The Build track starts from the {{ref:hello|simplest working program}}.</p></div>
           </article>
