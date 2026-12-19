@@ -539,11 +539,15 @@ def icon_links(source_html):
     }
 
 
+SCRIPT_TAG = re.compile(r"<script\b[^>]*\bsrc=")
+STYLES_HREF = re.compile(r"""href=["']styles/""")
+
+
 def check_inlined_output(html, allowed_links):
     leaks = []
-    if "<script src=" in html:
+    if SCRIPT_TAG.search(html):
         leaks.append("a <script src=> tag")
-    if 'href="styles/' in html:
+    if STYLES_HREF.search(html):
         leaks.append("a stylesheet href")
     stray_links = [tag for tag in LINK_TAG.findall(html) if tag not in allowed_links]
     if stray_links:
