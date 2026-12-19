@@ -1,4 +1,4 @@
-/* Profile quiz registry: eight reader profiles, each keyed by the path id it
+/* Profile quiz registry: nine reader profiles, each keyed by the path id it
    stands for, and five single-choice situation questions whose answers carry
    weights per profile. Rendered by js/17-quiz.js into the [data-quiz-mount]
    slot in the intro start block. Strict JSON on purpose so tools/build.py can
@@ -43,6 +43,12 @@ window.DECK_PROFILES = {
       "description": "Why a demo that worked does not survive on your own machine, and what to check next."
     },
     {
+      "id": "better",
+      "name": "The Benchmarker",
+      "sentence": "My colleague gets better results than I do.",
+      "description": "Why the same tool gives different results, and what to change in instructions, context, and review."
+    },
+    {
       "id": "local",
       "name": "The Shed Tinkerer",
       "sentence": "I want it running on my own machine.",
@@ -64,6 +70,7 @@ window.DECK_PROFILES = {
         { "text": "I am paying for AI tools and not sure what I am getting.", "weights": { "cost": 3 } },
         { "text": "I have a task I want done.", "weights": { "one-job": 3 } },
         { "text": "I tried something and it did not work.", "weights": { "demo-gap": 3 } },
+        { "text": "My colleague gets better results than me.", "weights": { "better": 3 } },
         { "text": "I want to understand how the models actually work.", "weights": { "weeds": 3 } }
       ]
     },
@@ -106,7 +113,8 @@ window.DECK_PROFILES = {
         { "text": "A straight answer on cost.", "weights": { "cost": 3 } },
         { "text": "A straight answer on safety.", "weights": { "safe": 3, "local": 1 } },
         { "text": "Understanding the words.", "weights": { "words": 3 } },
-        { "text": "Knowing whether it is actually real.", "weights": { "demo-gap": 3, "weeds": 1 } }
+        { "text": "Knowing whether it is actually real.", "weights": { "demo-gap": 3, "weeds": 1 } },
+        { "text": "Results as good as my colleague's.", "weights": { "better": 3 } }
       ]
     }
   ]

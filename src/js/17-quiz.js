@@ -45,6 +45,9 @@
 
   const submit = el('button', 'button quiz-submit', 'See your profile');
   submit.type = 'submit';
+  const retake = el('button', 'button quiz-retake', 'Retake the questions');
+  retake.type = 'button';
+  retake.hidden = true;
 
   questions.forEach((question, questionIndex) => {
     const fieldset = el('fieldset', 'quiz-question');
@@ -63,12 +66,25 @@
   });
   form.append(submit);
 
-  body.append(result, form);
+  body.append(result, retake, form);
   details.append(summary, body);
 
-  function setSummary(id) {
-    const profile = profileById(id);
-    summary.textContent = profile ? `Your profile: ${profile.name} - change` : 'Not sure which one you are? Five questions.';
+  function setSummary() {
+    summary.textContent = 'Not sure which one you are? Five questions.';
+  }
+
+  /* The result stays readable while the questions collapse behind a Retake
+     button; the case bar chip is the persistent switchboard on every slide. */
+  function collapseForm() {
+    form.hidden = true;
+    retake.hidden = false;
+  }
+
+  function openForm() {
+    form.hidden = false;
+    retake.hidden = true;
+    const first = form.querySelector('input');
+    if (first) first.focus();
   }
 
   function checkedInput(question) {
@@ -139,7 +155,7 @@
 
     result.replaceChildren(...nodes);
     result.hidden = false;
-    summary.textContent = `Your profile: ${top.profile.name} - change`;
+    collapseForm();
     return true;
   }
 
@@ -156,7 +172,8 @@
       actionRow(top, others)
     );
     result.hidden = false;
-    setSummary(id);
+    collapseForm();
+    setSummary();
     return true;
   }
 
@@ -184,6 +201,7 @@
     else if (window.Deck) window.Deck.go(first);
   }
 
+  retake.addEventListener('click', openForm);
   form.addEventListener('change', syncSubmit);
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -196,5 +214,5 @@
   syncSubmit();
   const saved = stored();
   if (saved) renderStored(saved);
-  else setSummary(null);
+  else setSummary();
 })();

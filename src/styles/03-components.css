@@ -245,16 +245,17 @@ a[href^="http"]:hover::before { transform: translate(1px, -1px); }
 .route-begin { min-height: 44px; padding: var(--s3) var(--s6); border-width: 2px; border-color: var(--accent-dark); background: var(--accent-dark); color: var(--ink-inverse); font-size: var(--fs-md); font-weight: var(--weight-bold); box-shadow: var(--shadow-hard-press); }
 .route-card .route-begin::after { background: var(--accent); }
 .route-card .route-begin:hover { border-color: var(--accent-dark); color: var(--ink-inverse); }
-/* Start block at the top of slide 00: the route strip runs full width above
-   the lane grid so its six steps stay readable. The cards keep the mini-card
-   look; the tag reads as a quiet kicker, the links stay plain inline refs. */
-.start-block .route-steps { margin-bottom: var(--s4); }
-.start-route-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); margin: 0 0 var(--s6); }
+/* Start block at the top of slide 00: the begin button and the map link stack
+   above the lane grid. The cards keep the mini-card look; the tag reads as a
+   quiet kicker, the profile name as a small caption, the links stay plain
+   inline refs. */
+.start-route-bar { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s2); margin: 0 0 var(--s6); }
 .slide-content .start-map { margin: 0; color: var(--ink-3); font-size: var(--fs-sm); }
 .start-lanes { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--s4); margin: 0 0 var(--s5); }
 .start-lanes .mini-card { display: flex; flex-direction: column; }
 .slide-content .start-lanes .tag { color: var(--ink-4); }
 .slide-content .start-lanes p { margin: var(--s2) 0 0; color: var(--ink-3); font-size: var(--fs-base); }
+.slide-content .start-lanes .start-profile { margin: var(--s1) 0 0; color: var(--ink-4); font-size: var(--fs-xs); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wide); }
 .slide-content .start-links { margin-top: auto; padding-top: var(--s3); color: var(--ink-2); font-size: var(--fs-sm); overflow-wrap: anywhere; }
 .slide-content .start-honesty { margin: var(--s5) 0 0; color: var(--ink-4); font-size: var(--fs-sm); }
 @media (max-width: 1120px) {
@@ -285,6 +286,9 @@ a[href^="http"]:hover::before { transform: translate(1px, -1px); }
 .quiz-actions .primary { border-color: var(--accent-dark); background: var(--accent-dark); color: var(--ink-inverse); }
 .quiz-actions .primary:hover { border-color: var(--accent-dark); color: var(--ink-inverse); }
 .quiz-form { display: grid; gap: var(--s5); }
+.quiz-form[hidden] { display: none; }
+.quiz-retake { justify-self: start; padding: var(--s2) var(--s4); font-size: var(--fs-md); font-weight: var(--weight-semibold); }
+.quiz-retake[hidden] { display: none; }
 .quiz-question { display: grid; gap: var(--s2); margin: 0; padding: 0; border: 0; }
 .quiz-question legend { padding: 0; color: var(--ink-1); font-size: var(--fs-base); font-weight: var(--weight-semibold); }
 .quiz-answer { display: flex; align-items: flex-start; gap: var(--s3); padding: var(--s2) var(--s3); border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-soft); color: var(--ink-2); font-size: var(--fs-base); cursor: pointer; }
