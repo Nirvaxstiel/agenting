@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Inline src/index.html, src/styles/*.css, src/js/*.js, src/content/*.html and
 src/assets/* into dist/agenting.html. Fails on unknown keys, invalid data
-registries and unresolved tokens."""
+registries, unresolved tokens, a slide missing its head attributes, a guide and
+switch roster that differ, and a stylesheet or script left external."""
 from pathlib import Path
 from html import escape as escape_html
 import base64
