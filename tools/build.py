@@ -118,7 +118,10 @@ ONES = (
     "seventeen", "eighteen", "nineteen",
 )
 TENS = ("", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety")
-DERIVED = ("slides", "script-lines", "loop-lines", "safeguard-layers")
+DERIVED = (
+    "slides", "script-lines", "loop-lines", "safeguard-layers",
+    "messages", "harnesses", "settings", "interfaces",
+)
 
 
 def number_to_words(number):
@@ -406,7 +409,7 @@ def count_markup(articles, key, pattern, label):
     return len(re.findall(pattern, articles[key]))
 
 
-def build_counts(base_counts, tracks, order, articles):
+def build_counts(base_counts, tracks, order, articles, guides, switches):
     counts = dict(base_counts)
     counts["slides"] = len(order)
     for track in tracks:
@@ -420,6 +423,28 @@ def build_counts(base_counts, tracks, order, articles):
     counts["safeguard-layers"] = count_markup(
         articles, "safeguards", r'<div class="step-row layer-row[\s"]', "safeguard-layers"
     )
+    counts["interfaces"] = count_markup(
+        articles, "intro", r'<figure class="iface\s', "interfaces"
+    )
+    if not guides:
+        raise BuildError("derived count 'harnesses': install.data.js has no guides")
+    counts["harnesses"] = len(guides)
+    if not switches:
+        raise BuildError("derived count 'settings': switch.data.js has no harnesses")
+    switch_counts = {harness_id: len(harness.get("switches") or []) for harness_id, harness in switches.items()}
+    if len(set(switch_counts.values())) != 1:
+        raise BuildError(
+            "derived count 'settings': harnesses have different switch counts ("
+            + ", ".join(f"{key} {value}" for key, value in switch_counts.items())
+            + "); update the prose and the registry together"
+        )
+    counts["settings"] = next(iter(switch_counts.values()))
+    if "context-grows" not in articles:
+        raise BuildError("derived count 'messages': slide key 'context-grows' not found")
+    turns = re.findall(r"turn\s+\d+\s+(\d+)\s+messages", articles["context-grows"])
+    if not turns:
+        raise BuildError("derived count 'messages': no 'turn N M messages' line in context-grows")
+    counts["messages"] = int(turns[-1])
     return counts
 
 
@@ -535,10 +560,10 @@ def main():
                 raise BuildError(f"{track['source']}: article key '{key}' is not in slides.json")
         articles.update(found_articles)
 
-    counts = build_counts(base_counts, tracks, order, articles)
-    load_guides()
-    load_switches()
+    guides = load_guides()
+    switches = load_switches()
     load_schools()
+    counts = build_counts(base_counts, tracks, order, articles, guides, switches)
     labels = load_labels(articles, indexes, counts)
 
     slides_html = []

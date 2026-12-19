@@ -4,6 +4,8 @@ literal slide numbers, word budget, registries, and the built file. Prints
 error and warn lines and exits 1 when at least one error is found."""
 from html.parser import HTMLParser
 from pathlib import Path
+import calendar
+import datetime
 import json
 import re
 import sys
@@ -176,6 +178,132 @@ def check_manifest_coverage(found):
     return errors
 
 
+def check_palette_terms(found):
+    """Every concept the empty search state suggests must exist in the prose."""
+    errors = []
+    path = SRC / "js" / "03-palette.js"
+    if not path.exists():
+        return errors
+    match = re.search(r"Try one concept:\s*([^`\n]+)", path.read_text(encoding="utf-8"))
+    if not match:
+        return errors
+    terms = [term.strip().rstrip(".") for term in match.group(1).split(",") if term.strip()]
+    corpus = " ".join(re.sub(r"<[^>]+>", " ", article["body"]) for article in found).lower()
+    for term in terms:
+        if not re.search(r"\b" + re.escape(term.lower()) + r"\b", corpus):
+            errors.append(
+                f"palette example term '{term}' does not occur in any article body (src/js/03-palette.js)"
+            )
+    return errors
+
+
+MONTHS = {
+    name[:3]: number for number, name in enumerate(
+        ("january", "february", "march", "april", "may", "june", "july",
+         "august", "september", "october", "november", "december"), 1
+    )
+}
+DATE_PHRASE = re.compile(r"^as of ([A-Za-z]+)\.? (\d{4})$", re.I)
+
+
+def parse_date_phrase(text):
+    match = DATE_PHRASE.match(str(text).strip())
+    if not match:
+        return None
+    month = MONTHS.get(match.group(1)[:3].lower())
+    if not month:
+        return None
+    year = int(match.group(2))
+    return datetime.date(year, month, calendar.monthrange(year, month)[1])
+
+
+def check_freshness(max_age_days):
+    """Warning-only freshness checks: stale dates, id drift, recommended flags."""
+    warnings = []
+    today = datetime.date.today()
+
+    def registry(name):
+        path = CONTENT / name
+        if not path.exists():
+            return None
+        match = REGISTRY.search(path.read_text(encoding="utf-8"))
+        if not match:
+            return None
+        try:
+            return json.loads(match.group(1))
+        except json.JSONDecodeError:
+            return None
+
+    def aged(label, text):
+        parsed = parse_date_phrase(text)
+        if not parsed:
+            warnings.append(f"freshness: {label} has no 'as of Mon YYYY' date (found {text!r})")
+            return
+        age = (today - parsed).days
+        if age > max_age_days:
+            warnings.append(
+                f"freshness: {label} date '{text}' is {age} days old (window {max_age_days}); re-verify the entry"
+            )
+
+    guides = registry("install.data.js")
+    switches = registry("switch.data.js")
+    schools = registry("schools.data.js")
+    for guide_id, guide in (guides or {}).items():
+        aged(f"install.data.js guide '{guide_id}'", guide.get("date", ""))
+    for harness_id, harness in (switches or {}).items():
+        aged(f"switch.data.js harness '{harness_id}'", harness.get("date", ""))
+        for index, item in enumerate((harness.get("startHere") or {}).get("items", []), 1):
+            aged(f"switch.data.js harness '{harness_id}' startHere {index}", item.get("date", ""))
+    for school_id, school in (schools or {}).items():
+        match = re.search(r"(?i)\bas of ([A-Za-z]+ \d{4})", school.get("example", ""))
+        if match:
+            aged(f"schools.data.js school '{school_id}' example", "as of " + match.group(1))
+        else:
+            warnings.append(
+                f"freshness: schools.data.js school '{school_id}' example has no 'as of Month YYYY' date"
+            )
+    if guides and switches:
+        only_guides = sorted(set(guides) - set(switches))
+        only_switches = sorted(set(switches) - set(guides))
+        if only_guides or only_switches:
+            warnings.append(
+                "freshness: guide ids and switch ids differ (install only: "
+                + (", ".join(only_guides) or "none")
+                + "; switch only: "
+                + (", ".join(only_switches) or "none")
+                + ")"
+            )
+    for name, data in (("install.data.js", guides), ("switch.data.js", switches), ("schools.data.js", schools)):
+        if not data:
+            continue
+        recommended = [key for key, value in data.items() if isinstance(value, dict) and value.get("recommended") is True]
+        if len(recommended) > 1:
+            warnings.append(
+                f"freshness: {name} marks {len(recommended)} entries as recommended ("
+                + ", ".join(recommended)
+                + "); at most one is expected"
+            )
+    return warnings
+
+
+def check_readme_counts():
+    """README describes concepts; slide ranges and file counts belong to the build."""
+    errors = []
+    path = ROOT / "README.md"
+    if not path.exists():
+        return errors
+    text = path.read_text(encoding="utf-8")
+    pattern = re.compile(
+        r"(?i)\bslides?\s+\d+\b"
+        r"|\b\d+\s+(?:files|slides)\b"
+        r"|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\s+(?:files|slides)\b"
+    )
+    for match in pattern.finditer(text):
+        line = text[:match.start()].count("\n") + 1
+        errors.append(f"README.md:{line}: count literal '{match.group(0)}'; describe concepts instead of counts")
+    return errors
+
+
 def check_built_file():
     errors, warnings = [], []
     if DIST.exists():
@@ -224,6 +352,21 @@ def check_registries():
 
 def main(argv):
     show_words = "--words" in argv
+    fresh = "--fresh" in argv
+    max_age_days = 180
+    for index, arg in enumerate(argv):
+        if arg == "--max-age-days" and index + 1 < len(argv):
+            try:
+                max_age_days = int(argv[index + 1])
+            except ValueError:
+                print(f"error  --max-age-days needs a whole number of days, got '{argv[index + 1]}'")
+                return 2
+        elif arg.startswith("--max-age-days="):
+            try:
+                max_age_days = int(arg.split("=", 1)[1])
+            except ValueError:
+                print(f"error  --max-age-days needs a whole number of days, got '{arg.split('=', 1)[1]}'")
+                return 2
     found = articles()
     article_errors, counts = check_articles(found)
     built_errors, built_warnings = check_built_file()
@@ -234,10 +377,14 @@ def main(argv):
         + article_errors
         + check_heading_order(found)
         + check_manifest_coverage(found)
+        + check_palette_terms(found)
+        + check_readme_counts()
         + built_errors
         + registry_errors
     )
     warnings = built_warnings + check_word_budget(counts) + registry_warnings
+    if fresh:
+        warnings = warnings + check_freshness(max_age_days)
 
     for message in errors:
         print(f"error  {message}")
