@@ -5,22 +5,37 @@
    source URL on every switch. Facts seen 19 Dec 2026; wording is the vendor's
    own where the docs give one. A side that the docs do not cover says so.
    startHere is an optional list of starter sources per harness, each with its
-   own kind (official or community), source URL and date. */
+   own kind (official or community), source URL and date. snippet is an optional
+   config file block rendered as a window. where is an optional collapsible
+   giving the app route and the settings file per OS. */
 window.DECK_SWITCHES = {
   "opencode": {
     "id": "opencode",
     "name": "OpenCode",
     "recommended": true,
-    "scope": "Terminal interface, desktop app and Console. The docs cover the terminal, the config files and the Console Policies page; desktop app labels are not documented.",
+    "scope": "Terminal interface, desktop app, web interface and the Console account service. OpenCode 2 is the current version, and all clients share one server and config. The docs cover the terminal, the config files and Console Rules. The desktop app's own settings labels are mostly not documented.",
     "date": "as of Dec 2026",
     "docs": "https://opencode.ai/docs/permissions",
     "setup": "https://opencode.ai/desktop",
     "setupLabel": "Download page",
+    "snippet": {
+      "title": "opencode.jsonc",
+      "sub": "save to ~/.config/opencode/opencode.jsonc",
+      "lines": [
+        "{",
+        "  \"permissions\": [",
+        "    { \"action\": \"external_directory\", \"resource\": \"*\", \"effect\": \"ask\" },",
+        "    { \"action\": \"edit\", \"resource\": \"*\", \"effect\": \"ask\" },",
+        "    { \"action\": \"shell\", \"resource\": \"*\", \"effect\": \"ask\" }",
+        "  ]",
+        "}"
+      ]
+    },
     "startHere": {
       "items": [
         {
           "kind": "official",
-          "text": "The permissions page gives a common setup: an `opencode.jsonc` block that asks before shell commands, allows routine Git inspection and denies pushes. Add an `edit` rule set to `ask` if you want file edits to prompt too.",
+          "text": "The permissions page gives a common setup in `opencode.jsonc`: ask before shell commands, allow routine Git inspection and deny pushes. Add `edit` set to `ask` if you want file edits to prompt too. Both keys live under `permissions`, and the last matching rule wins.",
           "source": "https://opencode.ai/docs/permissions",
           "sourceLabel": "OpenCode permissions",
           "date": "as of Dec 2026"
@@ -31,21 +46,21 @@ window.DECK_SWITCHES = {
       {
         "name": "Permissions",
         "question": "Does it ask before it edits a file or runs a command?",
-        "ui": "The desktop app's own controls are not documented.",
-        "cli": "The base policy allows every action except reading `.env` files; explicit rules are needed to be asked. `session.permissions` in `cli.json` sets `prompt` or `autoaccept`.",
+        "ui": "The desktop app shows an approval prompt with Allow once, Always allow and Deny, plus an Auto-accept permissions option (global or per project). The docs describe only those three replies, not the app's labels or where its settings live.",
+        "cli": "The base policy allows every action, asks on `.env` and `.env.*` reads, and allows `.env.example`. Explicit rules are needed to be asked for anything else. `session.permissions` in `cli.json` sets `prompt` or `autoaccept` for the terminal client.",
         "source": "https://opencode.ai/docs/permissions"
       },
       {
         "name": "Allow and deny lists",
         "question": "Where do the tools and commands it may run, or must refuse, live?",
-        "ui": "The desktop app's controls are not documented. The Console web workspace has a Policies page for provider and tool rules.",
-        "cli": "A `permissions` array in `opencode.jsonc`, global or per project, with `action`, `resource` and `effect` set to `ask`, `allow` or `deny`. The last matching rule wins, so specific exceptions follow the broad rule. Policies are binary: they never prompt.",
+        "ui": "Rules are edited in `opencode.jsonc`, not in an app panel, and the desktop and terminal clients read the same file. The Console workspace has Rules for provider and built-in-tool policies.",
+        "cli": "A `permissions` array in `opencode.jsonc`, global or per project, with `action`, `resource` and `effect` set to `ask`, `allow` or `deny` (V1 used `permission` and `bash`). The last matching rule wins, so specific exceptions follow the broad rule. The separate `policies` array is binary and never prompts.",
         "source": "https://opencode.ai/docs/permissions"
       },
       {
         "name": "Model picker",
         "question": "How do you see which model answers and change it?",
-        "ui": "The desktop app's model picker is not documented.",
+        "ui": "The desktop model picker opens Favorites, Recent and the model catalog together. Rows show effort beside the model and mark free models.",
         "cli": "`/models` changes the session model; the `model` key and `agents.<id>.model` set defaults.",
         "commands": {"cli": [["In a session", "/models"]]},
         "source": "https://opencode.ai/docs/tui"
@@ -53,12 +68,20 @@ window.DECK_SWITCHES = {
       {
         "name": "Reasoning and tool visibility",
         "question": "How is reasoning effort set, and can you see reasoning and tool steps?",
-        "ui": "The desktop app's reasoning and tool display controls are not documented.",
-        "cli": "Pick a variant with the model flag; `session.thinking`, `session.grouping` and `mini.tools` live in `cli.json`.",
+        "ui": "The desktop app's reasoning-visibility controls are not documented. Its timeline and diff review are described in the changelog.",
+        "cli": "Pick a variant with the model flag (`opencode run --model provider/model#high`); `session.thinking`, `session.grouping` and `mini.tools` live in `cli.json` (`mini.tools` applies to `opencode mini`).",
         "commands": {"cli": [["One run, high effort", "opencode run --model provider/model#high"]]},
         "source": "https://opencode.ai/docs/models"
       }
-    ]
+    ],
+    "where": {
+      "app": "In the terminal, press Ctrl+P and choose Open settings for the CLI settings, and type /models for the model. The desktop app's settings controls are mostly not documented.",
+      "files": [
+        {"name": "opencode.jsonc", "macos": "~/.config/opencode/", "linux": "~/.config/opencode/", "windows": "not stated by the docs (machine-wide file: %ProgramData%\\opencode\\opencode.json)"},
+        {"name": "cli.json", "macos": "~/.config/opencode/", "linux": "~/.config/opencode/", "windows": "not stated by the docs"}
+      ],
+      "note": "Settings usually live in the home folder, so if the app has no control for something, open the file and check the official docs for the current path."
+    }
   },
   "claude-code": {
     "id": "claude-code",
@@ -105,12 +128,20 @@ window.DECK_SWITCHES = {
       {
         "name": "Effort and transcript view",
         "question": "How is reasoning effort set, and can you see reasoning and tool steps?",
-        "ui": "`Cmd+Shift+E` opens the effort menu. `Ctrl+O` cycles the transcript view through Normal, Thinking and Verbose.",
+        "ui": "`Cmd+Shift+E` opens the effort menu. The transcript view is chosen under the `⋯` menu then Transcript view; `Ctrl+O` toggles verbose thinking.",
         "cli": "`--effort` takes `low`, `medium`, `high`, `xhigh`, `max` or `ultracode`; `alwaysThinkingEnabled`, `showThinkingSummaries`, `verbose` and `viewMode` live in settings.",
         "commands": {"cli": [["One run", "claude --effort high"]]},
         "source": "https://code.claude.com/docs/en/cli-reference"
       }
-    ]
+    ],
+    "where": {
+      "app": "In the Claude desktop app, a mode selector and a model picker sit in the row under the prompt box. In the terminal, `/permissions` lists the rules, and `/config` opens settings.",
+      "files": [
+        {"name": "settings.json", "macos": "~/.claude/", "linux": "~/.claude/", "windows": "%USERPROFILE%\\.claude\\"},
+        {"name": "settings.local.json (project)", "macos": ".claude/", "linux": ".claude/", "windows": ".claude\\"}
+      ],
+      "note": "Settings usually live in the home folder, so if the app has no control for something, open the file and check the official docs for the current path."
+    }
   },
   "copilot": {
     "id": "copilot",
@@ -150,15 +181,15 @@ window.DECK_SWITCHES = {
         "name": "Allow and deny lists",
         "question": "Where do the tools and commands it may run, or must refuse, live?",
         "ui": "Approvals you grant can be saved and reset with `/allow-all-tools` and `/reset-allowed-tools`; the saved lists live in the permissions config file.",
-        "cli": "`--allow-tool='shell(git log)'` and `--deny-tool='shell(rm)'`, with `--allow-all-paths`, `--allow-url` and `--deny-url` for the rest. Saved approvals are in `~/.copilot/permissions-config.json`; `/config` or `copilot config KEY VALUE` writes user settings.",
+        "cli": "`--allow-tool='shell(git log)'` and `--deny-tool='shell(rm)'`, with `--allow-all-paths`, `--allow-url` and `--deny-url` for the rest. Saved approvals are in `~/.copilot/permissions-config.json`; the `/settings` dashboard, `/settings KEY VALUE` or `copilot config KEY VALUE` writes user settings.",
         "commands": {"cli": [["Allow one command", "copilot --allow-tool='shell(git log)'"], ["Deny one command", "copilot --deny-tool='shell(rm)'"]]},
         "source": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference"
       },
       {
         "name": "Model picker",
         "question": "How do you see which model answers and change it?",
-        "ui": "The Copilot app has a model dropdown below the prompt box, with a Fusion switch and an effort level beside it.",
-        "cli": "`/model` opens the picker, `/config model` saves a default, `--model` sets one run, and `COPILOT_MODEL` overrides. Settings keys include `model`, `effortLevel` and `contextTier`.",
+        "ui": "The Copilot app has a model dropdown and a separate reasoning effort dropdown below the prompt field. Fusion is an option in the model picker, chosen together with an effort level.",
+        "cli": "`/model` opens the picker; the `/settings` dashboard or `/config model` saves a default; `--model` sets one run, and `COPILOT_MODEL` overrides. Settings keys include `model`, `effortLevel` and `contextTier`.",
         "commands": {"cli": [["In a session", "/model"], ["Save the default", "/config model"]]},
         "source": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/choose-a-model"
       },
@@ -169,7 +200,15 @@ window.DECK_SWITCHES = {
         "cli": "`Ctrl+T` expands or collapses reasoning in the response and `Ctrl+O` expands recent items in the timeline; the level is stored as `effortLevel`.",
         "source": "https://docs.github.com/en/copilot/reference/cli-command-reference"
       }
-    ]
+    ],
+    "where": {
+      "app": "In the Copilot app, the mode below the prompt field opens Tool permissions, and the model and reasoning effort dropdowns sit below the prompt field. In the terminal, `/settings` opens the settings dashboard.",
+      "files": [
+        {"name": "settings.json", "macos": "~/.copilot/", "linux": "~/.copilot/", "windows": "$HOME\\.copilot\\"},
+        {"name": "permissions-config.json", "macos": "~/.copilot/", "linux": "~/.copilot/", "windows": "$HOME\\.copilot\\"}
+      ],
+      "note": "Settings usually live in the home folder, so if the app has no control for something, open the file and check the official docs for the current path."
+    }
   },
   "codex": {
     "id": "codex",
@@ -222,7 +261,15 @@ window.DECK_SWITCHES = {
         "cli": "`model_reasoning_effort` takes `low`, `medium`, `high`, `xhigh`, `max` or `ultra`. `hide_agent_reasoning`, `show_raw_agent_reasoning` and `model_reasoning_summary` decide what shows, and `tui.collapse_turn_details` folds steps.",
         "source": "https://learn.chatgpt.com/docs/config-file/config-reference.md"
       }
-    ]
+    ],
+    "where": {
+      "app": "In the ChatGPT desktop app, the permissions control and the model and reasoning control sit below the composer. In the terminal, `/permissions` and `/model` set the same values.",
+      "files": [
+        {"name": "config.toml", "macos": "~/.codex/", "linux": "~/.codex/", "windows": "%USERPROFILE%\\.codex\\"},
+        {"name": "rules/default.rules", "macos": "~/.codex/", "linux": "~/.codex/", "windows": "%USERPROFILE%\\.codex\\"}
+      ],
+      "note": "Settings usually live in the home folder, so if the app has no control for something, open the file and check the official docs for the current path."
+    }
   },
   "hermes": {
     "id": "hermes",
@@ -235,7 +282,7 @@ window.DECK_SWITCHES = {
       "items": [
         {
           "kind": "official",
-          "text": "Quickstart advice is to choose a provider and accept the recommended defaults. For an approval prompt on every write, set `/approvals manual` or `approvals.mode: manual` in `~/.hermes/config.yaml`.",
+          "text": "Quickstart advice is to choose a provider and accept the recommended defaults. For an approval prompt on every write, set `/approvals manual` or `approvals.mode: manual` in `~/.hermes/config.yaml` (`%LOCALAPPDATA%\\hermes\\config.yaml` on Windows).",
           "source": "https://hermesagent.com/docs/user-guide/security",
           "sourceLabel": "Hermes security settings",
           "date": "as of Dec 2026"
@@ -247,7 +294,7 @@ window.DECK_SWITCHES = {
         "name": "Approval mode",
         "question": "Does it ask before it edits a file or runs a command?",
         "ui": "Desktop shows the approvals state in its status bar with a per-session YOLO toggle; prompts appear in the chat.",
-        "cli": "`/approvals manual`, `/approvals smart` or `/approvals off` sets the persistent mode; `--yolo` covers one run; `approvals.mode` in `~/.hermes/config.yaml` stores it.",
+        "cli": "`/approvals manual`, `/approvals smart` or `/approvals off` sets the persistent mode; `--yolo` covers one run; `approvals.mode` in `~/.hermes/config.yaml` (`%LOCALAPPDATA%\\hermes\\config.yaml` on Windows) stores it.",
         "commands": {"cli": [["In a session", "/approvals manual"], ["In a session", "/yolo"]]},
         "source": "https://hermesagent.com/docs/user-guide/security"
       },
@@ -275,6 +322,13 @@ window.DECK_SWITCHES = {
         "commands": {"cli": [["In a session", "/reasoning high"], ["In a session", "/verbose all"]]},
         "source": "https://hermesagent.com/docs/reference/slash-commands"
       }
-    ]
+    ],
+    "where": {
+      "app": "Hermes Desktop shows the approvals state in its status bar, with the model picker and reasoning pill in the composer, and Settings then Model sets the default. In the terminal, `/approvals`, `/model` and `/reasoning` set the same values.",
+      "files": [
+        {"name": "config.yaml", "macos": "~/.hermes/", "linux": "~/.hermes/", "windows": "%LOCALAPPDATA%\\hermes\\"}
+      ],
+      "note": "Settings usually live in the home folder, so if the app has no control for something, open the file and check the official docs for the current path."
+    }
   }
 };
