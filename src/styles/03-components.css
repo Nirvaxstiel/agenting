@@ -245,10 +245,12 @@ a[href^="http"]:hover::before { transform: translate(1px, -1px); }
 .route-begin { min-height: 44px; padding: var(--s3) var(--s6); border-width: 2px; border-color: var(--accent-dark); background: var(--accent-dark); color: var(--ink-inverse); font-size: var(--fs-md); font-weight: var(--weight-bold); box-shadow: var(--shadow-hard-press); }
 .route-card .route-begin::after { background: var(--accent); }
 .route-card .route-begin:hover { border-color: var(--accent-dark); color: var(--ink-inverse); }
-/* Start block at the top of slide 00: the begin button and the map link stack
-   above the lane grid. The grid is the shared three-col; the cards keep the
-   mini-card look and push the link row to the bottom. */
-.start-route-bar { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s2); margin: 0 0 var(--s6); }
+/* Start block at the top of slide 00: the begin button and the map link sit on
+   one row and the link drops whole to the next line when the row is too narrow
+   (the caption never breaks mid-link). The grid is the shared three-col; the
+   cards keep the mini-card look and push the link row to the bottom. */
+.start-route-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); margin: 0 0 var(--s6); }
+.start-route-bar .caption { white-space: nowrap; }
 .start-block .three-col { gap: var(--s4); margin: 0 0 var(--s5); }
 .start-block .mini-card { display: flex; flex-direction: column; }
 .slide-content .start-links { margin-top: auto; padding-top: var(--s3); color: var(--ink-2); font-size: var(--fs-sm); overflow-wrap: anywhere; }
