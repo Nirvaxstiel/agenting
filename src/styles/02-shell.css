@@ -145,6 +145,11 @@
 .slide-content h2::after { content: ""; display: block; width: 200px; max-width: 100%; height: 4px; margin-top: var(--s3); background-image: var(--rule-bars); }
 .slide-content h2:first-child { margin-top: 0; }
 .slide-content h3 { margin: 0 0 var(--s2); color: var(--accent-dark); font-size: var(--fs-lg); }
+/* An article that opens inside a card or step row has no h2 above that heading,
+   so the first heading is an h2 for the reading order (page h1, then h2, then
+   h3) while keeping the h3 look the component gave it. */
+.slide-content h2.subhead { margin: 0 0 var(--s2); color: var(--accent-dark); font-size: var(--fs-lg); letter-spacing: normal; }
+.slide-content h2.subhead::after { content: none; }
 /* Prose colour anchors: the reader's eyes land on bold terms, headings, table
    heads, inline code and list markers without a rainbow. Bold terms take the
    theme's strong ink (light keyword crimson, dark neon accent; both >= 5.2:1 on

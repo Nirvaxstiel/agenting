@@ -32,6 +32,7 @@ while STATE["step"] < 10:                          # a limit, so it can stop
 <article data-key="whole-program" data-tip="Presents the complete teaching script so the overall shape is visible before each part is built." data-rail="The whole program" data-note="Read the script before the pieces" class="slide" data-kicker="BUILD · THE WHOLE PROGRAM" data-title="The whole program, before the pieces" data-subtitle="{{Word:script-lines}} lines that call a model, run a tool and loop. The shape comes first; every part is then built on its own.">
   <p class="lead">This is the finished <span class="kw">script</span>. You are not expected to understand every line yet. This track needs no app from the First run. You only need Python, which {{slide:hello}} shows you how to install.</p>
   <p>It is a lesson script: the provider address is a placeholder and the file tool is a mock, so it shows the whole shape without an account or a real folder. Read it for the shape: three <span class="kw">functions</span> at the top, a list of {{ref:tools|tools}}, and a {{ref:loop|loop}} at the bottom that asks, decides, acts and reports. Nothing in this track is required to use an agent. Everything from Understand stands on its own if you stop here.</p>
+  <p class="code-legend">Shaded lines open the lesson that explains them: click a line, or hover one to preview it first.</p>
   <div class="code" data-lang="python">
     <div class="code-line" id="blk-setup" data-block="setup" data-go="{{num:call}}" tabindex="0" role="button" aria-label="Setup: imports, the key, the model name, the conversation. Opens {{slide:call}}."><span class="code-text">import json, os, urllib.request</span><span class="code-note">Bring in three standard-library modules: json, os and urllib.request.</span></div>
     <div class="code-line" data-block="setup" data-go="{{num:call}}"><span class="code-text"> </span></div>
@@ -93,7 +94,7 @@ while STATE["step"] < 10:                          # a limit, so it can stop
   <div class="callout good"><p><b>If the shape already looks familiar,</b> you have the main idea: a program with a loop in it, and the loop asks a language {{ref:model|model}} what to do next. The rest of this guide is detail on the parts that make it safe and useful.</p></div>
   <div class="code-toast" id="codeToast" role="status" aria-live="polite">
     <span class="code-toast-tag" id="codeToastTag">Preview</span>
-    <p id="codeToastText">Hover a shaded block to preview the lesson that builds it. Click to open it.</p>
+    <p id="codeToastText">Shaded lines open the lesson that explains them: click a line, or hover one to preview it first.</p>
   </div>
 </article>
 
@@ -275,11 +276,11 @@ else:
   <div class="diagram cols-4">
     <div class="diagram-row"><div class="diagram-box"><strong>Reply text</strong><span>a string</span></div><span class="arrow">→</span><div class="diagram-box"><strong>Parse</strong><span>fields</span></div><span class="arrow">→</span><div class="diagram-box emphasis"><strong>Allow-list</strong><span>is this a tool I wrote?</span></div><span class="arrow">→</span><div class="diagram-box"><strong>Tool</strong><span>a function call</span></div></div>
   </div>
-  <div class="callout"><h3>An allow-list limits what the model can request</h3><p>A {{ref:model|model}} can ask for anything it can phrase. It cannot make your program do anything that is not already in that <span class="kw">dictionary</span>. The set of things your agent can do is the set of functions you wrote, decided by you before the conversation started.</p></div>
+  <div class="callout"><h2 class="subhead">An allow-list limits what the model can request</h2><p>A {{ref:model|model}} can ask for anything it can phrase. It cannot make your program do anything that is not already in that <span class="kw">dictionary</span>. The set of things your agent can do is the set of functions you wrote, decided by you before the conversation started.</p></div>
   <div class="callout warning"><p><b>When the model asks for something you never defined</b>, such as a tool name that is not in the dictionary or a field you did not describe, refuse it and record that it happened. Do not "helpfully" guess what it meant. An invented action is the clearest sign that the model is filling a gap, and filling it for it is how surprises get in.</p></div>
   <div class="two-col">
-    <div class="mini-card box box--md"><span class="tag">WHAT THE MODEL CONTRIBUTES</span><h3>Which action, with which arguments</h3><p>It reads the request and the folder listing and proposes the next step. That is genuinely useful: it is the part that would otherwise need a rule for every case.</p></div>
-    <div class="mini-card box box--md"><span class="tag">WHAT YOUR PROGRAM CONTRIBUTES</span><h3>Is this a name I defined?</h3><p>One check before anything runs. The argument and path checks arrive with the {{ref:mock-tool|real tool}} on {{slide:mock-tool}}.</p></div>
+    <div class="mini-card box box--md"><span class="tag">WHAT THE MODEL CONTRIBUTES</span><h2 class="subhead">Which action, with which arguments</h2><p>It reads the request and the folder listing and proposes the next step. That is genuinely useful: it is the part that would otherwise need a rule for every case.</p></div>
+    <div class="mini-card box box--md"><span class="tag">WHAT YOUR PROGRAM CONTRIBUTES</span><h2 class="subhead">Is this a name I defined?</h2><p>One check before anything runs. The argument and path checks arrive with the {{ref:mock-tool|real tool}} on {{slide:mock-tool}}.</p></div>
   </div>
   <div class="callout good"><p><b>This is what "tool calling" means in product documentation.</b> {{ref:providers|Providers}} offer a feature with that name: you send a list of tool descriptions, the model replies with a structured request, and the provider hands it back already parsed. It saves you the {{ref:parsing|parsing step}}. It does not change the flow, and it does not do the checking for you.</p></div>
 </article>
@@ -338,7 +339,7 @@ else:
   {"role": "assistant", "content": "{\"action\": \"list\"}"},
   {"role": "user",      "content": "{\"files\": [\"invoice_042.pdf\", \"IMG_0821.jpg\"]}"}
 ]</pre></div>
-  <div class="callout"><h3>The list is the conversation history</h3><p>The model call keeps nothing between calls. It does not remember the last request. Everything it can "know" about this task is in the <span class="kw">message list</span> you send, and that list is the <span class="kw">conversation history</span> for this run. A provider or chat app may store the list on its servers and send it back, which is the same mechanism run by someone else.</p><p>Persistent {{ref:context|memory}} is a different mechanism. It is stored outside the run, in a note, a file or a database, and supplied later by the AI app. {{Slide:context}} covers how that works.</p></div>
+  <div class="callout"><h2 class="subhead">The list is the conversation history</h2><p>The model call keeps nothing between calls. It does not remember the last request. Everything it can "know" about this task is in the <span class="kw">message list</span> you send, and that list is the <span class="kw">conversation history</span> for this run. A provider or chat app may store the list on its servers and send it back, which is the same mechanism run by someone else.</p><p>Persistent {{ref:context|memory}} is a different mechanism. It is stored outside the run, in a note, a file or a database, and supplied later by the AI app. {{Slide:context}} covers how that works.</p></div>
   <div class="table-wrap"><table><thead><tr><th>Role</th><th>What it is</th><th>Who writes it</th></tr></thead><tbody>
     <tr><td><code class="inline-code box box--xs box--soft">system</code></td><td>Instructions that set the task, the rules and the boundaries. Some APIs provide a separate system role; the script on {{slide:whole-program}} puts its instruction in the first <code class="inline-code box box--xs box--soft">user</code> message.</td><td>Your program, or the AI app</td></tr>
     <tr><td><code class="inline-code box box--xs box--soft">user</code></td><td>The person's message, and in this script the tool results too</td><td>The person, or your program</td></tr>
@@ -369,7 +370,7 @@ else:
     <div class="code-line is-focus"><span class="code-text">    MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: json.dumps(result)})</span><span class="code-note">The result goes back in. The next turn starts here.</span></div>
   </div>
   <div class="callout"><p><b>Read it as five steps.</b> Ask the {{ref:model|model}}. Read the reply. Decide whether to act. Act. Report what happened. Then do it again.</p></div>
-  <div class="mini-card box box--md"><span class="tag">HOW TO READ THESE LINES</span><h3>Three Python shapes</h3>
+  <div class="mini-card box box--md"><span class="tag">HOW TO READ THESE LINES</span><h2 class="subhead">Three Python shapes</h2>
     <p><b>A dictionary</b> is a lookup from a name to a value: <code class="inline-code box box--xs box--soft">TOOLS</code> maps each action name to the function that does it.</p>
     <p><b><code class="inline-code box box--xs box--soft">**fields</code></b> unpacks a dictionary into named arguments: <code class="inline-code box box--xs box--soft">TOOLS[decision["action"]](**fields)</code> calls a tool with the fields as its arguments. If the model added a field the function does not accept, that call raises <code class="inline-code box box--xs box--soft">TypeError</code>. The <code class="inline-code box box--xs box--soft">try</code> and <code class="inline-code box box--xs box--soft">except</code> around it turn that into an error result the model reads on the next turn.</p>
     <p><b>A comprehension</b> builds a new dictionary in one line: <code class="inline-code box box--xs box--soft">fields</code> is every field of <code class="inline-code box box--xs box--soft">decision</code> except <code class="inline-code box box--xs box--soft">action</code>. You only need to read these lines, not write them from memory.</p>
@@ -378,7 +379,7 @@ else:
   <div class="loop-demo box box--md box--soft" id="loopDemo">
     <div class="loop-demo-head"><strong>The loop, one step at a time</strong><span id="loopTurn">turn 0 · idle</span></div>
     <div class="loop-stages" id="loopStages"></div>
-    <div class="loop-payload box" id="loopPayload"><h4>Ready</h4><pre>Press Step to send the first request.</pre></div>
+    <div class="loop-payload box" id="loopPayload"><h3 class="loop-status">Ready</h3><pre>Press Step to send the first request.</pre></div>
     <div class="loop-controls">
       <button class="control primary button" type="button" id="loopStep">Step →</button>
       <button class="control button" type="button" id="loopReset">Reset</button>
@@ -416,12 +417,12 @@ else:
     <div class="diagram-return"><span class="arrow">↩</span><span>The {{ref:loop|loop}} from {{slide:loop}} covers <b>Inspect, Act and Verify</b>. <b>Classify, Plan and Review</b> are small additions you make around it.</span></div>
   </div>
   <div class="three-col">
-    <div class="mini-card box box--md"><span class="tag">INSPECT</span><h3>list_folder, a tool</h3><p>Returns the names in the folder. In the walkthrough it is a two-file mock; a real one lists the folder's {{word:files}} files.</p><p>Reads {{ref:inspect|metadata}} first. Cheap, and nothing leaves the machine.</p></div>
-    <div class="mini-card box box--md"><span class="tag">CLASSIFY</span><h3>The model's reply</h3><p>Constrained to a small set of labels. It can be confidently wrong. Keep a <code class="inline-code box box--xs box--soft">review</code> label instead of forcing a guess.</p></div>
-    <div class="mini-card box box--md"><span class="tag">PLAN</span><h3>A list of actions</h3><p>A reply containing a list of actions. Validate the whole list before running any of it.</p></div>
-    <div class="mini-card box box--md"><span class="tag">REVIEW</span><h3>A human at the keyboard</h3><p>Print the plan, then read one line from the keyboard. This is the call you would add. It is a function call, not a prompt. The answer comes from the person at the keyboard, not from the model.</p></div>
-    <div class="mini-card box box--md"><span class="tag">ACT</span><h3>move_file, with checks</h3><p>With the checks from {{slide:mock-tool}}: name listed, inside the base folder, destination free. Refuse an unlisted name or a path outside the folder. Refuse to overwrite. Never delete.</p></div>
-    <div class="mini-card box box--md"><span class="tag">VERIFY</span><h3>list_folder, again</h3><p>Call <code class="inline-code box box--xs box--soft">list_folder</code> again afterwards. Do not accept the model's claim that it worked.</p></div>
+    <div class="mini-card box box--md"><span class="tag">INSPECT</span><h2 class="subhead">list_folder, a tool</h2><p>Returns the names in the folder. In the walkthrough it is a two-file mock; a real one lists the folder's {{word:files}} files.</p><p>Reads {{ref:inspect|metadata}} first. Cheap, and nothing leaves the machine.</p></div>
+    <div class="mini-card box box--md"><span class="tag">CLASSIFY</span><h2 class="subhead">The model's reply</h2><p>Constrained to a small set of labels. It can be confidently wrong. Keep a <code class="inline-code box box--xs box--soft">review</code> label instead of forcing a guess.</p></div>
+    <div class="mini-card box box--md"><span class="tag">PLAN</span><h2 class="subhead">A list of actions</h2><p>A reply containing a list of actions. Validate the whole list before running any of it.</p></div>
+    <div class="mini-card box box--md"><span class="tag">REVIEW</span><h2 class="subhead">A human at the keyboard</h2><p>Print the plan, then read one line from the keyboard. This is the call you would add. It is a function call, not a prompt. The answer comes from the person at the keyboard, not from the model.</p></div>
+    <div class="mini-card box box--md"><span class="tag">ACT</span><h2 class="subhead">move_file, with checks</h2><p>With the checks from {{slide:mock-tool}}: name listed, inside the base folder, destination free. Refuse an unlisted name or a path outside the folder. Refuse to overwrite. Never delete.</p></div>
+    <div class="mini-card box box--md"><span class="tag">VERIFY</span><h2 class="subhead">list_folder, again</h2><p>Call <code class="inline-code box box--xs box--soft">list_folder</code> again afterwards. Do not accept the model's claim that it worked.</p></div>
   </div>
   <p>These two calls are not in the loop on {{slide:whole-program}} yet:</p>
   <div class="code" data-lang="python">
@@ -431,10 +432,10 @@ else:
     print("nothing changed")
     raise SystemExit</span><span class="code-note"><b>input</b> reads a line from the keyboard. The human gate is one ordinary function call.</span></div>
   </div>
-  <div class="callout"><h3>Every box has a function behind it, or a function you would add</h3><p>That is the test of whether you understood a diagram: can you say which function runs, and what it returns? If a box has no line of code behind it, it is a promise, not an implementation.</p></div>
+  <div class="callout"><h2 class="subhead">Every box has a function behind it, or a function you would add</h2><p>That is the test of whether you understood a diagram: can you say which function runs, and what it returns? If a box has no line of code behind it, it is a promise, not an implementation.</p></div>
   <div class="two-col">
-    <div class="mini-card box box--md"><span class="tag">WHAT YOU NOW HAVE</span><h3>The same core as a product</h3><p>A loop, a list of tools with checks, a conversation history, a stop condition. The {{ref:safeguards|human gate}} is one call away, the one shown above.</p></div>
-    <div class="mini-card box box--md"><span class="tag">WHAT A PRODUCT ADDS</span><h3>Not a different idea</h3><p>Retries, logging, cost accounting, permissions, {{ref:context|memory}} that persists between runs, skills that load before the first request, an interface you prefer (terminal, editor panel, desktop app or chat), and someone else maintaining all of it.</p></div>
+    <div class="mini-card box box--md"><span class="tag">WHAT YOU NOW HAVE</span><h2 class="subhead">The same core as a product</h2><p>A loop, a list of tools with checks, a conversation history, a stop condition. The {{ref:safeguards|human gate}} is one call away, the one shown above.</p></div>
+    <div class="mini-card box box--md"><span class="tag">WHAT A PRODUCT ADDS</span><h2 class="subhead">Not a different idea</h2><p>Retries, logging, cost accounting, permissions, {{ref:context|memory}} that persists between runs, skills that load before the first request, an interface you prefer (terminal, editor panel, desktop app or chat), and someone else maintaining all of it.</p></div>
   </div>
 </article>
 
@@ -453,7 +454,7 @@ invoice_042.pdf</pre></div>
     <tr><td data-label="Windows"><code class="inline-code box box--xs box--soft">copy a.pdf b.pdf</code></td><td data-label="macOS and Linux"><code class="inline-code box box--xs box--soft">cp a.pdf b.pdf</code></td><td data-label="What it does">Copies a file.</td><td data-label="The mouse equivalent">Copy, paste.</td></tr>
   </tbody></table></div>
   <p>These are the same operations. The difference is the input device: a mouse points at a window, a <span class="kw">command line</span> writes a name. People who work in it every day say a command line is faster and more predictable for repetitive work. That is not the reason it matters here.</p>
-  <div class="callout"><h3>Why a model ends up at the command line</h3><p>A {{ref:model|model}} produces text. If it is going to act, the action has to be something text can address: a program name with arguments, a function call, a URL. A command line is the thinnest interface of that kind that already exists on every machine. It is not that the command line is better than your mouse. It is that a mouse is not something text can hold.</p></div>
+  <div class="callout"><h2 class="subhead">Why a model ends up at the command line</h2><p>A {{ref:model|model}} produces text. If it is going to act, the action has to be something text can address: a program name with arguments, a function call, a URL. A command line is the thinnest interface of that kind that already exists on every machine. It is not that the command line is better than your mouse. It is that a mouse is not something text can hold.</p></div>
   <h2>Computer use changes the input, not the loop</h2>
   <p>Some recent {{ref:model|models}} include "<span class="kw">computer use</span>": they read a screenshot and move a pointer, clicking and typing the way a person would. That closes the gap for interfaces that have no command line.</p>
   <div class="two-col">
@@ -474,7 +475,7 @@ invoice_042.pdf</pre></div>
     <div class="diagram-row"><div class="diagram-box"><strong>Your loop</strong><span>tool name + arguments</span></div><span class="arrow">→</span><div class="diagram-box emphasis"><strong>Connector</strong><span>holds the credentials</span></div><span class="arrow">→</span><div class="diagram-box"><strong>External service</strong><span>does the work</span></div></div>
     <div class="diagram-return"><span class="arrow">↩</span><span><b>Result</b> returns to your program, which appends it to the messages and asks again</span></div>
   </div>
-  <div class="callout"><h3>A connector is a tool whose body is a network request with an identity attached</h3><p>The <span class="kw">credentials</span> live in the <span class="kw">connector</span>, not in the message the model writes. That separation is the whole design: the model asks for "the files in my Documents folder", and the connector is what proves who is asking.</p></div>
+  <div class="callout"><h2 class="subhead">A connector is a tool whose body is a network request with an identity attached</h2><p>The <span class="kw">credentials</span> live in the <span class="kw">connector</span>, not in the message the model writes. That separation is the whole design: the model asks for "the files in my Documents folder", and the connector is what proves who is asking.</p></div>
   <div class="code" data-lang="python">
     <div class="code-line"><span class="code-text">def list_cloud_files(folder):</span><span class="code-note">A tool like any other: a name, an input, a result.</span></div>
     <div class="code-line"><span class="code-text">    token = os.environ["CLOUD_TOKEN"]</span><span class="code-note">The credential comes from the environment, not from the prompt.</span></div>
@@ -484,8 +485,8 @@ invoice_042.pdf</pre></div>
   </div>
   <p>{{Slide:protocol}} covers why this becomes a {{ref:protocol|standard}}.</p>
   <div class="two-col">
-    <div class="mini-card box box--md"><span class="tag">WHAT THE MODEL SEES</span><h3>A list of tool descriptions</h3><p>Names, what each does, and what inputs it takes. It chooses from that list. It never sees your token.</p></div>
-    <div class="mini-card box box--md"><span class="tag">WHAT THE CONNECTOR HOLDS</span><h3>The credential</h3><p>A token, an OAuth grant, a client secret. Whoever holds it can do what it allows.</p></div>
+    <div class="mini-card box box--md"><span class="tag">WHAT THE MODEL SEES</span><h2 class="subhead">A list of tool descriptions</h2><p>Names, what each does, and what inputs it takes. It chooses from that list. It never sees your token.</p></div>
+    <div class="mini-card box box--md"><span class="tag">WHAT THE CONNECTOR HOLDS</span><h2 class="subhead">The credential</h2><p>A token, an OAuth grant, a client secret. Whoever holds it can do what it allows.</p></div>
   </div>
   <div class="callout stop"><p><b>The {{ref:providers|token}} is the authority.</b> A token scoped to one folder can read one folder. A token scoped to an entire account can read an entire account. Scope it as narrowly as the task needs, and if the connector asks for read access you do not need, that is the moment to stop and read why.</p></div>
   <div class="callout"><p><b>The shape is unchanged.</b> A {{ref:mock-tool|mock tool}}, a {{ref:tool-basics|command-line tool}}, a real filesystem tool and a published connector are all functions with a name, an input and a result. The loop from {{slide:loop}} does not know which one it called.</p></div>
@@ -507,21 +508,21 @@ invoice_042.pdf</pre></div>
     <div class="diagram-return"><span class="arrow">↩</span><span><b>The tool's result</b> returns to the message list and reaches the inference provider on the next call</span></div>
   </div>
   <div class="two-col">
-    <div class="mini-card box box--md"><span class="tag">TO THE INFERENCE PROVIDER</span><h3>The prompt and every message in the list</h3><p>Every call. This includes tool results from {{ref:context-grows|earlier turns}}.</p></div>
-    <div class="mini-card box box--md"><span class="tag">TO THE CONNECTOR OR SERVICE</span><h3>The tool name and its arguments</h3><p>When your program calls the tool.</p></div>
-    <div class="mini-card box box--md"><span class="tag">TO WHICHEVER ASKED FOR THEM</span><h3>File names, folder paths, document excerpts</h3><p>As soon as they are put into a message or an argument.</p></div>
-    <div class="mini-card box box--md"><span class="tag">BACK TO THE INFERENCE PROVIDER</span><h3>The tool's result</h3><p>On the next call, because you fed it into the message list.</p></div>
+    <div class="mini-card box box--md"><span class="tag">TO THE INFERENCE PROVIDER</span><h2 class="subhead">The prompt and every message in the list</h2><p>Every call. This includes tool results from {{ref:context-grows|earlier turns}}.</p></div>
+    <div class="mini-card box box--md"><span class="tag">TO THE CONNECTOR OR SERVICE</span><h2 class="subhead">The tool name and its arguments</h2><p>When your program calls the tool.</p></div>
+    <div class="mini-card box box--md"><span class="tag">TO WHICHEVER ASKED FOR THEM</span><h2 class="subhead">File names, folder paths, document excerpts</h2><p>As soon as they are put into a message or an argument.</p></div>
+    <div class="mini-card box box--md"><span class="tag">BACK TO THE INFERENCE PROVIDER</span><h2 class="subhead">The tool's result</h2><p>On the next call, because you fed it into the message list.</p></div>
   </div>
-  <div class="callout"><h3>Every boundary is a decision</h3><p>In the folder example:</p><ul class="plain-list">
+  <div class="callout"><h2 class="subhead">Every boundary is a decision</h2><p>In the folder example:</p><ul class="plain-list">
     <li>The file <em>names</em> go to the {{ref:model|model}} when you list them.</li>
     <li>The file <em>contents</em> go if you extract text from them.</li>
     <li>The result of a cloud listing goes back into the model's {{ref:context|context}} on the next turn.</li>
   </ul><p>None of that is hidden, and none of it is a reason to refuse. But "I connected my documents to an agent" means exactly this, and you should be able to say what you are sending.</p></div>
   <div class="two-col">
-    <div class="mini-card box box--md"><span class="tag">WHAT YOU CAN CONTROL</span><h3>Before it leaves</h3><p>What you include in the message. Which provider you call. Whether a tool runs locally. What you redact first. Whether the action is allowed at all.</p></div>
-    <div class="mini-card box box--md"><span class="tag">WHAT YOU CANNOT CONTROL AFTERWARDS</span><h3>Once it is sent</h3><p>Retention, logs, who processes it downstream, and whatever the provider's policy allows. You are relying on terms, not on architecture.</p></div>
+    <div class="mini-card box box--md"><span class="tag">WHAT YOU CAN CONTROL</span><h2 class="subhead">Before it leaves</h2><p>What you include in the message. Which provider you call. Whether a tool runs locally. What you redact first. Whether the action is allowed at all.</p></div>
+    <div class="mini-card box box--md"><span class="tag">WHAT YOU CANNOT CONTROL AFTERWARDS</span><h2 class="subhead">Once it is sent</h2><p>Retention, logs, who processes it downstream, and whatever the provider's policy allows. You are relying on terms, not on architecture.</p></div>
   </div>
-  <div class="callout"><h3>The harness also keeps state on your machine</h3><p>Not everything stays in the folder you pointed at. A harness typically keeps some of its own state outside the project folder, such as a home config or log directory: session transcripts, approvals you saved, allow and deny rules, and memory notes. That is local storage on your machine, not a copy at the provider, though it can outlive the project folder you delete. Where it lives and what it keeps depend on the harness.</p></div>
+  <div class="callout"><h2 class="subhead">The harness also keeps state on your machine</h2><p>Not everything stays in the folder you pointed at. A harness typically keeps some of its own state outside the project folder, such as a home config or log directory: session transcripts, approvals you saved, allow and deny rules, and memory notes. That is local storage on your machine, not a copy at the provider, though it can outlive the project folder you delete. Where it lives and what it keeps depend on the harness.</p></div>
   <div class="callout warning"><p><b>A common surprise:</b> a connector asks for access to all of your cloud storage when the task needs one folder. That is a <span class="kw">scope</span> decision made by whoever wrote the connector, not a technical requirement. Prefer read-only where it is enough, and prefer the narrowest folder the tool will accept.</p></div>
   <div class="callout good"><p><b>It is reasonable to decide differently for different folders.</b> A folder of invoices and a folder of medical records are not the same decision. Both choices are legitimate. The point is knowing which one you are making, rather than discovering it later.</p></div>
   <p class="caption">The provider slide in the running example covers how subscriptions and API keys differ. {{Slide:run-local}} of the Run locally section covers the other end: what changes when the model runs on your {{ref:run-local|own machine}}.</p>
@@ -531,11 +532,11 @@ invoice_042.pdf</pre></div>
   <p class="lead">None of this is exotic. Each item is a few lines or a setting, and each one removes a whole class of surprise.</p>
   <p>These layers are code and settings written by people. The {{ref:harness|harness}} also decides what happens when a step fails: retry it or stop the run. It is a {{ref:harness|control boundary}}, not an infallible guardian: it reduces risk, it cannot guarantee correctness.</p>
   <div class="steps">
-    <div class="step-row layer-row box box--md"><span class="step-no">1</span><div><h3>Cap the {{ref:loop|loop}}</h3><p>Count the iterations and stop at ten. A {{ref:model|model}} that never says "done" then costs you ten calls, not a weekend.</p></div></div>
-    <div class="step-row layer-row box box--md"><span class="step-no">2</span><div><h3>Allow-list and path checks</h3><p>The checks you built on {{slide:tool-request}} and {{slide:mock-tool}}: only listed tools, listed files, and destinations inside the folder.</p></div></div>
-    <div class="step-row layer-row box box--md"><span class="step-no">3</span><div><h3>Redact before you send</h3><p>Patterns for email addresses, card numbers, long digit strings. Replace them with a placeholder, and accept that a pattern will miss things.</p></div></div>
-    <div class="step-row layer-row box box--md"><span class="step-no">4</span><div><h3>Scope the credential</h3><p>Read-only if read-only is enough. One folder rather than an account. A separate key for the agent rather than your personal one.</p></div></div>
-    <div class="step-row layer-row box box--md"><span class="step-no">5</span><div><h3>Put a human at the door</h3><p>Print the plan and read one line from the keyboard before anything irreversible. One <code class="inline-code box box--xs box--soft">input</code> call, as on {{slide:folder-loop}}. The answer comes from the person, not from the model.</p></div></div>
+    <div class="step-row layer-row box box--md"><span class="step-no">1</span><div><h2 class="subhead">Cap the {{ref:loop|loop}}</h2><p>Count the iterations and stop at ten. A {{ref:model|model}} that never says "done" then costs you ten calls, not a weekend.</p></div></div>
+    <div class="step-row layer-row box box--md"><span class="step-no">2</span><div><h2 class="subhead">Allow-list and path checks</h2><p>The checks you built on {{slide:tool-request}} and {{slide:mock-tool}}: only listed tools, listed files, and destinations inside the folder.</p></div></div>
+    <div class="step-row layer-row box box--md"><span class="step-no">3</span><div><h2 class="subhead">Redact before you send</h2><p>Patterns for email addresses, card numbers, long digit strings. Replace them with a placeholder, and accept that a pattern will miss things.</p></div></div>
+    <div class="step-row layer-row box box--md"><span class="step-no">4</span><div><h2 class="subhead">Scope the credential</h2><p>Read-only if read-only is enough. One folder rather than an account. A separate key for the agent rather than your personal one.</p></div></div>
+    <div class="step-row layer-row box box--md"><span class="step-no">5</span><div><h2 class="subhead">Put a human at the door</h2><p>Print the plan and read one line from the keyboard before anything irreversible. One <code class="inline-code box box--xs box--soft">input</code> call, as on {{slide:folder-loop}}. The answer comes from the person, not from the model.</p></div></div>
   </div>
   <div class="table-wrap"><table><thead><tr><th>Layer</th><th>What it stops</th><th>What it does not stop</th></tr></thead><tbody>
     <tr><td>Loop cap</td><td>Runaway cost and endless retries</td><td>A wrong action taken once</td></tr>
@@ -546,7 +547,7 @@ invoice_042.pdf</pre></div>
     <tr><td>Human gate</td><td>Anything irreversible you chose to flag</td><td>A human can approve the wrong thing at the end of a long day</td></tr>
   </tbody></table></div>
   <p>Several of these layers are permissions, each acting at a different point: the allow-list and path checks are harness policy, the scoped credential limits a remote service, and the human gate is the approval prompt. The operating system's own folder permission sits outside the harness; {{slide:review}} sets all five mechanisms side by side.</p>
-  <div class="callout"><h3>Intermediaries add a layer, and are one too</h3><p>Some {{ref:providers|providers}} and {{ref:model-routing|routing services}} let you define request-level rules: block certain patterns, strip personal data, restrict which upstream provider handles a request, cap spend. Use them where they fit. They are not a substitute for the layers above, and any intermediary is another party in the {{ref:data-edges|data path}}, so know what it logs.</p></div>
+  <div class="callout"><h2 class="subhead">Intermediaries add a layer, and are one too</h2><p>Some {{ref:providers|providers}} and {{ref:model-routing|routing services}} let you define request-level rules: block certain patterns, strip personal data, restrict which upstream provider handles a request, cap spend. Use them where they fit. They are not a substitute for the layers above, and any intermediary is another party in the {{ref:data-edges|data path}}, so know what it logs.</p></div>
   <div class="steps">
               <div class="step-row box box--md"><span class="step-no">01</span><div><p>Pick one layer and say which mistake in the folder example it would have caught.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">02</span><div><p>Name a layer that is only a few lines of code.</p></div></div>
@@ -572,10 +573,10 @@ invoice_042.pdf</pre></div>
     </div>
   </div>
 
-  <div class="callout"><h3>A protocol is a contract about shape, not a new capability</h3><p>Name, description, input schema, result. MCP, the Model Context Protocol, is one published standard for that contract. If every tool server describes itself that way, one harness can use all of them without new code for each. That is the entire benefit. The capability is the service; the protocol is only how it is announced.</p></div>
+  <div class="callout"><h2 class="subhead">A protocol is a contract about shape, not a new capability</h2><p>Name, description, input schema, result. MCP, the Model Context Protocol, is one published standard for that contract. If every tool server describes itself that way, one harness can use all of them without new code for each. That is the entire benefit. The capability is the service; the protocol is only how it is announced.</p></div>
   <div class="two-col">
-    <div class="mini-card box box--md"><span class="tag">WHAT THE PROTOCOL STANDARDIZES</span><h3>The boring, useful parts</h3><p>How a tool is described. How a call is made. How errors come back. How a client discovers what a server offers.</p></div>
-    <div class="mini-card box box--md"><span class="tag">WHAT IT CANNOT STANDARDIZE</span><h3>The parts you still judge</h3><p>Whether the service is honest, whether the tool is safe, whether your data is handled well, and whether the scope it asks for is the scope it needs.</p></div>
+    <div class="mini-card box box--md"><span class="tag">WHAT THE PROTOCOL STANDARDIZES</span><h2 class="subhead">The boring, useful parts</h2><p>How a tool is described. How a call is made. How errors come back. How a client discovers what a server offers.</p></div>
+    <div class="mini-card box box--md"><span class="tag">WHAT IT CANNOT STANDARDIZE</span><h2 class="subhead">The parts you still judge</h2><p>Whether the service is honest, whether the tool is safe, whether your data is handled well, and whether the scope it asks for is the scope it needs.</p></div>
   </div>
   <div class="callout warning"><p><b>Installing a tool server is installing software that can reach your accounts.</b> Read what scopes it asks for. A connector you have not read is a credential you handed to a stranger, and the protocol does not vouch for the implementer.</p></div>
   <div class="table-wrap"><table><thead><tr><th></th><th>Your own tool</th><th>A published tool</th></tr></thead><tbody>
@@ -640,7 +641,7 @@ turn 2   5 messages   + reply, + result
 turn 3   7 messages   + reply, + result
 turn 4   9 messages   the reply says done; the loop stops</pre></div>
   <p>Turn 4 sends {{word:messages}} messages where turn 0 sent one. With a project file, a {{ref:where-text-goes|skill}} and a few long tool results in the list, the growth is steeper, and every message is paid for again on every call. <button class="button button--accent" type="button" data-go="{{num:context}}">Open {{slide:context}} for what runs out</button></p>
-  <div class="callout"><h3>What real harnesses add on top</h3><p>Modern agents do not append until the list is full. They choose what goes in: retrieve the {{ref:context|memory note}} or document that matches this request, use {{ref:capabilities|progressive disclosure}} for skills, shorten old turns into a <span class="kw">summary</span>, drop what no longer matters. The loop is the same. What changed is the decision about what to put in the list, and a real {{ref:harness|harness}} makes that decision every turn.</p><p>This guide does not teach those choices. They are what the products differ on: how much they load by default, how they decide what to keep, and whether you can see any of it.</p></div>
+  <div class="callout"><h2 class="subhead">What real harnesses add on top</h2><p>Modern agents do not append until the list is full. They choose what goes in: retrieve the {{ref:context|memory note}} or document that matches this request, use {{ref:capabilities|progressive disclosure}} for skills, shorten old turns into a <span class="kw">summary</span>, drop what no longer matters. The loop is the same. What changed is the decision about what to put in the list, and a real {{ref:harness|harness}} makes that decision every turn.</p><p>This guide does not teach those choices. They are what the products differ on: how much they load by default, how they decide what to keep, and whether you can see any of it.</p></div>
   <div class="callout good"><p><b>Why build the bare loop first.</b> Once you can see that the list is just text, every trick above is visible for what it is: text added, text left out or text shortened, before the call, by a program someone could read. Nothing about it is hidden. What a product does differently is a choice you can now inspect.</p></div>
 </article>
 
@@ -714,7 +715,12 @@ turn 4   9 messages   the reply says done; the loop stops</pre></div>
   </tbody></table></div>
   <p>A branch alone does not separate two agents. If both work in the same folder, switching the branch changes the files under both of them. A <span class="kw">worktree</span> gives each one its own folder on its own branch. The {{ref:delegation|coordinator}} works in its worktree while worker A and worker B work in theirs; no one sees another's half-finished edits.</p>
   <h2>Review, integrate, verify</h2>
-  <p>Each worker leaves a branch with its own diff. The coordinator reviews each diff separately, integrates the branches (a merge may ask for <span class="kw">conflict resolution</span> where two changed the same lines), then runs the checks on the result. Give workers disjoint files where possible; two edits to one file surface only at integration, and that is the step where they are safe to resolve and verify.</p>
+  <div class="steps">
+    <div class="step-row box box--md"><span class="step-no">01</span><div><p>Review each worker's diff on its own branch.</p></div></div>
+    <div class="step-row box box--md"><span class="step-no">02</span><div><p>Integrate the branches. A merge may ask for <span class="kw">conflict resolution</span> where two changed the same lines.</p></div></div>
+    <div class="step-row box box--md"><span class="step-no">03</span><div><p>Run the checks on the merged result.</p></div></div>
+  </div>
+  <p>Give workers disjoint files where possible; two edits to one file surface only at integration, and that is the step where they are safe to resolve and verify.</p>
   <h2>Cleanup, and when not to bother</h2>
   <p>When a branch is merged, remove its worktree and delete the branch. A finished worktree left in place drifts from the main line and invites a later edit in the wrong folder. Worktrees are overhead for one agent, one task and a small change: a branch is enough, or none at all. Worktrees do not make subagents better at their tasks. They only stop two workers from standing on the same files.</p>
   <div class="callout good"><p><b>Give independent work independent working environments.</b> Separate folders, separate branches, one integration point with review in between. The branch and merge terms are on {{slide:version-control}}.</p></div>
