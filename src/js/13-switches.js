@@ -1,5 +1,4 @@
-/* Without the registry or JavaScript the article's static fallback (the four
-   generic switches) stays in place. */
+/* Without the registry or JavaScript the article's static fallback stays in place. */
 (() => {
   const { el: createElement, richText, commands } = window.DeckUi;
   const switches = window.DECK_SWITCHES;

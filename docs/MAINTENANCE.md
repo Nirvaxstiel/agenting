@@ -27,9 +27,16 @@ Short rules for keeping the deck cheap to update. The editorial contract lives i
 ## Checks before you ship
 
 - `python tools/build.py` builds `dist/agenting.html` and fails on unknown keys, bad registry
-  shapes and unresolved tokens.
-- `python tools/lint.py` runs the offline source gates (em-dashes, raw colours, headings, labels,
-  palette example terms, README count literals, built file). Zero errors is the gate.
+  shapes, unresolved tokens, an article missing `data-title`/`data-subtitle`/`data-kicker`/
+  `data-rail`/`data-note`, a guide id with no switch entry (or the reverse), and a stylesheet or
+  script that stayed external in the output. `--verbose` adds the per-slide refs report.
+- `python tools/lint.py` runs the offline source gates (em-dashes, raw colours outside
+  comments, headings, labels, palette example terms, README count literals, built file). Zero
+  errors is the gate. It warns (never fails) on the word budget, registry entry sizes and the
+  static accessibility checks: an empty `<button>`, a tablist tab missing `aria-controls` or
+  `aria-selected`, an `aria-label` on an element with no role.
 - `python tools/lint.py --fresh` adds warning-only freshness checks: registry dates older than the
-  window (`--max-age-days`, default 180), guide and switch ids that differ, and more than one
-  `recommended` flag in a registry. Warnings never fail the build or the deploy.
+  window (`--max-age-days`, default 180) and more than one `recommended` flag in a registry.
+  Warnings never fail the build or the deploy.
+- `python tools/verify.py` runs the build, both lint runs and `node --check` on every
+  `src/js/*.js` (skipped with a warning when node is not on PATH). Both CI hosts call it.

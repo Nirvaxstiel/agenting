@@ -4,7 +4,7 @@
   const IDLE_MS = 1000;
   const THUMB_INSET = 8;
   const MIN_THUMB = 28;
-  const panes = new Map();
+  const panes = new Set();
 
   function create(scroller) {
     const rail = document.createElement('div');
@@ -73,7 +73,7 @@
 
     window.addEventListener('resize', draw);
 
-    panes.set(scroller, { draw });
+    panes.add(scroller);
     draw();
   }
 
@@ -85,5 +85,4 @@
 
   ready();
   window.addEventListener('load', ready);
-  window.Scroll = { refresh: () => panes.forEach((pane) => pane.draw()) };
 })();

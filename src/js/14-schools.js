@@ -55,21 +55,21 @@
     return entry;
   }
 
+  const recommendedId = Object.keys(schools).find((id) => schools[id].recommended === true);
   const chooser = window.DeckChooser(mount, {
     data: schools,
     label: 'Delegation schools',
     rememberKey: 'agenting-delegation-schools',
     allLabel: 'All',
-    preferred: 'subagents',
+    preferred: recommendedId,
     renderEntry: schoolEntry
   });
   if (chooser) {
-    /* The shared chooser marks the recommended flag as the tab title; add the
-       visible mark here and derive the tab from the registry, not a fixed id. */
-    const recommendedId = Object.keys(schools).find((id) => schools[id].recommended === true);
-    const preferred = recommendedId && [...mount.querySelectorAll('.chooser-tab')]
+    /* The shared chooser has no preferred mark; add the visible mark to the
+       recommended tab, derived from the registry flag rather than a fixed id. */
+    const preferredTab = recommendedId && [...mount.querySelectorAll('.chooser-tab')]
       .find((tab) => tab.dataset.choice === recommendedId);
-    if (preferred) preferred.classList.add('is-preferred');
+    if (preferredTab) preferredTab.classList.add('is-preferred');
     window.Schools = chooser;
   }
 })();

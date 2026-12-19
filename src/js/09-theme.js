@@ -59,6 +59,4 @@
     if (media.addEventListener) media.addEventListener('change', follow);
     else if (media.addListener) media.addListener(follow);
   }
-
-  window.Theme = { toggle, active: () => active(), system, paint };
 })();

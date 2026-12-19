@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Source checks the build does not run: em-dashes, raw colours, article labels,
-literal slide numbers, word budget, registries, and the built file. Prints
-error and warn lines and exits 1 when at least one error is found."""
+literal slide numbers, word budget, registries, accessible names and ARIA shape
+(warnings), and the built file. Prints error and warn lines and exits 1 when at
+least one error is found."""
 from html.parser import HTMLParser
 from pathlib import Path
 import calendar
@@ -103,6 +104,14 @@ def check_em_dashes():
     return errors
 
 
+BLOCK_COMMENT = re.compile(r"/\*.*?\*/", re.S)
+
+
+def strip_block_comments(text):
+    """Blank /* ... */ comments, keeping their newlines so line numbers hold."""
+    return BLOCK_COMMENT.sub(lambda match: "\n" * match.group(0).count("\n"), text)
+
+
 def check_raw_colours():
     errors = []
     for path in sorted(SRC.rglob("*")):
@@ -110,9 +119,8 @@ def check_raw_colours():
             continue
         if path.name == TOKENS_CSS:
             continue
-        for line_number, line_text in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-            if line_text.strip().startswith("/*") or "/*" in line_text:
-                continue
+        source = strip_block_comments(path.read_text(encoding="utf-8"))
+        for line_number, line_text in enumerate(source.splitlines(), 1):
             if HEX_COLOUR.search(line_text):
                 errors.append(f"raw colour outside tokens: {path.relative_to(SRC)}:{line_number}")
     return errors
@@ -157,6 +165,78 @@ def check_heading_order(found):
                 break
             previous = level
     return errors
+
+
+LANDMARK_TAGS = {"header", "footer", "nav", "main", "aside", "section", "form", "search"}
+INTERACTIVE_TAGS = {"a", "area", "button", "img", "input", "select", "summary", "textarea"}
+
+
+class ElementCollector(HTMLParser):
+    """Every start tag with its attributes, the text inside it (an aria-hidden
+    subtree does not count) and whether it sits inside a role="tablist"."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.elements = []
+        self.open = []
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        parent = self.open[-1] if self.open else None
+        record = {
+            "tag": tag,
+            "attrs": attributes,
+            "line": self.getpos()[0],
+            "text": [],
+            "in_tablist": (parent["in_tablist"] if parent else False) or attributes.get("role") == "tablist",
+            "hidden": (parent["hidden"] if parent else False) or attributes.get("aria-hidden") == "true",
+        }
+        self.elements.append(record)
+        if tag not in VOID_TAGS:
+            self.open.append(record)
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if self.open and self.open[-1]["tag"] == tag:
+            self.open.pop()
+
+    def handle_endtag(self, tag):
+        for index in range(len(self.open) - 1, -1, -1):
+            if self.open[index]["tag"] == tag:
+                del self.open[index:]
+                break
+
+    def handle_data(self, data):
+        for record in self.open:
+            if record["tag"] == "button" and not record["hidden"]:
+                record["text"].append(data)
+
+
+def check_accessibility():
+    """Warning-only static ARIA shape checks for the shell and the articles."""
+    warnings = []
+    targets = [SRC / "index.html"] + sorted(CONTENT.glob("*.html"))
+    for path in targets:
+        if not path.exists():
+            continue
+        collector = ElementCollector()
+        collector.feed(path.read_text(encoding="utf-8"))
+        collector.close()
+        for element in collector.elements:
+            tag, attrs = element["tag"], element["attrs"]
+            where = f"{path.relative_to(SRC)}:{element['line']}"
+            if tag == "button":
+                name = attrs.get("aria-label") or attrs.get("title") or "".join(element["text"])
+                if not name.strip():
+                    warnings.append(f"a11y: {where}: <button> has no text, aria-label or title")
+            if attrs.get("role") == "tab" and element["in_tablist"]:
+                for name in ("aria-controls", "aria-selected"):
+                    if name not in attrs:
+                        warnings.append(f"a11y: {where}: role=\"tab\" needs {name}")
+            if "aria-label" in attrs and not attrs.get("role", "").strip():
+                if tag not in LANDMARK_TAGS and tag not in INTERACTIVE_TAGS:
+                    warnings.append(f"a11y: {where}: aria-label on <{tag}> with no role")
+    return warnings
 
 
 def check_manifest_coverage(found):
@@ -261,17 +341,6 @@ def check_freshness(max_age_days):
         else:
             warnings.append(
                 f"freshness: schools.data.js school '{school_id}' example has no 'as of Month YYYY' date"
-            )
-    if guides and switches:
-        only_guides = sorted(set(guides) - set(switches))
-        only_switches = sorted(set(switches) - set(guides))
-        if only_guides or only_switches:
-            warnings.append(
-                "freshness: guide ids and switch ids differ (install only: "
-                + (", ".join(only_guides) or "none")
-                + "; switch only: "
-                + (", ".join(only_switches) or "none")
-                + ")"
             )
     for name, data in (("install.data.js", guides), ("switch.data.js", switches), ("schools.data.js", schools)):
         if not data:
@@ -382,7 +451,7 @@ def main(argv):
         + built_errors
         + registry_errors
     )
-    warnings = built_warnings + check_word_budget(counts) + registry_warnings
+    warnings = built_warnings + check_word_budget(counts) + registry_warnings + check_accessibility()
     if fresh:
         warnings = warnings + check_freshness(max_age_days)
 

@@ -1,4 +1,4 @@
-/* Per-harness switch table: the four settings the settings slide names, each
+/* Per-harness switch table: the settings the settings slide names, each
    with the app route and the command line route, rendered by js/13-switches.js
    into the [data-switches-mount] slot. Strict JSON on purpose so tools/build.py
    can load it and reject a shell command that leaks into prose, and require a

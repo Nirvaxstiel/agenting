@@ -20,9 +20,7 @@ jobs:
       - uses: https://code.forgejo.org/actions/checkout@v4
         with:
           fetch-depth: 0
-      - run: python3 tools/build.py
-      - run: python3 tools/lint.py
-      - run: python3 tools/lint.py --fresh
+      - run: python3 tools/verify.py
       - run: cp dist/agenting.html dist/index.html
       - uses: https://codeberg.org/git-pages/action@v2
         with:

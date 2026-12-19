@@ -22,6 +22,9 @@ STATIC_ASSETS = ["favicon.svg", "favicon-32.png", "apple-touch-icon.png"]
 IMAGE_MIME = {".webp": "image/webp", ".png": "image/png", ".svg": "image/svg+xml"}
 INCLUDE = re.compile(r"<!--@include:([^>]+?)-->")
 LINK = re.compile(r'<link rel="stylesheet" href="([^"]+)">')
+LINK_TAG = re.compile(r"<link\b[^>]*>")
+ICON_REL = re.compile(r'\brel="(?:icon|apple-touch-icon)"')
+ICON_HREF = re.compile(r'\bhref="(' + "|".join(re.escape(asset) for asset in STATIC_ASSETS) + r')"')
 SCRIPT = re.compile(r'<script src="([^"]+)"></script>')
 IMAGE = re.compile(r'(<img\b[^>]*?\ssrc=")(assets/[^"]+)(")')
 FONT = re.compile(r'url\("?(assets/[^"\\)]+\.woff2)"?\)')
@@ -331,20 +334,22 @@ def load_schools():
 
 
 def load_labels(articles, indexes, counts):
-    """Each <article> names itself with data-rail (short rail label) and
-    data-note (one-line note under it)."""
+    """Each <article> names itself with data-rail and data-note (short rail label
+    and the one-line note under it), and carries the head fields the deck and
+    the link tooltip read: data-title, data-subtitle and data-kicker. data-tip
+    is optional."""
     labels = {}
+    required = ("rail", "note", "title", "subtitle", "kicker")
     for key, article in articles.items():
         head = article.split(">", 1)[0]
         values = {}
-        for name in ("rail", "note"):
+        for name in required:
             match = re.search(r'\bdata-' + name + r'="([^"]*)"', head)
             values[name] = match.group(1) if match else ""
         where = f"slide '{key}'"
-        if not values["rail"].strip():
-            raise BuildError(f"{where}: needs data-rail on its <article>")
-        if not values["note"].strip():
-            raise BuildError(f"{where}: needs data-note on its <article>")
+        for name in required:
+            if not values[name].strip():
+                raise BuildError(f"{where}: needs data-{name} on its <article>")
         labels[key] = {
             "rail": resolve_text(values["rail"], indexes, counts, where),
             "note": resolve_text(values["note"], indexes, counts, where),
@@ -526,7 +531,44 @@ def git_log(commit_count):
     return entries or None
 
 
+def icon_links(source_html):
+    """The icon <link> tags index.html declares; every other <link> must be inlined."""
+    return {
+        tag for tag in LINK_TAG.findall(source_html)
+        if ICON_REL.search(tag) and ICON_HREF.search(tag)
+    }
+
+
+def check_inlined_output(html, allowed_links):
+    leaks = []
+    if "<script src=" in html:
+        leaks.append("a <script src=> tag")
+    if 'href="styles/' in html:
+        leaks.append("a stylesheet href")
+    stray_links = [tag for tag in LINK_TAG.findall(html) if tag not in allowed_links]
+    if stray_links:
+        leaks.append("a <link> not inlined: " + stray_links[0])
+    if leaks:
+        raise BuildError("output still points at external files: " + "; ".join(leaks))
+
+
+def check_roster(guides, switches):
+    """install.data.js and switch.data.js describe one harness roster; a rename
+    in one registry must be a rename in the other."""
+    if not guides or not switches:
+        return
+    only_guides = sorted(set(guides) - set(switches))
+    only_switches = sorted(set(switches) - set(guides))
+    if only_guides or only_switches:
+        raise BuildError(
+            "harness roster differs: install.data.js only ("
+            + (", ".join(only_guides) or "none") + "), switch.data.js only ("
+            + (", ".join(only_switches) or "none") + ")"
+        )
+
+
 def main():
+    verbose = "--verbose" in sys.argv[1:]
     tracks, order = load_manifest()
     base_counts = load_counts()
     indexes = {key: i for i, (key, _, _) in enumerate(order)}
@@ -543,6 +585,7 @@ def main():
 
     guides = load_guides()
     switches = load_switches()
+    check_roster(guides, switches)
     load_schools()
     counts = build_counts(base_counts, tracks, order, articles, guides, switches)
     labels = load_labels(articles, indexes, counts)
@@ -581,7 +624,8 @@ def main():
         + nav_js(tracks, labels, indexes, counts) + "\n</script>"
     )
 
-    html = read_source("index.html")
+    source_html = read_source("index.html")
+    html = source_html
     if "<!--@slides-->" not in html:
         raise BuildError("index.html: <!--@slides--> marker not found")
     if "<!--@refs-->" not in html:
@@ -604,6 +648,7 @@ def main():
     )
     html = IMAGE.sub(inline_image, html)
     html = FONT.sub(inline_font, html)
+    check_inlined_output(html, icon_links(source_html))
 
     leftover = TOKEN.findall(html)
     if leftover:
@@ -623,9 +668,10 @@ def main():
         version_file.write(json.dumps(version) + "\n")
     print(f"{OUT.name}: {len(html):,} bytes, {len(order)} slides -> {OUT}")
     print(f"{VERSION.name}: {len(version['log'])} commits, head {version['sha'] or 'no git stamp'}")
-    for key, _, _ in order:
-        ref_counts = refs_by_slide[key]
-        print(f"refs: {key}: {len(ref_counts)} distinct, {sum(ref_counts.values())} mentions")
+    if verbose:
+        for key, _, _ in order:
+            ref_counts = refs_by_slide[key]
+            print(f"refs: {key}: {len(ref_counts)} distinct, {sum(ref_counts.values())} mentions")
 
 
 if __name__ == "__main__":
