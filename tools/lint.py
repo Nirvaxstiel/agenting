@@ -139,6 +139,24 @@ def check_articles(found):
     return errors, counts
 
 
+def check_heading_order(found):
+    errors = []
+    for article in found:
+        where = f"{article['file']}:{article['line']} slide '{article['key'] or '?'}'"
+        levels = [int(level) for level in re.findall(r"<h([1-4])[\s>]", article["body"])]
+        if not levels:
+            continue
+        if levels[0] != 2:
+            errors.append(f"{where}: first heading is h{levels[0]}, expected h2")
+        previous = 1
+        for level in levels:
+            if level > previous + 1:
+                errors.append(f"{where}: heading skips from h{previous} to h{level}")
+                break
+            previous = level
+    return errors
+
+
 def check_manifest_coverage(found):
     errors = []
     try:
@@ -214,6 +232,7 @@ def main(argv):
         check_em_dashes()
         + check_raw_colours()
         + article_errors
+        + check_heading_order(found)
         + check_manifest_coverage(found)
         + built_errors
         + registry_errors
