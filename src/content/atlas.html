@@ -7,7 +7,7 @@
             </div>
             <div class="two-col">
               <div class="mini-card box box--md"><span class="tag">THE SOFTWARE YOU OPEN</span><h2 class="sub-title">AI app</h2><p>The software you install and type into is the <b>AI app</b>. This guide says AI app for the software you open.</p></div>
-              <div class="mini-card box box--md"><span class="tag">THE MACHINERY INSIDE</span><h2 class="sub-title">Harness</h2><p>The same thing under a different name. Open the app and the <b>harness</b> is the machinery behind the window: it gathers the context, calls the model, reads the reply, checks permissions, runs the tools, and keeps state. People usually call this system an agent. A terminal interface, a command line and a desktop app are the same harness behind a different front end.</p></div>
+              <div class="mini-card box box--md"><span class="tag">THE MACHINERY INSIDE</span><h2 class="sub-title">Harness</h2><p>The same thing under a different name. Open the app and the <b>harness</b> is the machinery behind the window: it gathers the context, calls the model, reads the reply, checks permissions, runs the tools, and keeps state. People usually call this system an <b>agent</b>. A terminal interface, a command line and a desktop app are the same harness behind a different front end.</p></div>
             </div>
             <div class="route-card">
               <span class="tag">THE ROUTE</span>
@@ -25,7 +25,7 @@
             </tbody></table></div>
             <p class="caption">Each track stands alone. The whole map at the end is the index that ties them together, not a track.</p>
             <div class="callout good"><p><b>The question this guide answers:</b> what has to exist between a request from a person and a useful change in the world?</p></div>
-            <h2>{{Word:interfaces}} places an agent can show up</h2>
+            <h2>Places an agent can show up</h2>
             <p>Each can do the same job. They differ in where you type, where the work runs, and what you review afterwards. None is more an agent than another: an agent is a program that keeps asking, acting and checking, not a kind of window. The data model used later in the guide follows your local copy: in the hosted interfaces above, channel, repository or workspace content is processed on that platform's infrastructure under its terms, not in a folder on your computer.</p>
             <div class="iface-grid">
               <figure class="iface box box--md">
@@ -105,12 +105,14 @@
           </article>
 
 <article data-key="first-run-install" data-tip="Steps through installing one AI app, opening a copy of the folder, and comparing the common options." data-rail="First run: install" data-note="Open a copy of the example folder" data-map="Install one harness" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Install one harness and open a folder" data-subtitle="The first run needs one AI app, one copy of a folder you can lose, and a window that shows both.">
-            <p class="lead">An AI app with a {{ref:harness|harness}} repeatedly calls the {{ref:model|model}} in the cloud. One call may not finish the task. The app sends the result back to the model and continues until the work is done.</p>
-            <div class="diagram cols-4">
-              <div class="diagram-row"><div class="diagram-box"><strong>Ask the model</strong><span>what to do next</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box emphasis"><strong>Act on the answer</strong><span>the app applies it</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box"><strong>Check the result</strong><span>what actually happened</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box"><strong>Ask again</strong><span>until the work is done</span></div></div>
+            <p class="lead">A {{ref:harness|harness}} repeatedly calls the {{ref:model|model}} in the cloud. One call may not finish the task. The harness sends the result back to the model and continues until the work is done.</p>
+            <div class="diagram" data-edges="ask>act,act>check,check>again,check>done,again>ask" data-edge-labels="again>ask:next pass">
+              <div class="diagram-row"><div class="diagram-box" data-node="ask"><strong>Ask the model</strong><span>what to do next</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box emphasis" data-node="act"><strong>Act on the answer</strong><span>the harness applies it</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box" data-node="check"><strong>Check the result</strong><span>what actually happened</span></div></div>
+              <div class="diagram-row diagram-fan"><span class="arrow" aria-hidden="true">↙</span><span class="arrow" aria-hidden="true">↓</span></div>
+              <div class="branch-grid"><div class="branch" data-node="again"><strong>Ask again</strong><span>with the result added, back to the first box</span></div><div class="branch" data-node="done"><strong>Done</strong><span>stop when the work is finished</span></div></div>
             </div>
-            <p>That repeat is the loop.</p>
-            <p>Installing one is the only install step this run asks: one AI app and one copy of the example folder from {{ref:request|your first agent task}}, with a streamlined default setup.</p>
+            <p>That repeat is the loop. The check decides which way it goes: round again, or stop.</p>
+            <p>Following along is optional: install one of the AI apps below (a selection of the most widely used and best documented, not a full list) and open a copy of the example folder from {{ref:request|your first agent task}}. To skip the setup and keep reading, go on to {{ref:model|what a model does}}.</p>
             <p>In this example we use OpenCode: it has a desktop app and a free tier.</p>
             <h2>Which AI app?</h2>
             <p>The names below are the ones whose current docs this guide could check. The list is not exhaustive. They are examples of a kind of thing, not a ranking.</p>
@@ -181,7 +183,7 @@
             <div class="callout good"><p><b>Expected result:</b> the app shows the connected model and accepts one short message without error.</p></div>
           </article>
 
-<article data-key="first-run-verify" data-tip="Walks through one tiny file change, reading its diff, and undoing it to prove the loop works." data-rail="First run: prove it works" data-note="One small change, read and undone" data-map="Prove it works" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Prove the first run with one small change" data-subtitle="Success is a change you can read and reverse, not a convincing reply.">
+<article data-key="first-run-verify" data-tip="Walks through one small change, reading its diff, and undoing it to prove the setup works." data-rail="First run: check it works" data-note="One small change, read and undone" data-map="Prove it works" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Check the setup with one small change" data-subtitle="Success is a change you can read and reverse, not a convincing reply.">
             <p class="lead">Three steps are done. One box is empty.</p>
             <div class="steps">
               <div class="step-row box box--md"><span class="tick tick--done" aria-hidden="true"></span><div><p>One AI app is installed.</p></div></div>
@@ -318,7 +320,7 @@
             <div class="three-col">
               <div class="mini-card box box--md"><span class="tag">LEGAL ANSWERS</span><h3>A fixed label set</h3><div class="pill-row"><span class="pill box box--pill active">INVOICE</span><span class="pill box box--pill active">RECEIPT</span><span class="pill box box--pill active">IMAGE</span><span class="pill box box--pill active">DOCUMENT</span><span class="pill box box--pill active">SPREADSHEET</span><span class="pill box box--pill fallback">REVIEW</span></div><p>These are the only answers the classifier may return. A reply outside the list is invalid.</p></div>
               <div class="mini-card box box--md"><span class="tag">FALLBACK STATE</span><h3>Thrown back for review</h3><p>If the model cannot determine a category, it throws the file back with <span class="pill box box--pill fallback inline">REVIEW</span>. The default you configured decides what happens next: manual review, or the main model reviews it. The app does not force a guess.</p></div>
-              <div class="mini-card box box--md"><span class="tag">CONFIDENCE</span><h3>High confidence proceeds</h3><p>Classifier models often return a confidence level with the label. High confidence can start the next step. Low confidence prompts more questions, asks the model again, or sends the file to <span class="pill box box--pill fallback inline">REVIEW</span>.</p></div>
+              <div class="mini-card box box--md"><span class="tag">CONFIDENCE</span><h3>High confidence proceeds</h3><p>Classifier models often return a confidence level with the label. High confidence can start the next step. Low confidence prompts more questions, asks the model again, or sends the file to <span class="pill box box--pill fallback inline">REVIEW</span>.</p><div class="pill-row"><span class="pill box box--pill active">INVOICE 0.94</span><span class="pill box box--pill active">DOCUMENT 0.41</span></div><p class="caption">A clear invoice scored 0.94 and proceeds. A scan scored 0.41 and asks again.</p></div>
             </div>
             <p>The {{ref:harness|harness}} can then route each result through ordinary application code. A fixed set of labels makes the response easier to validate and use.</p>
             <div class="callout warning"><p><b>A constrained answer is not a guaranteed correct answer.</b> The model can still choose the wrong category. Confidence scores can help prioritize review, but they are not proof. Keep ambiguous files in a {{ref:review|review}} queue rather than forcing a guess.</p></div>
@@ -509,8 +511,7 @@
 
 <article data-key="delegation" data-tip="Delegation is handing part of a task to separate workers: a subagent has its own context, tools and model, and a swarm is several of them working at once." data-rail="Delegation and swarms" data-note="When multiple workers help" class="slide" data-kicker="UNDERSTAND · ORCHESTRATION" data-title="There are several ways to split the work" data-subtitle="Every school splits the same job on the same terms: one owner of the result, and a coordination cost that comes with it.">
             <p class="lead">Delegation is one idea with several working styles: one {{ref:model|model}} splits work it could not finish alone. Each borrows a shape from human work (a helper, a lead, a team, a crew, an org chart), and each pays for its strengths in tokens, waiting time and {{ref:review|review}}.</p>
-            <p>We recommend the first school, Subagents, as a starting point. That is a preference, not a finding. The tabs below describe the others as their users do, so you can pick the shape that fits how your work splits.</p>
-            <p>Product details come from each vendor's own documentation unless a study is named. Vendor documentation is a first-party claim, not independent evidence.</p>
+            <p>This guide calls these shapes <b>schools</b>: the ways people split this work today, not a full list of what is possible.</p>
             <div class="diagram" data-edges="coordinator>wa,coordinator>wb,coordinator>wc,wa>integrate,wb>integrate,wc>integrate">
               <div class="diagram-row solo"><div class="diagram-box emphasis" data-node="coordinator"><strong>Coordinator</strong><span>Owns the overall task and graph</span></div></div>
               <div class="diagram-row diagram-fan"><span class="arrow" aria-hidden="true">↙</span><span class="arrow" aria-hidden="true">↓</span><span class="arrow" aria-hidden="true">↘</span></div>
@@ -519,7 +520,6 @@
               <div class="diagram-row solo"><div class="diagram-box" data-node="integrate"><strong>Coordinator integrates</strong><span>Checks results and dependencies</span></div></div>
             </div>
             <h2>The schools side by side</h2>
-            <p class="caption school-prefer">Where this guide starts: Subagents. One workable default, not the answer.</p>
             <div class="table-wrap table-wrap--stack"><table>
               <thead><tr><th>School</th><th>Best when</th><th>Main cost</th></tr></thead>
               <tbody>
@@ -530,6 +530,8 @@
                 <tr><td data-label="School">Org charts and SOPs</td><td data-label="Best when">Auditable, human-legible responsibility.</td><td data-label="Main cost">Role-play adds little over a plain subagent. Titles can be mostly cosmetic.</td></tr>
               </tbody>
             </table></div>
+            <p>We recommend the first school, Subagents, as a starting point. That is a preference, not a finding. The tabs below describe the others as their users do, so you can pick the shape that fits how your work splits.</p>
+            <p class="caption school-prefer">Where this guide starts: Subagents. One workable default, not the answer.</p>
             <p>Worktree fan-out is not a school. It is a method for allocating a working directory to each worker, and it can be used inside any school above. {{ref:worktrees|Its own slide}} covers it.</p>
             <h2>What every school needs</h2>
             <ul class="plain-list">
@@ -537,6 +539,7 @@
               <li><b>Relevant {{ref:context|context}} and {{ref:tools|tools}}, not the whole project.</b> A worker in the same {{ref:harness|harness}} starts with no history.</li>
               <li><b>One owner of the final state, with {{ref:review|review}} before integration.</b> Parallel editors need separate files or {{ref:worktrees|worktrees}}.</li>
             </ul>
+            <p>Product details come from each vendor's own documentation unless a study is named. Vendor documentation is a first-party claim, not independent evidence.</p>
             <h2>Inside each school</h2>
             <div data-schools-mount>
               <p class="caption">Detailed entries, examples and sources appear here when the script runs.</p>
@@ -544,8 +547,8 @@
             <p class="caption">Every school gets the same fields, the same space and its strongest case, benefit before cost. The preferred school is marked once. It is not weighted in the comparison.</p>
           </article>
 
-<article data-key="model-capability" data-tip="Questions headline benchmark scores and describes a method of measuring the cost of a completed task on your own work." data-rail="Judging what a model can do" data-note="Context, benchmarks, cost per task" class="slide" data-kicker="UNDERSTAND · MODEL CAPABILITY" data-title="Judge a model by the cost of a finished task" data-subtitle="A headline score is a starting point. Your own task decides whether a model is good enough.">
-            <p class="lead">Every provider advertises a strongest model. The useful question is narrower: what does one finished task cost, at the quality your work needs?</p>
+<article data-key="model-capability" data-tip="Questions headline benchmark scores and describes a method of measuring the cost of a completed task on your own work." data-rail="Judging what a model can do" data-note="Context, benchmarks, cost per task" class="slide" data-kicker="UNDERSTAND · MODEL CAPABILITY" data-title="How to judge what a model can do" data-subtitle="A headline score is a starting point. Your own task decides whether a model is good enough.">
+            <p class="lead">Every provider advertises a strongest model. A headline score is easy to compare and hard to translate into your own work. The question that matters is what a model is good enough for, on the tasks you actually have.</p>
             <h2>The window you can really use</h2>
             <p>An advertised {{ref:context|context window}} is a ceiling, not a guarantee. In several public evaluations accuracy falls as the input grows, even on simple tasks, and further when the input carries irrelevant material.</p>
             <p>One 2025 paper calls the usable span the <span class="kw">effective context window</span>, which can fall far below the advertised maximum (<a href="https://doi.org/10.48550/arxiv.2509.21361" target="_blank" rel="noopener">Maximum Effective Context Window</a>). Treat the usable window as smaller than the headline and split long work.</p>
@@ -563,8 +566,8 @@
                 <div class="switch-cell"><span class="switch-cell-label">BENCHMARK</span><p>A standard test set run against many models. A benchmark can rule a model out. Only your own task can rule one in.</p></div>
               </div>
             </div>
-            <h2>The method: cost per completed task</h2>
-            <p>Count what a finished task costs, not what one call costs. A cheap model that needs three tries, or a strong review step, can cost more than a mid-priced one that works first time. Too expensive is no good, and not good enough is no good either. Most apps show what a run cost. If yours does not, multiply the calls by the per-call price.</p>
+            <h2>One strong indicator: cost per completed task</h2>
+            <p>Cost is not everyone's main concern, but when it is, this is the clearest signal. Count what a finished task costs, not what one call costs. A cheap model that needs three tries, or a strong review step, can cost more than a mid-priced one that works first time. Too expensive is no good, and not good enough is no good either. Most apps show what a run cost. If yours does not, multiply the calls by the per-call price.</p>
             <ul class="plain-list">
               <li><b>Start in the middle.</b> Pick a mid-priced model, not the cheapest or the top.</li>
               <li><b>Run your own task.</b> Use a few real examples and record pass or fail and the spend.</li>
@@ -628,8 +631,8 @@
             <p>For endpoints, <button class="button button--accent" type="button" data-go="{{num:providers}}">Open {{slide:providers}}</button>. For the cost of holding them, <button class="button button--accent" type="button" data-go="{{num:subscription-economics}}">Open {{slide:subscription-economics}}</button>.</p>
           </article>
 
-<article data-key="subscription-economics" data-tip="A subscription is a recurring fee for an AI product with usage limits, and it is not a worker. More subscriptions do not add more workers." data-rail="Paying for agents" data-note="Five arrangements and their real costs" class="slide" data-kicker="UNDERSTAND · ROUTING AND ECONOMICS" data-title="More subscriptions are not more workers" data-subtitle="Count the products you pay for separately from the work your system can coordinate.">
-            <p class="lead">The number of AI products you pay for is not the same quantity as the number of workers your system can coordinate. This slide compares the arrangements people actually assemble, and the costs that do not appear on the bill.</p>
+<article data-key="subscription-economics" data-tip="A subscription is a recurring fee for an AI product with usage limits. It pays for one harness and its allowance, not for a worker." data-rail="Paying for agents" data-note="Five arrangements and their real costs" class="slide" data-kicker="UNDERSTAND · ROUTING AND ECONOMICS" data-title="What a subscription buys" data-subtitle="Count the products you pay for separately from the work your system can coordinate.">
+            <p class="lead">People assemble AI setups in a few recurring ways. This slide sets out the arrangements people actually use, and the costs that do not appear on the bill.</p>
             <h2>Five arrangements</h2>
             <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Arrangement</th><th>What you are buying</th><th>The trade</th></tr></thead><tbody>
               <tr><td data-label="Arrangement">Several isolated agent subscriptions</td><td data-label="What you are buying">Separate products, each with its own agent and login</td><td data-label="The trade">Each works alone. You move context between them by hand</td></tr>
@@ -638,6 +641,8 @@
               <tr><td data-label="Arrangement">Pay-per-use API access</td><td data-label="What you are buying">Metered calls, no flat fee</td><td data-label="The trade">No unused allowance. Cost follows retries and repeated context</td></tr>
               <tr><td data-label="Arrangement">A hybrid</td><td data-label="What you are buying">Subscription for interactive work, metered access for automation</td><td data-label="The trade">Fits different work. Two bills and two data policies to track</td></tr>
             </tbody></table></div>
+            <h2>What a subscription is</h2>
+            <p>A subscription is a recurring fee for one AI product: the app or harness, plus the allowance behind it. You are subscribing to the agent, the harness, and not to a worker. One subscription runs one harness with one allowance. Agent swarms, parallel work or delegation need more than one allowance: a second subscription, a second provider, or metered API access. Each of those is an arrangement in the table above.</p>
             <h2>What actually costs more</h2>
             <ul class="plain-list">
               <li><b>Context duplication:</b> each worker and each product needs its own copy of the instructions and files that matter.</li>
