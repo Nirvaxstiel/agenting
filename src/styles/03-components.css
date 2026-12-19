@@ -28,6 +28,7 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .callout.good { border-color: var(--good-border); border-left-color: var(--good-line); background: var(--good-soft); }
 .callout.good p { color: var(--good-ink); }
 .callout.good b { color: var(--good-ink-deep); }
+.callout.good h3 { color: var(--good-ink-deep); }
 /* The consequential boundary: a forbidden-action card takes the danger fill and
    bar; its permitted twin takes only the good bar, so red stays the scarce
    signal and the pair reads as a boundary, not decoration. */
