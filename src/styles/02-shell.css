@@ -96,24 +96,7 @@
    the only scroll container of the centre pane, so its overlay thumb is drawn
    inside the card's own square border. */
 .deck-column { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: visible; }
-.casebar { flex: none; margin-bottom: var(--s5); padding: var(--s5) var(--s5) var(--s4); }
-.casebar-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s5); }
-.case-title { display: flex; align-items: center; gap: var(--s3); min-width: 0; }
-.case-title strong { font-size: var(--fs-md); white-space: nowrap; }
-.case-title span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.case-status { flex: none; color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wider); text-shadow: var(--shadow-label); text-transform: uppercase; }
-.phase-current { display: none; }
-.phase-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: var(--s1); margin-top: var(--s4); }
-.phase-step { display: grid; gap: var(--s1); padding: 0; }
-.phase-line { height: 4px; border-radius: var(--r-pill); background: var(--line); }
-.phase-step.active .phase-line, .phase-step.done .phase-line { background: var(--accent); }
-/* Amber status marker on the current phase: the bar and its label take the
-   amber marker pair, and a small square sits before the label. Done phases
-   stay in the accent family. */
-.phase-step.active .phase-line { background: var(--marker); }
-.phase-step span:last-child { color: var(--ink-5); font-size: var(--fs-xs); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wider); text-shadow: var(--shadow-label); text-transform: uppercase; }
-.phase-step.active span:last-child { color: var(--marker-ink); }
-.phase-step.active span:last-child::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: .3rem; background: var(--marker); vertical-align: .04em; }
+.casebar { flex: none; display: flex; align-items: center; gap: var(--s5); margin-bottom: var(--s5); padding: var(--s3) var(--s5); }
 .deck-card { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; overflow-anchor: none; }
 .deck-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* Double rule under the head: the 50px geometric bar band (--rule-bars: a 10px
@@ -130,33 +113,26 @@
 .kicker-group { color: var(--ink-1); font-weight: var(--weight-heavy); background: var(--nav-tint); border-bottom: 2px solid var(--accent); padding: .1em .5em .16em; letter-spacing: var(--tracking-wide); text-shadow: none; }
 .slide-count, .loop-demo-head span { color: var(--ink-4); font: var(--weight-bold) var(--fs-xs) var(--mono); }
 .slide-count { letter-spacing: var(--tracking-wider); text-shadow: var(--shadow-label); text-transform: uppercase; }
-/* Profile control in the case bar: one chip showing the stored profile or
-   the active path, with the reset and the lane list in its panel. Works from
-   any slide; the numbers in the slide head stay as pagination. */
-.casebar-right { display: flex; align-items: center; gap: var(--s4); flex: 0 0 auto; max-width: 100%; }
-.profile-menu { position: relative; flex: 0 1 auto; min-width: 0; }
+/* Route bar: the profile chip and the per-profile breadcrumb. The panel reuses
+   the search row component and the palette card surface; works from any slide. */
+.profile-menu { position: relative; flex: none; min-width: 0; max-width: 100%; }
 .profile-menu > summary { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; color: var(--ink-3); font-size: var(--fs-xs); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wide); list-style: none; }
 .profile-menu > summary::-webkit-details-marker { display: none; }
 .profile-menu > summary::after { content: " ▾"; color: var(--accent); }
 .profile-menu[open] > summary { color: var(--accent-dark); }
 .profile-menu > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.profile-panel { position: absolute; z-index: 25; top: calc(100% + var(--s2)); right: 0; display: grid; gap: var(--s2); width: min(24rem, calc(100vw - 3rem)); max-height: 60vh; overflow: auto; padding: var(--s2); border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); box-shadow: var(--shadow-pop); }
-.profile-now { display: grid; gap: var(--s1); justify-items: start; padding: var(--s2) var(--s3); border: 1px solid var(--select-line); border-left: 3px solid var(--accent); border-radius: var(--r-sm); background: var(--select); }
-.profile-now strong { color: var(--ink-1); font-size: var(--fs-sm); font-weight: var(--weight-bold); }
-.profile-now span { color: var(--ink-3); font-size: var(--fs-xs); }
-.profile-reset { margin-top: var(--s1); padding: var(--s1) var(--s3); font-size: var(--fs-xs); font-weight: var(--weight-bold); }
-.profile-lanes-title { color: var(--ink-4); font-size: var(--fs-xs); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
-.profile-lanes { display: grid; gap: var(--s1); }
-.profile-lane { display: block; width: 100%; padding: var(--s2) var(--s3); border: 1px solid transparent; border-radius: var(--r-sm); background: transparent; color: var(--ink-1); font-size: var(--fs-sm); font-weight: var(--weight-semibold); text-align: left; cursor: pointer; }
-.profile-lane:hover { background: var(--hover); }
-.profile-lane[aria-current="true"] { border-color: var(--select-line); background: var(--select); }
-.profile-lane:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.profile-panel { position: absolute; z-index: 25; top: calc(100% + var(--s2)); left: 0; display: grid; gap: var(--s1); width: min(26rem, calc(100vw - 3rem)); max-height: 60vh; overflow: auto; padding: var(--s3); border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); box-shadow: var(--shadow-card), var(--shadow-pop); }
+.profile-panel:focus { outline: none; }
+.profile-panel .cmdk-hit { margin: 0; }
+.profile-panel .cmdk-hit:hover { background: var(--hover); }
+.profile-panel .cmdk-hit[aria-selected="true"], .profile-panel .cmdk-hit[aria-selected="true"]:hover { border-color: var(--select-line); background: var(--select); }
+.route-crumbs { display: flex; align-items: center; gap: var(--s1); flex: 1 1 0; min-width: 0; overflow-x: auto; white-space: nowrap; overscroll-behavior-x: contain; }
+.route-crumb { flex: none; padding: var(--s1) var(--s3); border: 2px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--ink-3); font-size: var(--fs-xs); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wide); line-height: 1.6; white-space: nowrap; cursor: pointer; }
+.route-crumb:hover { background: var(--hover); color: var(--ink-1); }
+.route-crumb[aria-current="page"] { border-color: var(--accent-dark); background: var(--accent-dark); color: var(--ink-inverse); }
+.route-crumb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 760px) {
   .slide-meta { flex-wrap: wrap; column-gap: var(--s3); row-gap: var(--s2); }
-  .casebar .casebar-top { flex-wrap: wrap; row-gap: var(--s1); }
-  .casebar .casebar-right { flex: 1 1 100%; flex-wrap: wrap; min-width: 0; }
-  .profile-menu { flex: 1 1 100%; }
-  .profile-panel { position: static; width: 100%; min-width: 0; max-height: 55vh; margin-top: var(--s2); box-shadow: var(--shadow-nested); }
 }
 /* Sentence case stays; the title gets a short underline rule instead of the
    pen's uppercase display face. */

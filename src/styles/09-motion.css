@@ -91,20 +91,6 @@ a[href^="http"]:active, .iface figcaption a[href^="http"]:active {
 .slide.active .callout { animation: callout-in var(--dur-mid) var(--ease) both; animation-delay: var(--delay-callout); }
 .slide.active .callout ~ .callout { animation-delay: calc(var(--delay-callout) * 2); }
 
-/* Case bar: the phase segments fill left to right in sequence as the phase
-   advances. The steps are rebuilt on each slide render, so the animation
-   restarts on the change without any class toggling. */
-.phase-step.done .phase-line, .phase-step.active .phase-line { transform-origin: left center; animation: phase-fill var(--dur-slow) var(--ease) both; }
-.phase-step:nth-child(2) .phase-line { animation-delay: var(--delay-phase); }
-.phase-step:nth-child(3) .phase-line { animation-delay: calc(var(--delay-phase) * 2); }
-.phase-step:nth-child(4) .phase-line { animation-delay: calc(var(--delay-phase) * 3); }
-.phase-step:nth-child(5) .phase-line { animation-delay: calc(var(--delay-phase) * 4); }
-.phase-step:nth-child(6) .phase-line { animation-delay: calc(var(--delay-phase) * 5); }
-@keyframes phase-fill {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
 /* Inspector tabs and palette rows share the selected surface from the tokens;
    their hover wipe and focus ring come from the one interaction model above. */
 .inspector-tab { position: relative; }

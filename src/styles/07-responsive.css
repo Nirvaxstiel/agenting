@@ -37,18 +37,12 @@
       .mobile-nav .mobile-list { max-height: 48vh; overflow: auto; padding: 0 var(--s3) var(--s4); }
       .mobile-nav .nav-item { display: grid; }
       .mobile-nav .mobile-note { margin: 0; padding: var(--s4) var(--s5) var(--s5); border-top: 1px solid var(--line); }
-      /* The track card is one compact row: title and status on the left,
-         current phase on the right, the phase bar full width under them. The
-         steps keep their 44px tap height with the bar centred inside them. */
-      .casebar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--s4); row-gap: var(--s1); margin-bottom: var(--s3); padding: var(--s1) var(--s4); border-top: 0; }
-      .casebar-top { gap: var(--s3); }
-      .case-title span { display: none; }
-      .phase-track { grid-column: 1 / -1; margin-top: 0; }
-      .phase-step { min-height: 44px; align-content: center; }
-      .phase-step span:last-child { display: none; }
-      .phase-current { display: block; grid-area: 1 / 2; margin-top: 0; white-space: nowrap; color: var(--marker-ink); font-size: var(--fs-sm); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
-      .phase-current:empty { display: none; }
-      .phase-current::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: .3rem; background: var(--marker); vertical-align: .04em; }
+      /* The route bar stays one row on a phone: the chip on the left, the
+         breadcrumb scrolling sideways beside it. */
+      .casebar { gap: var(--s3); margin-bottom: var(--s3); padding: var(--s2) var(--s4); border-top: 0; }
+      .profile-menu { flex: none; max-width: 58%; }
+      .profile-panel { width: min(20rem, calc(100vw - 2rem)); max-height: 55vh; }
+      .route-crumbs { flex: 1 1 0; }
       .deck-card { min-height: 600px; }
       .slide-head { padding: var(--s7) var(--s6) var(--s6); }
       .slide-content { padding: var(--s6); }
@@ -101,7 +95,7 @@
       .inspector { margin-top: var(--s5); }
       .inspector-body { max-height: none; }
       .nav-controls { display: none; }
-      .tool-button, .chooser-tab, .control, .phase-step, .inspector-tab, .button--accent, .code-line { min-height: 44px; }
+      .tool-button, .chooser-tab, .control, .inspector-tab, .button--accent, .code-line { min-height: 44px; }
       .tool-button.icon, .chooser-tab { min-width: 44px; }
       /* An invisible hit area around an inline keyword link: the absolutely
          positioned ::after widens the target by 6px a side and leaves the line
