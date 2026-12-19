@@ -25,7 +25,7 @@ window.DECK_GUIDES = {
       },
       {
         "label": "Pick a model",
-        "text": "Open the model picker. Free models need no sign-in to an external service; another provider is added on the command line below, or in Settings then Providers. If the provider asks for a key, paste the key you created on its website."
+        "text": "Open the model picker. Hosted providers usually ask you to sign in or create an account with their service. A local model needs no sign-in. Another provider is added on the command line below, or in Settings then Providers. If the provider asks for a key, paste the key you created on its website."
       },
       {
         "label": "Or use the command line",
@@ -70,7 +70,7 @@ window.DECK_GUIDES = {
       },
       {
         "label": "Check it, then start it in the copy",
-        "text": "Open a new terminal, check the version, then run it inside the copied folder.",
+        "text": "Open a new terminal, check the version, then run it inside the copy.",
         "commands": [["Any", "claude --version"], ["The copy", "claude"]]
       },
       {
@@ -100,7 +100,7 @@ window.DECK_GUIDES = {
       },
       {
         "label": "Sign in and open the copy",
-        "text": "Sign in with GitHub, choose a plan or your own model provider, then connect the copied folder. The app is built on GitHub Copilot CLI, so the app and the terminal share one runtime."
+        "text": "Sign in with GitHub, choose a plan or your own model provider, then connect the copy. The app is built on GitHub Copilot CLI, so the app and the terminal share one runtime."
       },
       {
         "label": "Or use the command line",
@@ -114,7 +114,7 @@ window.DECK_GUIDES = {
       },
       {
         "label": "Start it in the copy and sign in",
-        "text": "Run it inside the copied folder, confirm that you trust the folder, then run `/login` if prompted.",
+        "text": "Run it inside the copy, confirm that you trust the folder, then run `/login` if prompted.",
         "commands": [["The copy", "copilot"]]
       },
       {
@@ -139,7 +139,7 @@ window.DECK_GUIDES = {
       },
       {
         "label": "Open the copy and sign in",
-        "text": "Open the copied folder in the app. The first run offers `Sign in with ChatGPT` or another sign-in method; an API key needs extra setup."
+        "text": "Open the copy in the app. The first run offers `Sign in with ChatGPT` or another sign-in method; an API key needs extra setup."
       },
       {
         "label": "Or use the command line",
@@ -153,7 +153,7 @@ window.DECK_GUIDES = {
       },
       {
         "label": "Run it in the copy and sign in",
-        "text": "Start it inside the copied folder. The first run offers `Sign in with ChatGPT` or another sign-in method; an API key needs extra setup.",
+        "text": "Start it inside the copy. The first run offers `Sign in with ChatGPT` or another sign-in method; an API key needs extra setup.",
         "commands": [["The copy", "codex"]]
       },
       {
@@ -183,7 +183,7 @@ window.DECK_GUIDES = {
       },
       {
         "label": "Open the app",
-        "text": "Open the desktop app and pick the copied folder. A browser workspace shows the same agent and is opened from the command line below."
+        "text": "Open the desktop app and pick the copy. A browser workspace shows the same agent and is opened from the command line below."
       },
       {
         "label": "Or use the command line",
