@@ -1,0 +1,28 @@
+# Line endings: LF in the repository for every text file, and LF on checkout
+# on every machine. core.autocrlf is then irrelevant.
+* text=auto eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+
+# Source and docs are text.
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.svg text eol=lf
+
+# Binary assets stay byte-exact and are never diffed as text.
+*.png binary
+*.webp binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff2 binary
+*.woff binary
+*.zip binary
