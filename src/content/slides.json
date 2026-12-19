@@ -45,5 +45,67 @@
         { "name": "Closing", "slides": ["whole-map"] }
       ]
     }
+  ],
+  "paths": [
+    {
+      "id": "whole",
+      "name": "The whole guide",
+      "sentence": "Everything, in the guide order.",
+      "all": true
+    },
+    {
+      "id": "route",
+      "name": "The route",
+      "sentence": "One folder, from request to verified result.",
+      "keys": ["intro", "request", "first-run-install", "first-run-access", "first-run-verify", "first-run-settings"]
+    },
+    {
+      "id": "words",
+      "name": "What is an agent?",
+      "sentence": "Plain words first; the vocabulary next.",
+      "keys": ["model", "harness", "tools"]
+    },
+    {
+      "id": "cost",
+      "name": "What do I buy, and what does it cost?",
+      "sentence": "What you actually choose and pay for.",
+      "keys": ["subscription-economics", "providers", "convenience-cost", "starting-point"]
+    },
+    {
+      "id": "safe",
+      "name": "Is it safe?",
+      "sentence": "What leaves the machine, what may run, what it costs.",
+      "keys": ["data-edges", "where-text-goes", "safeguards", "review"]
+    },
+    {
+      "id": "setup",
+      "name": "How do I set one up?",
+      "sentence": "Install, connect, verify, set the switches.",
+      "keys": ["first-run-install", "first-run-access", "first-run-verify", "first-run-settings"]
+    },
+    {
+      "id": "one-job",
+      "name": "How do I use one? I have one job.",
+      "sentence": "Give it a folder task and follow the work.",
+      "keys": ["request", "inspect", "classify", "plan", "review", "execute"]
+    },
+    {
+      "id": "demo-gap",
+      "name": "Why did the demo work and mine did not?",
+      "sentence": "The normal path has interruptions.",
+      "keys": ["obstacles", "context", "capabilities", "protocol"]
+    },
+    {
+      "id": "local",
+      "name": "I do not want my data in the cloud.",
+      "sentence": "What stays local and what a local model can run.",
+      "keys": ["what-model-is", "weights", "quantization", "size", "run-local"]
+    },
+    {
+      "id": "weeds",
+      "name": "What is a model, really?",
+      "sentence": "Weights, matrices, quantization, size.",
+      "keys": ["what-model-is", "weights", "matmul", "quantization", "size"]
+    }
   ]
 }

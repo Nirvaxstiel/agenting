@@ -405,6 +405,62 @@ def track_note(track, indexes, counts, field="note"):
     return resolve_text(note, indexes, counts, f"slides.json track '{track['id']}'")
 
 
+def load_paths(order):
+    try:
+        manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise BuildError(f"slides.json is not valid JSON: {exc}")
+    raw_paths = manifest.get("paths")
+    if not isinstance(raw_paths, list) or not raw_paths:
+        raise BuildError("slides.json: 'paths' must be a non-empty list")
+    indexes = {key: i for i, (key, _, _) in enumerate(order)}
+    all_keys = [key for key, _, _ in order]
+    paths = []
+    seen_ids = set()
+    for raw in raw_paths:
+        if not isinstance(raw, dict):
+            raise BuildError("slides.json: each path must be an object")
+        path_id = raw.get("id")
+        if not isinstance(path_id, str) or not path_id.strip():
+            raise BuildError("slides.json: every path needs an id")
+        if path_id in seen_ids:
+            raise BuildError(f"slides.json: duplicate path id '{path_id}'")
+        seen_ids.add(path_id)
+        for field in ("name", "sentence"):
+            if not isinstance(raw.get(field), str) or not raw.get(field).strip():
+                raise BuildError(f"slides.json: path '{path_id}' needs a {field}")
+        if raw.get("all"):
+            if "keys" in raw:
+                raise BuildError(f"slides.json: path '{path_id}' takes all or keys, not both")
+            if path_id != "whole":
+                raise BuildError(f"slides.json: path '{path_id}' cannot use all; only 'whole' covers every slide")
+            keys = all_keys
+        else:
+            keys = raw.get("keys")
+            if not isinstance(keys, list) or not keys:
+                raise BuildError(f"slides.json: path '{path_id}' needs a non-empty keys list")
+            if len(set(keys)) != len(keys):
+                raise BuildError(f"slides.json: path '{path_id}' repeats a key")
+            for key in keys:
+                if not isinstance(key, str) or key not in indexes:
+                    raise BuildError(f"slides.json: path '{path_id}' names unknown slide key '{key}'")
+        if path_id == "whole" and keys != all_keys:
+            raise BuildError("slides.json: path 'whole' must include every slide in manifest order")
+        paths.append({
+            "id": path_id,
+            "name": raw["name"],
+            "sentence": raw["sentence"],
+            "items": [indexes[key] for key in keys],
+        })
+    if "whole" not in seen_ids:
+        raise BuildError("slides.json: paths must include the default path 'whole'")
+    return paths
+
+
+def paths_js(paths):
+    return "window.DECK_PATHS = " + json.dumps(paths, ensure_ascii=False, indent=2) + ";"
+
+
 def nav_js(tracks, labels, indexes, counts):
     track_entries = []
     for track_index, track in enumerate(tracks):
@@ -645,6 +701,7 @@ def main():
     load_schools()
     counts = build_counts(base_counts, tracks, order, articles, guides, switches)
     labels = load_labels(articles, indexes, counts)
+    paths = load_paths(order)
 
     slides_html = []
     refs_by_slide = {}
@@ -677,7 +734,8 @@ def main():
     refs_js.append("};")
     refs_block = (
         "<script>\n" + "\n".join(refs_js) + "\n"
-        + nav_js(tracks, labels, indexes, counts) + "\n</script>"
+        + nav_js(tracks, labels, indexes, counts) + "\n"
+        + paths_js(paths) + "\n</script>"
     )
 
     source_html = read_source("index.html")
