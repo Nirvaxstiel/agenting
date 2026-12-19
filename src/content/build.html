@@ -12,8 +12,8 @@ while STATE["step"] < 10:                          # a limit, so it can stop
     save_state(STATE)                              # 6. state that survives a restart
     STATE["step"] += 1</pre></div>
   <p>The loop asks, reads the proposal, checks it against a list of permitted actions, runs one and writes the result back into the state. Then it goes round again, with a limit so that it can stop. Nothing in those lines knows about folders, approvals or memory. Those are layers.</p>
-  <h2>A loop with stored state is a state machine</h2>
-  <p>State is what survives between turns: the messages so far, the plan, what has been done and how the run ends. Because it is written down, the loop can pause for an approval or a restart and resume where it stopped. With named steps and stored state, the loop is a state machine. What makes it intelligent is the model on the other side of the call.</p>
+  <h2>A loop that remembers where it is</h2>
+  <p>State is what survives between turns: the messages so far, the plan, what has been done and how the run ends. Because it is written down, the loop can pause for an approval or a restart and resume where it stopped. A list of steps with a bookmark that remembers which one comes next is the friendly picture. The technical name for it is a state machine. What makes it intelligent is the model on the other side of the call.</p>
   <p>Permission checks, retries, logs, scheduling, memory and model choice are the jobs an operating system does for programs. Some teams describe an agent harness as a small operating system for the model. The comparison is a map of the jobs. The code above is one dictionary and one loop.</p>
   <h2>What a headline calls it, and the layer it is</h2>
   <div class="table-wrap"><table><thead><tr><th>In a headline</th><th>The layer doing the work</th><th>Covered in</th></tr></thead><tbody>
@@ -156,7 +156,7 @@ done</pre></div>
 
 <article data-key="call" data-tip="Shows the request sent to a model endpoint: an address, headers, and a JSON body holding the messages." data-rail="Call a model" data-note="The request and the reply" class="slide" data-kicker="BUILD · THE CALL" data-title="Replace printing text with calling a model" data-subtitle="A model endpoint is a program you send text to and get text back from. The call is a request with a body.">
   <p class="script-ref"><a class="button" href="#slide-{{num:whole-program}}~blk-ask">Lines 8 to 17</a> and <a class="button" href="#slide-{{num:whole-program}}~blk-setup">lines 1 to 5</a> of the whole script</p>
-  <p class="lead">Until now the program produced text itself. Now it sends text somewhere and displays what comes back. That is the whole difference between a script and an AI script.</p>
+  <p class="lead">Until now the program produced text itself. Now it sends text somewhere and displays what comes back. That is the whole difference between a script that prints and a program that calls a model.</p>
   <p>An <b>endpoint</b> is a URL that accepts a request and returns a reply. The request is an HTTP POST (one kind of request that sends data) with three parts: an address, a set of <span class="kw">headers</span> (extra lines such as who is asking), and a body. The body is {{ref:parsing|JSON}}, which is just text arranged as named fields. The reply is also JSON.</p>
   <div class="code" data-lang="python">
     <div class="code-line"><span class="code-text">import json, urllib.request</span><span class="code-note">Two tools from the standard library: one builds and reads JSON, one makes the call.</span></div>
@@ -684,7 +684,7 @@ turn 4   9 messages   the reply says done; the loop stops</pre></div>
     <div class="mini-card box box--md"><span class="tag">ALONE</span><h3>Commit to the main line</h3><p>Alone, committing directly to the main line is normal.</p></div>
     <div class="mini-card box box--md"><span class="tag">WITH OTHERS</span><h3>Review before merging</h3><p>With others, a <span class="kw">pull request</span> puts a branch up for {{ref:review|review}} before merging, and the diff becomes the unit of discussion.</p></div>
   </div>
-  <p>{{ref:worktrees|Feature branches}} isolate unfinished work. An integration branch collects finished branches before the stable line. A pull request is a hosting-service convention layered on branches, not part of version control itself. Git runs locally. A hosting service adds a shared copy, access control and review tools.</p>
+  <p>{{ref:version-control|Feature branches}} isolate unfinished work. An integration branch collects finished branches before the stable line. A pull request is a hosting-service convention layered on branches, not part of version control itself. Git runs locally. A hosting service adds a shared copy, access control and review tools.</p>
   <div class="callout warning"><p><b>Agents make many changes quickly.</b> Commit a checkpoint before an agent starts, not after. The work becomes a diff you can review, a change you can attribute to one run, and a state you can revert to when the result is wrong.</p><p>Observable, attributable, reversible: set this up before the first agent, not later. If you never let the agent write without approval, a commit is optional. If you do, it is the only undo that covers a whole run.</p></div>
 </article>
 
