@@ -31,7 +31,9 @@
   const dom = {
     title: byId('slideTitle'), subtitle: byId('slideSubtitle'), kicker: byId('slideKicker'), count: byId('slideCount'), announce: byId('slideAnnounce'),
     prev: byId('prevBtn'), next: byId('nextBtn'),
-    profileMenu: byId('profileMenu'), profileSummary: byId('profileSummary'), profileSummaryLabel: byId('profileSummaryLabel'), profilePanel: byId('profilePanel'), caseTitle: byId('caseTitle'), caseNote: byId('caseNote'), phaseTrack: byId('phaseTrack'), phaseCurrent: byId('phaseCurrent'),
+    profileMenu: byId('profileMenu'), profileSummary: byId('profileSummary'), profileSummaryLabel: byId('profileSummaryLabel'), profilePanel: byId('profilePanel'), phaseTrack: byId('phaseTrack'), phaseCurrent: byId('phaseCurrent'),
+    casebarNav: document.querySelector('.casebar-top .control-buttons'),
+    stepbar: document.querySelector('.mobile-stepbar'), stepbarSearch: byId('mCmdkOpen'),
     railGroups: byId('railGroups'), mobileList: byId('mobileNavList'), mobileNav: byId('mobileNav'), mobileSummary: byId('mobileNavSummary'),
     related: byId('relatedList'), roadblocks: byId('roadblockList'), roadblockDetail: byId('roadblockDetail'), stateList: byId('stateList'),
   };
@@ -85,12 +87,25 @@
 
   function applyNavState(slideNumber) {
     const state = navState(slideNumber);
-    if (dom.prev) { dom.prev.disabled = state.prevDisabled; dom.prev.textContent = state.prevLabel; }
-    if (dom.next) { dom.next.disabled = state.nextDisabled; dom.next.textContent = state.nextLabel; }
+    if (dom.prev) {
+      dom.prev.disabled = state.prevDisabled;
+      dom.prev.textContent = state.prevLabel;
+      dom.prev.title = `${state.prevLabel === 'Back to the start' ? 'Back to the start' : 'Previous slide'} (←)`;
+    }
+    if (dom.next) {
+      dom.next.disabled = state.nextDisabled;
+      dom.next.textContent = state.nextLabel;
+      dom.next.title = `${state.nextLabel === 'Back to the start' ? 'Back to the start' : (state.nextDisabled ? 'You are at the end' : 'Next slide')} (→)`;
+    }
     document.querySelectorAll('[data-step]').forEach((button) => {
       const delta = Number(button.dataset.step);
-      if (delta < 0) { button.disabled = state.prevDisabled; button.textContent = state.prevLabel; }
-      else { button.disabled = state.nextDisabled; button.textContent = state.nextLabel; }
+      const disabled = delta < 0 ? state.prevDisabled : state.nextDisabled;
+      const label = delta < 0 ? state.prevLabel : state.nextLabel;
+      const shortLabel = label === 'Back to the start' ? '↺ Start' : (delta < 0 ? '← Prev' : (disabled ? 'End' : 'Next →'));
+      button.disabled = disabled;
+      button.setAttribute('aria-label', label);
+      button.title = label;
+      button.textContent = shortLabel;
     });
   }
 
@@ -138,7 +153,7 @@
     const active = pathById(activePath);
     const summaryText = profile ? `Your profile: ${profile.name}` : `Path: ${active ? active.name : 'The whole guide'}`;
     if (dom.profileSummaryLabel) dom.profileSummaryLabel.textContent = summaryText;
-    if (dom.profileSummary) dom.profileSummary.title = summaryText;
+    if (dom.profileSummary) { dom.profileSummary.title = summaryText; dom.profileSummary.setAttribute('aria-label', summaryText); }
     if (!dom.profilePanel) return;
     menuRows = menuRowList();
     dom.profilePanel.replaceChildren();
@@ -289,13 +304,10 @@
     }
   }
 
-  /* The case bar: the track title and note sit on the left and the profile
-     chip on the right; the phase track shows the active path's steps, or the
-     track's own phases when the whole guide is the active path. */
+  /* The case bar's phase track shows the active path's steps, or the track's
+     own phases when the whole guide is the active path. */
   function renderCaseBar(slideNumber) {
     const track = trackConfig(trackOf(slideNumber));
-    if (dom.caseTitle) dom.caseTitle.textContent = track.caseTitle || 'Running example';
-    if (dom.caseNote) dom.caseNote.textContent = track.caseNote || '';
     if (!dom.phaseTrack) return;
     dom.phaseTrack.replaceChildren();
     const path = activePath === 'whole' ? null : pathById(activePath);
@@ -508,7 +520,7 @@
     renderRoadblocks(current);
     renderState(current);
     selectPanel(currentPanel);
-    dom.mobileSummary.textContent = `Your learning route · Slide ${twoDigit(current)}: ${slide.dataset.title}`;
+    dom.mobileSummary.textContent = `Slide ${twoDigit(current)}: ${slide.dataset.title}`;
     if (deckCard) {
       /* Restart the head entrance for any slide: drop the class, force a
          reflow so the browser sees a new state, then re-add it. Reduced
@@ -544,12 +556,29 @@
     window.Route.goTo(target, null);
   }
 
+  /* The profile menu is one details element: it lives in the case bar on wide
+     screens and in the bottom step bar on a phone, so the same panel opens on
+     both without a second list. */
+  const mobileQuery = window.matchMedia('(max-width: 760px)');
+  function placeProfileMenu() {
+    if (!dom.profileMenu) return;
+    if (mobileQuery.matches) {
+      if (dom.stepbar && dom.profileMenu.parentElement !== dom.stepbar) dom.stepbar.insertBefore(dom.profileMenu, dom.stepbarSearch || dom.stepbar.firstChild);
+    } else if (dom.casebarNav && dom.profileMenu.parentElement !== dom.casebarNav) {
+      dom.casebarNav.insertBefore(dom.profileMenu, dom.casebarNav.firstChild);
+    }
+  }
+
   renderNav();
+  placeProfileMenu();
   renderProfileMenu();
   renderCaseBar(current);
   applyNavState(current);
   selectPanel('related');
   document.addEventListener('DOMContentLoaded', () => selectPanel(currentPanel));
+  const onMobileChange = () => { closeProfileMenu(false); placeProfileMenu(); renderProfileMenu(); };
+  if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', onMobileChange);
+  else if (mobileQuery.addListener) mobileQuery.addListener(onMobileChange);
   if (dom.profileMenu) {
     dom.profileMenu.addEventListener('toggle', () => {
       if (!dom.profileMenu.open) return;

@@ -34,10 +34,6 @@
         <a class="brand" href="#slide-{{num:intro}}" aria-label="Your AI Subscription Can Do More, start">
           <img class="brand-mark" src="assets/favicon.svg" alt="" width="29" height="29"><span>Your AI Subscription Can Do More</span>
         </a>
-        <div class="rail-actions">
-          <button class="tool-button search-open" id="cmdkOpen" type="button" data-search-open title="Search every slide, callout, table cell and roadblock (Ctrl K)" aria-keyshortcuts="Control+K Meta+K" aria-label="Search every slide, callout, table cell and roadblock (Ctrl K)"><span class="search-glyph" aria-hidden="true">⌕</span><span class="search-label">Search</span><kbd class="cmdk-key">Ctrl K</kbd></button>
-          <button class="tool-button icon theme-toggle" id="themeToggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-glyph" aria-hidden="true">☀</span></button>
-        </div>
       </div>
       <div class="rail-groups" id="railGroups" data-scroller></div>
     </nav>
@@ -49,13 +45,13 @@
     </div>
 
     <details class="mobile-nav card" id="mobileNav">
-      <summary id="mobileNavSummary" class="row">Your learning route · Slide {{pad:intro}}</summary>
+      <summary id="mobileNavSummary" class="row">Slide {{pad:intro}}</summary>
       <div class="mobile-list" id="mobileNavList"></div>
       <p class="caption mobile-note">Phone note: this guide stacks every diagram into a single column. Some diagrams are too tangled to survive that, so when one reads like a pile of boxes, turn the phone sideways or open the page on a wider screen.</p>
     </details>
 
     <div class="mobile-stepbar card card--bar" role="group" aria-label="Slide navigation and guide tools">
-      <button class="control button" type="button" data-step="-1">← Previous</button>
+      <button class="control button" type="button" data-step="-1">← Prev</button>
       <button class="control primary button" type="button" data-step="1">Next →</button>
       <button class="tool-button icon search-open" id="mCmdkOpen" type="button" data-search-open title="Search every slide, callout, table cell and roadblock (Ctrl K)" aria-keyshortcuts="Control+K Meta+K" aria-label="Search"><span class="search-glyph" aria-hidden="true">⌕</span></button>
       <button class="tool-button icon theme-toggle" id="mThemeToggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-glyph" aria-hidden="true">☀</span></button>
@@ -64,11 +60,18 @@
     <main class="deck-column">
       <div class="casebar card card--bar">
         <div class="casebar-top">
-          <div class="case-title"><strong id="caseTitle">Running example</strong><span id="caseNote"></span></div>
-          <details class="profile-menu" id="profileMenu">
-            <summary id="profileSummary" class="tool-button"><span class="search-label" id="profileSummaryLabel">Path: The whole guide</span><span aria-hidden="true">▾</span></summary>
-            <div class="profile-panel" id="profilePanel" role="listbox" aria-label="Choose a path" tabindex="-1"></div>
-          </details>
+          <div class="rail-actions">
+            <button class="tool-button search-open" id="cmdkOpen" type="button" data-search-open title="Search every slide, callout, table cell and roadblock (Ctrl K)" aria-keyshortcuts="Control+K Meta+K" aria-label="Search every slide, callout, table cell and roadblock (Ctrl K)"><span class="search-glyph" aria-hidden="true">⌕</span><span class="search-label">Search</span><kbd class="cmdk-key">Ctrl K</kbd></button>
+            <button class="tool-button icon theme-toggle" id="themeToggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-glyph" aria-hidden="true">☀</span></button>
+          </div>
+          <div class="control-buttons">
+            <details class="profile-menu" id="profileMenu">
+              <summary id="profileSummary" class="tool-button"><span class="search-label" id="profileSummaryLabel">Path: The whole guide</span><span aria-hidden="true">▾</span></summary>
+              <div class="profile-panel" id="profilePanel" role="listbox" aria-label="Choose a path" tabindex="-1"></div>
+            </details>
+            <button class="control button" id="prevBtn" type="button" aria-keyshortcuts="ArrowLeft" title="Previous slide (←)">← Previous</button>
+            <button class="control primary button" id="nextBtn" type="button" aria-keyshortcuts="ArrowRight" title="Next slide (→)">Next →</button>
+          </div>
         </div>
         <div class="phase-current" id="phaseCurrent"></div>
         <div class="phase-track" id="phaseTrack"></div>
@@ -86,10 +89,6 @@
           <!--@slides-->
         </div>
 
-        <footer class="nav-controls">
-          <span class="caption">Use ← and → to move between slides, or Home and End for the first and last. Open a folder in the left rail to jump to a topic. <kbd class="cmdk-key">Ctrl K</kbd> searches every track.</span>
-          <div class="control-buttons"><button class="control button" id="prevBtn" type="button">← Previous</button><button class="control primary button" id="nextBtn" type="button">Next →</button></div>
-        </footer>
       </section>
     </main>
 
@@ -131,6 +130,7 @@
         <span><kbd>↑</kbd><kbd>↓</kbd> move</span>
         <span><kbd>Enter</kbd> jump</span>
         <span><kbd class="cmdk-key">Ctrl K</kbd> toggle</span>
+        <span><kbd>←</kbd><kbd>→</kbd> move slides</span>
         <span><kbd>Alt</kbd><kbd>←</kbd><kbd>→</kbd> back / forward through your trail</span>
       </div>
     </div>

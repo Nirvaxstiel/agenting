@@ -97,10 +97,8 @@
    inside the card's own square border. */
 .deck-column { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: visible; }
 .casebar { flex: none; margin-bottom: var(--s5); padding: var(--s5) var(--s5) var(--s4); }
-.casebar-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s5); }
-.case-title { display: flex; align-items: center; gap: var(--s3); min-width: 0; }
-.case-title strong { font-size: var(--fs-md); white-space: nowrap; }
-.case-title span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.casebar-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3) var(--s5); }
+.casebar-top .control-buttons { align-items: center; flex: 0 1 auto; min-width: 0; }
 .deck-card { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; overflow-anchor: none; }
 .deck-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* Double rule under the head: the 50px geometric bar band (--rule-bars: a 10px
@@ -117,8 +115,8 @@
 .kicker-group { color: var(--ink-1); font-weight: var(--weight-heavy); background: var(--nav-tint); border-bottom: 2px solid var(--accent); padding: .1em .5em .16em; letter-spacing: var(--tracking-wide); text-shadow: none; }
 .slide-count, .loop-demo-head span { color: var(--ink-4); font: var(--weight-bold) var(--fs-xs) var(--mono); }
 .slide-count { letter-spacing: var(--tracking-wider); text-shadow: var(--shadow-label); text-transform: uppercase; }
-/* Route bar: the profile chip and the per-profile breadcrumb. The panel reuses
-   the search row component and the palette card surface; works from any slide. */
+/* Route bar: the profile chip and the profile panel. The panel reuses the
+   search row component and the palette card surface; works from any slide. */
 .profile-menu { position: relative; flex: 0 1 auto; min-width: 0; max-width: 100%; }
 .profile-menu > summary { gap: var(--s2); max-width: 100%; list-style: none; }
 .profile-menu > summary::-webkit-details-marker { display: none; }
@@ -177,11 +175,6 @@
 .slide-content .diagram-box strong, .slide-content .branch strong { color: var(--ink-1); }
 .slide-content li::marker { color: var(--accent); }
 .slide-content p { color: var(--ink-3); font-size: var(--fs-base); }
-.nav-controls { position: sticky; bottom: 0; z-index: 15; display: flex; justify-content: space-between; align-items: center; gap: var(--s5); padding: var(--s5) var(--s6); border-top: 1px solid var(--line); background-color: var(--surface-sunken);
-  background-image: linear-gradient(var(--reg-mark), var(--reg-mark)), linear-gradient(var(--reg-mark), var(--reg-mark)), linear-gradient(var(--reg-mark), var(--reg-mark)), linear-gradient(var(--reg-mark), var(--reg-mark));
-  background-repeat: no-repeat;
-  background-size: 10px 1px, 1px 10px, 10px 1px, 1px 10px;
-  background-position: left bottom, left bottom, right bottom, right bottom; }
 .control-buttons { display: flex; flex: none; gap: var(--s3); }
 .control { min-height: 38px; padding: var(--s3) var(--s5); color: var(--ink-1); font-size: var(--fs-md); font-weight: var(--weight-bold); white-space: nowrap; box-shadow: var(--shadow-hard); }
 .control.primary { border-color: var(--accent-dark); background: var(--accent-dark); color: var(--ink-inverse); }
