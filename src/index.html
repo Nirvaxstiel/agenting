@@ -63,12 +63,15 @@
 
     <main class="deck-column">
       <div class="casebar card card--bar">
-        <details class="profile-menu" id="profileMenu">
-          <summary id="profileSummary" class="tool-button"><span class="search-label" id="profileSummaryLabel">Path: The whole guide</span><span aria-hidden="true">▾</span></summary>
-          <div class="profile-panel" id="profilePanel" role="listbox" aria-label="Choose a path" tabindex="-1"></div>
-        </details>
+        <div class="casebar-top">
+          <div class="case-title"><strong id="caseTitle">Running example</strong><span id="caseNote"></span></div>
+          <details class="profile-menu" id="profileMenu">
+            <summary id="profileSummary" class="tool-button"><span class="search-label" id="profileSummaryLabel">Path: The whole guide</span><span aria-hidden="true">▾</span></summary>
+            <div class="profile-panel" id="profilePanel" role="listbox" aria-label="Choose a path" tabindex="-1"></div>
+          </details>
+        </div>
         <div class="phase-current" id="phaseCurrent"></div>
-        <nav class="phase-track" id="routeCrumbs" aria-label="Your route"></nav>
+        <div class="phase-track" id="phaseTrack"></div>
       </div>
 
       <section class="deck-card card card--scroll" id="deckCard" tabindex="-1" data-scroller aria-label="Slide">

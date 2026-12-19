@@ -96,7 +96,11 @@
    the only scroll container of the centre pane, so its overlay thumb is drawn
    inside the card's own square border. */
 .deck-column { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: visible; }
-.casebar { flex: none; display: grid; grid-template-columns: minmax(0,auto) minmax(0,1fr); align-items: center; gap: var(--s5); margin-bottom: var(--s5); padding: var(--s3) var(--s5); }
+.casebar { flex: none; margin-bottom: var(--s5); padding: var(--s5) var(--s5) var(--s4); }
+.casebar-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s5); }
+.case-title { display: flex; align-items: center; gap: var(--s3); min-width: 0; }
+.case-title strong { font-size: var(--fs-md); white-space: nowrap; }
+.case-title span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .deck-card { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; overflow-anchor: none; }
 .deck-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* Double rule under the head: the 50px geometric bar band (--rule-bars: a 10px
@@ -115,18 +119,18 @@
 .slide-count { letter-spacing: var(--tracking-wider); text-shadow: var(--shadow-label); text-transform: uppercase; }
 /* Route bar: the profile chip and the per-profile breadcrumb. The panel reuses
    the search row component and the palette card surface; works from any slide. */
-.profile-menu { position: relative; min-width: 0; max-width: 100%; }
+.profile-menu { position: relative; flex: 0 1 auto; min-width: 0; max-width: 100%; }
 .profile-menu > summary { gap: var(--s2); max-width: 100%; list-style: none; }
 .profile-menu > summary::-webkit-details-marker { display: none; }
 .profile-menu > summary > span:last-child { flex: none; color: var(--accent); font-size: var(--fs-xs); line-height: 1; }
 .profile-menu[open] > summary { border-color: var(--accent); color: var(--accent-dark); }
 .profile-menu > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.profile-panel { position: absolute; z-index: 25; top: calc(100% + var(--s2)); left: 0; display: grid; gap: var(--s1); width: min(26rem, calc(100vw - 3rem)); max-height: 60vh; overflow: auto; padding: var(--s3); border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); box-shadow: var(--shadow-card), var(--shadow-pop); }
+.profile-panel { position: absolute; z-index: 25; top: calc(100% + var(--s2)); right: 0; display: grid; gap: var(--s1); width: min(26rem, calc(100vw - 3rem)); max-height: 60vh; overflow: auto; padding: var(--s3); border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); box-shadow: var(--shadow-card), var(--shadow-pop); }
 .profile-panel:focus { outline: none; }
 .phase-current { display: none; }
 /* The route bar reuses the phase track: equal-width steps share the row and
    each label truncates, so any path fits without a scrollbar. */
-.phase-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: var(--s1); min-width: 0; }
+.phase-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: var(--s1); min-width: 0; margin-top: var(--s4); }
 .phase-step { display: grid; gap: var(--s1); min-width: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .phase-line { height: 4px; border-radius: var(--r-pill); background: var(--line); }
 .phase-step.done .phase-line { background: var(--accent); }
