@@ -81,7 +81,7 @@
   details.append(summary, body);
 
   function setSummary() {
-    summary.textContent = 'Find your curriculum: five questions.';
+    summary.textContent = `Find your profile: ${questions.length} questions.`;
   }
 
   /* The result stays readable while the questions collapse behind a Retake

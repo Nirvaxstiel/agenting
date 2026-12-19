@@ -127,7 +127,7 @@ ONES = (
 TENS = ("", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety")
 DERIVED = (
     "slides", "script-lines", "loop-lines", "safeguard-layers",
-    "messages", "harnesses", "settings", "interfaces",
+    "messages", "harnesses", "settings", "interfaces", "questions",
 )
 
 
@@ -581,7 +581,7 @@ def count_markup(articles, key, pattern, label):
     return len(re.findall(pattern, articles[key]))
 
 
-def build_counts(base_counts, tracks, order, articles, guides, switches):
+def build_counts(base_counts, tracks, order, articles, guides, switches, profiles):
     counts = dict(base_counts)
     counts["slides"] = len(order)
     for track in tracks:
@@ -617,6 +617,7 @@ def build_counts(base_counts, tracks, order, articles, guides, switches):
     if not turns:
         raise BuildError("derived count 'messages': no 'turn N M messages' line in context-grows")
     counts["messages"] = int(turns[-1])
+    counts["questions"] = len(profiles["questions"])
     return counts
 
 
@@ -794,10 +795,10 @@ def main():
     switches = load_switches()
     check_roster(guides, switches)
     load_schools()
-    counts = build_counts(base_counts, tracks, order, articles, guides, switches)
-    labels = load_labels(articles, indexes, counts)
     paths = load_paths(order)
-    load_profiles(paths)
+    profiles = load_profiles(paths)
+    counts = build_counts(base_counts, tracks, order, articles, guides, switches, profiles)
+    labels = load_labels(articles, indexes, counts)
 
     slides_html = []
     refs_by_slide = {}

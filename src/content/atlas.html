@@ -1,13 +1,13 @@
 <article data-key="intro" data-tip="Defines what an agent is for this guide and shows {{num:interfaces}} interfaces that run the same ask, act and check loop." data-rail="Your AI subscription can do more" data-note="The problem we're solving" class="slide active" data-kicker="UNDERSTAND · START HERE" data-title="Your AI subscription can do more" data-subtitle="AI agents are everywhere. Understanding what you're actually using is still harder than it should be.">
             <div class="route-card start-block">
               <h2 class="sub-title">Start here</h2>
-              <p class="route-intro">Start from scratch and follow the route in order, answer five questions to find your curriculum, or pick one of the templates below.</p>
+              <p class="route-intro">Follow the route in order, answer {{word:questions}} questions to find the profile that fits you, or pick one of the profiles below.</p>
               <div class="start-route-bar">
                 <button type="button" class="button route-begin" data-go="{{num:request}}">Start from scratch <span aria-hidden="true">→</span></button>
                 <p class="caption">or {{ref:whole-map|see the whole map}}</p>
               </div>
               <div data-quiz-mount></div>
-              <p class="route-intro">Or start with one of these templates:</p>
+              <p class="route-intro">Or start with one of these profiles:</p>
               <div class="three-col">
                 <div class="mini-card box box--md" data-path="words">
                   <span class="tag">LEARN</span>
@@ -169,16 +169,11 @@
               <div class="step-row box box--md"><span class="step-no">✓</span><div><p>Nothing is deleted or silently overwritten.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">✓</span><div><p>You receive a report of what changed.</p></div></div>
             </div>
-            <p class="caption">This is a teaching example. The filenames and eventual outcome are illustrative. No files on your computer are accessed or changed by this page. To try the task yourself, recreate these {{word:files}} files, or a smaller set of your own, in a scratch folder. Any scratch folder with a few files works just as well. The first run starts with {{ref:first-run-install|installing one harness on that folder}}.</p>
+            <p class="caption">This is a teaching example. The filenames and eventual outcome are illustrative. No files on your computer are accessed or changed by this page. To try the task yourself, recreate these {{word:files}} files, or a smaller set of your own, in a scratch folder. Any scratch folder with a few files works just as well. The first run starts with {{ref:first-run-install|installing one AI app on that folder}}.</p>
           </article>
 
-<article data-key="first-run-install" data-tip="Steps through installing one AI app, opening a scratch folder, and comparing the common options." data-rail="First run: install" data-note="Make a scratch folder and open it" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Install one harness and open a folder" data-subtitle="The first run needs one AI app, a scratch folder you can lose, and a window that shows both.">
-            <p class="lead">A {{ref:harness|harness}} repeatedly calls the {{ref:model|model}} in the cloud. One call may not finish the task. The harness sends the result back to the model and continues until the work is done.</p>
-            <div class="diagram" data-edges="ask>act,act>check,check>again,check>done,again>ask" data-edge-labels="again>ask:next pass">
-              <div class="diagram-row"><div class="diagram-box" data-node="ask"><strong>Ask the model</strong><span>what to do next</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box emphasis" data-node="act"><strong>Act on the answer</strong><span>the harness applies it</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box" data-node="check"><strong>Check the result</strong><span>what actually happened</span></div></div>
-              <div class="diagram-row diagram-fan"><span class="arrow" aria-hidden="true">↙</span><span class="arrow" aria-hidden="true">↓</span></div>
-              <div class="branch-grid"><div class="branch" data-node="again"><strong>Ask again</strong><span>with the result added, back to the first box</span></div><div class="branch" data-node="done"><strong>Done</strong><span>stop when the work is finished</span></div></div>
-            </div>
+<article data-key="first-run-install" data-tip="Steps through installing one AI app, opening a scratch folder, and comparing the common options." data-rail="First run: install" data-note="Make a scratch folder and open it" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Install one AI app and open a folder" data-subtitle="The first run needs one AI app, a scratch folder you can lose, and a window that shows both.">
+            <p class="lead">This slide is the setup: install one AI app, make a scratch folder you can lose, and open that folder in the app. The loop the app runs on the folder is {{ref:harness|on the harness slide}}.</p>
             <p>Following along is optional: install one of the AI apps below (a selection of the most widely used and best documented, not a full list) and make a scratch folder for {{ref:request|your first agent task}}. The files there are examples you may recreate, at a smaller scale if you wish. To skip the setup and keep reading, go on to {{ref:model|what a model does}}.</p>
             <h2>Which AI app?</h2>
             <p>The names below are the ones whose current docs this guide could check. The list is not exhaustive. They are examples of a kind of thing, not a ranking.</p>
@@ -299,7 +294,7 @@
             <div data-switches-mount>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">1</span><div><h3>First run: approvals before writes</h3><p>Make the app ask before it creates, moves, or deletes a file. This is the one change from the defaults. Automatic approval is reasonable only for a folder you can lose, such as the copy. Notice when the prompt stops appearing.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">2</span><div><h3>When you are ready: allow and deny lists</h3><p>An option you can explore, not a first-run step. Most harnesses already ship their own defaults. Add a short list of tools or commands the app may run, and ones it must refuse, if you want more.</p><p>This list is one of five controls often called permission. The operating system's folder grant, harness policy and credential scope are separate. Lists are a boundary, not a guarantee. {{ref:safeguards|safeguards}} gives the layers and their limits, and {{ref:review|the review slide}} puts the five side by side.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">2</span><div><h3>When you are ready: allow and deny lists</h3><p>An option you can explore, not a first-run step. Most harnesses already ship their own defaults. Add a short list of tools or commands the app may run, and ones it must refuse, if you want more.</p><p>A list is a boundary, not a guarantee. {{ref:safeguards|safeguards}} gives the layers and their limits, and {{ref:review|the review slide}} puts the five controls called permission side by side.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">3</span><div><h3>First run: the model picker</h3><p>Shows which model answers and lets you change it. A different model may come from a different provider, with different limits and a different data policy, as {{ref:providers|provider choice}} sets out.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">4</span><div><h3>When you are ready: reasoning and tool steps</h3><p>Optional. Turn on reasoning blocks and visible tool calls. A reasoning block shows a summary or trace of the model's working-out, not the whole of it. Tool steps show what was read or run. Both show only part of the {{ref:context|context}} the harness assembled.</p></div></div>
             </div>
@@ -331,6 +326,12 @@
               <div class="diagram-row from-2"><div class="diagram-box" data-node="tools"><strong>Tools</strong><span>Read, create, move, verify</span></div><span class="arrow" aria-hidden="true">↔</span><div class="diagram-box" data-node="files"><strong>Your files</strong><span>The real environment</span></div></div>
             </div>
             <h2>One request becomes a controlled {{ref:loop|loop}}</h2>
+            <p>The harness repeatedly calls the {{ref:model|model}}. One call may not finish the task, so the harness sends the result back to the model and continues until the work is done.</p>
+            <div class="diagram" data-edges="ask>act,act>check,check>again,check>done,again>ask" data-edge-labels="again>ask:next pass">
+              <div class="diagram-row"><div class="diagram-box" data-node="ask"><strong>Ask the model</strong><span>what to do next</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box emphasis" data-node="act"><strong>Act on the answer</strong><span>the harness applies it</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box" data-node="check"><strong>Check the result</strong><span>what actually happened</span></div></div>
+              <div class="diagram-row diagram-fan"><span class="arrow" aria-hidden="true">↙</span><span class="arrow" aria-hidden="true">↓</span></div>
+              <div class="branch-grid"><div class="branch" data-node="again"><strong>Ask again</strong><span>with the result added, back to the first box</span></div><div class="branch" data-node="done"><strong>Done</strong><span>stop when the work is finished</span></div></div>
+            </div>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Prepare the request</h3><p>The harness combines your instructions with the relevant project or folder information.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Ask the model</h3><p>The model returns a response, perhaps requesting a specific tool operation.</p></div></div>
