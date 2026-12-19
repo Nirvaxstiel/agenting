@@ -94,6 +94,7 @@
 .concept-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); margin-bottom: var(--s2); }
 .concept-scroll { overflow-x: auto; }
 .concept-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.concept-hint { display: none; }
 .concept-scroll svg { display: block; width: 100%; min-width: 400px; height: auto; }
 .concept-edge { stroke: var(--line); stroke-width: 1.6; }
 .concept-edge.active { stroke: var(--accent); stroke-width: 2.4; }
