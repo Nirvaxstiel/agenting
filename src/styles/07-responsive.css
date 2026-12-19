@@ -22,23 +22,31 @@
          becomes the progress readout (slide number and title) and the jump
          menu at any depth. Search and the theme toggle live in the bottom
          bar, so this row carries no controls. */
-      .mobile-controls { display: flex; align-items: center; gap: var(--s3); margin-bottom: var(--s4); padding: var(--s3) var(--s4); }
+      .mobile-controls { display: flex; align-items: center; gap: var(--s3); margin-bottom: var(--s2); padding: var(--s2) var(--s4); }
       .mobile-stepbar { display: flex; align-items: center; gap: var(--s3); position: fixed; left: var(--s4); right: var(--s4); bottom: var(--s4); z-index: 30; padding: var(--s3); }
       .mobile-stepbar .control { flex: 0 1 auto; min-width: 0; min-height: 44px; padding: var(--s2) var(--s3); }
       .mobile-stepbar .search-open { margin-left: auto; }
       .mobile-stepbar .search-glyph { font-size: var(--fs-lg); }
       .mobile-controls .brand { flex: 1; min-width: 0; overflow: hidden; }
       .mobile-controls .brand > span:last-child { overflow: hidden; text-overflow: ellipsis; }
-      .mobile-nav { display: block; position: sticky; top: 0; z-index: 30; margin-bottom: var(--s4); overflow: hidden; }
-      .mobile-nav summary { padding: var(--s5) var(--s5); color: var(--accent-dark); font-size: var(--fs-md); font-weight: var(--weight-bold); }
+      .mobile-nav { display: block; position: sticky; top: 0; z-index: 30; margin-bottom: 0; overflow: hidden; }
+      /* One merged block: the route summary is the head of the track card, so
+         the seam between them carries the card border and the summary keeps
+         one line with the full title in its accessible name. */
+      .mobile-nav summary { padding: var(--s5) var(--s4); overflow: hidden; color: var(--accent-dark); font-size: var(--fs-md); font-weight: var(--weight-bold); text-overflow: ellipsis; white-space: nowrap; }
       .mobile-nav .mobile-list { max-height: 48vh; overflow: auto; padding: 0 var(--s3) var(--s4); }
       .mobile-nav .nav-item { display: grid; }
       .mobile-nav .mobile-note { margin: 0; padding: var(--s4) var(--s5) var(--s5); border-top: 1px solid var(--line); }
-      .casebar { margin-bottom: var(--s4); }
+      /* The track card is one compact row: title and status on the left,
+         current phase on the right, the phase bar full width under them. The
+         steps keep their 44px tap height with the bar centred inside them. */
+      .casebar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--s4); row-gap: var(--s1); margin-bottom: var(--s3); padding: var(--s1) var(--s4); border-top: 0; }
+      .casebar-top { gap: var(--s3); }
       .case-title span { display: none; }
-      .phase-step { min-height: 44px; align-content: start; }
+      .phase-track { grid-column: 1 / -1; margin-top: 0; }
+      .phase-step { min-height: 44px; align-content: center; }
       .phase-step span:last-child { display: none; }
-      .phase-current { display: block; margin-top: var(--s3); color: var(--marker-ink); font-size: var(--fs-sm); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
+      .phase-current { display: block; grid-area: 1 / 2; margin-top: 0; white-space: nowrap; color: var(--marker-ink); font-size: var(--fs-sm); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
       .phase-current:empty { display: none; }
       .phase-current::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: .3rem; background: var(--marker); vertical-align: .04em; }
       .deck-card { min-height: 600px; }
@@ -117,5 +125,17 @@
 @media (min-width: 1121px) {
   .slide-content p:not(.two-col *, .three-col *, .mini-card *, .iface-grid *, .branch-grid *, .route-card *, .steps *, .guides *, .table-wrap *),
   .slide-content li:not(.two-col *, .three-col *, .mini-card *, .iface-grid *, .branch-grid *, .route-card *, .steps *, .guides *) { text-align: justify; hyphens: auto; hyphenate-limit-chars: 7 4 3; }
+}
+/* Above 1120px the document is the one reading scroller: the shell grows with
+   the article, the rail and the inspector column pin to the viewport, and the
+   deck card takes its natural height with no scroll of its own. The inspector
+   column keeps overflow visible so the card's hard shadow is not clipped at
+   the column edge; the inspector body is the only part that scrolls. */
+@media (min-width: 1121px) {
+  .app-shell { height: auto; min-height: 100dvh; align-items: start; padding-bottom: 0; overflow: visible; }
+  .deck-column { padding-bottom: var(--s6); }
+  .side-nav { position: sticky; top: 0; height: 100dvh; overflow: auto; overscroll-behavior: contain; }
+  .inspector-column { position: sticky; top: 0; height: 100dvh; padding-bottom: var(--s6); }
+  .deck-card { flex: none; overflow: visible; overscroll-behavior: auto; }
 }
 

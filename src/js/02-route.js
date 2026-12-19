@@ -4,22 +4,12 @@
   let appliedHash = null;
 
   const routeFor = (slide, anchor) => `#slide-${slide}${anchor ? '~' + anchor : ''}`;
-  /* The deck card owns the centre scroll above 1120px; below that the page scrolls. */
-  function getScroller() {
-    const card = document.querySelector('.deck-card');
-    if (card && !window.matchMedia('(max-width: 1120px)').matches) return card;
-    return null;
-  }
-
-  function getScrollTop() {
-    const scroller = getScroller();
-    return scroller ? scroller.scrollTop : window.scrollY;
-  }
+  /* The document is the only scroll container at every width: the deck card
+     takes its natural height, so a slide change resets the window scroll. */
+  const getScrollTop = () => window.scrollY;
 
   function setScrollTop(top, behavior) {
-    const scroller = getScroller();
-    if (scroller) scroller.scrollTo({ top, behavior });
-    else window.scrollTo({ top, behavior });
+    window.scrollTo({ top, behavior });
   }
 
   function parseHash(hash) {
@@ -36,8 +26,7 @@
 
   function flashTarget(element, smooth) {
     if (!element) return;
-    const scroller = getScroller();
-    const styled = scroller || document.documentElement;
+    const styled = document.documentElement;
     if (smooth === false) {
       const previous = styled.style.scrollBehavior;
       styled.style.scrollBehavior = 'auto';
