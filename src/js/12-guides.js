@@ -1,5 +1,5 @@
-/* Without the registry or JavaScript the article's static fallback (the
-   OpenCode steps) stays. */
+/* Without the registry or JavaScript the article's static fallback
+   (a generic caption and an official docs pointer) stays. */
 (() => {
   const { el: createElement, richText, commands } = window.DeckUi;
   const guides = window.DECK_GUIDES;
