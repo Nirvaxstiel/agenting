@@ -81,19 +81,25 @@
       "id": "setup",
       "name": "How do I set one up?",
       "sentence": "Install, connect, verify, set the switches.",
-      "keys": ["first-run-install", "first-run-access", "first-run-verify", "first-run-settings"]
+      "keys": ["first-run-install", "first-run-access", "first-run-verify", "first-run-settings", "capabilities"]
     },
     {
       "id": "one-job",
-      "name": "How do I use one? I have one job.",
-      "sentence": "Give it a folder task and follow the work.",
-      "keys": ["request", "inspect", "classify", "plan", "review", "execute"]
+      "name": "How do I use one? Can I have some examples.",
+      "sentence": "One folder task, then more worked examples.",
+      "keys": ["request", "inspect", "classify", "plan", "review", "execute", "folder-loop", "combined-demo", "services"]
     },
     {
       "id": "demo-gap",
       "name": "Why did the demo work and mine did not?",
       "sentence": "The normal path has interruptions.",
       "keys": ["obstacles", "context", "capabilities", "protocol"]
+    },
+    {
+      "id": "better",
+      "name": "Why is my colleague's result better than mine?",
+      "sentence": "Same tool, different results: instructions, context, capabilities, iteration.",
+      "keys": ["capabilities", "instructions-to-software", "where-text-goes", "context", "review", "delegation"]
     },
     {
       "id": "local",
