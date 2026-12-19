@@ -71,7 +71,10 @@ while STATE["step"] < 10:                          # a limit, so it can stop
     <div class="code-line" data-block="check" data-go="{{num:tool-request}}"><span class="code-text">        MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;unknown action&quot;})</span></div>
     <div class="code-line" data-block="check" data-go="{{num:tool-request}}"><span class="code-text">        continue</span></div>
     <div class="code-line" id="blk-call" data-block="call" data-go="{{num:tool-result}}" tabindex="0" role="button" aria-label="Call the tool and feed the result back. Opens {{slide:tool-result}}."><span class="code-text">    fields = {k: v for k, v in decision.items() if k != &quot;action&quot;}</span><span class="code-note">Everything except the action name.</span></div>
-    <div class="code-line" data-block="call" data-go="{{num:tool-result}}"><span class="code-text">    result = TOOLS[decision[&quot;action&quot;]](**fields)</span><span class="code-note">Call the tool by name with those fields.</span></div>
+    <div class="code-line" data-block="call" data-go="{{num:tool-result}}"><span class="code-text">    try:</span><span class="code-note">Call the tool inside a try block, so an unexpected field does not stop the run.</span></div>
+    <div class="code-line" data-block="call" data-go="{{num:tool-result}}"><span class="code-text">        result = TOOLS[decision[&quot;action&quot;]](**fields)</span><span class="code-note">Call the tool by name with those fields.</span></div>
+    <div class="code-line" data-block="call" data-go="{{num:tool-result}}"><span class="code-text">    except TypeError as error:</span><span class="code-note">A field the tool does not accept raises TypeError.</span></div>
+    <div class="code-line" data-block="call" data-go="{{num:tool-result}}"><span class="code-text">        result = {&quot;ok&quot;: False, &quot;error&quot;: str(error)}</span><span class="code-note">Turn it into an error result instead of a crash.</span></div>
     <div class="code-line" data-block="call" data-go="{{num:tool-result}}"><span class="code-text">    MESSAGES.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: reply})</span><span class="code-note">Keep the model reply so the history reads in order.</span></div>
     <div class="code-line" data-block="call" data-go="{{num:tool-result}}"><span class="code-text">    MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: json.dumps(result)})</span><span class="code-note">The result goes back in. The next turn starts here.</span></div>
   </div>
@@ -322,7 +325,7 @@ else:
 </article>
 
 <article data-key="tool-result" data-tip="Shows how the tool result is appended to the message list so the next request can correct a failed move." data-rail="Return the result" data-note="The model sees what happened" class="slide" data-kicker="BUILD · THE RESULT" data-title="Return the tool result to the model" data-subtitle="The loop is not finished until the model sees what happened. Otherwise it cannot correct itself.">
-  <p class="script-ref"><a class="button" href="#slide-{{num:whole-program}}~blk-call">Lines 38 to 41 of the whole script</a></p>
+  <p class="script-ref"><a class="button" href="#slide-{{num:whole-program}}~blk-call">Lines 38 to 44 of the whole script</a></p>
   <p class="lead">After a {{ref:tools|tool}} runs, the program puts the result into the conversation and asks again. That single step is what turns a one-shot question into a loop that can recover from its own mistakes: the model can see that a move failed because the destination existed, and choose a different name.</p>
   <div class="code" data-lang="python">
     <div class="code-line"><span class="code-text">MESSAGES.append({"role": "assistant", "content": raw})</span><span class="code-note">Keep the model's own reply, so the history reads in order.</span></div>
@@ -358,14 +361,17 @@ else:
     <div class="code-line is-focus"><span class="code-text">        MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;unknown action&quot;})</span></div>
     <div class="code-line is-focus"><span class="code-text">        continue</span></div>
     <div class="code-line is-focus"><span class="code-text">    fields = {k: v for k, v in decision.items() if k != &quot;action&quot;}</span><span class="code-note">Everything except the action name.</span></div>
-    <div class="code-line is-focus"><span class="code-text">    result = TOOLS[decision[&quot;action&quot;]](**fields)</span><span class="code-note">Call the tool by name with those fields.</span></div>
+    <div class="code-line is-focus"><span class="code-text">    try:</span><span class="code-note">Call the tool inside a try block.</span></div>
+    <div class="code-line is-focus"><span class="code-text">        result = TOOLS[decision[&quot;action&quot;]](**fields)</span><span class="code-note">Call the tool by name with those fields.</span></div>
+    <div class="code-line is-focus"><span class="code-text">    except TypeError as error:</span><span class="code-note">A field the tool does not accept raises TypeError.</span></div>
+    <div class="code-line is-focus"><span class="code-text">        result = {&quot;ok&quot;: False, &quot;error&quot;: str(error)}</span><span class="code-note">Feed an error result back instead of crashing.</span></div>
     <div class="code-line is-focus"><span class="code-text">    MESSAGES.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: reply})</span><span class="code-note">Keep the model reply so the history reads in order.</span></div>
     <div class="code-line is-focus"><span class="code-text">    MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: json.dumps(result)})</span><span class="code-note">The result goes back in. The next turn starts here.</span></div>
   </div>
   <div class="callout"><p><b>Read it as five steps.</b> Ask the {{ref:model|model}}. Read the reply. Decide whether to act. Act. Report what happened. Then do it again.</p></div>
   <div class="mini-card box box--md"><span class="tag">HOW TO READ THESE LINES</span><h3>Three Python shapes</h3>
     <p><b>A dictionary</b> is a lookup from a name to a value: <code class="inline-code box box--xs box--soft">TOOLS</code> maps each action name to the function that does it.</p>
-    <p><b><code class="inline-code box box--xs box--soft">**fields</code></b> unpacks a dictionary into named arguments: <code class="inline-code box box--xs box--soft">TOOLS[decision["action"]](**fields)</code> calls a tool with the fields as its arguments.</p>
+    <p><b><code class="inline-code box box--xs box--soft">**fields</code></b> unpacks a dictionary into named arguments: <code class="inline-code box box--xs box--soft">TOOLS[decision["action"]](**fields)</code> calls a tool with the fields as its arguments. If the model added a field the function does not accept, that call raises <code class="inline-code box box--xs box--soft">TypeError</code>. The <code class="inline-code box box--xs box--soft">try</code> and <code class="inline-code box box--xs box--soft">except</code> around it turn that into an error result the model reads on the next turn.</p>
     <p><b>A comprehension</b> builds a new dictionary in one line: <code class="inline-code box box--xs box--soft">fields</code> is every field of <code class="inline-code box box--xs box--soft">decision</code> except <code class="inline-code box box--xs box--soft">action</code>. You only need to read these lines, not write them from memory.</p>
   </div>
 
@@ -524,11 +530,11 @@ invoice_042.pdf</pre></div>
   <p class="lead">None of this is exotic. Each item is a few lines or a setting, and each one removes a whole class of surprise.</p>
   <p>These layers are code and settings written by people. The {{ref:harness|harness}} also decides what happens when a step fails: retry it or stop the run. It is a {{ref:harness|control boundary}}, not an infallible guardian: it reduces risk, it cannot guarantee correctness.</p>
   <div class="steps">
-    <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Cap the {{ref:loop|loop}}</h3><p>Count the iterations and stop at ten. A {{ref:model|model}} that never says "done" then costs you ten calls, not a weekend.</p></div></div>
-    <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Allow-list and path checks</h3><p>The checks you built on {{slide:tool-request}} and {{slide:mock-tool}}: only listed tools, listed files, and destinations inside the folder.</p></div></div>
-    <div class="step-row box box--md"><span class="step-no">3</span><div><h3>Redact before you send</h3><p>Patterns for email addresses, card numbers, long digit strings. Replace them with a placeholder, and accept that a pattern will miss things.</p></div></div>
-    <div class="step-row box box--md"><span class="step-no">4</span><div><h3>Scope the credential</h3><p>Read-only if read-only is enough. One folder rather than an account. A separate key for the agent rather than your personal one.</p></div></div>
-    <div class="step-row box box--md"><span class="step-no">5</span><div><h3>Put a human at the door</h3><p>Print the plan and read one line from the keyboard before anything irreversible. One <code class="inline-code box box--xs box--soft">input</code> call, as on {{slide:folder-loop}}. The answer comes from the person, not from the model.</p></div></div>
+    <div class="step-row layer-row box box--md"><span class="step-no">1</span><div><h3>Cap the {{ref:loop|loop}}</h3><p>Count the iterations and stop at ten. A {{ref:model|model}} that never says "done" then costs you ten calls, not a weekend.</p></div></div>
+    <div class="step-row layer-row box box--md"><span class="step-no">2</span><div><h3>Allow-list and path checks</h3><p>The checks you built on {{slide:tool-request}} and {{slide:mock-tool}}: only listed tools, listed files, and destinations inside the folder.</p></div></div>
+    <div class="step-row layer-row box box--md"><span class="step-no">3</span><div><h3>Redact before you send</h3><p>Patterns for email addresses, card numbers, long digit strings. Replace them with a placeholder, and accept that a pattern will miss things.</p></div></div>
+    <div class="step-row layer-row box box--md"><span class="step-no">4</span><div><h3>Scope the credential</h3><p>Read-only if read-only is enough. One folder rather than an account. A separate key for the agent rather than your personal one.</p></div></div>
+    <div class="step-row layer-row box box--md"><span class="step-no">5</span><div><h3>Put a human at the door</h3><p>Print the plan and read one line from the keyboard before anything irreversible. One <code class="inline-code box box--xs box--soft">input</code> call, as on {{slide:folder-loop}}. The answer comes from the person, not from the model.</p></div></div>
   </div>
   <div class="table-wrap"><table><thead><tr><th>Layer</th><th>What it stops</th><th>What it does not stop</th></tr></thead><tbody>
     <tr><td>Loop cap</td><td>Runaway cost and endless retries</td><td>A wrong action taken once</td></tr>
@@ -619,7 +625,10 @@ invoice_042.pdf</pre></div>
     <div class="code-line"><span class="code-text">    if decision[&quot;action&quot;] == &quot;done&quot;:</span><span class="code-note">The stopping condition.</span></div>
     <div class="code-line"><span class="code-text">        break</span></div>
     <div class="code-line"><span class="code-text">    fields = {k: v for k, v in decision.items() if k != &quot;action&quot;}</span><span class="code-note">Everything except the action name.</span></div>
-    <div class="code-line"><span class="code-text">    result = TOOLS[decision[&quot;action&quot;]](**fields)</span><span class="code-note">Call the tool by name.</span></div>
+    <div class="code-line"><span class="code-text">    try:</span><span class="code-note">Protect the call, as on {{slide:loop}}.</span></div>
+    <div class="code-line"><span class="code-text">        result = TOOLS[decision[&quot;action&quot;]](**fields)</span><span class="code-note">Call the tool by name.</span></div>
+    <div class="code-line"><span class="code-text">    except TypeError as error:</span><span class="code-note">An unexpected field is caught.</span></div>
+    <div class="code-line"><span class="code-text">        result = {&quot;ok&quot;: False, &quot;error&quot;: str(error)}</span><span class="code-note">The error becomes a result.</span></div>
     <div class="code-line"><span class="code-text">    MESSAGES.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: reply})</span><span class="code-note">One more message.</span></div>
     <div class="code-line"><span class="code-text">    MESSAGES.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: json.dumps(result)})</span><span class="code-note">Two more. The list never shrinks.</span></div>
   </div>

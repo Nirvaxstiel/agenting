@@ -153,6 +153,16 @@ def load_counts():
         if name in DERIVED or name.startswith("track:"):
             raise BuildError(f"counts.json: count name '{name}' is reserved for a derived count")
         counts[name] = value
+    required = ("files", "likely-moves", "left-for-review")
+    missing = [name for name in required if name not in counts]
+    if missing:
+        raise BuildError("counts.json: missing count(s) for the move invariant: " + ", ".join(missing))
+    if counts["likely-moves"] + counts["left-for-review"] != counts["files"]:
+        raise BuildError(
+            f"counts.json: likely-moves ({counts['likely-moves']}) + left-for-review "
+            f"({counts['left-for-review']}) = {counts['likely-moves'] + counts['left-for-review']}, "
+            f"but files is {counts['files']}"
+        )
     return counts
 
 
@@ -383,7 +393,7 @@ def build_counts(base_counts, tracks, order, articles):
         articles, "loop", r'<div class="code-line is-focus"', "loop-lines"
     )
     counts["safeguard-layers"] = count_markup(
-        articles, "safeguards", r'<div class="step-row[\s"]', "safeguard-layers"
+        articles, "safeguards", r'<div class="step-row layer-row[\s"]', "safeguard-layers"
     )
     return counts
 
