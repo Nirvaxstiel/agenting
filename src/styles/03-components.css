@@ -246,49 +246,31 @@ a[href^="http"]:hover::before { transform: translate(1px, -1px); }
 .route-card .route-begin::after { background: var(--accent); }
 .route-card .route-begin:hover { border-color: var(--accent-dark); color: var(--ink-inverse); }
 /* Start block at the top of slide 00: the begin button and the map link stack
-   above the lane grid. The cards keep the mini-card look; the tag reads as a
-   quiet kicker, the profile name as a small caption, the links stay plain
-   inline refs. */
+   above the lane grid. The grid is the shared three-col; the cards keep the
+   mini-card look and push the link row to the bottom. */
 .start-route-bar { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s2); margin: 0 0 var(--s6); }
-.slide-content .start-map { margin: 0; color: var(--ink-3); font-size: var(--fs-sm); }
-.start-lanes { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--s4); margin: 0 0 var(--s5); }
-.start-lanes .mini-card { display: flex; flex-direction: column; }
-.slide-content .start-lanes .tag { color: var(--ink-4); }
-.slide-content .start-lanes p { margin: var(--s2) 0 0; color: var(--ink-3); font-size: var(--fs-base); }
-.slide-content .start-lanes .start-profile { margin: var(--s1) 0 0; color: var(--ink-4); font-size: var(--fs-xs); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wide); }
+.start-block .three-col { gap: var(--s4); margin: 0 0 var(--s5); }
+.start-block .mini-card { display: flex; flex-direction: column; }
 .slide-content .start-links { margin-top: auto; padding-top: var(--s3); color: var(--ink-2); font-size: var(--fs-sm); overflow-wrap: anywhere; }
-.slide-content .start-honesty { margin: var(--s5) 0 0; color: var(--ink-4); font-size: var(--fs-sm); }
-@media (max-width: 1120px) {
-  .start-lanes { grid-template-columns: repeat(2,minmax(0,1fr)); }
-}
-@media (max-width: 760px) {
-  .start-lanes { grid-template-columns: 1fr; }
-}
 /* Profile quiz in the start block: a native disclosure whose summary reports
    the saved profile, the questions as native radio groups, and the scored
-   result as one verdict line plus the close matches and their switch buttons. */
+   result in the shared good callout with the close matches and switch buttons. */
 .profile-quiz { margin: var(--s5) 0 0; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); }
 .profile-quiz > summary { padding: var(--s3) var(--s4); color: var(--ink-2); font-size: var(--fs-base); font-weight: var(--weight-semibold); cursor: pointer; }
 .profile-quiz > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .profile-quiz[open] > summary { border-bottom: 1px solid var(--line); }
 .quiz-body { display: grid; gap: var(--s5); padding: var(--s4); }
-.quiz-result { display: grid; gap: var(--s2); padding: var(--s4); border: 1px solid var(--select-line); border-left: 3px solid var(--accent); border-radius: var(--r-sm); background: var(--select); }
-.quiz-result[hidden] { display: none; }
-.quiz-result:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.slide-content .quiz-result p { margin: 0; }
-.slide-content .quiz-verdict { color: var(--ink-1); font-size: var(--fs-lg); font-weight: var(--weight-semibold); line-height: var(--leading-tight); }
-.slide-content .quiz-sentence { color: var(--ink-2); }
-.slide-content .quiz-description { color: var(--ink-3); }
-.slide-content .quiz-also { color: var(--ink-3); }
-.slide-content .quiz-rough { color: var(--ink-4); font-size: var(--fs-sm); }
+.profile-quiz .callout { margin: 0; }
+.profile-quiz .callout:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.slide-content .profile-quiz .callout p { margin: 0; }
+.slide-content .profile-quiz .callout p + p { margin-top: var(--s2); }
 .quiz-actions { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s2); }
-.quiz-actions .button { padding: var(--s2) var(--s4); font-size: var(--fs-md); font-weight: var(--weight-semibold); }
-.quiz-actions .primary { border-color: var(--accent-dark); background: var(--accent-dark); color: var(--ink-inverse); }
-.quiz-actions .primary:hover { border-color: var(--accent-dark); color: var(--ink-inverse); }
+.profile-quiz .button { padding: var(--s2) var(--s4); font-size: var(--fs-md); font-weight: var(--weight-semibold); }
+.profile-quiz .primary { border-color: var(--accent-dark); background: var(--accent-dark); color: var(--ink-inverse); }
+.profile-quiz .primary:hover { border-color: var(--accent-dark); color: var(--ink-inverse); }
+.profile-quiz [type="submit"]:disabled { border-color: var(--line-strong); background: var(--surface-soft); color: var(--ink-4); cursor: not-allowed; }
 .quiz-form { display: grid; gap: var(--s5); }
 .quiz-form[hidden] { display: none; }
-.quiz-retake { justify-self: start; padding: var(--s2) var(--s4); font-size: var(--fs-md); font-weight: var(--weight-semibold); }
-.quiz-retake[hidden] { display: none; }
 .quiz-question { display: grid; gap: var(--s2); margin: 0; padding: 0; border: 0; }
 .quiz-question legend { padding: 0; color: var(--ink-1); font-size: var(--fs-base); font-weight: var(--weight-semibold); }
 .quiz-answer { display: flex; align-items: flex-start; gap: var(--s3); padding: var(--s2) var(--s3); border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-soft); color: var(--ink-2); font-size: var(--fs-base); cursor: pointer; }
@@ -296,9 +278,6 @@ a[href^="http"]:hover::before { transform: translate(1px, -1px); }
 .quiz-answer:has(input:checked) { border-color: var(--select-line); background: var(--select); color: var(--ink-1); }
 .quiz-answer:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .quiz-answer input { flex: none; margin: .28em 0 0; accent-color: var(--accent-dark); }
-.quiz-submit { justify-self: start; padding: var(--s2) var(--s5); border-color: var(--accent-dark); background: var(--accent-dark); color: var(--ink-inverse); font-size: var(--fs-md); font-weight: var(--weight-bold); }
-.quiz-submit:hover:not(:disabled) { border-color: var(--accent-dark); color: var(--ink-inverse); }
-.quiz-submit:disabled { border-color: var(--line-strong); background: var(--surface-soft); color: var(--ink-4); cursor: not-allowed; }
 /* Component titles that open an article before any section heading are H2 in
    the outline (page H1 -> H2) while keeping the H3 title look: same size,
    accent ink and margins, no section divider rule. */
