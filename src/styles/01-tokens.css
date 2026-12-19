@@ -114,6 +114,10 @@
      and a deeper teal in dark */
   --t-code-bg: #f7f3e6; --t-code-hover: #efe9d8; --t-code-focus: #dfeae2;
   --t-runbox-head: #f2eddd;
+  /* terminal: a dark ink panel for a real command prompt, printed on the warm
+     paper like a photograph of a screen */
+  --t-terminal-bg: #221f17; --t-terminal-head: #2b271d; --t-terminal-line: #443c2c;
+  --t-terminal-ink: #ece3cf; --t-terminal-head-ink: #b3a88c; --t-terminal-prompt: #e0b76a;
   --t-mark-bg: #f2dfa0; --t-mark-ink: #40330a;
   --t-glass-surface: rgba(253,251,246,.96); --t-toast-bg: rgba(253,251,246,.97);
   --t-backdrop: rgba(42,36,22,.38);
@@ -159,6 +163,8 @@
   --danger-soft: var(--t-danger-soft); --danger-ink: var(--t-danger-ink); --danger-ink-deep: var(--t-danger-ink-deep);
   --code-bg: var(--t-code-bg); --code-hover: var(--t-code-hover); --code-focus: var(--t-code-focus);
   --runbox-head: var(--t-runbox-head);
+  --terminal-bg: var(--t-terminal-bg); --terminal-head: var(--t-terminal-head); --terminal-line: var(--t-terminal-line);
+  --terminal-ink: var(--t-terminal-ink); --terminal-head-ink: var(--t-terminal-head-ink); --terminal-prompt: var(--t-terminal-prompt);
   --mark-bg: var(--t-mark-bg); --mark-ink: var(--t-mark-ink);
   --glass-surface: var(--t-glass-surface); --toast-bg: var(--t-toast-bg); --backdrop: var(--t-backdrop);
   --tok-kw: var(--t-tok-kw); --tok-const: var(--t-tok-const); --tok-str: var(--t-tok-str); --tok-num: var(--t-tok-num);
@@ -275,6 +281,8 @@
     --t-danger-soft: #2b0a17; --t-danger-ink: #ff9ab8; --t-danger-ink-deep: #ffc2d6;
     --t-code-bg: #0b1118; --t-code-hover: #111a24; --t-code-focus: #031a13;
     --t-runbox-head: #0e161f;
+    --t-terminal-bg: #05090d; --t-terminal-head: #0a1218; --t-terminal-line: #123c31;
+    --t-terminal-ink: #c8f7e6; --t-terminal-head-ink: #7eae9e; --t-terminal-prompt: #00ff9f;
     --t-mark-bg: #6b4a0a; --t-mark-ink: #ffd98a;
     --t-glass-surface: rgba(13,17,23,.94); --t-toast-bg: rgba(10,14,20,.97);
     --t-backdrop: rgba(3,6,10,.72);
@@ -324,6 +332,8 @@
   --t-danger-soft: #2b0a17; --t-danger-ink: #ff9ab8; --t-danger-ink-deep: #ffc2d6;
   --t-code-bg: #0b1118; --t-code-hover: #111a24; --t-code-focus: #031a13;
   --t-runbox-head: #0e161f;
+  --t-terminal-bg: #05090d; --t-terminal-head: #0a1218; --t-terminal-line: #123c31;
+  --t-terminal-ink: #c8f7e6; --t-terminal-head-ink: #7eae9e; --t-terminal-prompt: #00ff9f;
   --t-mark-bg: #6b4a0a; --t-mark-ink: #ffd98a;
   --t-glass-surface: rgba(13,17,23,.94); --t-toast-bg: rgba(10,14,20,.97);
   --t-backdrop: rgba(3,6,10,.72);

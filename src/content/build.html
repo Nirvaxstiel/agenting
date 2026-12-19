@@ -162,7 +162,7 @@ done</pre></div>
   <p>Python uses layout. That is the only difference, and it is a real one: in Python the spacing <em>is</em> the structure, so an editor that mixes tabs and spaces is a source of bugs, not a matter of taste.</p>
   <div class="callout warning"><p><b>An indent that should not be there changes the program.</b> Move the last line of the example four spaces to the right and it prints <code class="inline-code box box--xs box--soft">done</code> three times instead of once. Nothing complains. This is a common beginner mistake in Python and it looks like a formatting problem.</p></div>
   <div class="two-col">
-    <div class="mini-card box box--md"><span class="tag">WHAT A LOOP NEEDS</span><h3>Collection, name, body</h3><p>A collection to walk, a name for one item, and an indented body to run for each one.</p></div>
+    <div class="mini-card box box--md"><span class="tag">WHAT A LOOP NEEDS</span><h3>The list, the name, the work</h3><p>A collection to walk, a name for one item, and the same work repeated for each one.</p></div>
     <div class="mini-card box box--md"><span class="tag">WHAT A LOOP GIVES YOU</span><h3>One place to change</h3><p>Change the body once and it applies to every item. Add an item to the list and it is handled.</p></div>
   </div>
   <h2>Why this matters for an agent</h2>
@@ -170,7 +170,7 @@ done</pre></div>
   <div class="callout good"><p><b>When you read code, look at the indentation first.</b> The shape of the block tells you what repeats, what happens once, and what is nested inside something else.</p></div>
 </article>
 
-<article data-key="call" data-tip="Shows the request sent to a model endpoint: an address, headers, and a JSON body holding the messages." data-rail="Call a model" data-note="The request and the reply" class="slide" data-kicker="BUILD · THE CALL" data-title="Replace printing text with calling a model" data-subtitle="A model endpoint is a program you send text to and get text back from. The call is a request with a body.">
+<article data-key="call" data-tip="Shows the request sent to a model endpoint: an address, headers, and a JSON body holding the messages." data-rail="Call a model" data-note="The request and the reply" class="slide" data-kicker="BUILD · THE CALL" data-title="From printing text to calling a model" data-subtitle="A model endpoint is a program you send text to and get text back from. The call is a request with a body.">
   <p class="script-ref"><a class="button" href="#slide-{{num:whole-program}}~blk-ask">Lines 8 to 17</a> and <a class="button" href="#slide-{{num:whole-program}}~blk-setup">lines 1 to 5</a> of the whole script</p>
   <p class="lead">Until now the program produced text itself. Now it sends text somewhere and displays what comes back. That is the whole difference between a script that prints and a program that calls a model.</p>
   <p>An <b>endpoint</b> is a URL that accepts a request and returns a reply. The request is an HTTP POST (one kind of request that sends data) with three parts: an address, a set of <span class="kw">headers</span> (extra lines such as who is asking), and a body. The body is {{ref:parsing|JSON}}, which is just text arranged as named fields. The reply is also JSON.</p>
@@ -224,7 +224,7 @@ done</pre></div>
     <div class="code-line"><span class="code-text">print(text)</span><span class="code-note">Displays the characters. It does not execute them.</span></div>
   </div>
   <p>A <span class="kw">string</span> cannot move a file. It cannot create a folder, open a browser, or send an email. If your program only prints the string, then printing is all that happens. The gap between "the model proposed something" and "something changed" is filled by code you write.</p>
-  <h2>Replies that look alike but differ</h2>
+  <h2>A sentence, fields, or a claim</h2>
   <div class="table-wrap table-wrap--stack"><table><thead><tr><th>What the reply says</th><th>What it is</th><th>What it takes to act on it</th></tr></thead><tbody>
     <tr><td data-label="What the reply says">“Move invoice_042.pdf into Invoices.”</td><td data-label="What it is">A sentence.</td><td data-label="What it takes to act on it">You would have to {{ref:parsing|parse}} the filename and folder out of prose, then call something.</td></tr>
     <tr><td data-label="What the reply says">A JSON object, as written out below.</td><td data-label="What it is">Fields with names.</td><td data-label="What it takes to act on it">Parse it, {{ref:tool-request|check the action is allowed}}, then call something. That is the next two slides.</td></tr>
@@ -244,7 +244,7 @@ done</pre></div>
   <div class="callout warning"><p><b>A confident sentence is not evidence.</b> Check the folder. Verification is a separate step from the model.</p></div>
 </article>
 
-<article data-key="parsing" data-tip="Asks the model for JSON fields and parses them, including what to do when the reply is not valid JSON." data-rail="Structured output" data-note="Text into fields" class="slide" data-kicker="BUILD · PARSING" data-title="Turn text into structured data" data-subtitle="Free text is hard to act on. A JSON object with agreed field names is easy, and you can ask the model to produce one.">
+<article data-key="parsing" data-tip="Asks the model for JSON fields and parses them, including what to do when the reply is not valid JSON." data-rail="Structured output" data-note="Text into fields" class="slide" data-kicker="BUILD · PARSING" data-title="From free text to JSON fields" data-subtitle="Free text is hard to act on. A JSON object with agreed field names is easy, and you can ask the model to produce one.">
   <p class="script-ref"><a class="button" href="#slide-{{num:whole-program}}~blk-parse">The parse step, lines 32 to 35 of the whole script</a></p>
   <p class="lead">You do not want a paragraph. You want a decision your program can branch on: which action, which file, which destination. That means fields with names.</p>
   <div class="code" data-lang="python">
@@ -273,7 +273,7 @@ None</pre></div>
   <div class="callout good"><p>A small fixed set of fields, values you can validate, and a failure path. Those three things are what make a model's output usable by ordinary code. Many APIs now offer a "structured output" option that constrains the reply to a <span class="kw">schema</span> for you. It is convenient. The idea is the one you just read.</p></div>
 </article>
 
-<article data-key="tool-request" data-tip="Shows a dictionary mapping action names to your own functions, which acts as an allow-list for the model's requests." data-rail="A tool request" data-note="Allow-listing what the model can ask for" class="slide" data-kicker="BUILD · TOOL REQUESTS" data-title="Interpret that object as a tool request" data-subtitle="Once the reply has fields, your program can look up what the model asked for and decide whether to do it.">
+<article data-key="tool-request" data-tip="Shows a dictionary mapping action names to your own functions, which acts as an allow-list for the model's requests." data-rail="A tool request" data-note="Allow-listing what the model can ask for" class="slide" data-kicker="BUILD · TOOL REQUESTS" data-title="Reading the object as a tool request" data-subtitle="Once the reply has fields, your program can look up what the model asked for and decide whether to do it.">
   <p class="script-ref"><a class="button" href="#slide-{{num:whole-program}}~blk-tools">Lines 20 to 21 and line 28</a> and <a class="button" href="#slide-{{num:whole-program}}~blk-check">lines 42 to 44</a> of the whole script</p>
   <p class="lead">A tool request is not a special kind of message. It is a <span class="kw">data structure</span> your program chooses to honour, and the choice happens in ordinary code.</p>
   <div class="code" data-lang="python">
@@ -341,7 +341,7 @@ else:
   <div class="callout good"><p><b>Same interface, different body.</b> This is what “a tool is replaceable” means here: the loop code does not need to change, as long as the real tool returns the same keys, whether the body is a mock, a {{ref:tool-basics|command-line wrapper}}, or a {{ref:services|published connector}}. The result values may differ: an error on a failed check, or a missing key the caller expected.</p></div>
 </article>
 
-<article data-key="tool-result" data-tip="Shows how the tool result is appended to the message list so the next request can correct a failed move." data-rail="Return the result" data-note="The model sees what happened" class="slide" data-kicker="BUILD · THE RESULT" data-title="Return the tool result to the model" data-subtitle="The loop is not finished until the model sees what happened. Otherwise it cannot correct itself.">
+<article data-key="tool-result" data-tip="Shows how the tool result is appended to the message list so the next request can correct a failed move." data-rail="Return the result" data-note="The model sees what happened" class="slide" data-kicker="BUILD · THE RESULT" data-title="Returning the result to the model" data-subtitle="The loop is not finished until the model sees what happened. Otherwise it cannot correct itself.">
   <p class="script-ref"><a class="button" href="#slide-{{num:whole-program}}~blk-call">Lines 45 to 51 of the whole script</a></p>
   <p class="lead">After a {{ref:tools|tool}} runs, the program puts the result into the conversation and asks again. That single step is what turns a one-shot question into a loop that can recover from its own mistakes: the model can see that a move failed because the destination existed, and choose a different name.</p>
   <div class="code" data-lang="python">
@@ -463,7 +463,7 @@ else:
 
 <article data-key="tool-basics" data-tip="Matches command-line programs to file manager actions, with Windows and macOS names side by side." data-rail="What a tool is" data-note="Command line and mouse" class="slide" data-kicker="BUILD · TOOLS AND THE COMMAND LINE" data-title="What a tool really is" data-subtitle="A command-line program is the same operation you click through in a window. For a model, text is the one thing it can work with directly.">
   <p class="lead">Before another API, meet the four commands that do what a file manager does. They are the plainest example of a tool: a named program, with <span class="kw">arguments</span>, that prints a result.</p>
-  <div class="runbox box box--md box--sunken"><div class="window-head"><span>Command prompt</span><span>the Downloads folder</span></div><pre class="runbox-body"><span class="prompt">C:\Users\you\Downloads&gt; dir</span>
+  <div class="terminal"><div class="terminal-head"><span>Command prompt</span><span>the Downloads folder</span></div><pre class="terminal-body"><span class="prompt">C:\Users\you\Downloads&gt; dir</span>
 invoice_042.pdf   IMG_0821.jpg   notes.txt   budget.xlsx
 <span class="prompt">C:\Users\you\Downloads&gt; mkdir Invoices</span>
 <span class="prompt">C:\Users\you\Downloads&gt; move invoice_042.pdf Invoices\</span>
