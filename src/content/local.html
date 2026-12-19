@@ -26,24 +26,21 @@
 <article data-key="weights" data-tip="Describes what a model file contains, why a single weight change barely shows, and why the file can run offline." data-rail="Weights" data-note="A file full of numbers" class="slide" data-kicker="RUN LOCALLY · WEIGHTS" data-title="A model is a file full of numbers" data-subtitle="What is inside a model file, and what copying one does and does not decide.">
             <p class="lead">Under the interface, a {{ref:what-model-is|model is a file}}. “Weights” and “<span class="kw">parameters</span>” name the numbers inside it, and their size explains most of the hardware questions that follow.</p>
             <h2>What a parameter is</h2>
-            <p>A parameter is one stored number, and “weights” is the everyday name for the same thing. A model carries billions, arranged in structured groups. The file that holds them is usually several gigabytes, sometimes hundreds.</p>
-            <p>Large models are split across several files, but the idea is the same: numbers, saved, plus a little configuration. A name such as 7B states the count directly. The count is a size label, not a quality score: two models with the same count can differ in training, data, and design.</p>
+            <p>A parameter is one stored number, and “weights” is the everyday name for the same thing. A model carries billions of them in structured groups. The file is usually several gigabytes, sometimes hundreds.</p>
+            <p>Large models are split across several files, but the idea is the same: numbers, saved, plus a little configuration. A name such as 7B states the count directly. It is a size label, not a quality score: two models with the same count can differ in training, data, and design.</p>
             <div class="table-wrap"><table><thead><tr><th>Part of a download</th><th>What it holds</th><th>Readable as text?</th></tr></thead><tbody>
-              <tr><td>Weight arrays</td><td>Billions of numbers in structured groups</td><td>No. Opened in a text editor, the bytes look like noise.</td></tr>
-              <tr><td>Configuration</td><td>Layer counts, sizes, and layout settings</td><td>Yes, but it describes the structure. It is not the learned knowledge.</td></tr>
-              <tr><td>{{ref:matmul|Tokenizer}} (often separate)</td><td>The vocabulary of token pieces, mapped to identifiers</td><td>Yes, as a list of pieces. It maps text to numbers. It does not contain answers.</td></tr>
+              <tr><td>Weight arrays</td><td>Billions of numbers in structured groups</td><td>No. In a text editor the bytes look like noise.</td></tr>
+              <tr><td>Configuration</td><td>Layer counts, sizes, layout settings</td><td>Yes, but it describes structure, not learned knowledge.</td></tr>
+              <tr><td>{{ref:matmul|Tokenizer}} (often separate)</td><td>Vocabulary of token pieces, mapped to identifiers</td><td>Yes, as a list. It maps text to numbers, and holds no answers.</td></tr>
             </tbody></table></div>
-            <p>Nothing in the file is a sentence, a list of facts, or a rule written in a language. The knowledge is in the relationships between the values, which is why you cannot open the file and read what the model knows.</p>
-            <h2>Why one changed number barely shows</h2>
-            <p>One changed weight shifts the output slightly. Behavior lives in the combination of a great many values, so no single one carries a concept.</p>
-            <p>That is why training works the way it does: small nudges to huge numbers of parameters, across many examples, repeated. It is also why a corrupted byte is hard to notice, and still worth checking when a model behaves strangely.</p>
+            <p>Nothing in the file is a sentence or a rule. The knowledge is in the relationships between the values, so no single one carries a concept, and one changed weight shifts the output slightly. That is also why a corrupted byte is hard to notice.</p>
             <h2>Why the file can be copied and run offline</h2>
-            <p>A model file is data. Copying it is the same as copying any large file: computing with it afterwards needs no network, and no provider approves each run.</p>
+            <p>A model file is data. Copying it is like copying any large file: computing with it needs no network, and no provider approves each run.</p>
             <div class="two-col">
-              <div class="mini-card box box--md"><span class="tag">LICENSE</span><h3>Terms still apply</h3><p>A license travels with the file. The technical ease of copying says nothing about whether the terms allow your use.</p></div>
-              <div class="mini-card box box--md"><span class="tag">SNAPSHOT</span><h3>A copy is a snapshot</h3><p>A {{ref:run-local|local copy}} is a <span class="kw">snapshot</span>. A hosted service with the same name may have been updated, and a {{ref:quantization|quantized file}} of the same model is a slightly different set of numbers, as the next two slides explain.</p></div>
+              <div class="mini-card box box--md"><span class="tag">LICENSE</span><h3>Terms still apply</h3><p>A license travels with the file. Easy copying says nothing about whether the terms allow your use.</p></div>
+              <div class="mini-card box box--md"><span class="tag">SNAPSHOT</span><h3>A copy is a snapshot</h3><p>A {{ref:run-local|local copy}} is a <span class="kw">snapshot</span>. A hosted service of the same name may have moved on, and a {{ref:quantization|quantized file}} is a slightly different set of numbers, as the next two slides explain.</p></div>
             </div>
-            <div class="callout good"><p><b>What this buys you:</b> a snapshot you control. It keeps working when the original service changes or disappears, and you decide when to replace it with a newer file.</p></div>
+            <div class="callout good"><p><b>What this buys you:</b> a snapshot you control. It keeps working when the original service changes or disappears.</p></div>
           </article>
 
 <article data-key="matmul" data-tip="Steps through a token's path: identifiers to vectors, matrix multiplication, repeated layers, and a score for the next token." data-rail="Matrix multiplication" data-note="The one operation, repeated" class="slide" data-kicker="RUN LOCALLY · THE OPERATION" data-title="Matrix multiplication, over and over" data-subtitle="Once loaded, a model is arithmetic: numbers in, weighted sums, then the same pattern across many layers.">
