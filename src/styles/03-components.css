@@ -231,3 +231,10 @@ a[href^="http"]:hover::before { transform: translate(1px, -1px); }
 .route-begin { min-height: 44px; padding: var(--s3) var(--s6); border-width: 2px; border-color: var(--accent-dark); background: var(--accent-dark); color: var(--ink-inverse); font-size: var(--fs-md); font-weight: var(--weight-bold); box-shadow: var(--shadow-hard-press); }
 .route-card .route-begin::after { background: var(--accent); }
 .route-card .route-begin:hover { border-color: var(--accent-dark); color: var(--ink-inverse); }
+/* Component titles that open an article before any section heading are H2 in
+   the outline (page H1 -> H2) while keeping the H3 title look: same size,
+   accent ink and margins, no section divider rule. */
+.slide-content h2.sub-title { margin: 0 0 var(--s2); color: var(--accent-dark); font-size: var(--fs-lg); letter-spacing: normal; }
+.slide-content h2.sub-title::after { content: none; }
+.mini-card.allowed h2.sub-title { color: var(--good-ink-deep); }
+.mini-card.stop h2.sub-title { color: var(--danger-ink-deep); }

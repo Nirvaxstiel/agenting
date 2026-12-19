@@ -1,18 +1,18 @@
 <article data-key="intro" data-tip="Defines what an agent is for this guide and shows seven interfaces that run the same ask, act and check loop." data-rail="Your AI subscription can do more" data-note="The problem we're solving" data-map="The problem we're solving" class="slide active" data-kicker="UNDERSTAND · START HERE" data-title="Your AI subscription can do more" data-subtitle="AI agents are everywhere. Understanding what you're actually using is still harder than it should be.">
             <p class="lead">You want to try AI agents, but the entry point is confusing. People talk about these words as though everyone already knows how the pieces fit together: {{ref:model|models}}, {{ref:harness|harnesses}}, {{ref:tools|tools}}, {{ref:context|memory}}, {{ref:protocol|MCP}}, {{ref:delegation|subagents}}, {{ref:providers|gateways}}, {{ref:subscription-economics|subscriptions}}, {{ref:first-run-access|API keys}} and {{ref:delegation|swarms}}. MCP is a standard way to plug outside tools into an agent.</p>
             <div class="callout good" id="agent-definition">
-              <h3>First, what do we mean by “agent”?</h3>
+              <h2 class="sub-title">First, what do we mean by “agent”?</h2>
               <p><b>For this guide, an AI agent is a software system given an objective that uses a {{ref:model|model}} to help choose what to do, uses {{ref:tools|tools}} to act on its environment, observes the results, and decides what to do next.</b> It continues until the task is complete, blocked, stopped, or handed back to a person.</p>
               <p>It does not need consciousness or human-like independence; here, <b>agency</b> means the practical ability to pursue an objective through decisions and actions.</p>
             </div>
             <p>The loop of ask, act and check makes the system an agent. The window is only where you talk.</p>
             <div class="two-col">
-              <div class="mini-card box box--md"><span class="tag">THE SOFTWARE YOU OPEN</span><h3>AI app</h3><p>The software you install and type into is the <b>AI app</b>. This guide says AI app for the software you open.</p></div>
-              <div class="mini-card box box--md"><span class="tag">THE MACHINERY INSIDE</span><h3>Harness</h3><p>The same thing under a different name. Open the app and the <b>harness</b> is the machinery behind the window: it gathers the context, calls the model, reads the reply, checks permissions, runs the tools, and keeps state. People usually call this system an agent. A terminal interface, a command line and a desktop app are the same harness behind a different front end.</p></div>
+              <div class="mini-card box box--md"><span class="tag">THE SOFTWARE YOU OPEN</span><h2 class="sub-title">AI app</h2><p>The software you install and type into is the <b>AI app</b>. This guide says AI app for the software you open.</p></div>
+              <div class="mini-card box box--md"><span class="tag">THE MACHINERY INSIDE</span><h2 class="sub-title">Harness</h2><p>The same thing under a different name. Open the app and the <b>harness</b> is the machinery behind the window: it gathers the context, calls the model, reads the reply, checks permissions, runs the tools, and keeps state. People usually call this system an agent. A terminal interface, a command line and a desktop app are the same harness behind a different front end.</p></div>
             </div>
             <div class="route-card">
               <span class="tag">THE ROUTE</span>
-              <h3>The route: Start here, in order</h3>
+              <h2 class="sub-title">The route: Start here, in order</h2>
               <p class="route-intro">Follow them in order; the rest of this track is the explanation.</p>
               <div class="route-steps" data-route-mount></div>
               <button type="button" class="button route-begin" data-go="{{num:request}}">Begin the route <span aria-hidden="true">→</span></button>
@@ -152,9 +152,9 @@
             <p class="lead">{{ref:first-run-install|The app you installed}} typically prompts you to connect a provider the first time you open it. Follow those instructions. Usually that means a browser sign-in: the app opens a page, you log in or approve the request, and the app then lists the models you can use. That is the same whether you use OpenCode, OpenAI, Anthropic, Nous, OpenRouter or whatever you already pay for.</p>
             <p>A provider is the company that runs the model. A key is a long password the app sends so the company can bill the account. An <span class="kw">API</span> is the set of calls or actions a service offers. A provider's API is what the app calls to reach its models. On the provider's website you create a key in its account settings. It looks like a long random string.</p>
             <div class="three-col">
-              <div class="mini-card box box--md"><span class="tag">NO SUBSCRIPTION, NO EXTERNAL SIGN-IN</span><h3>Use what the app's company offers</h3><p>The company behind the app may offer free models, a free tier or a trial inside the app. What is free, the limits and the region depend on the company and can change. It is enough for this run on the copy.</p></div>
-              <div class="mini-card box box--md"><span class="tag">AN ACCOUNT YOU ALREADY PAY FOR</span><h3>Connect it if the app supports it</h3><p>If you already pay for a provider, connect that account instead of buying anything. What a {{ref:subscription-economics|subscription}} grants is set by the provider's terms, not the app.</p></div>
-              <div class="mini-card box box--md"><span class="tag">MORE FLEXIBILITY</span><h3>Use a gateway key</h3><p>A gateway is a service you pay. Add credit or a plan to one account and it gives you one key that reaches models from several different providers. OpenRouter is the example this guide names: one account, credits you add, and a key that calls models from many providers through a single API. Keys are billed per use. Fees and free models change, so check the current pricing page.</p></div>
+              <div class="mini-card box box--md"><span class="tag">NO SUBSCRIPTION, NO EXTERNAL SIGN-IN</span><h2 class="sub-title">Use what the app's company offers</h2><p>The company behind the app may offer free models, a free tier or a trial inside the app. What is free, the limits and the region depend on the company and can change. It is enough for this run on the copy.</p></div>
+              <div class="mini-card box box--md"><span class="tag">AN ACCOUNT YOU ALREADY PAY FOR</span><h2 class="sub-title">Connect it if the app supports it</h2><p>If you already pay for a provider, connect that account instead of buying anything. What a {{ref:subscription-economics|subscription}} grants is set by the provider's terms, not the app.</p></div>
+              <div class="mini-card box box--md"><span class="tag">MORE FLEXIBILITY</span><h2 class="sub-title">Use a gateway key</h2><p>A gateway is a service you pay. Add credit or a plan to one account and it gives you one key that reaches models from several different providers. OpenRouter is the example this guide names: one account, credits you add, and a key that calls models from many providers through a single API. Keys are billed per use. Fees and free models change, so check the current pricing page.</p></div>
             </div>
             <div class="callout"><p><b>If no provider is connected, the model list is empty.</b> That is the app telling you it has no model to call yet. If the app asks for a key instead of a browser sign-in:</p>
             <ul class="plain-list">
@@ -242,8 +242,8 @@
             <p class="lead">A language <span class="kw">model</span> receives information and produces a response. That response might be an explanation, a {{ref:classify|classification}}, a {{ref:plan|plan}}, or a request to use a {{ref:tools|tool}}.</p>
             <div class="diagram" data-edges="request>model,model>response"><div class="diagram-row"><div class="diagram-box" data-node="request"><strong>Your request</strong><span>“Organize these files”</span></div><span class="arrow">→</span><div class="diagram-box emphasis" data-node="model"><strong>Model</strong><span>Interprets and proposes</span></div><span class="arrow">→</span><div class="diagram-box" data-node="response"><strong>Response</strong><span>Text or structured action request</span></div></div></div>
             <div class="two-col">
-              <div class="mini-card box box--md"><span class="tag">THE MODEL CAN</span><h3>Interpret and propose</h3><p>Understand the request, reason about supplied information, classify a document, draft a plan, or request a tool action.</p></div>
-              <div class="mini-card box box--md"><span class="tag">THE MODEL DOES NOT AUTOMATICALLY</span><h3>Control your computer</h3><p>Read your Downloads folder, create directories, move files, or enforce local {{ref:review|permissions}} unless an {{ref:harness|AI app}} provides those capabilities.</p></div>
+              <div class="mini-card box box--md"><span class="tag">THE MODEL CAN</span><h2 class="sub-title">Interpret and propose</h2><p>Understand the request, reason about supplied information, classify a document, draft a plan, or request a tool action.</p></div>
+              <div class="mini-card box box--md"><span class="tag">THE MODEL DOES NOT AUTOMATICALLY</span><h2 class="sub-title">Control your computer</h2><p>Read your Downloads folder, create directories, move files, or enforce local {{ref:review|permissions}} unless an {{ref:harness|AI app}} provides those capabilities.</p></div>
             </div>
             <div class="callout warning"><p><b>Important distinction:</b> a model can describe an action without having performed it. Always distinguish a proposed action, an attempted action, and a {{ref:execute|verified result}}.</p></div>
           </article>
@@ -275,9 +275,9 @@
 <article data-key="tools" data-tip="Defines a tool as an interface the harness calls, and separates having a tool from granting it access." data-rail="Tools and access" data-note="How software reaches your files" class="slide" data-kicker="UNDERSTAND · TOOLS AND ACCESS" data-title="Tools are how the AI app interacts with the world" data-subtitle="A tool is a capability exposed through an interface. The harness decides when and how to call it.">
             <p class="lead">For the folder task, the AI app needs {{ref:capabilities|capabilities}} such as listing files, reading selected content, creating folders, moving files, and checking the result. Those capabilities are exposed as <span class="kw">tools</span>.</p>
             <div class="three-col">
-              <div class="mini-card box box--md"><span class="tag">READ</span><h3>List and inspect</h3><p>Find filenames, file types, sizes, and selected contents.</p></div>
-              <div class="mini-card box box--md"><span class="tag">PREPARE</span><h3>Create folders</h3><p>Make destinations such as Invoices, Images, and Receipts.</p></div>
-              <div class="mini-card box box--md"><span class="tag">CHANGE</span><h3>Move or rename</h3><p>Perform approved file operations and report their results.</p></div>
+              <div class="mini-card box box--md"><span class="tag">READ</span><h2 class="sub-title">List and inspect</h2><p>Find filenames, file types, sizes, and selected contents.</p></div>
+              <div class="mini-card box box--md"><span class="tag">PREPARE</span><h2 class="sub-title">Create folders</h2><p>Make destinations such as Invoices, Images, and Receipts.</p></div>
+              <div class="mini-card box box--md"><span class="tag">CHANGE</span><h2 class="sub-title">Move or rename</h2><p>Perform approved file operations and report their results.</p></div>
             </div>
             <h2>A tool is an interface, not magic</h2>
             <p>A filesystem tool might call the operating system's {{ref:first-run-access|API}}, the set of calls that system offers for files. A browser tool might use browser automation. A calendar tool might call a web API, the set of calls that service offers over the network. The {{ref:model|model}} does not need to understand the operating system's internal implementation; it needs a clear description of the available capability.</p>
@@ -305,8 +305,8 @@
 <article data-key="classify" data-tip="Explains when plain rules beat a model for sorting files, and how a fixed label list keeps a review fallback." data-rail="Classify and decide" data-note="Rules, models, and uncertainty" class="slide" data-kicker="UNDERSTAND · CLASSIFICATION" data-title="Classify what you can; keep uncertainty visible" data-subtitle="An ordinary rule settles obvious facts; a model earns its place only where meaning has to be inferred.">
             <p class="lead">A file extension is often enough to identify a broad type. A {{ref:model|model}} becomes useful when the app needs to infer meaning: is this PDF an invoice, a contract, a statement, or something else?</p>
             <div class="two-col">
-              <div class="mini-card box box--md"><span class="tag">DETERMINISTIC CODE</span><h3>Use rules for known facts</h3><p><span class="kw">Deterministic</span> means the same input always gives the same output, with no judgement involved. A <code class="inline-code box box--xs box--soft">.jpg</code> file is an image format. A file's size can be read directly. No language model is needed for those checks.</p></div>
-              <div class="mini-card box box--md"><span class="tag">MODEL-BASED INTERPRETATION</span><h3>Use a {{ref:model|model}} for meaning</h3><p>Document text may indicate that a PDF is an invoice or that a scanned page is a receipt.</p></div>
+              <div class="mini-card box box--md"><span class="tag">DETERMINISTIC CODE</span><h2 class="sub-title">Use rules for known facts</h2><p><span class="kw">Deterministic</span> means the same input always gives the same output, with no judgement involved. A <code class="inline-code box box--xs box--soft">.jpg</code> file is an image format. A file's size can be read directly. No language model is needed for those checks.</p></div>
+              <div class="mini-card box box--md"><span class="tag">MODEL-BASED INTERPRETATION</span><h2 class="sub-title">Use a {{ref:model|model}} for meaning</h2><p>Document text may indicate that a PDF is an invoice or that a scanned page is a receipt.</p></div>
             </div>
             <h2>A small decision model can return a bounded answer</h2>
             <p>Instead of asking for an essay, the AI app can ask a <span class="kw">classifier</span> to choose from a fixed set of labels. Those labels are the legal answers; one of them is the fallback.</p>
@@ -352,8 +352,8 @@
 <article data-key="review" data-tip="Lists the deterministic checks before writes: destination inside the folder, no collisions, no deletion, and approval where rules demand it." data-rail="Review before action" data-note="Permissions and guardrails" class="slide" data-kicker="UNDERSTAND · REVIEW" data-title="Access control decides what the app may do" data-subtitle="The harness must enforce the user's boundaries even when a model proposes something else.">
             <p class="lead">Before file operations begin, the {{ref:harness|harness}} can show a <span class="kw">preview</span>: which folders will be created, which files will move, which names will change, and which files will be left alone.</p>
             <div class="two-col">
-              <div class="mini-card box box--md allowed"><span class="tag">ALLOWED</span><h3>Within the request</h3><p>Create destination folders, move clearly classified files, and report proposed renames after validation.</p></div>
-              <div class="mini-card box box--md stop"><span class="tag">NOT ALLOWED</span><h3>Outside the request</h3><p>Delete files, overwrite existing files, or make uncertain changes without additional <span class="kw">approval</span>.</p></div>
+              <div class="mini-card box box--md allowed"><span class="tag">ALLOWED</span><h2 class="sub-title">Within the request</h2><p>Create destination folders, move clearly classified files, and report proposed renames after validation.</p></div>
+              <div class="mini-card box box--md stop"><span class="tag">NOT ALLOWED</span><h2 class="sub-title">Outside the request</h2><p>Delete files, overwrite existing files, or make uncertain changes without additional <span class="kw">approval</span>.</p></div>
             </div>
             <h2>Five mechanisms called permission</h2>
             <div class="table-wrap"><table><thead><tr><th>Mechanism</th><th>Who sets it</th><th>What it decides</th></tr></thead><tbody>
@@ -409,9 +409,13 @@
 <article data-key="context" data-tip="Separates what fits in one request from what a memory system stores and retrieves later, including summaries and search." data-rail="Context and memory" data-note="What to keep and retrieve" class="slide" data-kicker="UNDERSTAND · CONTEXT AND MEMORY" data-title="Context is what the model can see; memory helps retrieve what matters" data-subtitle="The model's context is not an unlimited storage bin.">
             <p class="lead">The {{ref:model|model}} can only use information included in the request it receives. The {{ref:harness|harness}} decides what information is relevant enough to include. That assembled information is the model's <span class="kw">context</span>. The context has a fixed maximum length, called the context window; when it is full, something must be dropped or summarized.</p>
             <div class="two-col">
-              <div class="mini-card box box--md"><span class="tag">CONTEXT</span><h3>What the model sees now</h3><p>The current request, selected filenames, relevant document excerpts, task rules, and recent tool results.</p></div>
-              <div class="mini-card box box--md"><span class="tag">MEMORY</span><h3>Information kept for later</h3><p>Preferences, project facts, prior decisions, or records that a memory system can retrieve when useful.</p></div>
+              <div class="mini-card box box--md"><span class="tag">CONTEXT</span><h2 class="sub-title">What the model sees now</h2><p>The current request, selected filenames, relevant document excerpts, task rules, and recent tool results.</p></div>
+              <div class="mini-card box box--md"><span class="tag">MEMORY</span><h2 class="sub-title">Information kept for later</h2><p>Preferences, project facts, prior decisions, or records that a memory system can retrieve when useful.</p></div>
             </div>
+            <div class="diagram" data-edges="memory>retrieve,retrieve>context">
+              <div class="diagram-row"><div class="diagram-box" data-node="memory"><strong>Memory</strong><span>Conversation history · earlier summary · stored notes · database</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box" data-node="retrieve"><strong>Retrieval</strong><span>The selection step: picks what fits this task</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box emphasis" data-node="context"><strong>Context</strong><span>The assembled request: your request, selected memory, recent results</span></div></div>
+            </div>
+            <p class="diagram-key">Memory holds the material. Retrieval selects from it. Context is only what that selection put into this request.</p>
             <h2>How an AI app remembers</h2>
             <p><span class="kw">Memory</span> is a set of mechanisms, not one feature. An AI app can use any of them:</p>
             <ul class="plain-list">
@@ -423,6 +427,13 @@
               <li><b>Combinations:</b> a summary, a stored note and a search result supplied together.</li>
             </ul>
             <p>The surrounding AI app decides what gets supplied. It chooses which history, notes or retrieved items enter the next request, and the model sees only that selection. Products differ in what they offer and what they call it.</p>
+            <h2>Before and after a saved note</h2>
+            <div class="table-wrap"><table><thead><tr><th></th><th>Before: no saved note</th><th>After: a note saved and retrieved</th></tr></thead><tbody>
+              <tr><td>Start of a new session</td><td>You type the naming preference again, because this request contains only what you sent now and the turns since.</td><td>You ask for the same kind of task. Retrieval selects the saved note and puts it into the request.</td></tr>
+              <tr><td>What the model sees</td><td>Your request and this session's messages, with no record of the rule you gave last week.</td><td>Your request, this session's messages, and the note holding the naming rule.</td></tr>
+              <tr><td>First proposal back</td><td>Folders and names that ignore the rule until you restate it in the conversation.</td><td>Folders and names that follow the rule, taken from the note.</td></tr>
+            </tbody></table></div>
+            <p class="caption">Illustrative. Saving the note changes what the harness can put into a later request; it does not change the model file.</p>
             <div class="callout warning"><p><b>Persistence is not truth.</b> A stored note can be stale, incomplete, irrelevant or wrong. A summary can lose the detail that mattered. Retrieval is a guess about relevance, so the model receives what was kept and retrieved, not a record of what happened.</p></div>
             <h2>Retrieval should match the problem</h2>
             <p>Sometimes a filename search or a plain text search with a {{ref:tool-basics|tool}} such as <code class="inline-code box box--xs box--soft">grep</code> is enough. For code, a search that understands structure can find matches. Full-text search, databases, or a retrieval method that matches on meaning may help when the information is harder to locate.</p>
