@@ -5,7 +5,6 @@
               <p><b>For this guide, an AI agent is a software system given an objective that uses a {{ref:model|model}} to help choose what to do, uses {{ref:tools|tools}} to act on its environment, observes the results, and decides what to do next.</b> It continues until the task is complete, blocked, stopped, or handed back to a person.</p>
               <p>It does not need consciousness or human-like independence. Here, <b>agency</b> means the practical ability to pursue an objective through decisions and actions.</p>
             </div>
-            <p>The loop of ask, act and check makes the system an agent. The window is only where you talk.</p>
             <div class="two-col">
               <div class="mini-card box box--md"><span class="tag">THE SOFTWARE YOU OPEN</span><h2 class="sub-title">AI app</h2><p>The software you install and type into is the <b>AI app</b>. This guide says AI app for the software you open.</p></div>
               <div class="mini-card box box--md"><span class="tag">THE MACHINERY INSIDE</span><h2 class="sub-title">Harness</h2><p>The same thing under a different name. Open the app and the <b>harness</b> is the machinery behind the window: it gathers the context, calls the model, reads the reply, checks permissions, runs the tools, and keeps state. People usually call this system an agent. A terminal interface, a command line and a desktop app are the same harness behind a different front end.</p></div>
@@ -17,7 +16,7 @@
               <div class="route-steps" data-route-mount></div>
               <button type="button" class="button route-begin" data-go="{{num:request}}">Begin the route <span aria-hidden="true">→</span></button>
             </div>
-            <p>If you already read code, Build opens with the loop itself: {{ref:bare-bones|this is all an agent is}}, in about ten lines of Python.</p>
+            <p>If you already read code: here is an extremely bare-bones, working agent, {{ref:bare-bones|a Python script}} of about ten lines. That is all an agent is, and all it is required to be.</p>
             <p>This guide is for someone who wants one ordinary task done and is willing to learn the vocabulary. It assumes a computer you can install software on, an afternoon to read, and that you will check the result yourself.</p>
             <div class="table-wrap"><table><thead><tr><th>Track</th><th>What it does</th></tr></thead><tbody>
               <tr><td>Understand</td><td>Names the parts in one folder.</td></tr>
