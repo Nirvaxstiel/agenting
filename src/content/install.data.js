@@ -25,7 +25,7 @@ window.DECK_GUIDES = {
       },
       {
         "label": "Pick a model",
-        "text": "Open the model picker. Free models need no sign-in to an external service; another provider is added on the command line below, or in Settings then Providers."
+        "text": "Open the model picker. Free models need no sign-in to an external service; another provider is added on the command line below, or in Settings then Providers. If the provider asks for a key, paste the key you created on its website."
       },
       {
         "label": "Or use the command line",

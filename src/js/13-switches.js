@@ -47,6 +47,31 @@
     return row;
   }
 
+  function starterBlock(startHere) {
+    if (!startHere || !Array.isArray(startHere.items) || !startHere.items.length) return null;
+    const block = createElement('div', 'mini-card box box--md switch-starter');
+    block.append(createElement('span', 'tag', 'OPTIONAL ADDITIONS YOU CAN CONSIDER'));
+    for (const option of startHere.items) {
+      const row = createElement('div', 'switch-starter-item');
+      row.append(createElement('span', 'tag', option.kind === 'community' ? 'COMMUNITY' : 'OFFICIAL'));
+      const text = createElement('p');
+      text.append(...richText(option.text || ''));
+      row.append(text);
+      if (option.source) {
+        const source = createElement('p', 'switch-source caption');
+        const link = createElement('a', '', option.sourceLabel || 'Source');
+        link.href = option.source;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.title = option.source;
+        source.append(link, document.createTextNode(' ' + (option.date || '')));
+        row.append(source);
+      }
+      block.append(row);
+    }
+    return block;
+  }
+
   function harnessEntry(harness) {
     const entry = createElement('div', 'switches-entry');
     const head = createElement('div', 'guides-head');
@@ -74,6 +99,8 @@
     const rows = createElement('div', 'switches');
     (harness.switches || []).forEach((item) => rows.append(switchRow(item)));
     entry.append(rows);
+    const starter = starterBlock(harness.startHere);
+    if (starter) entry.append(starter);
     entry.append(createElement('p', 'guides-source caption', harness.date || ''));
     return entry;
   }

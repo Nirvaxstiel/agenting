@@ -3,7 +3,9 @@
    into the [data-switches-mount] slot. Strict JSON on purpose so tools/build.py
    can load it and reject a shell command that leaks into prose, and require a
    source URL on every switch. Facts seen 19 Dec 2026; wording is the vendor's
-   own where the docs give one. A side that the docs do not cover says so. */
+   own where the docs give one. A side that the docs do not cover says so.
+   startHere is an optional list of starter sources per harness, each with its
+   own kind (official or community), source URL and date. */
 window.DECK_SWITCHES = {
   "opencode": {
     "id": "opencode",
@@ -13,14 +15,24 @@ window.DECK_SWITCHES = {
     "docs": "https://opencode.ai/docs/permissions",
     "setup": "https://opencode.ai/desktop",
     "setupLabel": "Download page",
+    "startHere": {
+      "items": [
+        {
+          "kind": "official",
+          "text": "The permissions page gives a common setup: an `opencode.jsonc` block that asks before shell commands, allows routine Git inspection and denies pushes. Add an `edit` rule set to `ask` if you want file edits to prompt too.",
+          "source": "https://opencode.ai/docs/permissions",
+          "sourceLabel": "OpenCode permissions",
+          "date": "as of Dec 2026"
+        }
+      ]
+    },
     "switches": [
       {
         "name": "Permissions",
         "question": "Does it ask before it edits a file or runs a command?",
-        "ui": "The desktop app's own controls are not documented; the terminal interface is where the permission dialog is described.",
-        "cli": "`session.permissions` in `cli.json` sets `prompt` or `autoaccept`; the run command takes an auto-approve flag that accepts everything not explicitly denied.",
-        "commands": {"cli": [["Install default", "opencode run --auto"]]},
-        "source": "https://opencode.ai/docs/cli/config"
+        "ui": "The desktop app's own controls are not documented.",
+        "cli": "The base policy allows every action except reading `.env` files; explicit rules are needed to be asked. `session.permissions` in `cli.json` sets `prompt` or `autoaccept`.",
+        "source": "https://opencode.ai/docs/permissions"
       },
       {
         "name": "Allow and deny lists",
@@ -32,7 +44,7 @@ window.DECK_SWITCHES = {
       {
         "name": "Model picker",
         "question": "How do you see which model answers and change it?",
-        "ui": "The desktop app's model picker is not documented; the terminal interface has its own picker.",
+        "ui": "The desktop app's model picker is not documented.",
         "cli": "`/models` changes the session model; the `model` key and `agents.<id>.model` set defaults.",
         "commands": {"cli": [["In a session", "/models"]]},
         "source": "https://opencode.ai/docs/tui"
@@ -40,7 +52,7 @@ window.DECK_SWITCHES = {
       {
         "name": "Reasoning and tool visibility",
         "question": "How is reasoning effort set, and can you see reasoning and tool steps?",
-        "ui": "The desktop app's reasoning and tool display controls are not documented; the terminal interface and its config file cover them.",
+        "ui": "The desktop app's reasoning and tool display controls are not documented.",
         "cli": "Pick a variant with the model flag; `session.thinking`, `session.grouping` and `mini.tools` live in `cli.json`.",
         "commands": {"cli": [["One run, high effort", "opencode run --model provider/model#high"]]},
         "source": "https://opencode.ai/docs/models"
@@ -54,6 +66,17 @@ window.DECK_SWITCHES = {
     "date": "as of Dec 2026",
     "docs": "https://code.claude.com/docs/en/permissions",
     "setup": "https://code.claude.com/docs/en/setup",
+    "startHere": {
+      "items": [
+        {
+          "kind": "official",
+          "text": "Pin Manual as the starting mode with `{\"permissions\": {\"defaultMode\": \"default\"}}` in settings. The example settings files page says none of its three files is a recommended baseline; copy only the permission keys.",
+          "source": "https://code.claude.com/docs/en/permission-modes",
+          "sourceLabel": "Claude Code permission modes",
+          "date": "as of Dec 2026"
+        }
+      ]
+    },
     "switches": [
       {
         "name": "Permission mode",
@@ -95,6 +118,24 @@ window.DECK_SWITCHES = {
     "date": "as of Dec 2026",
     "docs": "https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/configure-copilot-cli",
     "setup": "https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli",
+    "startHere": {
+      "items": [
+        {
+          "kind": "official",
+          "text": "Manual mode for one session with `/permissions manual`, or set `defaultPermissionMode` to `manual` in `~/.copilot/settings.json`.",
+          "source": "https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/configure-copilot-cli",
+          "sourceLabel": "Configure Copilot CLI",
+          "date": "as of Dec 2026"
+        },
+        {
+          "kind": "community",
+          "text": "github/awesome-copilot is a community-created collection of agents, instructions, skills and hooks. Inspect any agent and its documentation before installing; it is not a first-run step.",
+          "source": "https://github.com/github/awesome-copilot",
+          "sourceLabel": "github/awesome-copilot",
+          "date": "as of Dec 2026"
+        }
+      ]
+    },
     "switches": [
       {
         "name": "Tool permissions",
@@ -115,7 +156,7 @@ window.DECK_SWITCHES = {
       {
         "name": "Model picker",
         "question": "How do you see which model answers and change it?",
-        "ui": "The Copilot app has a model dropdown below the prompt box, with a Fusion switch and an effort level beside it; the CLI shows the current model on its status line.",
+        "ui": "The Copilot app has a model dropdown below the prompt box, with a Fusion switch and an effort level beside it.",
         "cli": "`/model` opens the picker, `/config model` saves a default, `--model` sets one run, and `COPILOT_MODEL` overrides. Settings keys include `model`, `effortLevel` and `contextTier`.",
         "commands": {"cli": [["In a session", "/model"], ["Save the default", "/config model"]]},
         "source": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/choose-a-model"
@@ -137,6 +178,17 @@ window.DECK_SWITCHES = {
     "docs": "https://learn.chatgpt.com/docs/agent-approvals-security",
     "setup": "https://developers.openai.com/codex/quickstart",
     "setupLabel": "Quickstart",
+    "startHere": {
+      "items": [
+        {
+          "kind": "official",
+          "text": "The sample configuration page has a complete `config.toml` and profile examples, including `approval_policy = \"on-request\"` and `sandbox_mode = \"workspace-write\"`. To accept the defaults, run `codex`.",
+          "source": "https://learn.chatgpt.com/docs/config-file/config-sample",
+          "sourceLabel": "Codex sample configuration",
+          "date": "as of Dec 2026"
+        }
+      ]
+    },
     "switches": [
       {
         "name": "Approvals and sandbox",
@@ -178,6 +230,17 @@ window.DECK_SWITCHES = {
     "date": "as of Dec 2026",
     "docs": "https://hermesagent.com/docs/user-guide/security",
     "setup": "https://hermesagent.com/docs/getting-started/installation",
+    "startHere": {
+      "items": [
+        {
+          "kind": "official",
+          "text": "Quickstart advice is to choose a provider and accept the recommended defaults. For an approval prompt on every write, set `/approvals manual` or `approvals.mode: manual` in `~/.hermes/config.yaml`.",
+          "source": "https://hermesagent.com/docs/user-guide/security",
+          "sourceLabel": "Hermes security settings",
+          "date": "as of Dec 2026"
+        }
+      ]
+    },
     "switches": [
       {
         "name": "Approval mode",

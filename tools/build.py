@@ -38,6 +38,7 @@ SCHOOLS = CONTENT / "schools.data.js"
 SCHOOL_OBJECT = re.compile(r"window\.DECK_SCHOOLS\s*=\s*(\{.*\})\s*;\s*$", re.S)
 SCHOOL_FIELDS = ("name", "fullName", "oneLine", "split", "suits", "why", "cost", "example", "source", "sourceLabel")
 YEAR = re.compile(r"\b(?:19|20)\d{2}\b")
+DATE = re.compile(r"^as of (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}$")
 # A shell command that stayed in prose instead of a step's commands list. The
 # installer words, not the bare verbs, so a sentence can still say "install".
 COMMANDISH = re.compile(
@@ -251,6 +252,30 @@ def load_switches():
                         raise BuildError(f"{where}: each {side} command must be [when, command]")
             if not str(item.get("source", "")).startswith("http"):
                 raise BuildError(f"{where}: a source URL is required")
+        start_here = harness.get("startHere")
+        if not isinstance(start_here, dict):
+            raise BuildError(f"switch.data.js: harness '{harness_id}' needs a startHere object")
+        items = start_here.get("items")
+        if not isinstance(items, list) or not items:
+            raise BuildError(f"switch.data.js: harness '{harness_id}' startHere needs a non-empty items list")
+        for index, option in enumerate(items, 1):
+            where = f"switch.data.js: harness '{harness_id}' startHere {index}"
+            if option.get("kind") not in ("official", "community"):
+                raise BuildError(f"{where}: kind must be official or community")
+            text = option.get("text")
+            if not isinstance(text, str) or not text.strip():
+                raise BuildError(f"{where}: missing text")
+            command_match = COMMANDISH.search(text)
+            if command_match:
+                raise BuildError(
+                    f"{where}: '{command_match.group(0)}' is a shell command in text; move it to commands"
+                )
+            if not str(option.get("source", "")).startswith("https://"):
+                raise BuildError(f"{where}: startHere needs an https source URL")
+            if not DATE.match(str(option.get("date", ""))):
+                raise BuildError(
+                    f"{where}: startHere needs a date like 'as of Dec 2026'"
+                )
     return switches_data
 
 
