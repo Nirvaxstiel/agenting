@@ -13,7 +13,8 @@ while STATE["step"] < 10:                          # a limit, so it can stop
     STATE["step"] += 1</pre></div>
   <p>The loop asks, reads the proposal, checks it against a list of permitted actions, runs one and writes the result back into the state. Then it goes round again, with a limit so that it can stop. Nothing in those lines knows about folders, approvals or memory. Those are layers.</p>
   <h2>A loop that remembers where it is</h2>
-  <p>State is what survives between turns: the messages so far, the plan, what has been done and how the run ends. Because it is written down, the loop can pause for an approval or a restart and resume where it stopped. A list of steps with a bookmark that remembers which one comes next is the friendly picture. The technical name for it is a state machine. What makes it intelligent is the model on the other side of the call.</p>
+  <p>State is what survives between turns: the messages so far, the plan, what has been done and how the run ends. Because it is written down, the loop can pause for an approval or a restart and resume where it stopped.</p>
+  <p>A list of steps with a bookmark that remembers which one comes next is the friendly picture. The technical name for it is a state machine. What makes it intelligent is the model on the other side of the call.</p>
   <p>Permission checks, retries, logs, scheduling, memory and model choice are the jobs an operating system does for programs. Some teams describe an agent harness as a small operating system for the model. The comparison is a map of the jobs. The code above is one dictionary and one loop.</p>
   <h2>What a headline calls it, and the layer it is</h2>
   <div class="table-wrap"><table><thead><tr><th>In a headline</th><th>The layer doing the work</th><th>Covered in</th></tr></thead><tbody>
@@ -31,7 +32,8 @@ while STATE["step"] < 10:                          # a limit, so it can stop
 
 <article data-key="whole-program" data-tip="Presents the complete teaching script so the overall shape is visible before each part is built." data-rail="The whole program" data-note="Read the script before the pieces" class="slide" data-kicker="BUILD · THE WHOLE PROGRAM" data-title="The whole program, before the pieces" data-subtitle="{{Word:script-lines}} lines that call a model, run a tool and loop. The shape comes first; every part is then built on its own.">
   <p class="lead">This is the finished <span class="kw">script</span>. You are not expected to understand every line yet. This track needs no app from the First run. You only need Python, which {{slide:hello}} shows you how to install.</p>
-  <p>It is a lesson script: the provider address is a placeholder and the file tool is a mock, so it shows the whole shape without an account or a real folder. Read it for the shape: three <span class="kw">functions</span> at the top, a list of {{ref:tools|tools}}, and a {{ref:loop|loop}} at the bottom that asks, decides, acts and reports. Nothing in this track is required to use an agent. Everything from Understand stands on its own if you stop here.</p>
+  <p>It is a lesson script: the provider address is a placeholder and the file tool is a mock, so it shows the whole shape without an account or a real folder.</p>
+  <p>Read it for the shape: three <span class="kw">functions</span> at the top, a list of {{ref:tools|tools}}, and a {{ref:loop|loop}} at the bottom that asks, decides, acts and reports. Nothing in this track is required to use an agent. Everything from Understand stands on its own if you stop here.</p>
   <div class="code" data-lang="python">
     <div class="code-line" id="blk-setup" data-block="setup" data-go="{{num:call}}" tabindex="0" role="button" aria-label="Setup: imports, the key, the model name, the conversation. Opens {{slide:call}}."><span class="code-text">import json, os, urllib.request</span><span class="code-note">Bring in three standard-library modules: json, os and urllib.request.</span></div>
     <div class="code-line" data-block="setup" data-go="{{num:call}}"><span class="code-text"> </span></div>
@@ -118,7 +120,7 @@ Looking at Downloads</pre></div>
   <div class="callout warning"><p><b>The computer does what you wrote, not what you meant.</b> A missing quote, a wrong name, a line in the wrong place: each is an error the interpreter reports or, worse, a different behavior it silently carries out. Reading carefully is the skill.</p></div>
   <h2>Before you type it: Python on Windows</h2>
   <p>To run the lines above yourself, install Python from python.org. Download the official Windows installer, run it, and tick the box that adds Python to your PATH on the first screen. Then open a terminal and check the version with <code class="inline-code box box--xs box--soft">python --version</code>.</p>
-  <p class="caption">If the command is not recognized, run the installer again and choose the PATH option. Package managers such as WinGet, Scoop or Chocolatey can also install Python; python.org is the source the Python project documents. Any command you find in a tutorial is still worth reading before you run it.</p>
+  <p class="caption">If the command is not recognized, run the installer again and choose the PATH option. Package managers such as WinGet, Scoop or Chocolatey can also install Python. python.org is the source the Python project documents. Any command you find in a tutorial is still worth reading before you run it.</p>
   <h2>What you should be able to do now</h2>
   <div class="steps">
               <div class="step-row box box--md"><span class="step-no">01</span><div><p>Predict the output of a three-line program before running it.</p></div></div>
@@ -143,7 +145,13 @@ found: notes.txt
 done</pre></div>
   <h2>Indentation is punctuation here</h2>
   <p>In Python the <span class="kw">indentation</span> after a colon is what marks the start and the end of a <span class="kw">block</span>. Two lines indented by the same amount belong to the same block. When the indentation stops, the block has ended and normal order resumes.</p>
-  <p>Other languages mark blocks differently: braces <code class="inline-code box box--xs box--soft">{ }</code> in C, JavaScript and many others; <code class="inline-code box box--xs box--soft">end</code> in Ruby; <code class="inline-code box box--xs box--soft">do</code> and <code class="inline-code box box--xs box--soft">end</code> in Lua. Python uses layout. That is the only difference, and it is a real one: in Python the spacing <em>is</em> the structure, so an editor that mixes tabs and spaces is a source of bugs, not a matter of taste.</p>
+  <p>Other languages mark blocks differently:</p>
+  <ul class="plain-list">
+    <li>C, JavaScript and many others use braces <code class="inline-code box box--xs box--soft">{ }</code>.</li>
+    <li>Ruby uses <code class="inline-code box box--xs box--soft">end</code>.</li>
+    <li>Lua uses <code class="inline-code box box--xs box--soft">do</code> and <code class="inline-code box box--xs box--soft">end</code>.</li>
+  </ul>
+  <p>Python uses layout. That is the only difference, and it is a real one: in Python the spacing <em>is</em> the structure, so an editor that mixes tabs and spaces is a source of bugs, not a matter of taste.</p>
   <div class="callout warning"><p><b>An indent that should not be there changes the program.</b> Move the last line of the example four spaces to the right and it prints <code class="inline-code box box--xs box--soft">done</code> three times instead of once. Nothing complains. This is a common beginner mistake in Python and it looks like a formatting problem.</p></div>
   <div class="two-col">
     <div class="mini-card box box--md"><span class="tag">WHAT A LOOP NEEDS</span><h3>Three things</h3><p>A collection to walk, a name for one item, and an indented body to run for each one.</p></div>
@@ -185,8 +193,9 @@ done</pre></div>
   ]
 }</pre></div>
   <h2>What you are actually renting</h2>
-  <p>That URL is somebody else's machine. Using it means the text you send (including anything you pasted in) {{ref:data-edges|leaves your computer}}, is processed there, and may be logged or retained according to their policy. You also pay per call, either metered or through a {{ref:subscription-economics|subscription}}. This is not an argument against it; it is the description of the trade. {{ref:run-local|Local models}} are the other end of the same trade and have their own slide later in the guide.</p>
-  <div class="callout"><h3>The setup lines</h3><p>Lines 1 to 5 of the whole script are the setup. <code class="inline-code box box--xs box--soft">import os</code> brings in the module that reads the environment. <code class="inline-code box box--xs box--soft">API_KEY = os.environ["API_KEY"]</code> takes the secret from an <span class="kw">environment variable</span>, so the key is never written in a file you share. The key comes from your provider's account page. <code class="inline-code box box--xs box--soft">MODEL = "some-model-name"</code> names the model once, at the top. <code class="inline-code box box--xs box--soft">MESSAGES</code> is the starting conversation: one user message holding your instruction. The request above reads the {{ref:model|model}} name and the key from there.</p></div>
+  <p>That URL is somebody else's machine. Using it means the text you send (including anything you pasted in) {{ref:data-edges|leaves your computer}}, is processed there, and may be logged or retained according to their policy. You also pay per call, either metered or through a {{ref:subscription-economics|subscription}}.</p>
+  <p>This is not an argument against it. It is the description of the trade. {{ref:run-local|Local models}} are the other end of the same trade and have their own slide later in the guide.</p>
+  <div class="callout"><h3>The setup lines</h3><p>Lines 1 to 5 of the whole script are the setup.</p><ul class="plain-list"><li><code class="inline-code box box--xs box--soft">import os</code> brings in the module that reads the environment.</li><li><code class="inline-code box box--xs box--soft">API_KEY = os.environ["API_KEY"]</code> takes the secret from an <span class="kw">environment variable</span>, so the key is never written in a file you share. The key comes from your provider's account page.</li><li><code class="inline-code box box--xs box--soft">MODEL = "some-model-name"</code> names the model once, at the top.</li><li><code class="inline-code box box--xs box--soft">MESSAGES</code> is the starting conversation: one user message holding your instruction.</li></ul><p>The request above reads the {{ref:model|model}} name and the key from there.</p></div>
   <div class="callout"><h3>The shape repeats, the details differ</h3><p>Most {{ref:providers|provider}} chat APIs have this shape: a POST, a body with the model and the messages, an auth header, and a JSON reply. The auth header, the field names and the nesting differ between providers, and some add a version header or put the key in the URL. Once you have read one, you can read the others by looking for the same parts.</p></div>
   <div class="callout warning"><p><b>The address and key above are placeholders.</b> Nothing on this page sends a request anywhere, and the replies shown are scripted so the lesson works without an account. When you do run it, the key goes in an environment variable, not in the file you share.</p></div>
   <div class="steps">
@@ -245,7 +254,7 @@ except json.JSONDecodeError:
   <div class="runbox box box--md box--sunken"><div class="window-head"><span>Two runs, two outcomes</span><span>scripted</span></div><pre class="runbox-body" data-lang="data">{'action': 'move', 'file': 'invoice_042.pdf', 'to': 'Invoices'}
 
 None</pre></div>
-  <p>The second run is the one that matters. The {{ref:model|model}} answered with a polite sentence instead of the <span class="kw">JSON</span> it was asked for. The program did not crash; it got <code class="inline-code box box--xs box--soft">None</code> and can now decide what to do: ask again, skip the file, or stop and report.</p>
+  <p>The second run is the one that matters. The {{ref:model|model}} answered with a polite sentence instead of the <span class="kw">JSON</span> it was asked for. The program did not crash. It got <code class="inline-code box box--xs box--soft">None</code> and can now decide what to do: ask again, skip the file, or stop and report.</p>
   <div class="callout warning"><p><b>Asking for JSON is a request, not a guarantee.</b> Models wrap answers in prose, add markdown fences, use a field name you did not define, or produce a value you did not allow. Parsing can fail. Your {{ref:harness|program}} needs a path for that, and a <code class="inline-code box box--xs box--soft">try</code> block is the minimum.</p></div>
   <h2>What makes structured output useful</h2>
   <div class="table-wrap"><table><thead><tr><th>Field</th><th>Allowed values</th><th>What your program does with it</th></tr></thead><tbody>
@@ -253,7 +262,7 @@ None</pre></div>
     <tr><td><code class="inline-code box box--xs box--soft">file</code></td><td>A filename that exists in the folder</td><td>Checks it against the listing. A name you never listed is suspicious.</td></tr>
     <tr><td><code class="inline-code box box--xs box--soft">to</code></td><td>A folder inside the one you chose</td><td>Checks the destination. Never outside the folder the user selected.</td></tr>
   </tbody></table></div>
-  <div class="callout good"><p>A small fixed set of fields, values you can validate, and a failure path. Those three things are what make a model's output usable by ordinary code. Many APIs now offer a "structured output" option that constrains the reply to a <span class="kw">schema</span> for you. It is convenient; the idea is the one you just read.</p></div>
+  <div class="callout good"><p>A small fixed set of fields, values you can validate, and a failure path. Those three things are what make a model's output usable by ordinary code. Many APIs now offer a "structured output" option that constrains the reply to a <span class="kw">schema</span> for you. It is convenient. The idea is the one you just read.</p></div>
 </article>
 
 <article data-key="tool-request" data-tip="Shows a dictionary mapping action names to your own functions, which acts as an allow-list for the model's requests." data-rail="A tool request" data-note="Allow-listing what the model can ask for" class="slide" data-kicker="BUILD · TOOL REQUESTS" data-title="Interpret that object as a tool request" data-subtitle="Once the reply has fields, your program can look up what the model asked for and decide whether to do it.">
@@ -298,7 +307,7 @@ else:
   <div class="three-col">
     <div class="mini-card box box--md"><span class="tag">IT IS SAFE</span><h3>Nothing can break</h3><p>A mock cannot delete or overwrite. You can run the loop as often as you like while you learn its shape.</p></div>
     <div class="mini-card box box--md"><span class="tag">IT IS VISIBLE</span><h3>You see the request</h3><p>The printed result shows exactly what the model asked for, which is the thing you most need to inspect.</p></div>
-    <div class="mini-card box box--md"><span class="tag">IT IS THE SAME SHAPE</span><h3>Swap the body later</h3><p>The loop calls a name and reads a result by key. The loop code does not need to change whether the body is a <span class="kw">mock</span> or real; only the result values may differ.</p></div>
+    <div class="mini-card box box--md"><span class="tag">IT IS THE SAME SHAPE</span><h3>Swap the body later</h3><p>The loop calls a name and reads a result by key. The loop code does not need to change whether the body is a <span class="kw">mock</span> or real. Only the result values may differ.</p></div>
   </div>
   <p>When you are ready, the real version has the same name, the same inputs and the same kind of result. Only the body changes. The lines marked New are the ones you add, and the loop on {{slide:whole-program}} stays as it is:</p>
   <div class="code" data-lang="python">
@@ -340,7 +349,7 @@ else:
 ]</pre></div>
   <div class="callout"><h3>The list is the conversation history</h3><p>The model call keeps nothing between calls. It does not remember the last request. Everything it can "know" about this task is in the <span class="kw">message list</span> you send, and that list is the <span class="kw">conversation history</span> for this run. A provider or chat app may store the list on its servers and send it back, which is the same mechanism run by someone else.</p><p>Persistent {{ref:context|memory}} is a different mechanism. It is stored outside the run, in a note, a file or a database, and supplied later by the AI app. {{Slide:context}} covers how that works.</p></div>
   <div class="table-wrap"><table><thead><tr><th>Role</th><th>What it is</th><th>Who writes it</th></tr></thead><tbody>
-    <tr><td><code class="inline-code box box--xs box--soft">system</code></td><td>Instructions that set the task, the rules and the boundaries. Some APIs provide a separate system role; the script on {{slide:whole-program}} puts its instruction in the first <code class="inline-code box box--xs box--soft">user</code> message.</td><td>Your program, or the AI app</td></tr>
+    <tr><td><code class="inline-code box box--xs box--soft">system</code></td><td>Instructions that set the task, the rules and the boundaries. Some APIs provide a separate system role. The script on {{slide:whole-program}} puts its instruction in the first <code class="inline-code box box--xs box--soft">user</code> message.</td><td>Your program, or the AI app</td></tr>
     <tr><td><code class="inline-code box box--xs box--soft">user</code></td><td>The person's message, and in this script the tool results too</td><td>The person, or your program</td></tr>
     <tr><td><code class="inline-code box box--xs box--soft">assistant</code></td><td>The model's previous replies</td><td>The model, kept by your program</td></tr>
     <tr><td><code class="inline-code box box--xs box--soft">tool</code></td><td>A tool result, where the API has a separate tool role. The same content as the script's <code class="inline-code box box--xs box--soft">user</code> message, labelled by the tool.</td><td>Your program, quoting the tool</td></tr>
@@ -416,7 +425,7 @@ else:
     <div class="diagram-return"><span class="arrow">↩</span><span>The {{ref:loop|loop}} from {{slide:loop}} covers <b>Inspect, Act and Verify</b>. <b>Classify, Plan and Review</b> are small additions you make around it.</span></div>
   </div>
   <div class="three-col">
-    <div class="mini-card box box--md"><span class="tag">INSPECT</span><h3>list_folder, a tool</h3><p>Returns the names in the folder. In the walkthrough it is a two-file mock; a real one lists the folder's {{word:files}} files.</p><p>Reads {{ref:inspect|metadata}} first. Cheap, and nothing leaves the machine.</p></div>
+    <div class="mini-card box box--md"><span class="tag">INSPECT</span><h3>list_folder, a tool</h3><p>Returns the names in the folder. In the walkthrough it is a two-file mock. A real one lists the folder's {{word:files}} files.</p><p>Reads {{ref:inspect|metadata}} first. Cheap, and nothing leaves the machine.</p></div>
     <div class="mini-card box box--md"><span class="tag">CLASSIFY</span><h3>The model's reply</h3><p>Constrained to a small set of labels. It can be confidently wrong. Keep a <code class="inline-code box box--xs box--soft">review</code> label instead of forcing a guess.</p></div>
     <div class="mini-card box box--md"><span class="tag">PLAN</span><h3>A list of actions</h3><p>A reply containing a list of actions. Validate the whole list before running any of it.</p></div>
     <div class="mini-card box box--md"><span class="tag">REVIEW</span><h3>A human at the keyboard</h3><p>Print the plan, then read one line from the keyboard. This is the call you would add. It is a function call, not a prompt. The answer comes from the person at the keyboard, not from the model.</p></div>
@@ -545,7 +554,13 @@ invoice_042.pdf</pre></div>
     <tr><td>Credential scope</td><td>A key or token that can reach more than the task needs</td><td>A credential that was scoped well and shared badly</td></tr>
     <tr><td>Human gate</td><td>Anything irreversible you chose to flag</td><td>A human can approve the wrong thing at the end of a long day</td></tr>
   </tbody></table></div>
-  <p>Several of these layers are permissions, each acting at a different point: the allow-list and path checks are harness policy, the scoped credential limits a remote service, and the human gate is the approval prompt. The operating system's own folder permission sits outside the harness; {{slide:review}} sets all five mechanisms side by side.</p>
+  <p>Several of these layers are permissions, each acting at a different point:</p>
+  <ul class="plain-list">
+    <li>The allow-list and path checks are harness policy.</li>
+    <li>The scoped credential limits a remote service.</li>
+    <li>The human gate is the approval prompt.</li>
+  </ul>
+  <p>The operating system's own folder permission sits outside the harness. {{slide:review}} sets all five mechanisms side by side.</p>
   <div class="callout"><h3>Intermediaries add a layer, and are one too</h3><p>Some {{ref:providers|providers}} and {{ref:model-routing|routing services}} let you define request-level rules: block certain patterns, strip personal data, restrict which upstream provider handles a request, cap spend. Use them where they fit. They are not a substitute for the layers above, and any intermediary is another party in the {{ref:data-edges|data path}}, so know what it logs.</p></div>
   <div class="steps">
               <div class="step-row box box--md"><span class="step-no">01</span><div><p>Pick one layer and say which mistake in the folder example it would have caught.</p></div></div>
@@ -572,7 +587,7 @@ invoice_042.pdf</pre></div>
     </div>
   </div>
 
-  <div class="callout"><h3>A protocol is a contract about shape, not a new capability</h3><p>Name, description, input schema, result. MCP, the Model Context Protocol, is one published standard for that contract. If every tool server describes itself that way, one harness can use all of them without new code for each. That is the entire benefit. The capability is the service; the protocol is only how it is announced.</p></div>
+  <div class="callout"><h3>A protocol is a contract about shape, not a new capability</h3><p>Name, description, input schema, result. MCP, the Model Context Protocol, is one published standard for that contract. If every tool server describes itself that way, one harness can use all of them without new code for each. That is the entire benefit. The capability is the service. The protocol is only how it is announced.</p></div>
   <div class="two-col">
     <div class="mini-card box box--md"><span class="tag">WHAT THE PROTOCOL STANDARDIZES</span><h3>The boring, useful parts</h3><p>How a tool is described. How a call is made. How errors come back. How a client discovers what a server offers.</p></div>
     <div class="mini-card box box--md"><span class="tag">WHAT IT CANNOT STANDARDIZE</span><h3>The parts you still judge</h3><p>Whether the service is honest, whether the tool is safe, whether your data is handled well, and whether the scope it asks for is the scope it needs.</p></div>
@@ -592,7 +607,7 @@ invoice_042.pdf</pre></div>
   <p>A skill is a reusable package of {{ref:where-text-goes|instructions}} and procedures, plus optional scripts and reference files. It adds no {{ref:model|model}}, no agent and no tool. It changes how an existing agent approaches a class of task.</p>
   <p>Skills are usually written in Markdown, plain text that people and models both read: a <code class="inline-code box box--xs box--soft">SKILL.md</code> file with a name, a short description and the instructions, and optional scripts or reference files beside it. An agent finds them by convention, for example a folder such as <code class="inline-code box box--xs box--soft">skills/&lt;name&gt;/</code>, filenames the harness reads, or a text search with a tool like <code class="inline-code box box--xs box--soft">grep</code>.</p>
   <p>Loading is staged using {{ref:capabilities|progressive disclosure}}.</p>
-  <p>A skill is not a smaller agent. It carries task knowledge; the agent is the system that pursues the objective.</p>
+  <p>A skill is not a smaller agent. It carries task knowledge. The agent is the system that pursues the objective.</p>
   <div class="callout warning"><p><b>A skill is text supplied in context.</b> Instructions you did not write are still untrusted input, and a skill that ships scripts asks you to trust code. A script is still a resource the harness has to permit and run, so the layers on {{slide:safeguards}} apply.</p></div>
   <div class="callout good"><p><b>Nothing in the loop changed.</b> The {{ref:loop|loop}} from {{slide:loop}} runs whichever tool is in its list, and {{slide:services}} shows why every tool has the same shape.</p></div>
   <p>A <span class="kw">project file</span> such as CLAUDE.md or AGENTS.md is a plain text file the project leaves for the agent to read before it starts.</p>
@@ -613,7 +628,7 @@ invoice_042.pdf</pre></div>
     <tr><td>Retrieved documents</td><td>A user turn, from the search or retrieval step</td><td>Your program</td></tr>
   </tbody></table></div>
   <p>Products name and arrange these differently. The list keeps the same shape.</p>
-  <div class="callout warning"><p><b>The roles label who wrote a message; they do not make its text trusted.</b> {{Slide:tool-result}} made the same point about tool results.</p></div>
+  <div class="callout warning"><p><b>The roles label who wrote a message. They do not make its text trusted.</b> {{Slide:tool-result}} made the same point about tool results.</p></div>
   <div class="callout good"><p><b>Everything in the list goes to the model provider on every call.</b> That includes project files, loaded skills, retrieved memory notes and tool results, so those leave your machine with the request, not only the question you typed. {{ref:data-edges|What leaves your machine}} lists the boundaries.</p></div>
 </article>
 
@@ -645,7 +660,7 @@ turn 4   9 messages   the reply says done; the loop stops</pre></div>
 </article>
 
 <article data-key="instructions-to-software" data-tip="Asks three questions about recurrence, predictability and reliability before turning an instruction into a script." data-rail="From instruction to script" data-note="When a procedure becomes a program" class="slide" data-kicker="BUILD · INSTRUCTIONS TO SOFTWARE" data-title="When a repeated instruction becomes a program" data-subtitle="A detailed instruction you have given twice is a procedure. When its steps are predictable, a script performs it more reliably than a model.">
-  <p class="lead">You gave the same detailed instructions last week: rename these files, move the ones with a date, leave the scans alone, check nothing was overwritten. The model may follow every step, or five of six. A procedure in prose is a request; written as a program, it runs the same way every time.</p>
+  <p class="lead">You gave the same detailed instructions last week: rename these files, move the ones with a date, leave the scans alone, check nothing was overwritten. The model may follow every step, or five of six. A procedure in prose is a request. Written as a program, it runs the same way every time.</p>
   <h2>Three questions before you automate</h2>
   <div class="three-col">
     <div class="mini-card box box--md"><span class="tag">RECURRING?</span><h3>When it repeats</h3><p>Once is a task. Twice is a signal. The tenth time is a cost you keep paying.</p></div>
@@ -663,7 +678,7 @@ turn 4   9 messages   the reply says done; the loop stops</pre></div>
   </tbody></table></div>
   <div class="callout"><h3>The principle</h3><p>Use {{ref:model|models}} for interpretation and ambiguity. Use deterministic code for predictable operations. Moving work to the right row is most of the design.</p></div>
   <h2>Available is not loaded</h2>
-  <p>A script or tool is available until the agent reads the {{ref:where-text-goes|instructions}} describing it, which is {{ref:capabilities|progressive disclosure}}; a skill says when to use the script, its inputs and how to check the output, and the implementation stays in code.</p>
+  <p>A script or tool is available until the agent reads the {{ref:where-text-goes|instructions}} describing it, which is {{ref:capabilities|progressive disclosure}}. A skill says when to use the script, its inputs and how to check the output, and the implementation stays in code.</p>
   <div class="callout warning"><p><b>Deterministic does not mean correct.</b> A script still needs validation, error handling, {{ref:review|permissions}} and tests. The safeguards on {{slide:safeguards}} and the checks from {{slide:mock-tool}} apply to code as they do to a model's request.</p></div>
 </article>
 
@@ -712,9 +727,10 @@ turn 4   9 messages   the reply says done; the loop stops</pre></div>
     <tr><td>{{ref:version-control|Branch}}</td><td>An independent line of version history</td><td>Which history does the work belong to?</td></tr>
     <tr><td>Worktree</td><td>A separate working directory attached to the same repository</td><td>Where on disk do the files sit?</td></tr>
   </tbody></table></div>
-  <p>A branch alone does not separate two agents. If both work in the same folder, switching the branch changes the files under both of them. A <span class="kw">worktree</span> gives each one its own folder on its own branch. The {{ref:delegation|coordinator}} works in its worktree while worker A and worker B work in theirs; no one sees another's half-finished edits.</p>
+  <p>A branch alone does not separate two agents. If both work in the same folder, switching the branch changes the files under both of them. A <span class="kw">worktree</span> gives each one its own folder on its own branch. The {{ref:delegation|coordinator}} works in its worktree while worker A and worker B work in theirs. No one sees another's half-finished edits.</p>
   <h2>Review, integrate, verify</h2>
-  <p>Each worker leaves a branch with its own diff. The coordinator reviews each diff separately, integrates the branches (a merge may ask for <span class="kw">conflict resolution</span> where two changed the same lines), then runs the checks on the result. Give workers disjoint files where possible; two edits to one file surface only at integration, and that is the step where they are safe to resolve and verify.</p>
+  <p>Each worker leaves a branch with its own diff. The coordinator reviews each diff separately, integrates the branches (a merge may ask for <span class="kw">conflict resolution</span> where two changed the same lines), then runs the checks on the result.</p>
+  <p>Give workers disjoint files where possible. Two edits to one file surface only at integration, and that is the step where they are safe to resolve and verify.</p>
   <h2>Cleanup, and when not to bother</h2>
   <p>When a branch is merged, remove its worktree and delete the branch. A finished worktree left in place drifts from the main line and invites a later edit in the wrong folder. Worktrees are overhead for one agent, one task and a small change: a branch is enough, or none at all. Worktrees do not make subagents better at their tasks. They only stop two workers from standing on the same files.</p>
   <div class="callout good"><p><b>Give independent work independent working environments.</b> Separate folders, separate branches, one integration point with review in between. The branch and merge terms are on {{slide:version-control}}.</p></div>

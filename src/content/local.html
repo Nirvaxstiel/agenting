@@ -63,7 +63,8 @@
 [ 3  4 ]       x      [ 6 ]      =          [ 3*5 + 4*6 ]  =  [ 39 ]</pre></div>
             <p>The first output is 1 times 5 plus 2 times 6. The second is 3 times 5 plus 4 times 6. Change one weight and both outputs change. In a real model the vectors are thousands of numbers long, the matrices hold millions or billions of weights, and a single {{ref:generation|generated token}} passes through dozens of layers.</p>
             <h2>The same operation, a huge number of times</h2>
-            <p>There is no separate machinery for grammar, facts, or reasoning. The arithmetic is the process, and the “meaning” is encoded in the weights. That is what makes the computation uniform: the same kind of multiply-and-add is issued again and again. A graphics processor helps because it contains many small units that perform these multiplications at the same time. It also helps because each generated token requires reading the weights from memory, so the rate at which that memory can be read is often the practical limit.</p>
+            <p>There is no separate machinery for grammar, facts, or reasoning. The arithmetic is the process, and the “meaning” is encoded in the weights. That is what makes the computation uniform: the same kind of multiply-and-add is issued again and again.</p>
+            <p>A graphics processor helps because it contains many small units that perform these multiplications at the same time. It also helps because each generated token requires reading the weights from memory, so the rate at which that memory can be read is often the practical limit.</p>
             <div class="diagram cols-4">
               <div class="diagram-row">
                 <div class="diagram-box"><strong>Text</strong><span>tokens and identifiers</span></div>
@@ -174,7 +175,8 @@
           </article>
 
 <article data-key="generation" data-tip="Contrasts text output in tokens with image output in denoising steps, and why the two costs cannot be compared." data-rail="Tokens vs diffusion" data-note="Two ways to generate" class="slide" data-kicker="RUN LOCALLY · GENERATION" data-title="One token at a time, or a whole image at once" data-subtitle="Text arrives piece by piece while an image is assembled over steps, and the two costs are counted in different units.">
-            <p class="lead">When you run a text model {{ref:run-local|locally}}, the unit you watch is the <span class="kw">token</span>: time and memory per token. An image {{ref:model|model}} works in a different unit, the {{ref:modalities|denoising step}}. Text streams out a token at a time, and each token is conditioned on everything before it. An image has no final form until its denoising steps are nearly finished; a preview of the intermediate result is not the output.</p>
+            <p class="lead">When you run a text model {{ref:run-local|locally}}, the unit you watch is the <span class="kw">token</span>: time and memory per token. Text streams out a token at a time, and each token is conditioned on everything before it. An image {{ref:model|model}} works in a different unit, the {{ref:modalities|denoising step}}.</p>
+            <p>An image has no final form until its denoising steps are nearly finished. A preview of the intermediate result is not the output.</p>
             <h2>Text generation, one token at a time</h2>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">1</span><div><h3>The prompt is processed</h3><p>The whole prompt is read in one pass, building the state the model will use for every following token.</p></div></div>
@@ -213,7 +215,8 @@
               <tr><td data-label="Stage">Speech-to-text</td><td data-label="Input">Audio</td><td data-label="Output">Transcript, sometimes with timing</td><td data-label="Where it is used">Dictation, captions, voice commands passed to an agent</td></tr>
               <tr><td data-label="Stage">Text-to-speech</td><td data-label="Input">Text</td><td data-label="Output">Audio, often with a chosen voice</td><td data-label="Where it is used">Reading an answer aloud, spoken notifications</td></tr>
             </tbody></table></div>
-            <p>Neither is the language model. A <span class="kw">speech-to-text</span> model has no idea what the words mean as a conversation; it maps sounds to text. A <span class="kw">text-to-speech</span> model does not reason about the answer; it turns text into sound. If the transcript then goes to a language model, that is a third stage, and a fourth might turn the reply back into speech.</p>
+            <p>Neither is the language model. A <span class="kw">speech-to-text</span> model has no idea what the words mean as a conversation. It maps sounds to text.</p>
+            <p>A <span class="kw">text-to-speech</span> model does not reason about the answer. It turns text into sound. If the transcript then goes to a language model, that is a third stage, and a fourth might turn the reply back into speech.</p>
             <h2>Where speech-to-text goes wrong</h2>
             <p>Accuracy depends on accent, background noise, distance from the microphone, and how unusual the names and numbers are. A later language-model stage often cleans up the transcript: it fixes punctuation, repairs a misheard word, and makes the text read naturally. That step can turn a wrong sound into a plausible sentence, which hides the original error. For anything important, check the number or name against what was said, rather than trusting the tidy result.</p>
             <h2>Running speech locally</h2>
@@ -231,7 +234,8 @@
               <div class="mini-card box box--md"><span class="tag">YOU GAIN</span><h3>Control and independence</h3><p>Works without a network. No per-token bill. When the model, the harness and every tool it calls run locally, in theory nothing should leave your computer or your network. No provider can change the model, its price, or its policy under you. The snapshot keeps working as long as the software does.</p></div>
               <div class="mini-card box box--md"><span class="tag">YOU TAKE ON</span><h3>Hardware and upkeep</h3><p>You need a machine with enough memory. You install the runtime, choose a model and a {{ref:quantization|quantization}}, and manage updates. Speed depends on your hardware. Electricity and heat are real. There is no automatic fallback to a stronger model when a task exceeds this one.</p></div>
             </div>
-            <p>A local model does not improve itself while you sleep; a newer model is something you find, compare, and download. Speed varies with context length, so a task that is quick at the start of a session can slow down later. And quality is yours to judge: a rented service may quietly use a better model for hard requests, while a local setup uses what you installed, every time.</p>
+            <p>A local model does not improve itself while you sleep. A newer model is something you find, compare, and download.</p>
+            <p>Speed varies with context length, so a task that is quick at the start of a session can slow down later. And quality is yours to judge: a rented service may quietly use a better model for hard requests, while a local setup uses what you installed, every time.</p>
             <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Question</th><th>Rented inference</th><th>Local inference</th></tr></thead><tbody>
               <tr><td data-label="Question">Where computation runs</td><td data-label="Rented inference">The provider’s servers</td><td data-label="Local inference">Your CPU, GPU, or shared memory</td></tr>
               <tr><td data-label="Question">Cost shape</td><td data-label="Rented inference">Metered usage or a subscription</td><td data-label="Local inference">Hardware, electricity, your time</td></tr>
@@ -251,7 +255,7 @@
             <h2>A smallest first run</h2>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Choose a runtime</h3><p>Ollama, llama.cpp and vLLM are open-source examples with different interfaces and hardware assumptions. LM Studio is a commercial example with a graphical interface. These names are examples of the kind.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Download a small quantized model</h3><p>A 7B model at 4-bit is about 3.5 GB before overhead; leave room on disk for the model file and the runtime. Each model carries its own license, and some licenses restrict commercial use, so read the model card before you rely on it.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Download a small quantized model</h3><p>A 7B model at 4-bit is about 3.5 GB before overhead. Leave room on disk for the model file and the runtime. Each model carries its own license, and some licenses restrict commercial use, so read the model card before you rely on it.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">3</span><div><h3>Run offline and measure</h3><p>Note tokens per second and memory use on a prompt that resembles your own work. Those two numbers answer the memory and speed questions on the {{ref:size|size and hardware}} slide.</p></div></div>
             </div>
             <p>Mixing is a valid arrangement. Some people run a local model for routine or sensitive work and use a rented provider for tasks that need more capability, choosing per task. Others prefer one arrangement and accept its limits. One view, offered as an opinion rather than a recommendation: start with whichever you can observe and debug most easily, because a setup you understand is easier to judge.</p>
