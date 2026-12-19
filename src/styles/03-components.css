@@ -70,8 +70,11 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
    the box on purpose. */
 .step-row .tick { position: relative; display: inline-block; flex: none; width: .95em; height: .95em; margin-top: .32em; border: 2px solid var(--accent-dark); background: var(--surface); font-size: inherit; line-height: 1; pointer-events: none; user-select: none; }
 .step-row .tick--done::after { content: ""; position: absolute; left: .28em; top: -.3em; width: .46em; height: .92em; border-right: 3px solid var(--accent-dark); border-bottom: 3px solid var(--accent-dark); transform: rotate(38deg); }
-.diagram { --diagram-cols: minmax(0,1fr) 1.6rem minmax(0,1fr) 1.6rem minmax(0,1fr); display: grid; grid-template-columns: minmax(0,1fr); gap: .55rem; margin: var(--s6) 0; padding: var(--s6); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-soft); }
+.diagram { --diagram-cols: minmax(0,1fr) 1.6rem minmax(0,1fr) 1.6rem minmax(0,1fr); display: grid; grid-template-columns: minmax(0,1fr); gap: 1.15rem; margin: var(--s6) 0; padding: var(--s7); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-soft); }
 .diagram.cols-2 { --diagram-cols: minmax(0,1fr) 1.6rem minmax(0,1fr); }
+/* A box nested in a branch sits centred under its label (the model inside
+   the inference engine). */
+.branch > .diagram-box { max-width: 34ch; margin: var(--s5) auto 0; }
 .diagram.cols-4 { --diagram-cols: minmax(0,1fr) 1.6rem minmax(0,1fr) 1.6rem minmax(0,1fr) 1.6rem minmax(0,1fr); }
 .diagram-row { display: grid; grid-template-columns: var(--diagram-cols); align-items: center; justify-items: center; column-gap: .5rem; min-width: 0; }
 .diagram-row.from-3 > :nth-child(1) { grid-column: 5; }
@@ -199,7 +202,7 @@ td { color: var(--ink-3); }
 /* The in-prose jump button: one look for the code-block anchor (.script-ref)
    and the slide jump. Accent text on the shared .button shell. */
 .button--accent, .script-ref a { padding: var(--s1) var(--s4); color: var(--accent-dark); font-size: var(--fs-md); font-weight: var(--weight-bold); }
-.branch-grid { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: var(--s3); margin: var(--s6) 0; }
+.branch-grid { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: var(--s4); margin: var(--s6) 0; }
 .branch { padding: var(--s5); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
 .branch strong { display: block; margin-bottom: .2rem; font-size: var(--fs-lg); }
 

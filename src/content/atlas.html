@@ -79,10 +79,10 @@
             <div class="callout good">
               <h2 class="sub-title">First, what do we mean by “agent-harness”?</h2>
               <p><b>For this guide, an agent-harness is one system: it is given an objective, it assembles what the {{ref:model|model}} can see, it calls the model, it acts through {{ref:tools|tools}}, it observes the results, and it decides what to do next.</b> It continues until the task is complete, blocked, stopped, or handed back to a person.</p>
-              <p><b>Harness</b> names its machinery. <b>Agent</b> names the same system by its goal-directed behaviour. There is one system, not two: electricity and magnetism describe one field from two sides, and these two words describe one machine from two sides. It does not need consciousness or human-like independence. Here, <b>agency</b> means the practical ability to pursue an objective through decisions and actions.</p>
+              <p><b>Harness</b> names its machinery. <b>Agent</b> names the same system by its behaviour, which is pursuing an objective. There is one system, not two. Electricity and magnetism are one field seen from two sides. Harness and agent are one machine seen from two sides. None of it needs consciousness or human-like independence. Here, <b>agency</b> is the practical ability to pursue an objective through decisions and actions.</p>
             </div>
             <div class="two-col">
-              <div class="mini-card box box--md"><span class="tag">THE PACKAGING YOU OPEN</span><h2 class="sub-title">AI app</h2><p>A command line, a terminal interface, a web page, a desktop window. The <b>AI app</b> is how you reach the system. It is a way in, not a second system behind the glass, and one agent-harness can sit behind several of them.</p></div>
+              <div class="mini-card box box--md"><span class="tag">THE PACKAGING YOU OPEN</span><h2 class="sub-title">AI app</h2><p>A command line, a terminal interface, a web page, a desktop window. The <b>AI app</b> is how you reach the system. It is a way in, not a second system behind the glass.</p></div>
               <div class="mini-card box box--md"><span class="tag">THE SYSTEM THAT DOES THE WORK</span><h2 class="sub-title">Agent-harness</h2><p>One system under two descriptions. The <b>harness</b> is its machinery: it gathers the context, calls the model, reads the reply, checks permissions, runs the tools, and keeps state. The <b>agent</b> is that same system named for what it does: it pursues the objective you set. Two words, one thing, not two parts to install.</p></div>
             </div>
             <p>If you already read code: here is the shape of a working agent-harness, {{ref:bare-bones|a Python script}} of about ten lines. That is all an agent-harness is, and all it is required to be.</p>
@@ -316,18 +316,18 @@
             <div class="callout warning"><p><b>Important distinction:</b> a model can describe an action without having performed it. Always distinguish a proposed action, an attempted action, and a {{ref:execute|verified result}}.</p></div>
           </article>
 
-<article data-key="harness" data-tip="The agent-harness is one system: the loop and plumbing that call a model, use tools, and reach the outside world. Harness names its machinery, agent names its goal-directed behaviour." data-rail="The agent-harness" data-note="One system, many front ends" class="slide" data-kicker="UNDERSTAND · THE AGENT-HARNESS" data-title="The agent-harness: one system, many front ends" data-subtitle="Harness and agent are two descriptions of one system. An AI app is the packaging you open to reach it. The model is served by an inference engine outside it.">
-            <p class="lead">An <span class="kw">agent-harness</span> is one system. It prepares {{ref:context|context}} (the information the {{ref:model|model}} receives for one call), calls the model, interprets {{ref:parsing|structured responses}}, checks {{ref:review|permissions}}, invokes {{ref:tools|tools}}, records results (its state: what has been done and what is left), and decides whether to continue. <b>Harness</b> names that machinery. <b>Agent</b> names the same system by what it does: it pursues the objective you set. There is one system, not two, the way there is no separate electricity and magnetism.</p>
-            <div class="diagram" data-edges="cli>harness,tui>harness,web>harness,desktop>harness,harness>engine" data-edge-labels="harness>engine:inference API">
+<article data-key="harness" data-tip="The agent-harness is one system: the loop and plumbing that call a model, use tools, and reach the outside world. Harness names its machinery, agent names its goal-directed behaviour." data-rail="The agent-harness" data-note="One system, two names" class="slide" data-kicker="UNDERSTAND · THE AGENT-HARNESS" data-title="The agent-harness: one system, two names" data-subtitle="Harness and agent are two descriptions of one system. An AI app is the packaging you open to reach it. The model is served by an inference engine outside it.">
+            <p class="lead">An <span class="kw">agent-harness</span> is one system. It prepares {{ref:context|context}} (the information the {{ref:model|model}} receives for one call), calls the model, interprets {{ref:parsing|structured responses}}, checks {{ref:review|permissions}}, invokes {{ref:tools|tools}}, records results (its state: what has been done and what is left), and decides whether to continue. <b>Harness</b> names that machinery. <b>Agent</b> names the same system by its behaviour, which is pursuing the objective you set. There is one system, not two. Electricity and magnetism are one field seen from two sides.</p>
+            <div class="diagram" data-edges="app>harness,harness>engine" data-edge-labels="harness>engine:inference API">
               <div class="diagram-row solo">
                 <div class="branch" data-node="app">
                   <strong>AI app</strong>
-                  <span>The packaging you open. Four ways in, one system behind them.</span>
+                  <span>The packaging you open: a command line, a terminal, a web page, a desktop window.</span>
                   <div class="branch-grid">
-                    <div class="branch" data-node="cli"><strong>CLI</strong><span>one command, one answer</span></div>
-                    <div class="branch" data-node="tui"><strong>Terminal</strong><span>a full-screen interface</span></div>
-                    <div class="branch" data-node="web"><strong>Web or GUI</strong><span>a window in a browser</span></div>
-                    <div class="branch" data-node="desktop"><strong>Desktop</strong><span>an installed app</span></div>
+                    <div class="branch"><strong>CLI</strong><span>one command, one answer</span></div>
+                    <div class="branch"><strong>Terminal</strong><span>a full-screen interface</span></div>
+                    <div class="branch"><strong>Web or GUI</strong><span>a window in a browser</span></div>
+                    <div class="branch"><strong>Desktop</strong><span>an installed app</span></div>
                   </div>
                 </div>
               </div>
@@ -349,19 +349,21 @@
                 <div class="branch" data-node="engine">
                   <strong>Inference engine</strong>
                   <span>The software that runs the model, reached over an API. A local engine on your machine, or a model hosted in the cloud.</span>
-                  <svg class="blob" width="150" height="112" viewBox="0 0 150 112" aria-hidden="true">
-                    <path d="M77 4c30-2 57 14 63 37 5 24-14 48-47 58-29 9-63 3-77-15C2 65 11 33 34 17 46 9 61 5 77 4Z" fill="var(--select)" stroke="var(--accent)" stroke-width="2"/>
-                    <text x="46" y="50">0.24</text>
-                    <text x="88" y="50">−0.91</text>
-                    <text x="46" y="72">1.07</text>
-                    <text x="88" y="72">0.38</text>
-                  </svg>
-                  <strong>Model</strong>
-                  <span>Weights and learned capability. One request in, one answer out, nothing kept between calls.</span>
+                  <div class="diagram-box">
+                    <strong>Model</strong>
+                    <svg class="blob" width="150" height="112" viewBox="0 0 150 112" aria-hidden="true">
+                      <path d="M77 4c30-2 57 14 63 37 5 24-14 48-47 58-29 9-63 3-77-15C2 65 11 33 34 17 46 9 61 5 77 4Z" fill="var(--select)" stroke="var(--accent)" stroke-width="2"/>
+                      <text x="46" y="50">0.24</text>
+                      <text x="88" y="50">−0.91</text>
+                      <text x="46" y="72">1.07</text>
+                      <text x="88" y="72">0.38</text>
+                    </svg>
+                    <span>Weights and learned capability. One request in, one answer out, nothing kept between calls.</span>
+                  </div>
                 </div>
               </div>
             </div>
-            <p class="diagram-key">One agent-harness, not one per front end. An AI app may ship the agent-harness inside it, or be a thin interface to one already running elsewhere. Either way one system does the work, and one boundary separates it from the model.</p>
+            <p class="diagram-key">An AI app may ship the agent-harness inside it, or be a thin interface to one already running elsewhere. Either way one system does the work, and one boundary separates it from the model.</p>
             <p>Two agent-harnesses using the same model can behave very differently, because they assemble context, expose tools, enforce permissions, and run the loop differently. If you only need text back, a chat app is the right tool. This guide is about needing a change in a folder.</p>
             <p>In the Build section, the {{ref:whole-program|program}} you write is the agent-harness.</p>
             <h2>One request becomes a controlled {{ref:loop|loop}}</h2>
