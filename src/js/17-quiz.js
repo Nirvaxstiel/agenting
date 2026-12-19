@@ -38,14 +38,14 @@
   const details = el('details', 'profile-quiz');
   const summary = el('summary');
   const body = el('div', 'quiz-body');
-  const result = el('div', 'quiz-result');
+  const result = el('div', 'callout good');
   result.tabIndex = -1;
   result.hidden = true;
   const form = el('form', 'quiz-form');
 
-  const submit = el('button', 'button quiz-submit', 'See your profile');
+  const submit = el('button', 'button primary', 'See your profile');
   submit.type = 'submit';
-  const retake = el('button', 'button quiz-retake', 'Retake the questions');
+  const retake = el('button', 'button', 'Retake the questions');
   retake.type = 'button';
   retake.hidden = true;
 
@@ -113,13 +113,13 @@
 
   function actionRow(topProfile, others) {
     const row = el('div', 'quiz-actions');
-    const start = el('button', 'button primary quiz-start', `Start as ${topProfile.name}`);
+    const start = el('button', 'button primary', `Start as ${topProfile.name}`);
     start.type = 'button';
     start.addEventListener('click', () => startAs(topProfile.id));
     row.append(start);
     others.forEach((entry) => {
       const profile = entry.profile || entry;
-      const button = el('button', 'button quiz-switch', `Switch to ${profile.name}`);
+      const button = el('button', 'button', `Switch to ${profile.name}`);
       button.type = 'button';
       button.addEventListener('click', () => switchTo(profile.id));
       row.append(button);
@@ -128,7 +128,7 @@
   }
 
   function profileLines(profile) {
-    return [el('p', 'quiz-sentence', profile.sentence), el('p', 'quiz-description', profile.description)];
+    return [el('p', '', profile.sentence), el('p', 'caption', profile.description)];
   }
 
   function renderScored(scores) {
@@ -142,15 +142,15 @@
       .filter((entry) => entry.pct >= CLOSE_PCT)
       .slice(0, CLOSE_MAX);
 
-    const verdict = el('p', 'quiz-verdict');
+    const verdict = el('p', 'lead');
     verdict.append('You sound most like ', el('strong', '', top.profile.name), ` (${Math.round(100 * top.score / best)}%)`);
     const nodes = [verdict, ...profileLines(top.profile)];
     if (others.length) {
-      const also = el('p', 'quiz-also');
+      const also = el('p', 'caption');
       also.append('Also close: ', el('span', '', others.map((entry) => `${entry.profile.name} ${entry.pct}%`).join(', ')));
       nodes.push(also);
     }
-    nodes.push(el('p', 'quiz-rough', 'A rough match, not a personality test.'));
+    nodes.push(el('p', 'caption', 'A rough match, not a personality test.'));
     nodes.push(actionRow(top.profile, others));
 
     result.replaceChildren(...nodes);
@@ -162,13 +162,13 @@
   function renderStored(id) {
     const top = profileById(id);
     if (!top) return false;
-    const verdict = el('p', 'quiz-verdict');
+    const verdict = el('p', 'lead');
     verdict.append('Your profile: ', el('strong', '', top.name));
     const others = profiles.filter((profile) => profile.id !== id).map((profile) => ({ profile }));
     result.replaceChildren(
       verdict,
       ...profileLines(top),
-      el('p', 'quiz-also', 'Or switch to another profile:'),
+      el('p', 'caption', 'Or switch to another profile:'),
       actionRow(top, others)
     );
     result.hidden = false;

@@ -90,6 +90,11 @@ Available building blocks: `callout` (+ `warning` / `good`), `two-col`, `three-c
 
 Rules of the house:
 
+- Run `python tools/classdiff.py` before merging a lane and justify any new class. Reuse the
+  primitive vocabulary first: `box` (+ `--md`/`--xs`/`--soft`), `mini-card`, `tag`, `callout`
+  (+ `good`/`warning`), `caption`, `kicker`, `button` (+ `--accent`/`--ghost`), `control`,
+  `three-col`/`two-col`, `steps`/`step-row`, `table-wrap`, `runbox`/`window-head`, `code`,
+  `cmdk-hit` rows (dropdown/listbox), `details`.
 - One idea per slide. The subtitle states the consequence, not the topic.
 - A `warning` callout is for a real limitation or a common mistake. Never for decoration.
 - Roadblocks are things that actually interrupt that step, with a cause and a response.
