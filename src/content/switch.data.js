@@ -10,6 +10,7 @@ window.DECK_SWITCHES = {
   "opencode": {
     "id": "opencode",
     "name": "OpenCode",
+    "recommended": true,
     "scope": "Terminal interface, desktop app and Console. The docs cover the terminal, the config files and the Console Policies page; desktop app labels are not documented.",
     "date": "as of Dec 2026",
     "docs": "https://opencode.ai/docs/permissions",

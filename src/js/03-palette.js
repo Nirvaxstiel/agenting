@@ -233,6 +233,18 @@
     render(tokens);
   }
 
+  /* One option row is a button that the listbox treats as an option: the row
+     loop and the Show all control share this shape. */
+  function optionButton(id, className) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = className;
+    button.setAttribute('role', 'option');
+    button.tabIndex = -1;
+    button.id = id;
+    return button;
+  }
+
   function render(tokens) {
     resultsEl.replaceChildren();
     if (!results.length) {
@@ -246,13 +258,7 @@
     const previewed = isPartialPreview();
     results.slice(0, previewed ? PARTIAL_PREVIEW : RESULT_LIMIT).forEach((result, i) => {
       const entry = result.entry;
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'cmdk-hit button button--ghost';
-      button.setAttribute('role', 'option');
-      button.tabIndex = -1;
-      button.id = `cmdk-opt-${i}`;
-      button.setAttribute('aria-selected', String(i === selected));
+      const button = optionButton(`cmdk-opt-${i}`, 'cmdk-hit button button--ghost');
 
       const header = document.createElement('span');
       header.className = 'cmdk-hit-top';
@@ -293,12 +299,7 @@
       resultsEl.append(button);
     });
     if (previewed) {
-      const showAll = document.createElement('button');
-      showAll.type = 'button';
-      showAll.className = 'cmdk-hit button button--ghost cmdk-empty';
-      showAll.setAttribute('role', 'option');
-      showAll.tabIndex = -1;
-      showAll.id = `cmdk-opt-${PARTIAL_PREVIEW}`;
+      const showAll = optionButton(`cmdk-opt-${PARTIAL_PREVIEW}`, 'cmdk-hit button button--ghost cmdk-empty');
       showAll.textContent = `Show all ${results.length} matches`;
       showAll.addEventListener('click', showAllMatches);
       resultsEl.append(showAll);

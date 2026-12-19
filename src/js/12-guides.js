@@ -61,12 +61,13 @@
     return entry;
   }
 
+  const recommendedId = Object.keys(guides).find((id) => guides[id].recommended === true);
   const chooser = window.DeckChooser(mount, {
     data: guides,
     label: 'Install guides',
     rememberKey: 'agenting-guide',
     allLabel: 'All',
-    preferred: 'opencode',
+    preferred: recommendedId,
     renderEntry: guideEntry
   });
   if (chooser) window.Guides = chooser;

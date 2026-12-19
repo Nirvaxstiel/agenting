@@ -11,6 +11,7 @@ window.DECK_GUIDES = {
   "opencode": {
     "id": "opencode",
     "name": "OpenCode",
+    "recommended": true,
     "platform": "Desktop app for macOS, Windows and Linux, plus a terminal interface on the same machines. The desktop app needs macOS 13.0 or newer, Windows 10 1803 or newer, or glibc 2.31 or newer on Linux.",
     "date": "as of Dec 2026",
     "steps": [
