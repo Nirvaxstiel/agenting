@@ -1,4 +1,4 @@
-/* Runtime components: code with inlay hints, scripted output, terminal, loop demo, toast and the closing concept graph. */
+/* Runtime components: code with inlay hints, scripted output, the shell head, loop demo, toast and the closing concept graph. */
 /* .code is a nested block inside the slide card: hairline border, panel radius,
    code sheet fill and the nested elevation rung (listed in 02-shell.css). */
 .code { margin: var(--s6) 0; padding: var(--s4) var(--s5) var(--s4) var(--s5); overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--code-bg); }
@@ -39,15 +39,15 @@
 .tok-const { color: var(--tok-const); }
 .tok-com { color: var(--tok-com); font-style: italic; }
 .runbox { margin: var(--s6) 0; overflow: hidden; }
-.window-head { display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s2) var(--s5); border-bottom: 1px solid var(--line); background: var(--runbox-head); color: var(--ink-4); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
+.window-head { display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s2) var(--s5); border-bottom: 1px solid var(--shell-line); background: var(--shell-head); color: var(--shell-head-ink); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
 .runbox-body { margin: 0; padding: var(--s5) var(--s5); color: var(--ink-2); font: var(--fs-md)/var(--leading-relaxed) var(--mono); white-space: pre-wrap; }
 .runbox-body .prompt { color: var(--accent-dark); }
-/* A real command prompt: the dark terminal panel, so a shell transcript reads
-   as a screen rather than as prose or code. */
-.terminal { margin: var(--s6) 0; border: 1px solid var(--terminal-line); border-radius: var(--r-md); overflow: hidden; background: var(--terminal-bg); }
-.terminal-head { display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s2) var(--s5); border-bottom: 1px solid var(--terminal-line); background: var(--terminal-head); color: var(--terminal-head-ink); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
-.terminal-body { margin: 0; padding: var(--s5) var(--s5); color: var(--terminal-ink); font: var(--fs-md)/var(--leading-relaxed) var(--mono); white-space: pre-wrap; }
-.terminal-body .prompt { color: var(--terminal-prompt); }
+/* The shell bar over a code block: the head bleeds to the block edges and the
+   block border takes the shell line colour, so the code sits under a dark IDE
+   bar rather than in a bare sheet. */
+.code.shell { border-color: var(--shell-line); }
+.code > .window-head { margin: calc(-1 * var(--s4)) calc(-1 * var(--s5)) var(--s4); }
+.code .prompt { color: var(--accent-dark); }
 .loop-demo { margin: var(--s6) 0; padding: var(--s6); }
 .loop-demo-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); margin-bottom: var(--s5); }
 .loop-demo-head strong, .concept-head strong { font-size: var(--fs-md); }

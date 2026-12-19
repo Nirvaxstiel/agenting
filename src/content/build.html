@@ -1,6 +1,6 @@
 <article data-key="bare-bones" data-tip="Strips an agent to a loop and its stored state, and explains why that pair can pause, resume, and stop." data-rail="The bare bones" data-note="What an agent is, with nothing added" class="slide" data-kicker="BUILD · THE BARE BONES" data-title="This is all an agent is" data-subtitle="A loop, the state it carries, and the layers every product adds around it.">
   <p class="lead">Strip an agent to its bare bones and two things remain: a loop that asks a {{ref:model|model}} what to do next, and the state it keeps between turns. That is the whole of it. Every product in this market starts from something this small.</p>
-  <div class="code" data-lang="python"><pre class="code-text">STATE = {"messages": MESSAGES, "step": 0}
+  <div class="code shell" data-lang="python"><div class="window-head"><span>A working agent</span><span>Python</span></div><pre class="code-text">STATE = {"messages": MESSAGES, "step": 0}
 
 while STATE["step"] < 10:                          # a limit, so it can stop
     reply = ask_model(STATE["messages"])           # 1. ask the model
@@ -35,7 +35,7 @@ while STATE["step"] < 10:                          # a limit, so it can stop
   <p>It is a lesson script: the provider address is a placeholder and the file tool is a mock, so it shows the whole shape without an account or a real folder.</p>
   <p>Read it for the shape: three <span class="kw">functions</span> at the top, a list of {{ref:tools|tools}}, and a {{ref:loop|loop}} at the bottom that asks, decides, acts and reports. Nothing in this track is required to use an agent. Everything from Understand stands on its own if you stop here.</p>
 <p class="code-legend">Shaded lines open the lesson that explains them: click a line, or hover one to preview it first.</p>
-  <div class="code" data-lang="python">
+  <div class="code shell" data-lang="python"><div class="window-head"><span>The whole script</span><span>Python</span></div>
     <div class="code-line" id="blk-setup" data-block="setup" data-go="{{num:call}}" tabindex="0" role="button" aria-label="Setup: imports, the key, the model name, the conversation. Opens {{slide:call}}."><span class="code-text">import json, os, urllib.request</span><span class="code-note">Bring in three standard-library modules: json, os and urllib.request.</span></div>
     <div class="code-line" data-block="setup" data-go="{{num:call}}"><span class="code-text"> </span></div>
     <div class="code-line" data-block="setup" data-go="{{num:call}}"><span class="code-text">API_KEY = os.environ[&quot;API_KEY&quot;]</span><span class="code-note">The secret stays in the environment, not in the file.</span></div>
@@ -368,7 +368,7 @@ else:
 <article data-key="loop" data-tip="Assembles the loop: ask, parse, check the action, run the tool, and stop at a step limit or a done signal." data-rail="The finished loop" data-note="The harness in {{word:script-lines}} lines" class="slide" data-kicker="BUILD · THE LOOP" data-title="The finished loop" data-subtitle="Each line of the loop, annotated: what it asks, what it parses, what it checks, and when it stops.">
   <p class="lead">Here is the {{ref:whole-program|script}} from {{slide:whole-program}} again, now that every part of it has been built. The loop at the bottom is the piece you assembled. The functions above it are the ones it uses.</p>
   <p>The last {{word:loop-lines}} lines are the loop, marked on the script you read at the start.</p>
-  <div class="code" data-lang="python">
+  <div class="code shell" data-lang="python"><div class="window-head"><span>The loop</span><span>Python</span></div>
     <div class="code-line is-focus"><span class="code-text">for turn in range(10):</span><span class="code-note">The loop. Ten turns at most, then it stops.</span></div>
     <div class="code-line is-focus"><span class="code-text">    reply = ask_model(MESSAGES)</span><span class="code-note">Ask.</span></div>
     <div class="code-line is-focus"><span class="code-text">    try:</span><span class="code-note">Parse inside a try block, as on {{slide:parsing}}.</span></div>
@@ -463,7 +463,7 @@ else:
 
 <article data-key="tool-basics" data-tip="Matches command-line programs to file manager actions, with Windows and macOS names side by side." data-rail="What a tool is" data-note="Command line and mouse" class="slide" data-kicker="BUILD · TOOLS AND THE COMMAND LINE" data-title="What a tool really is" data-subtitle="A command-line program is the same operation you click through in a window. For a model, text is the one thing it can work with directly.">
   <p class="lead">Before another API, meet the four commands that do what a file manager does. They are the plainest example of a tool: a named program, with <span class="kw">arguments</span>, that prints a result.</p>
-  <div class="terminal"><div class="terminal-head"><span>Command prompt</span><span>the Downloads folder</span></div><pre class="terminal-body"><span class="prompt">C:\Users\you\Downloads&gt; dir</span>
+  <div class="code shell"><div class="window-head"><span>Command prompt</span><span>the Downloads folder</span></div><pre class="code-text"><span class="prompt">C:\Users\you\Downloads&gt; dir</span>
 invoice_042.pdf   IMG_0821.jpg   notes.txt   budget.xlsx
 <span class="prompt">C:\Users\you\Downloads&gt; mkdir Invoices</span>
 <span class="prompt">C:\Users\you\Downloads&gt; move invoice_042.pdf Invoices\</span>
@@ -718,7 +718,7 @@ turn 4   9 messages   the reply says done; the loop stops</pre></div>
   </tbody></table></div>
   <h2>Why a diff is meaningful</h2>
   <p>A <span class="kw">diff</span> compares two versions and shows lines that were added and removed. For text that is the whole substance of the change, so a person can review it. A {{ref:version-control-storage|binary file}} (an image, a spreadsheet, a compiled program) generally offers no meaningful diff or merge: version control stores the new bytes and cannot say what changed inside.</p>
-  <div class="code" data-lang="diff">
+  <div class="code shell" data-lang="diff"><div class="window-head"><span>The same line, changed</span><span>diff</span></div>
     <div class="code-line diff-del"><span class="code-text">- move invoice_042.pdf Invoices/</span><span class="code-note">The old line.</span></div>
     <div class="code-line diff-add"><span class="code-text">+ move invoice_042.pdf Invoices/2024/</span><span class="code-note">The new line. A reviewer sees what changed.</span></div>
   </div>
