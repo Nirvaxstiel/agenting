@@ -10,7 +10,7 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 /* One caption: the quiet second line under a head, in the rail, the inspector,
    the case bar footer, the concept graph and the interface strip. Every local
    rule that used to repeat the ink-4 / fs-sm pair reads this one declaration. */
-.caption, .nav-desc, .case-title span, .panel-intro, .panel-card span, .diagram-box span, .branch span, .cmdk-meta, .cmdk-empty, .panel-empty { color: var(--ink-4); font-size: var(--fs-sm); }
+.caption, .nav-desc, .panel-intro, .panel-card span, .diagram-box span, .branch span, .cmdk-meta, .cmdk-empty, .panel-empty { color: var(--ink-4); font-size: var(--fs-sm); }
 /* .kicker serves the slide head and the content sections alike; the content
    copy needs the bottom margin, the slide head does not. */
 .slide-content .kicker { margin: 0 0 var(--s2); font-size: var(--fs-xs); }

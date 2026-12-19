@@ -31,8 +31,7 @@
   const dom = {
     title: byId('slideTitle'), subtitle: byId('slideSubtitle'), kicker: byId('slideKicker'), count: byId('slideCount'), announce: byId('slideAnnounce'),
     prev: byId('prevBtn'), next: byId('nextBtn'),
-    profileMenu: byId('profileMenu'), profileSummary: byId('profileSummary'), profilePanel: byId('profilePanel'),
-    caseTitle: byId('caseTitle'), caseNote: byId('caseNote'), caseStatus: byId('caseStatus'), phaseTrack: byId('phaseTrack'), phaseCurrent: byId('phaseCurrent'),
+    profileMenu: byId('profileMenu'), profileSummary: byId('profileSummary'), profilePanel: byId('profilePanel'), routeCrumbs: byId('routeCrumbs'),
     railGroups: byId('railGroups'), mobileList: byId('mobileNavList'), mobileNav: byId('mobileNav'), mobileSummary: byId('mobileNavSummary'),
     related: byId('relatedList'), roadblocks: byId('roadblockList'), roadblockDetail: byId('roadblockDetail'), stateList: byId('stateList'),
   };
@@ -96,10 +95,42 @@
   }
 
   /* One control for both saved states: the summary names the stored profile
-     when there is one, otherwise the active path; the panel carries the reset
-     and every lane so the profile can be seen and changed on any slide. */
-  function closeProfileMenu() {
-    if (dom.profileMenu) dom.profileMenu.open = false;
+     when there is one, otherwise the active path. The panel reuses the search
+     rows and listbox keyboard model so the profile can be seen and changed on
+     any slide. */
+  let menuRows = [];
+  let menuSelected = 0;
+
+  function closeProfileMenu(returnFocus) {
+    if (dom.profileMenu && dom.profileMenu.open) dom.profileMenu.open = false;
+    if (returnFocus && dom.profileSummary) dom.profileSummary.focus({ preventScroll: true });
+  }
+
+  function menuRowList() {
+    const rows = [];
+    if (profileById(storedProfile())) {
+      rows.push({ slide: 'Reset profile', kind: 'reset', snippet: 'Clear your profile and go back to the whole guide.', pathId: 'whole', profileId: null, current: false });
+    }
+    allPaths().forEach((path) => {
+      if (path.id === 'whole' || path.id === 'route') {
+        rows.push({ slide: path.name, kind: 'profile', snippet: path.sentence || '', pathId: path.id, profileId: null, current: path.id === activePath });
+        return;
+      }
+      const laneProfile = profileById(path.id);
+      if (!laneProfile) return;
+      rows.push({ slide: path.name, kind: laneProfile.name, snippet: laneProfile.sentence, pathId: path.id, profileId: laneProfile.id, current: path.id === activePath });
+    });
+    return rows;
+  }
+
+  function applyMenuSelection() {
+    if (!dom.profilePanel) return;
+    const buttons = dom.profilePanel.querySelectorAll('.cmdk-hit');
+    buttons.forEach((button, i) => button.setAttribute('aria-selected', String(i === menuSelected)));
+    const active = buttons[menuSelected];
+    if (!active) { dom.profilePanel.removeAttribute('aria-activedescendant'); return; }
+    dom.profilePanel.setAttribute('aria-activedescendant', active.id);
+    if (dom.profileMenu && dom.profileMenu.open) active.scrollIntoView({ block: 'nearest' });
   }
 
   function renderProfileMenu() {
@@ -107,47 +138,45 @@
     const active = pathById(activePath);
     if (dom.profileSummary) dom.profileSummary.textContent = profile ? `Your profile: ${profile.name}` : `Path: ${active ? active.name : 'The whole guide'}`;
     if (!dom.profilePanel) return;
+    menuRows = menuRowList();
     dom.profilePanel.replaceChildren();
-    if (profile) {
-      const now = document.createElement('div');
-      now.className = 'profile-now';
-      const name = document.createElement('strong');
-      name.textContent = profile.name;
-      const sentence = document.createElement('span');
-      sentence.textContent = profile.sentence;
-      const reset = document.createElement('button');
-      reset.type = 'button';
-      reset.className = 'button profile-reset';
-      reset.textContent = 'Reset profile';
-      reset.addEventListener('click', () => {
-        persistProfile(null);
-        window.Deck.setPath('whole');
-        closeProfileMenu();
-      });
-      now.append(name, sentence, reset);
-      dom.profilePanel.append(now);
-    }
-    const heading = document.createElement('span');
-    heading.className = 'profile-lanes-title';
-    heading.textContent = 'Switch lane';
-    const lanes = document.createElement('div');
-    lanes.className = 'profile-lanes';
-    allPaths().forEach((path) => {
-      const laneProfile = profileById(path.id);
-      if (path.id !== 'whole' && path.id !== 'route' && !laneProfile) return;
+    menuRows.forEach((row, index) => {
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = 'profile-lane';
-      button.textContent = laneProfile ? `${path.name} - ${laneProfile.name}` : path.name;
-      if (path.id === activePath) button.setAttribute('aria-current', 'true');
-      button.addEventListener('click', () => {
-        persistProfile(laneProfile ? laneProfile.id : null);
-        window.Deck.setPath(path.id);
-        closeProfileMenu();
-      });
-      lanes.append(button);
+      button.className = 'cmdk-hit button button--ghost';
+      button.id = `profile-opt-${index}`;
+      button.setAttribute('role', 'option');
+      button.tabIndex = -1;
+      const header = document.createElement('span');
+      header.className = 'cmdk-hit-top';
+      const title = document.createElement('span');
+      title.className = 'cmdk-slide';
+      title.textContent = row.slide;
+      const kind = document.createElement('span');
+      kind.className = 'cmdk-kind';
+      kind.textContent = row.kind;
+      header.append(title, kind);
+      const snippet = document.createElement('span');
+      snippet.className = 'cmdk-snippet';
+      snippet.textContent = row.snippet;
+      button.append(header, snippet);
+      button.addEventListener('click', () => pickMenuRow(row));
+      dom.profilePanel.append(button);
     });
-    dom.profilePanel.append(heading, lanes);
+    menuSelected = Math.max(0, menuRows.findIndex((row) => row.current));
+    applyMenuSelection();
+  }
+
+  function pickMenuRow(row) {
+    persistProfile(row.profileId);
+    setPath(row.pathId);
+    closeProfileMenu(true);
+  }
+
+  function moveMenu(delta) {
+    if (!menuRows.length) return;
+    menuSelected = (menuSelected + delta + menuRows.length) % menuRows.length;
+    applyMenuSelection();
   }
 
   function setPath(id) {
@@ -156,6 +185,7 @@
     activePath = path.id;
     persistPath(activePath);
     renderProfileMenu();
+    renderRouteCrumbs(current);
     applyNavState(current);
     return true;
   }
@@ -257,38 +287,34 @@
     }
   }
 
-  function renderCaseBar(slideNumber) {
-    const track = trackConfig(trackOf(slideNumber));
-    const slideInfo = data()[slideNumber] || {};
-    const status = (slideInfo.state && slideInfo.state[0] && slideInfo.state[0][1]) || '';
-    dom.caseTitle.textContent = track.caseTitle || 'Running example';
-    dom.caseNote.textContent = track.caseNote || '';
-    dom.caseStatus.textContent = status;
-    dom.phaseTrack.replaceChildren();
-    const active = (track.phaseForSlide || {})[slideNumber];
-    dom.phaseCurrent.textContent = '';
-    (track.phases || []).forEach((phase, i) => {
+  /* The route bar: an active path shows its steps, the whole guide shows its
+     tracks; the current stop is marked and every chip jumps to its slide. */
+  function renderRouteCrumbs(slideNumber) {
+    if (!dom.routeCrumbs) return;
+    dom.routeCrumbs.replaceChildren();
+    const entries = [];
+    const path = activePath === 'whole' ? null : pathById(activePath);
+    if (path && Array.isArray(path.items) && path.items.length) {
+      path.items.forEach((stop) => {
+        entries.push({ go: stop, label: labelOfSlide(stop), current: stop === slideNumber });
+      });
+    } else {
+      const activeTrack = trackOf(slideNumber);
+      (window.DECK_NAV || []).forEach((track) => {
+        const firstGroup = (track.groups || [])[0];
+        const firstItem = firstGroup && firstGroup.items && firstGroup.items[0];
+        if (!firstItem) return;
+        entries.push({ go: Number(firstItem[0]), label: track.label, current: track.track === activeTrack });
+      });
+    }
+    entries.forEach((entry) => {
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = 'phase-step row';
-      button.dataset.go = String(phase.go);
-      button.setAttribute('aria-label', phase.label);
-      const line = document.createElement('span');
-      line.className = 'phase-line';
-      const label = document.createElement('span');
-      label.textContent = phase.label;
-      button.append(line, label);
-      button.classList.toggle('active', active === i);
-      button.classList.toggle('done', active !== undefined && active !== null && i < active);
-      /* The case bar is not a live region; mark the current step so
-         assistive tech can still report progress through the phases. */
-      if (active === i) {
-        button.setAttribute('aria-current', 'step');
-        dom.phaseCurrent.textContent = phase.label;
-      } else {
-        button.removeAttribute('aria-current');
-      }
-      dom.phaseTrack.append(button);
+      button.className = 'route-crumb';
+      button.dataset.go = String(entry.go);
+      button.textContent = entry.label;
+      if (entry.current) button.setAttribute('aria-current', 'page');
+      dom.routeCrumbs.append(button);
     });
   }
 
@@ -465,7 +491,7 @@
       setGroupOpen(activeTrack);
     }
     revealActiveNav();
-    renderCaseBar(current);
+    renderRouteCrumbs(current);
     renderRelated(current);
     renderRoadblocks(current);
     renderState(current);
@@ -508,9 +534,50 @@
 
   renderNav();
   renderProfileMenu();
+  renderRouteCrumbs(current);
   applyNavState(current);
   selectPanel('related');
   document.addEventListener('DOMContentLoaded', () => selectPanel(currentPanel));
+  if (dom.profileMenu) {
+    dom.profileMenu.addEventListener('toggle', () => {
+      if (!dom.profileMenu.open) return;
+      renderProfileMenu();
+      if (dom.profilePanel) dom.profilePanel.focus({ preventScroll: true });
+    });
+    dom.profileMenu.addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        event.stopPropagation();
+        if (!dom.profileMenu.open) { dom.profileMenu.open = true; return; }
+        moveMenu(event.key === 'ArrowDown' ? 1 : -1);
+        return;
+      }
+      if (!dom.profileMenu.open) return;
+      if (event.key === 'Home' || event.key === 'End') {
+        if (!menuRows.length) return;
+        event.preventDefault();
+        event.stopPropagation();
+        menuSelected = event.key === 'Home' ? 0 : menuRows.length - 1;
+        applyMenuSelection();
+      } else if (event.key === 'Enter') {
+        if (event.target === dom.profileSummary) return;
+        event.preventDefault();
+        event.stopPropagation();
+        const row = menuRows[menuSelected];
+        if (row) pickMenuRow(row);
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        closeProfileMenu(true);
+      }
+    });
+    document.addEventListener('click', (event) => {
+      if (!dom.profileMenu.open) return;
+      if (dom.profileMenu.contains(event.target)) return;
+      closeProfileMenu(false);
+    });
+  }
   dom.mobileNav.addEventListener('toggle', () => {
     if (!dom.mobileNav.open) return;
     revealActiveNav();
