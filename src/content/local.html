@@ -43,6 +43,24 @@
             <div class="callout good"><p><b>What this buys you:</b> a snapshot you control. It keeps working when the original service changes or disappears.</p></div>
           </article>
 
+<article data-key="open-weights" data-tip="Separates open weights from open source AI, names the license examples, and maps where the model file comes from." data-rail="Open weights" data-note="Licenses and where the file comes from" class="slide" data-kicker="RUN LOCALLY · WHERE THE FILE COMES FROM" data-title="Open weights, and where the file comes from" data-subtitle="A downloadable file is not the same as open source, and the license on that exact file decides what you may do.">
+            <p class="lead">A closed-weight model is reached through the vendor's app or API; the parameters are not released. An open-weight model publishes the trained {{ref:weights|parameters}} under stated terms. That is all "open weights" guarantees: the file is downloadable. It does not say you may modify, redistribute or use it commercially.</p>
+            <p>Stanford Law's guide asks five questions: visible, obtainable, gated, terms, and the Open Source Initiative's definition.</p>
+            <h2>Open weights vs. open source AI</h2>
+            <p>The Open Source AI Definition (OSI, version 1.0) asks for three things: data information detailed enough to build an equivalent system, the complete training and inference code, and the parameters. Most open-weight releases publish parameters only, so they are open weights, not open source. That is a legitimate release, a different claim.</p>
+            <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Element</th><th>Open weights</th><th>Open Source AI</th></tr></thead><tbody>
+              <tr><td data-label="Element">Parameters</td><td data-label="Open weights">yes, under terms</td><td data-label="Open Source AI">required</td></tr>
+              <tr><td data-label="Element">Training code</td><td data-label="Open weights">often withheld</td><td data-label="Open Source AI">required</td></tr>
+              <tr><td data-label="Element">Data information</td><td data-label="Open weights">often withheld</td><td data-label="Open Source AI">required</td></tr>
+              <tr><td data-label="Element">Meets the OSI definition</td><td data-label="Open weights">not necessarily</td><td data-label="Open Source AI">by definition</td></tr>
+            </tbody></table></div>
+            <h2>The license belongs to the exact release</h2>
+            <p>Examples as of December 2026: Apache 2.0 on Qwen3 (April 2025) and gpt-oss (August 2025); MIT on DeepSeek-R1 (January 2025); the Llama 4 Community License (April 2025), with a 700 million monthly user threshold, a notice rule and an EU limit on multimodal models; the Gemma Terms of Use, with a prohibited-use policy. Families change terms: DeepSeek V3 was custom, R1 was MIT. Read the license on the checkpoint you download.</p>
+            <h2>Where the file comes from</h2>
+            <p>Hugging Face (more than 3 million public models, August 2026), the Ollama library (about 283 model families on 19 December 2026, third-party), vendor releases from Meta, Qwen, DeepSeek, OpenAI and others, and mirrors such as ModelScope. Some pages are gated: you accept terms first. A download is a snapshot, and a {{ref:quantization|quantized copy}} is different numbers; each {{ref:modalities|modality}} is a separate file with its own terms.</p>
+            <p>The Chatbot Arena gap between top closed and top open narrowed from 8.04 percent (January 2024) to 1.70 percent (February 2025), Stanford AI Index. Preference is not your task; fit ({{ref:size|size}}), terms and your own examples decide. {{ref:run-local|Running a model locally}} starts with the model card.</p>
+          </article>
+
 <article data-key="matmul" data-tip="Steps through a token's path: identifiers to vectors, matrix multiplication, repeated layers, and a score for the next token." data-rail="Matrix multiplication" data-note="The one operation, repeated" class="slide" data-kicker="RUN LOCALLY · THE OPERATION" data-title="Matrix multiplication, over and over" data-subtitle="Once loaded, a model is arithmetic: numbers in, weighted sums, then the same pattern across many layers.">
             <p class="lead">Once the numbers are loaded, {{ref:providers|inference}} is arithmetic. The input is turned into numbers, multiplied against the {{ref:weights|weights}}, and combined. The result moves to the next layer, and the pattern repeats.</p>
             <div class="steps">
@@ -134,6 +152,27 @@
               <div class="step-row box box--md"><span class="step-no">3</span><div><p>Is the tokens-per-second rate enough for your workflow?</p></div></div>
               <div class="step-row box box--md"><span class="step-no">4</span><div><p>Does the answer quality, at that quantization, hold on your own examples?</p></div></div>
             </div>
+          </article>
+
+<article data-key="hardware" data-tip="Compares memory capacity and bandwidth across current machines and shows which model sizes fit and how fast they run." data-rail="Machines and speed" data-note="Capacity and bandwidth" class="slide" data-kicker="RUN LOCALLY · HARDWARE" data-title="Which machine holds which model, and how fast" data-subtitle="Memory capacity decides whether the model runs. Memory bandwidth decides how many tokens a second you get.">
+            <p class="lead">{{ref:size|Size}} separates RAM, VRAM and unified memory. Capacity answers "does it fit"; bandwidth answers "how fast". Each token reads the active weights once, so the ceiling is roughly bandwidth over bytes per token. Real runtimes reach roughly 45 to 80 percent of that ceiling (MLX, October 2026).</p>
+            <h2>Four machines</h2>
+            <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Machine</th><th>Capacity</th><th>Bandwidth</th><th>Note</th></tr></thead><tbody>
+              <tr><td data-label="Machine">RTX 5090 (2025), dedicated</td><td data-label="Capacity">32 GB GDDR7</td><td data-label="Bandwidth">1,792 GB/s</td><td data-label="Note">575 W; a 70B does not fit</td></tr>
+              <tr><td data-label="Machine">M5 Max (March 2026), unified</td><td data-label="Capacity">up to 128 GB</td><td data-label="Bandwidth">614 GB/s</td><td data-label="Note">M5 Pro 307 GB/s; GPU share about 75% (third-party)</td></tr>
+              <tr><td data-label="Machine">Ryzen AI Max+ 395 (2025), unified</td><td data-label="Capacity">up to 128 GB</td><td data-label="Bandwidth">256 GB/s</td><td data-label="Note">96 GB assignable to GPU</td></tr>
+              <tr><td data-label="Machine">GB10 in DGX Spark (October 2025), unified</td><td data-label="Capacity">128 GB</td><td data-label="Bandwidth">273 GB/s</td><td data-label="Note">$3,999; NVIDIA claims 200B at 4-bit</td></tr>
+            </tbody></table></div>
+            <p>Unified memory is larger and slower; it holds a 70B a 32 GB card cannot.</p>
+            <h2>What fits, and how fast</h2>
+            <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Model</th><th>4-bit download (Ollama, 19 December 2026)</th><th>Holds it</th><th>Speed (tok/s at 16k; 20+ fast, 8 to 20 usable, under 8 slow; CanRun, 11 December 2026)</th></tr></thead><tbody>
+              <tr><td data-label="Model">8B (qwen3:8b)</td><td data-label="4-bit download (Ollama, 19 December 2026)">5.2 GB</td><td data-label="Holds it">8 GB GPU; 16 GB laptop</td><td data-label="Speed (tok/s at 16k; 20+ fast, 8 to 20 usable, under 8 slow; CanRun, 11 December 2026)">fast: 145 tok/s (RTX 5090)</td></tr>
+              <tr><td data-label="Model">32B (qwen3:32b)</td><td data-label="4-bit download (Ollama, 19 December 2026)">20 GB</td><td data-label="Holds it">24 GB GPU short context; 32 GB comfortable</td><td data-label="Speed (tok/s at 16k; 20+ fast, 8 to 20 usable, under 8 slow; CanRun, 11 December 2026)">fast: 51 tok/s (RTX 5090)</td></tr>
+              <tr><td data-label="Model">70B (llama3.3:70b)</td><td data-label="4-bit download (Ollama, 19 December 2026)">43 GB</td><td data-label="Holds it">48 GB GPU; 64 to 128 GB unified</td><td data-label="Speed (tok/s at 16k; 20+ fast, 8 to 20 usable, under 8 slow; CanRun, 11 December 2026)">usable: 13 tok/s ceiling at 546 GB/s; 28 on RTX PRO 6000</td></tr>
+              <tr><td data-label="Model">120B MoE (gpt-oss:120b, 5.1B active)</td><td data-label="4-bit download (Ollama, 19 December 2026)">65 GB</td><td data-label="Holds it">80 GB GPU; 128 GB unified</td><td data-label="Speed (tok/s at 16k; 20+ fast, 8 to 20 usable, under 8 slow; CanRun, 11 December 2026)">faster than 65 GB suggests: 5.1B read per token</td></tr>
+            </tbody></table></div>
+            <h2>Corrections</h2>
+            <p>Published files run larger than the weights-only arithmetic on {{ref:quantization|quantization}}: 5.2 GB for an 8B 4-bit file, not about 4 GB, and 43 GB for a 70B, not 35 GB, because files carry extra bits per weight and metadata. Use the context you will really run: a runtime may default to a longer one and cost tens of GB more (third-party, Ollama 0.40.16). Speeds are single-stream or arithmetic. As {{ref:run-local|run locally}} says, measure on your machine.</p>
           </article>
 
 <article data-key="modalities" data-tip="Distinguishes text models, image models, and multimodal chat models, and explains denoising steps and their different failure modes." data-rail="Language vs image models" data-note="Different builds, different failures" class="slide" data-kicker="RUN LOCALLY · MODALITIES" data-title="Language models and image models are not built the same way" data-subtitle="One predicts the next token. The other produces pixels in a different way. Each is good at a different job and fails differently.">
