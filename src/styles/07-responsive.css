@@ -37,12 +37,17 @@
       .mobile-nav .mobile-list { max-height: 48vh; overflow: auto; padding: 0 var(--s3) var(--s4); }
       .mobile-nav .nav-item { display: grid; }
       .mobile-nav .mobile-note { margin: 0; padding: var(--s4) var(--s5) var(--s5); border-top: 1px solid var(--line); }
-      /* The route bar stays one row on a phone: the chip on the left, the
-         breadcrumb scrolling sideways beside it. */
-      .casebar { gap: var(--s3); margin-bottom: var(--s3); padding: var(--s2) var(--s4); border-top: 0; }
-      .profile-menu { flex: none; max-width: 58%; }
+      /* The route bar keeps one row on a phone: the chip on the left, the
+         current step label on the right, the phase bar full width under them. */
+      .casebar { grid-template-columns: minmax(0,1fr) auto; column-gap: var(--s4); row-gap: var(--s1); margin-bottom: var(--s3); padding: var(--s1) var(--s4); border-top: 0; }
+      .profile-menu { max-width: 100%; }
       .profile-panel { width: min(20rem, calc(100vw - 2rem)); max-height: 55vh; }
-      .route-crumbs { flex: 1 1 0; }
+      .phase-track { grid-column: 1 / -1; }
+      .phase-step { min-height: 44px; align-content: center; }
+      .phase-step span:last-child { display: none; }
+      .phase-current { display: block; grid-area: 1 / 2; max-width: 42vw; overflow: hidden; margin-top: 0; white-space: nowrap; color: var(--marker-ink); font-size: var(--fs-sm); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wide); text-overflow: ellipsis; text-transform: uppercase; }
+      .phase-current:empty { display: none; }
+      .phase-current::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: .3rem; background: var(--marker); vertical-align: .04em; }
       .deck-card { min-height: 600px; }
       .slide-head { padding: var(--s7) var(--s6) var(--s6); }
       .slide-content { padding: var(--s6); }

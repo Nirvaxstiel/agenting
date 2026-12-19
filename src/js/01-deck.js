@@ -31,7 +31,7 @@
   const dom = {
     title: byId('slideTitle'), subtitle: byId('slideSubtitle'), kicker: byId('slideKicker'), count: byId('slideCount'), announce: byId('slideAnnounce'),
     prev: byId('prevBtn'), next: byId('nextBtn'),
-    profileMenu: byId('profileMenu'), profileSummary: byId('profileSummary'), profilePanel: byId('profilePanel'), routeCrumbs: byId('routeCrumbs'),
+    profileMenu: byId('profileMenu'), profileSummary: byId('profileSummary'), profileSummaryLabel: byId('profileSummaryLabel'), profilePanel: byId('profilePanel'), routeCrumbs: byId('routeCrumbs'), phaseCurrent: byId('phaseCurrent'),
     railGroups: byId('railGroups'), mobileList: byId('mobileNavList'), mobileNav: byId('mobileNav'), mobileSummary: byId('mobileNavSummary'),
     related: byId('relatedList'), roadblocks: byId('roadblockList'), roadblockDetail: byId('roadblockDetail'), stateList: byId('stateList'),
   };
@@ -136,7 +136,9 @@
   function renderProfileMenu() {
     const profile = profileById(storedProfile());
     const active = pathById(activePath);
-    if (dom.profileSummary) dom.profileSummary.textContent = profile ? `Your profile: ${profile.name}` : `Path: ${active ? active.name : 'The whole guide'}`;
+    const summaryText = profile ? `Your profile: ${profile.name}` : `Path: ${active ? active.name : 'The whole guide'}`;
+    if (dom.profileSummaryLabel) dom.profileSummaryLabel.textContent = summaryText;
+    if (dom.profileSummary) dom.profileSummary.title = summaryText;
     if (!dom.profilePanel) return;
     menuRows = menuRowList();
     dom.profilePanel.replaceChildren();
@@ -295,25 +297,41 @@
     const entries = [];
     const path = activePath === 'whole' ? null : pathById(activePath);
     if (path && Array.isArray(path.items) && path.items.length) {
-      path.items.forEach((stop) => {
-        entries.push({ go: stop, label: labelOfSlide(stop), current: stop === slideNumber });
+      const position = path.items.indexOf(slideNumber);
+      path.items.forEach((stop, i) => {
+        entries.push({ go: stop, label: labelOfSlide(stop), current: i === position, done: position !== -1 && i < position });
       });
     } else {
       const activeTrack = trackOf(slideNumber);
+      const tracks = [];
       (window.DECK_NAV || []).forEach((track) => {
         const firstGroup = (track.groups || [])[0];
         const firstItem = firstGroup && firstGroup.items && firstGroup.items[0];
         if (!firstItem) return;
-        entries.push({ go: Number(firstItem[0]), label: track.label, current: track.track === activeTrack });
+        tracks.push({ go: Number(firstItem[0]), label: track.label, current: track.track === activeTrack });
       });
+      const position = tracks.findIndex((track) => track.current);
+      tracks.forEach((track, i) => entries.push({ ...track, done: position !== -1 && i < position }));
     }
+    if (dom.phaseCurrent) dom.phaseCurrent.textContent = '';
     entries.forEach((entry) => {
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = 'route-crumb';
+      button.className = 'phase-step';
       button.dataset.go = String(entry.go);
-      button.textContent = entry.label;
-      if (entry.current) button.setAttribute('aria-current', 'page');
+      button.title = entry.label;
+      button.setAttribute('aria-label', entry.label);
+      const line = document.createElement('span');
+      line.className = 'phase-line';
+      const label = document.createElement('span');
+      label.textContent = entry.label;
+      button.append(line, label);
+      button.classList.toggle('active', entry.current);
+      button.classList.toggle('done', entry.done);
+      if (entry.current) {
+        button.setAttribute('aria-current', 'step');
+        if (dom.phaseCurrent) dom.phaseCurrent.textContent = entry.label;
+      }
       dom.routeCrumbs.append(button);
     });
   }
