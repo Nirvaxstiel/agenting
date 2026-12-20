@@ -198,6 +198,9 @@ th, td { padding: var(--s5) var(--s6); border-bottom: 1px solid var(--line); tex
 th { background: var(--surface-soft); color: var(--marker-ink); font-size: var(--fs-xs); letter-spacing: var(--tracking-wide); text-shadow: var(--shadow-label); text-transform: uppercase; }
 tr:last-child td { border-bottom: 0; }
 td { color: var(--ink-3); }
+/* A table cell that holds several items lists them instead of chaining them. */
+td ul { margin: 0; padding-left: 1.1em; }
+td li + li { margin-top: .2rem; }
 .concept-links { display: flex; flex-wrap: wrap; gap: var(--s3); margin: var(--s5) 0; }
 /* The in-prose jump button: one look for the code-block anchor (.script-ref)
    and the slide jump. Accent text on the shared .button shell. */
