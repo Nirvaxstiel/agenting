@@ -126,9 +126,11 @@ Looking at Downloads</pre></div>
   </div>
   <div class="callout"><h3>What this has to do with the agent-harness</h3><p>The {{ref:harness|agent-harness}} is also a program: a file of instructions run in order. One of those instructions asks a language {{ref:model|model}} for text, and the rest decide what to do with the answer. Nothing about the harness is outside this model of the world.</p></div>
   <div class="callout warning"><p><b>The computer does what you wrote, not what you meant.</b> A missing quote, a wrong name, a line in the wrong place: each is an error the interpreter reports or, worse, a different behavior it silently carries out. Reading carefully is the skill.</p></div>
-  <h2>Before you type it: Python on Windows</h2>
-  <p>To run the lines above yourself, install Python from <a href="https://www.python.org/" target="_blank" rel="noopener">python.org</a>. Download the official Windows installer, run it, and tick the box that adds Python to your PATH on the first screen. Then open a terminal and check the version with <code class="inline-code">python --version</code>.</p>
-  <p class="caption">If the command is not recognized, run the installer again and choose the PATH option. Package managers such as WinGet, Scoop or Chocolatey can also install Python. <a href="https://www.python.org/" target="_blank" rel="noopener">python.org</a> is the source the Python project documents. Any command you find in a tutorial is still worth reading before you run it.</p>
+  <details>
+    <summary>Setting up Python on Windows</summary>
+    <p>To run the lines above yourself, install Python from <a href="https://www.python.org/" target="_blank" rel="noopener">python.org</a>. Download the official Windows installer, run it, and tick the box that adds Python to your PATH on the first screen. Then open a terminal and check the version with <code class="inline-code">python --version</code>.</p>
+    <p class="caption">If the command is not recognized, run the installer again and choose the PATH option. Package managers such as WinGet, Scoop or Chocolatey can also install Python. <a href="https://www.python.org/" target="_blank" rel="noopener">python.org</a> is the source the Python project documents. Any command you find in a tutorial is still worth reading before you run it.</p>
+  </details>
   <h2>What you should be able to do now</h2>
   <div class="steps">
               <div class="step-row box box--md"><span class="step-no">01</span><div><p>Predict the output of a three-line program before running it.</p></div></div>
@@ -210,6 +212,19 @@ done</pre></div>
   <p class="script-ref"><a class="button" href="#slide-{{num:whole-program}}~blk-ask">Lines 8 to 17</a> and <a class="button" href="#slide-{{num:whole-program}}~blk-setup">lines 1 to 5</a> of the whole script</p>
   <p class="lead">Until now the program produced text itself. Now it sends text somewhere and displays what comes back. That is the whole difference between a script that prints and a program that calls a model.</p>
   <p>An <b>endpoint</b> is a URL that accepts a request and returns a reply. The request is an HTTP POST (one kind of request that sends data) with three parts: an address, a set of <span class="kw">headers</span> (extra lines such as who is asking), and a body. The body is {{ref:parsing|JSON}}, which is just text arranged as named fields. The reply is also JSON.</p>
+  <div class="diagram">
+    <div class="diagram-row">
+      <div class="diagram-box"><strong>Address</strong><span>"https://example-provider.invalid/v1/chat/completions"</span></div>
+      <span class="arrow">→</span>
+      <div class="diagram-box"><strong>Headers</strong><span>Content-Type, Authorization</span></div>
+      <span class="arrow">→</span>
+      <div class="diagram-box"><strong>Body</strong><span>payload: model, messages</span></div>
+    </div>
+    <div class="diagram-row diagram-link"><span class="arrow" aria-hidden="true">↓</span></div>
+    <div class="diagram-row solo"><div class="diagram-box emphasis"><strong>POST to the endpoint</strong><span>urllib.request.urlopen(request)</span></div></div>
+    <div class="diagram-row diagram-link"><span class="arrow" aria-hidden="true">↓</span></div>
+    <div class="diagram-row solo"><div class="diagram-box"><strong>Reply: JSON</strong><span>choices[0].message.content</span></div></div>
+  </div>
   <div class="code" data-lang="python">
     <div class="code-line"><span class="code-text">import json, urllib.request</span><span class="code-note">Two tools from the standard library: one builds and reads JSON, one makes the call.</span></div>
     <div class="code-line"><span class="code-text">payload = {
@@ -344,7 +359,7 @@ else:
   <div class="callout warning"><p><b>When the model asks for something you never defined</b>, such as a tool name that is not in the dictionary or a field you did not describe, refuse it and record that it happened. Do not "helpfully" guess what it meant. An invented action is the clearest sign that the model is filling a gap, and filling it for it is how surprises get in.</p></div>
   <div class="two-col">
     <div class="mini-card box box--md"><span class="tag">WHAT THE MODEL CONTRIBUTES</span><h2 class="subhead">Which action, with which arguments</h2><p>It reads the request and the folder listing and proposes the next step. That is genuinely useful: it is the part that would otherwise need a rule for every case.</p></div>
-    <div class="mini-card box box--md"><span class="tag">WHAT YOUR PROGRAM CONTRIBUTES</span><h2 class="subhead">Is this a name I defined?</h2><p>One check before anything runs. The argument and path checks arrive with the {{ref:mock-tool|real tool}} on {{ref:mock-tool|the mock tool slide}}.</p></div>
+    <div class="mini-card box box--md"><span class="tag">WHAT YOUR PROGRAM CONTRIBUTES</span><h2 class="subhead">Is this a name I defined?</h2><p>One check before anything runs. The argument and path checks arrive with the real tool on {{ref:mock-tool|the mock tool slide}}.</p></div>
   </div>
   <div class="callout good"><p><b>This is what "tool calling" means in product documentation.</b> {{ref:providers|Providers}} offer a feature with that name: you send a list of tool descriptions, the model replies with a structured request, and the provider hands it back already parsed. It saves you the {{ref:parsing|parsing step}}. It does not change the flow, and it does not do the checking for you.</p></div>
 </article>
@@ -477,6 +492,7 @@ else:
       <span class="arrow">→</span>
       <div class="diagram-box"><strong>Plan</strong><span>a list of actions</span></div>
     </div>
+    <div class="diagram-return"><span class="arrow">↓</span><span>the plan you review</span></div>
     <div class="diagram-row">
       <div class="diagram-box"><strong>Review</strong><span>a human answers</span></div>
       <span class="arrow">→</span>
@@ -525,16 +541,18 @@ invoice_042.pdf</pre></div>
   </tbody></table></div>
   <p>These are the same operations. The difference is the input device: a mouse points at a window, a <span class="kw">command line</span> writes a name. People who work in it every day say a command line is faster and more predictable for repetitive work. That is not the reason it matters here.</p>
   <div class="callout"><h2 class="subhead">Why a model ends up at the command line</h2><p>A {{ref:model|model}} produces text. If it is going to act, the action has to be something text can address: a program name with arguments, a function call, a URL. A command line is the thinnest interface of that kind that already exists on every machine. It is not that the command line is better than your mouse. It is that a mouse is not something text can hold.</p></div>
-  <h2>Computer use changes the input, not the loop</h2>
-  <p>Some recent {{ref:model|models}} include "<span class="kw">computer use</span>": they read a screenshot and move a pointer, clicking and typing the way a person would. That closes the gap for interfaces that have no command line.</p>
-  <div class="two-col">
-    <div class="mini-card box box--md"><span class="tag">WHAT IT DOES NOT CHANGE</span><h3>The model still proposes</h3><p>It does not change the fundamentals: the model still proposes and the agent-harness still decides. Computer use changes what the harness can call, not who decides.</p></div>
-    <div class="mini-card box box--md"><span class="tag">WHAT IT COSTS</span><h3>Slower and harder to constrain</h3><p>It is also slower and more expensive per action than calling a named tool, and harder to constrain, because a pointer can reach anything on the screen.</p></div>
-  </div>
-  <div class="two-col">
-    <div class="mini-card box box--md"><span class="tag">WHAT THE COMMAND LINE IS GOOD FOR HERE</span><h3>One call per action</h3><p>Easy to log, easy to allow-list, easy to run with limited permissions, cheap per step.</p></div>
-    <div class="mini-card box box--md"><span class="tag">WHAT IT IS NOT</span><h3>Safe by default</h3><p><code class="inline-code">rm -rf</code> deletes files with no confirmation, and an agent-harness that can run commands can make that mistake. A {{ref:safeguards|permission layer}} is not optional if the tool can delete.</p></div>
-  </div>
+  <details>
+    <summary>What about computer use?</summary>
+    <p>Some recent {{ref:model|models}} include "<span class="kw">computer use</span>": they read a screenshot and move a pointer, clicking and typing the way a person would. That closes the gap for interfaces that have no command line.</p>
+    <div class="two-col">
+      <div class="mini-card box box--md"><span class="tag">WHAT IT DOES NOT CHANGE</span><h3>The model still proposes</h3><p>It does not change the fundamentals: the model still proposes and the agent-harness still decides. Computer use changes what the harness can call, not who decides.</p></div>
+      <div class="mini-card box box--md"><span class="tag">WHAT IT COSTS</span><h3>Slower and harder to constrain</h3><p>It is also slower and more expensive per action than calling a named tool, and harder to constrain, because a pointer can reach anything on the screen.</p></div>
+    </div>
+    <div class="two-col">
+      <div class="mini-card box box--md"><span class="tag">WHAT THE COMMAND LINE IS GOOD FOR HERE</span><h3>One call per action</h3><p>Easy to log, easy to allow-list, easy to run with limited permissions, cheap per step.</p></div>
+      <div class="mini-card box box--md"><span class="tag">WHAT IT IS NOT</span><h3>Safe by default</h3><p><code class="inline-code">rm -rf</code> deletes files with no confirmation, and an agent-harness that can run commands can make that mistake. A {{ref:safeguards|permission layer}} is not optional if the tool can delete.</p></div>
+    </div>
+  </details>
   <div class="callout warning"><p><b>The commands differ by system.</b> In PowerShell, <code class="inline-code">ls</code> works as an alias, which is the usual reason a command "is not found".</p></div>
   <div class="callout good"><p>You can learn the {{ref:loop|loop}} in an afternoon, and the fundamentals do not expire when a product changes its interface. That is a cheaper thing to own than fluency in one vendor's buttons.</p></div>
 </article>
@@ -583,42 +601,48 @@ invoice_042.pdf</pre></div>
     <div class="mini-card box box--md"><span class="tag">TO WHICHEVER ASKED FOR THEM</span><h2 class="subhead">File names, folder paths, document excerpts</h2><p>As soon as they are put into a message or an argument.</p></div>
     <div class="mini-card box box--md"><span class="tag">BACK TO THE INFERENCE PROVIDER</span><h2 class="subhead">The tool's result</h2><p>On the next call, because you fed it into the message list.</p></div>
   </div>
-  <div class="callout"><h2 class="subhead">Encryption covers the channel, not what happens after</h2><p>A request travels over TCP, the basic delivery rules that move bytes between two machines. For an <code class="inline-code">https</code> address, that connection is wrapped in TLS (Transport Layer Security); HTTPS is the same request inside it. TLS encrypts the request in flight, so someone on the network between you and the provider cannot read or change it. It does not cover what the provider does after the request arrives, such as logs and retention, and it does not protect a key or a file stored on your own machine.</p></div>
+  <details>
+    <summary>Encryption, local state, and what you cannot control afterwards</summary>
+    <div class="callout"><h2 class="subhead">Encryption covers the channel, not what happens after</h2><p>A request travels over TCP, the basic delivery rules that move bytes between two machines. For an <code class="inline-code">https</code> address, that connection is wrapped in TLS (Transport Layer Security); HTTPS is the same request inside it. TLS encrypts the request in flight, so someone on the network between you and the provider cannot read or change it. It does not cover what the provider does after the request arrives, such as logs and retention, and it does not protect a key or a file stored on your own machine.</p></div>
+    <div class="two-col">
+      <div class="mini-card box box--md"><span class="tag">WHAT YOU CAN CONTROL</span><h2 class="subhead">Before it leaves</h2><p>What you include in the message. Which provider you call. Whether a tool runs locally. What you redact first. Whether the action is allowed at all.</p></div>
+      <div class="mini-card box box--md"><span class="tag">WHAT YOU CANNOT CONTROL AFTERWARDS</span><h2 class="subhead">Once it is sent</h2><p>Retention, logs, who processes it downstream, and whatever the provider's policy allows. You are relying on terms, not on architecture.</p></div>
+    </div>
+    <div class="callout"><h2 class="subhead">The agent-harness also keeps state on your machine</h2><p>Not everything stays in the folder you pointed at. An agent-harness typically keeps some of its own state outside the project folder, such as a home config or log directory: session transcripts, approvals you saved, allow and deny rules, and memory notes. That is local storage on your machine, not a copy at the provider, though it can outlive the project folder you delete. Where it lives and what it keeps depend on the harness.</p></div>
+    <p class="caption">The provider slide in the running example covers how subscriptions and API keys differ. {{ref:run-local|Local vs rented}} of the Run locally section covers the other end: what changes when the model runs on your {{ref:run-local|own machine}}.</p>
+  </details>
   <div class="callout"><h2 class="subhead">Every boundary is a decision</h2><p>In the folder example:</p><ul class="plain-list">
     <li>The file <em>names</em> go to the {{ref:model|model}} when you list them.</li>
     <li>The file <em>contents</em> go if you extract text from them.</li>
     <li>The result of a cloud listing goes back into the model's {{ref:context|context}} on the next turn.</li>
   </ul><p>None of that is hidden, and none of it is a reason to refuse. But "I connected my documents to an agent-harness" means exactly this, and you should be able to say what you are sending.</p></div>
-  <div class="two-col">
-    <div class="mini-card box box--md"><span class="tag">WHAT YOU CAN CONTROL</span><h2 class="subhead">Before it leaves</h2><p>What you include in the message. Which provider you call. Whether a tool runs locally. What you redact first. Whether the action is allowed at all.</p></div>
-    <div class="mini-card box box--md"><span class="tag">WHAT YOU CANNOT CONTROL AFTERWARDS</span><h2 class="subhead">Once it is sent</h2><p>Retention, logs, who processes it downstream, and whatever the provider's policy allows. You are relying on terms, not on architecture.</p></div>
-  </div>
-  <div class="callout"><h2 class="subhead">The agent-harness also keeps state on your machine</h2><p>Not everything stays in the folder you pointed at. An agent-harness typically keeps some of its own state outside the project folder, such as a home config or log directory: session transcripts, approvals you saved, allow and deny rules, and memory notes. That is local storage on your machine, not a copy at the provider, though it can outlive the project folder you delete. Where it lives and what it keeps depend on the harness.</p></div>
   <div class="callout warning"><p><b>A common surprise:</b> a connector asks for access to all of your cloud storage when the task needs one folder. That is a <span class="kw">scope</span> decision made by whoever wrote the connector, not a technical requirement. Prefer read-only where it is enough, and prefer the narrowest folder the tool will accept.</p></div>
   <div class="callout good"><p><b>It is reasonable to decide differently for different folders.</b> A folder of invoices and a folder of medical records are not the same decision. Both choices are legitimate. The point is knowing which one you are making, rather than discovering it later.</p></div>
-  <p class="caption">The provider slide in the running example covers how subscriptions and API keys differ. {{ref:run-local|Local vs rented}} of the Run locally section covers the other end: what changes when the model runs on your {{ref:run-local|own machine}}.</p>
 </article>
 
 <article data-key="safeguards" data-tip="Safeguards are layers you add around the loop: an iteration cap, allow-lists and path checks, redaction, scoped credentials, a sandbox, and a human gate." data-rail="Safeguards" data-note="{{Word:safeguard-layers}} layers a beginner can set" class="slide" data-kicker="BUILD · SAFEGUARDS" data-title="Guardrails a beginner can actually set" data-subtitle="{{Word:safeguard-layers}} layers: a cap in your loop, an allow-list and path checks, redaction, a scoped credential, a sandbox, and a human at the door.">
   <p class="lead">None of this is exotic. Each item is a few lines or a setting, and each one removes a whole class of surprise.</p>
   <p>These layers are code and settings written by people. The agent-harness also decides what happens when a step fails: retry it or stop the run. It is a {{ref:harness|control boundary}}, not an infallible guardian: it reduces risk, it cannot guarantee correctness.</p>
   <div class="steps">
-    <div class="step-row box box--md"><span class="step-no">1</span><div><h2 class="subhead">Cap the {{ref:loop|loop}}</h2><p>Count the iterations and stop at ten. A {{ref:model|model}} that never says "done" then costs you ten calls, not a weekend.</p></div></div>
-    <div class="step-row box box--md"><span class="step-no">2</span><div><h2 class="subhead">Allow-list and path checks</h2><p>The checks you built on {{ref:tool-request|the tool request slide}} and {{ref:mock-tool|the mock tool slide}}: only listed tools, listed files, and destinations inside the folder.</p></div></div>
-    <div class="step-row box box--md"><span class="step-no">3</span><div><h2 class="subhead">Redact before you send</h2><p>Patterns for email addresses, card numbers, long digit strings. Replace them with a placeholder, and accept that a pattern will miss things.</p></div></div>
-    <div class="step-row box box--md"><span class="step-no">4</span><div><h2 class="subhead">Scope the credential</h2><p>Read-only if read-only is enough, one folder rather than an account, and a separate key for the agent-harness rather than your personal one.</p></div></div>
-    <div class="step-row box box--md"><span class="step-no">5</span><div><h2 class="subhead">Put the command in a sandbox</h2><p>The operating system limits what a running command can touch, so a mistake stays inside a limited area. It is distinct from the approval prompt (which asks you before a command runs) and the allow and deny rule (which decides which commands may run at all). In some harnesses it is off until you enable it. It reduces accidents; it is not a guarantee.</p></div></div>
-    <div class="step-row box box--md"><span class="step-no">6</span><div><h2 class="subhead">Put a human at the door</h2><p>Print the plan and read one line from the keyboard before anything irreversible. One <code class="inline-code">input</code> call, as on {{ref:folder-loop|the folder loop slide}}. The answer comes from the person, not from the model.</p></div></div>
+    <div class="step-row box box--md"><span class="step-no">1</span><div>{{glyph:clock}}<h2 class="subhead">Cap the {{ref:loop|loop}}</h2><p>Count the iterations and stop at ten. A {{ref:model|model}} that never says "done" then costs you ten calls, not a weekend.</p></div></div>
+    <div class="step-row box box--md"><span class="step-no">2</span><div>{{glyph:check}}<h2 class="subhead">Allow-list and path checks</h2><p>The checks you built on {{ref:tool-request|the tool request slide}} and {{ref:mock-tool|the mock tool slide}}: only listed tools, listed files, and destinations inside the folder.</p></div></div>
+    <div class="step-row box box--md"><span class="step-no">3</span><div>{{glyph:eye}}<h2 class="subhead">Redact before you send</h2><p>Patterns for email addresses, card numbers, long digit strings. Replace them with a placeholder, and accept that a pattern will miss things.</p></div></div>
+    <div class="step-row box box--md"><span class="step-no">4</span><div>{{glyph:key}}<h2 class="subhead">Scope the credential</h2><p>Read-only if read-only is enough, one folder rather than an account, and a separate key for the agent-harness rather than your personal one.</p></div></div>
+    <div class="step-row box box--md"><span class="step-no">5</span><div>{{glyph:lock}}<h2 class="subhead">Put the command in a sandbox</h2><p>The operating system limits what a running command can touch, so a mistake stays inside a limited area. It is distinct from the approval prompt (which asks you before a command runs) and the allow and deny rule (which decides which commands may run at all). In some harnesses it is off until you enable it. It reduces accidents; it is not a guarantee.</p></div></div>
+    <div class="step-row box box--md"><span class="step-no">6</span><div>{{glyph:hand}}<h2 class="subhead">Put a human at the door</h2><p>Print the plan and read one line from the keyboard before anything irreversible. One <code class="inline-code">input</code> call, as on {{ref:folder-loop|the folder loop slide}}. The answer comes from the person, not from the model.</p></div></div>
   </div>
-  <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Layer</th><th>What it stops</th><th>What it does not stop</th></tr></thead><tbody>
-    <tr><td data-label="Layer">Loop cap</td><td data-label="What it stops">Runaway cost and endless retries</td><td data-label="What it does not stop">A wrong action taken once</td></tr>
-    <tr><td data-label="Layer">Allow-list</td><td data-label="What it stops">An invented tool name</td><td data-label="What it does not stop">A permitted tool called with bad arguments</td></tr>
-    <tr><td data-label="Layer">Argument and path check</td><td data-label="What it stops">A filename that was never listed, and writes outside the folder you chose</td><td data-label="What it does not stop">A bad decision inside the folder</td></tr>
-    <tr><td data-label="Layer">Redaction</td><td data-label="What it stops">Obvious personal data in the text you send</td><td data-label="What it does not stop">Context that reveals more than the pattern expects</td></tr>
-    <tr><td data-label="Layer">Credential scope</td><td data-label="What it stops">A key or token that can reach more than the task needs</td><td data-label="What it does not stop">A credential that was scoped well and shared badly</td></tr>
-    <tr><td data-label="Layer">Sandbox</td><td data-label="What it stops">A command reaching files or the network outside the limits you set</td><td data-label="What it does not stop">A command that does damage within the limits, or a sandbox that was never enabled</td></tr>
-    <tr><td data-label="Layer">Human gate</td><td data-label="What it stops">Anything irreversible you chose to flag</td><td data-label="What it does not stop">A human can approve the wrong thing at the end of a long day</td></tr>
-  </tbody></table></div>
+  <details>
+    <summary>What each layer stops, and what it cannot</summary>
+    <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Layer</th><th>What it stops</th><th>What it does not stop</th></tr></thead><tbody>
+      <tr><td data-label="Layer">Loop cap</td><td data-label="What it stops">Runaway cost and endless retries</td><td data-label="What it does not stop">A wrong action taken once</td></tr>
+      <tr><td data-label="Layer">Allow-list</td><td data-label="What it stops">An invented tool name</td><td data-label="What it does not stop">A permitted tool called with bad arguments</td></tr>
+      <tr><td data-label="Layer">Argument and path check</td><td data-label="What it stops">A filename that was never listed, and writes outside the folder you chose</td><td data-label="What it does not stop">A bad decision inside the folder</td></tr>
+      <tr><td data-label="Layer">Redaction</td><td data-label="What it stops">Obvious personal data in the text you send</td><td data-label="What it does not stop">Context that reveals more than the pattern expects</td></tr>
+      <tr><td data-label="Layer">Credential scope</td><td data-label="What it stops">A key or token that can reach more than the task needs</td><td data-label="What it does not stop">A credential that was scoped well and shared badly</td></tr>
+      <tr><td data-label="Layer">Sandbox</td><td data-label="What it stops">A command reaching files or the network outside the limits you set</td><td data-label="What it does not stop">A command that does damage within the limits, or a sandbox that was never enabled</td></tr>
+      <tr><td data-label="Layer">Human gate</td><td data-label="What it stops">Anything irreversible you chose to flag</td><td data-label="What it does not stop">A human can approve the wrong thing at the end of a long day</td></tr>
+    </tbody></table></div>
+  </details>
   <p>Several of these layers are permissions, each acting at a different point:</p>
   <ul class="plain-list">
     <li>The allow-list and path checks are agent-harness policy.</li>
@@ -660,7 +684,7 @@ invoice_042.pdf</pre></div>
     <div class="mini-card box box--md"><span class="tag">WHAT IT CANNOT STANDARDIZE</span><h2 class="subhead">The parts you still judge</h2><p>Whether the service is honest, whether the tool is safe, whether your data is handled well, and whether the scope it asks for is the scope it needs.</p></div>
   </div>
   <div class="callout warning"><p><b>Installing a tool server is installing software that can reach your accounts.</b> Read what scopes it asks for. A connector you have not read is a credential you handed to a stranger, and the protocol does not vouch for the implementer.</p></div>
-  <div class="table-wrap table-wrap--stack"><table><thead><tr><th></th><th>Your own tool</th><th>A published tool</th></tr></thead><tbody>
+  <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Point</th><th>Your own tool</th><th>A published tool</th></tr></thead><tbody>
     <tr><td data-label="Point">Who writes it</td><td data-label="Your own tool">You</td><td data-label="A published tool">Someone else</td></tr>
     <tr><td data-label="Point">Who maintains it</td><td data-label="Your own tool">You, when the API changes</td><td data-label="A published tool">The publisher, for as long as they keep it up</td></tr>
     <tr><td data-label="Point">What it can reach</td><td data-label="Your own tool">Exactly what you coded</td><td data-label="A published tool">Whatever the credential allows</td></tr>
@@ -670,6 +694,18 @@ invoice_042.pdf</pre></div>
 
 <article data-key="where-text-goes" data-tip="Instructions, project files, skills, and memory notes all reach the model as text in the same message list. A skill is a reusable package of instructions and procedures." data-rail="Where the text goes" data-note="Instructions, project files, skills and memory in one list" class="slide" data-kicker="BUILD · WHERE THE TEXT GOES" data-title="Where the text you give the agent actually goes" data-subtitle="Your instructions, a project file, a skill, an agent definition, a memory note and a fetched document all arrive as text in one list.">
   <p class="lead">Everything the agent-harness knows about a task arrives in one place: the message list that goes to <code class="inline-code">ask_model(MESSAGES)</code>. It has many kinds of input, and they travel on one channel. Each kind is text put into the list before the call.</p>
+  <div class="diagram">
+    <div class="branch-grid">
+      <div class="branch"><strong>Instructions you write</strong><span>a system message, or the first user turn</span></div>
+      <div class="branch"><strong>Project file</strong><span>CLAUDE.md or AGENTS.md</span></div>
+      <div class="branch"><strong>Skill</strong><span>a SKILL.md file</span></div>
+      <div class="branch"><strong>Memory note</strong><span>stored text, retrieved later</span></div>
+      <div class="branch"><strong>Your request</strong><span>what you typed</span></div>
+      <div class="branch"><strong>Retrieved document</strong><span>from a search step</span></div>
+    </div>
+    <div class="diagram-row diagram-fan"><span class="arrow" aria-hidden="true">↓</span></div>
+    <div class="diagram-row solo"><div class="diagram-box emphasis"><strong>MESSAGES</strong><span>one list, every kind as text</span></div></div>
+  </div>
   <h2>A skill is instructions, not a new agent-harness</h2>
   <p>A skill is a reusable package of {{ref:where-text-goes|instructions}} and procedures, plus optional scripts and reference files. It adds no {{ref:model|model}}, no agent-harness and no tool. It changes how an existing agent-harness approaches a class of task.</p>
   <p>Skills are usually written in Markdown, plain text that people and models both read: a <code class="inline-code">SKILL.md</code> file with a name, a short description and the instructions, and optional scripts or reference files beside it. The agent-harness finds them by convention, for example a folder such as <code class="inline-code">skills/&lt;name&gt;/</code>, filenames the harness reads, or a text search with a tool like <code class="inline-code">grep</code>.</p>
@@ -687,12 +723,12 @@ invoice_042.pdf</pre></div>
     <div class="code-line"><span class="code-text">reply = ask_model(MESSAGES)</span><span class="code-note">The same function from {{ref:loop|the finished loop slide}}. No new code path.</span></div>
   </div>
   <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Kind of input</th><th>Where it lands</th><th>Who writes it</th></tr></thead><tbody>
-    <tr><td data-label="Kind of input">Instructions you write</td><td data-label="Where it lands">A system message, or the first user turn in this script</td><td data-label="Who writes it">You</td></tr>
-    <tr><td data-label="Kind of input"><code class="inline-code">CLAUDE.md</code> or <code class="inline-code">AGENTS.md</code></td><td data-label="Where it lands">A system message, or an early user turn</td><td data-label="Who writes it">The project, or you</td></tr>
-    <tr><td data-label="Kind of input">A <code class="inline-code">SKILL.md</code> skill</td><td data-label="Where it lands">A user turn, added when the skill is loaded</td><td data-label="Who writes it">Whoever wrote the skill</td></tr>
-    <tr><td data-label="Kind of input">A {{ref:delegation|subagent}} definition</td><td data-label="Where it lands">The system message of that agent's own list</td><td data-label="Who writes it">The harness, or you</td></tr>
-    <tr><td data-label="Kind of input">A memory note</td><td data-label="Where it lands">A user turn, retrieved at the start of a task</td><td data-label="Who writes it">A previous run, or you</td></tr>
-    <tr><td data-label="Kind of input">Retrieved documents</td><td data-label="Where it lands">A user turn, from the search or retrieval step</td><td data-label="Who writes it">Your program</td></tr>
+    <tr><td data-label="Kind of input">{{glyph:doc}} Instructions you write</td><td data-label="Where it lands">A system message, or the first user turn in this script</td><td data-label="Who writes it">You</td></tr>
+    <tr><td data-label="Kind of input">{{glyph:file}} <code class="inline-code">CLAUDE.md</code> or <code class="inline-code">AGENTS.md</code></td><td data-label="Where it lands">A system message, or an early user turn</td><td data-label="Who writes it">The project, or you</td></tr>
+    <tr><td data-label="Kind of input">{{glyph:note}} A <code class="inline-code">SKILL.md</code> skill</td><td data-label="Where it lands">A user turn, added when the skill is loaded</td><td data-label="Who writes it">Whoever wrote the skill</td></tr>
+    <tr><td data-label="Kind of input">{{glyph:person}} A {{ref:delegation|subagent}} definition</td><td data-label="Where it lands">The system message of that agent's own list</td><td data-label="Who writes it">The harness, or you</td></tr>
+    <tr><td data-label="Kind of input">{{glyph:note}} A memory note</td><td data-label="Where it lands">A user turn, retrieved at the start of a task</td><td data-label="Who writes it">A previous run, or you</td></tr>
+    <tr><td data-label="Kind of input">{{glyph:search}} Retrieved documents</td><td data-label="Where it lands">A user turn, from the search or retrieval step</td><td data-label="Who writes it">Your program</td></tr>
   </tbody></table></div>
   <p>Products name and arrange these differently. The list keeps the same shape.</p>
   <div class="callout warning"><p><b>The roles label who wrote a message, and they do not make its text trusted.</b> Prompt injection does not care which role carries it, and {{ref:tool-result|the tool result slide}} made the same point about tool results.</p></div>
@@ -744,11 +780,10 @@ turn 4   9 messages   the reply says done; the loop stops</pre></div>
   <h2>Who is responsible for what</h2>
   <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Part</th><th>Responsibility</th></tr></thead><tbody>
     <tr><td data-label="Part">Model</td><td data-label="Responsibility">Interprets ambiguous requests.</td></tr>
-    <tr><td data-label="Part">Agent-harness</td><td data-label="Responsibility">Recognizes when a procedure applies. The harness binds the model to reality, and the behaviour that makes possible is what an agent is.</td></tr>
+    <tr><td data-label="Part">Agent-harness</td><td data-label="Responsibility">Recognizes when a procedure applies, and checks permissions and execution. The harness binds the model to reality, and the behavior that makes possible is what an agent is.</td></tr>
     <tr><td data-label="Part">Skill</td><td data-label="Responsibility">Explains how and when to use a procedure.</td></tr>
     <tr><td data-label="Part">Script</td><td data-label="Responsibility">Performs deterministic operations.</td></tr>
     <tr><td data-label="Part">Tool</td><td data-label="Responsibility">Accesses external capabilities.</td></tr>
-    <tr><td data-label="Part">Harness</td><td data-label="Responsibility">Checks permissions and execution.</td></tr>
   </tbody></table></div>
   <div class="callout"><h3>The principle</h3><p>Use {{ref:model|models}} for interpretation and ambiguity, and deterministic code for predictable operations. Moving work to the right row is most of the design.</p></div>
   <h2>Available is not loaded</h2>
@@ -776,6 +811,19 @@ turn 4   9 messages   the reply says done; the loop stops</pre></div>
     <div class="mini-card box box--md"><span class="tag">WITH OTHERS</span><h3>Review before merging</h3><p>With others, a <span class="kw">pull request</span> puts a branch up for {{ref:review|review}} before merging, and the diff becomes the unit of discussion.</p></div>
   </div>
   <p>{{ref:version-control|Feature branches}} isolate unfinished work. An integration branch collects finished branches before the stable line. A pull request is a hosting-service convention layered on branches, not part of version control itself. Git runs locally. A hosting service adds a shared copy, access control and review tools.</p>
+  <div class="diagram">
+    <div class="diagram-row">
+      <div class="diagram-box"><strong>Commit 1</strong><span>main line</span></div>
+      <span class="arrow">→</span>
+      <div class="diagram-box"><strong>Commit 2</strong><span>main line</span></div>
+      <span class="arrow">→</span>
+      <div class="diagram-box emphasis"><strong>Merge</strong><span>one line again</span></div>
+    </div>
+    <div class="branch-grid">
+      <div class="branch"><strong>Feature branch</strong><span>a separate line of commits, below Commit 2</span></div>
+    </div>
+    <div class="diagram-return"><span class="arrow">↩</span><span><b>The pull request</b> is where the branch is reviewed before it merges</span></div>
+  </div>
   <div class="callout warning"><p><b>An agent-harness makes many changes quickly.</b> Commit a checkpoint before it starts, not after. The work becomes a diff you can review, a change you can attribute to one run, and a state you can revert to when the result is wrong.</p><p>Observable, attributable, reversible: set this up before the first agent, not later. If you never let the agent write without approval, a commit is optional. If you do, it is the only undo that covers a whole run.</p></div>
   <div class="callout warning"><p><b>Keep secrets out of the repository.</b> Version control records every file you commit, including a key pasted into one or an <code class="inline-code">.env</code> file that holds one. Put those files in <code class="inline-code">.gitignore</code>, a list of files Git should not track, before the first commit, and read keys from environment variables as {{ref:call|the call slide}} shows. If a key is ever committed, deleting the file is not enough: it stays in history, so revoke the key and replace it.</p></div>
 </article>
@@ -797,6 +845,20 @@ turn 4   9 messages   the reply says done; the loop stops</pre></div>
 
 <article data-key="worktrees" data-tip="A worktree is a separate folder checked out from the same repository on its own branch, so two workers do not collide. A branch alone does not separate them, because both workers share one folder." data-rail="Worktrees" data-note="One repository, parallel work" class="slide" data-kicker="BUILD · WORKTREES" data-title="Worktrees: one repository, several working folders" data-subtitle="A worktree is a second working directory on the same repository, so independent work gets its own environment.">
   <p class="lead">Three words describe three different things. Keep them apart and parallel agent work becomes easier to arrange.</p>
+  <div class="diagram">
+    <div class="diagram-row solo"><div class="diagram-box emphasis"><strong>One repository</strong><span>.git, main branch</span></div></div>
+    <div class="diagram-row diagram-fan">
+      <span class="arrow" aria-hidden="true">↓</span>
+      <span class="arrow" aria-hidden="true">↓</span>
+      <span class="arrow" aria-hidden="true">↓</span>
+    </div>
+    <div class="branch-grid">
+      <div class="branch"><strong>Coordinator</strong><span>its own worktree and branch</span></div>
+      <div class="branch"><strong>Worker A</strong><span>its own worktree and branch</span></div>
+      <div class="branch"><strong>Worker B</strong><span>its own worktree and branch</span></div>
+    </div>
+    <div class="diagram-return"><span class="arrow">↩</span><span><b>One integration point:</b> review each diff, merge, run the checks</span></div>
+  </div>
   <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Thing</th><th>What it is</th><th>The question it answers</th></tr></thead><tbody>
     <tr><td data-label="Thing">{{ref:delegation|Subagent}}</td><td data-label="What it is">An independent agent instance with its own conversation and {{ref:context|context}}</td><td data-label="The question it answers">Who does the work?</td></tr>
     <tr><td data-label="Thing">{{ref:version-control|Branch}}</td><td data-label="What it is">An independent line of version history</td><td data-label="The question it answers">Which history does the work belong to?</td></tr>
