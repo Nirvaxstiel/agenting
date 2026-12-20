@@ -84,10 +84,10 @@
             </div>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">1</span><div><h2 class="subhead">Text becomes identifiers</h2><p>The {{ref:weights|tokenizer}} splits the input into pieces called tokens and replaces each piece with a number from its fixed vocabulary.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">2</span><div><h2 class="subhead">Identifiers become vectors</h2><p>Each identifier is mapped to a <span class="kw">vector</span> (a list of numbers, one per token), so a sentence becomes a set of vectors.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">3</span><div><h2 class="subhead">Vectors meet weight matrices</h2><p>Each vector is multiplied by matrices of weights, the results are added, and a fixed function squashes the result.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">4</span><div><h2 class="subhead">Repeat through the layers</h2><p>The output of one layer is the input of the next. The model’s depth is this repetition. One component inside a layer, called <span class="kw">attention</span>, lets each position in the input use information from the other positions.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">5</span><div><h2 class="subhead">Score the next token</h2><p>The final layer produces one score for every token in the vocabulary. A selection rule turns those scores into the next token.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Identifiers become vectors</h3><p>Each identifier is mapped to a <span class="kw">vector</span> (a list of numbers, one per token), so a sentence becomes a set of vectors.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">3</span><div><h3>Vectors meet weight matrices</h3><p>Each vector is multiplied by matrices of weights, the results are added, and a fixed function squashes the result.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">4</span><div><h3>Repeat through the layers</h3><p>The output of one layer is the input of the next. The model’s depth is this repetition. One component inside a layer, called <span class="kw">attention</span>, lets each position in the input use information from the other positions.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">5</span><div><h3>Score the next token</h3><p>The final layer produces one score for every token in the vocabulary. A selection rule turns those scores into the next token.</p></div></div>
             </div>
             <h2>A small worked example</h2>
             <p>Matrix multiplication takes a list of numbers and produces another list, where each output is a weighted sum of the inputs. Here a two-number vector meets a two-by-two weight matrix:</p>
@@ -201,7 +201,7 @@
             <p>Running either one {{ref:run-local|locally}} means a separate file to download, a separate memory cost and a separate license.</p>
             <div class="two-col">
               <div class="mini-card box box--md"><span class="tag">LANGUAGE MODEL</span><h2 class="subhead">Predicts the next token</h2><p>Input: text. Output: a score for every token in a vocabulary, then one chosen token at a time. Failure mode: fluent, well-formed text that is wrong, out of date, or internally inconsistent.</p></div>
-              <div class="mini-card box box--md"><span class="tag">IMAGE MODEL</span><h2 class="subhead">Removes noise</h2><p>Input: noise and a prompt. Output: pixels. Training adds noise to images in stages and teaches the model to reverse it. Failure mode: a plausible picture with wrong details, unreadable lettering, or shapes that do not add up.</p></div>
+              <div class="mini-card box box--md"><span class="tag">IMAGE MODEL</span><h3>Removes noise</h3><p>Input: noise and a prompt. Output: pixels. Training adds noise to images in stages and teaches the model to reverse it. Failure mode: a plausible picture with wrong details, unreadable lettering, or shapes that do not add up.</p></div>
             </div>
             <h2>What denoising means</h2>
             <p>An image model is not given a text description and then asked to “write” a picture. During training, images are progressively corrupted with noise, and the model learns to predict what a cleaner version would look like.</p>

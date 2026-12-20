@@ -280,10 +280,8 @@ a[href^="http"]:hover::before { transform: translate(1px, -1px); }
 .quiz-answer:has(input:checked) { border-color: var(--select-line); background: var(--select); color: var(--ink-1); }
 .quiz-answer:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .quiz-answer input { flex: none; margin: .28em 0 0; accent-color: var(--accent-dark); }
-/* Component titles that open an article before any section heading are H2 in
-   the outline (page H1 -> H2) while keeping the H3 title look: same size,
-   accent ink and margins, no section divider rule. */
-.slide-content h2.sub-title { margin: 0 0 var(--s2); color: var(--accent-dark); font-size: var(--fs-lg); letter-spacing: normal; }
-.slide-content h2.sub-title::after { content: none; }
-.mini-card.allowed h2.sub-title { color: var(--good-ink-deep); }
-.mini-card.stop h2.sub-title { color: var(--danger-ink-deep); }
+/* The boundary cards on the review slide: the permitted twin takes the good ink
+   for its title, the forbidden one the danger ink. Both titles are h2.subhead,
+   the class that opens an article. */
+.mini-card.allowed h2.subhead { color: var(--good-ink-deep); }
+.mini-card.stop h2.subhead { color: var(--danger-ink-deep); }

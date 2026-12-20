@@ -358,8 +358,8 @@ else:
   <div class="callout"><h2 class="subhead">An allow-list limits what the model can request</h2><p>A {{ref:model|model}} can ask for anything it can phrase. It cannot make your program do anything that is not already in that <span class="kw">dictionary</span>. The set of things your agent can do is the set of functions you wrote, decided by you before the conversation started.</p></div>
   <div class="callout warning"><p><b>When the model asks for something you never defined</b>, such as a tool name that is not in the dictionary or a field you did not describe, refuse it and record that it happened. Do not "helpfully" guess what it meant. An invented action is the clearest sign that the model is filling a gap, and filling it for it is how surprises get in.</p></div>
   <div class="two-col">
-    <div class="mini-card box box--md"><span class="tag">WHAT THE MODEL CONTRIBUTES</span><h2 class="subhead">Which action, with which arguments</h2><p>It reads the request and the folder listing and proposes the next step. That is genuinely useful: it is the part that would otherwise need a rule for every case.</p></div>
-    <div class="mini-card box box--md"><span class="tag">WHAT YOUR PROGRAM CONTRIBUTES</span><h2 class="subhead">Is this a name I defined?</h2><p>One check before anything runs. The argument and path checks arrive with the real tool on {{ref:mock-tool|the mock tool slide}}.</p></div>
+    <div class="mini-card box box--md"><span class="tag">WHAT THE MODEL CONTRIBUTES</span><h3>Which action, with which arguments</h3><p>It reads the request and the folder listing and proposes the next step. That is genuinely useful: it is the part that would otherwise need a rule for every case.</p></div>
+    <div class="mini-card box box--md"><span class="tag">WHAT YOUR PROGRAM CONTRIBUTES</span><h3>Is this a name I defined?</h3><p>One check before anything runs. The argument and path checks arrive with the real tool on {{ref:mock-tool|the mock tool slide}}.</p></div>
   </div>
   <div class="callout good"><p><b>This is what "tool calling" means in product documentation.</b> {{ref:providers|Providers}} offer a feature with that name: you send a list of tool descriptions, the model replies with a structured request, and the provider hands it back already parsed. It saves you the {{ref:parsing|parsing step}}. It does not change the flow, and it does not do the checking for you.</p></div>
 </article>
@@ -504,11 +504,11 @@ else:
   </div>
   <div class="three-col">
     <div class="mini-card box box--md"><span class="tag">INSPECT</span><h2 class="subhead">list_folder, a tool</h2><p>Returns the names in the folder. In the walkthrough it is a two-file mock, and a real one lists the folder's {{word:files}} files.</p><p>Reads {{ref:inspect|metadata}} first: cheap, and nothing leaves the machine.</p></div>
-    <div class="mini-card box box--md"><span class="tag">CLASSIFY</span><h2 class="subhead">The model's reply</h2><p>Constrained to a small set of labels, so it can be confidently wrong. Keep a <code class="inline-code">review</code> label instead of forcing a guess.</p></div>
-    <div class="mini-card box box--md"><span class="tag">PLAN</span><h2 class="subhead">A list of actions</h2><p>A reply containing a list of actions. Validate the whole list before running any of it.</p></div>
-    <div class="mini-card box box--md"><span class="tag">REVIEW</span><h2 class="subhead">A human at the keyboard</h2><p>Print the plan, then read one line from the keyboard. This is the call you would add: a function call, not a prompt, because the answer comes from the person at the keyboard, not from the model.</p></div>
-    <div class="mini-card box box--md"><span class="tag">ACT</span><h2 class="subhead">move_file, with checks</h2><p>With the checks from {{ref:mock-tool|the mock tool slide}}: name listed, inside the base folder, destination free. Refuse an unlisted name or a path outside the folder. Refuse to overwrite. Never delete.</p></div>
-    <div class="mini-card box box--md"><span class="tag">VERIFY</span><h2 class="subhead">list_folder, again</h2><p>Call <code class="inline-code">list_folder</code> again afterwards. Do not accept the model's claim that it worked.</p></div>
+    <div class="mini-card box box--md"><span class="tag">CLASSIFY</span><h3>The model's reply</h3><p>Constrained to a small set of labels, so it can be confidently wrong. Keep a <code class="inline-code">review</code> label instead of forcing a guess.</p></div>
+    <div class="mini-card box box--md"><span class="tag">PLAN</span><h3>A list of actions</h3><p>A reply containing a list of actions. Validate the whole list before running any of it.</p></div>
+    <div class="mini-card box box--md"><span class="tag">REVIEW</span><h3>A human at the keyboard</h3><p>Print the plan, then read one line from the keyboard. This is the call you would add: a function call, not a prompt, because the answer comes from the person at the keyboard, not from the model.</p></div>
+    <div class="mini-card box box--md"><span class="tag">ACT</span><h3>move_file, with checks</h3><p>With the checks from {{ref:mock-tool|the mock tool slide}}: name listed, inside the base folder, destination free. Refuse an unlisted name or a path outside the folder. Refuse to overwrite. Never delete.</p></div>
+    <div class="mini-card box box--md"><span class="tag">VERIFY</span><h3>list_folder, again</h3><p>Call <code class="inline-code">list_folder</code> again afterwards. Do not accept the model's claim that it worked.</p></div>
   </div>
   <p>These two calls are not in the loop on {{ref:whole-program|the whole program slide}} yet:</p>
   <div class="code" data-lang="python">
@@ -518,10 +518,10 @@ else:
     print("nothing changed")
     raise SystemExit</span><span class="code-note"><b>input</b> reads a line from the keyboard. The human gate is one ordinary function call.</span></div>
   </div>
-  <div class="callout"><h2 class="subhead">Every box has a function behind it, or a function you would add</h2><p>That is the test of whether you understood a diagram: can you say which function runs, and what it returns? If a box has no line of code behind it, it is a promise, not an implementation.</p></div>
+  <div class="callout"><h3>Every box has a function behind it, or a function you would add</h3><p>That is the test of whether you understood a diagram: can you say which function runs, and what it returns? If a box has no line of code behind it, it is a promise, not an implementation.</p></div>
   <div class="two-col">
-    <div class="mini-card box box--md"><span class="tag">WHAT YOU NOW HAVE</span><h2 class="subhead">The same core as a product</h2><p>A loop, a list of tools with checks, a conversation history, a stop condition. The {{ref:safeguards|human gate}} is one call away, the one shown above.</p></div>
-    <div class="mini-card box box--md"><span class="tag">WHAT A PRODUCT ADDS</span><h2 class="subhead">Not a different idea</h2><p>Retries, logging, cost accounting, permissions, {{ref:context|memory}} that persists between runs, skills that load before the first request, an interface you prefer (terminal, editor panel, desktop app or chat), and someone else maintaining all of it.</p></div>
+    <div class="mini-card box box--md"><span class="tag">WHAT YOU NOW HAVE</span><h3>The same core as a product</h3><p>A loop, a list of tools with checks, a conversation history, a stop condition. The {{ref:safeguards|human gate}} is one call away, the one shown above.</p></div>
+    <div class="mini-card box box--md"><span class="tag">WHAT A PRODUCT ADDS</span><h3>Not a different idea</h3><p>Retries, logging, cost accounting, permissions, {{ref:context|memory}} that persists between runs, skills that load before the first request, an interface you prefer (terminal, editor panel, desktop app or chat), and someone else maintaining all of it.</p></div>
   </div>
 </article>
 
@@ -573,8 +573,8 @@ invoice_042.pdf</pre></div>
   </div>
   <p>{{ref:protocol|The protocol slide}} covers why this becomes a {{ref:protocol|standard}}.</p>
   <div class="two-col">
-    <div class="mini-card box box--md"><span class="tag">WHAT THE MODEL SEES</span><h2 class="subhead">A list of tool descriptions</h2><p>Names, what each does, and what inputs it takes. It chooses from that list and never sees your token.</p></div>
-    <div class="mini-card box box--md"><span class="tag">WHAT THE CONNECTOR HOLDS</span><h2 class="subhead">The credential</h2><p>A token, an OAuth grant, a client secret. Whoever holds it can do what it allows.</p></div>
+    <div class="mini-card box box--md"><span class="tag">WHAT THE MODEL SEES</span><h3>A list of tool descriptions</h3><p>Names, what each does, and what inputs it takes. It chooses from that list and never sees your token.</p></div>
+    <div class="mini-card box box--md"><span class="tag">WHAT THE CONNECTOR HOLDS</span><h3>The credential</h3><p>A token, an OAuth grant, a client secret. Whoever holds it can do what it allows.</p></div>
   </div>
   <div class="callout stop"><p><b>The {{ref:providers|token}} is the authority.</b> A token scoped to one folder can read one folder. A token scoped to an entire account can read an entire account. Scope it as narrowly as the task needs, and if the connector asks for read access you do not need, that is the moment to stop and read why.</p></div>
   <div class="callout"><p><b>The shape is unchanged.</b> A {{ref:mock-tool|mock tool}}, a {{ref:tool-basics|command-line tool}}, a real filesystem tool and a published connector are all functions with a name, an input and a result. The loop from {{ref:loop|the finished loop slide}} does not know which one it called.</p></div>
@@ -597,21 +597,21 @@ invoice_042.pdf</pre></div>
   </div>
   <div class="two-col">
     <div class="mini-card box box--md"><span class="tag">TO THE INFERENCE PROVIDER</span><h2 class="subhead">The prompt and every message in the list</h2><p>Every call. This includes tool results from {{ref:context-grows|earlier turns}}.</p></div>
-    <div class="mini-card box box--md"><span class="tag">TO THE CONNECTOR OR SERVICE</span><h2 class="subhead">The tool name and its arguments</h2><p>When your program calls the tool.</p></div>
-    <div class="mini-card box box--md"><span class="tag">TO WHICHEVER ASKED FOR THEM</span><h2 class="subhead">File names, folder paths, document excerpts</h2><p>As soon as they are put into a message or an argument.</p></div>
-    <div class="mini-card box box--md"><span class="tag">BACK TO THE INFERENCE PROVIDER</span><h2 class="subhead">The tool's result</h2><p>On the next call, because you fed it into the message list.</p></div>
+    <div class="mini-card box box--md"><span class="tag">TO THE CONNECTOR OR SERVICE</span><h3>The tool name and its arguments</h3><p>When your program calls the tool.</p></div>
+    <div class="mini-card box box--md"><span class="tag">TO WHICHEVER ASKED FOR THEM</span><h3>File names, folder paths, document excerpts</h3><p>As soon as they are put into a message or an argument.</p></div>
+    <div class="mini-card box box--md"><span class="tag">BACK TO THE INFERENCE PROVIDER</span><h3>The tool's result</h3><p>On the next call, because you fed it into the message list.</p></div>
   </div>
   <details>
     <summary>Encryption, local state, and what you cannot control afterwards</summary>
-    <div class="callout"><h2 class="subhead">Encryption covers the channel, not what happens after</h2><p>A request travels over TCP, the basic delivery rules that move bytes between two machines. For an <code class="inline-code">https</code> address, that connection is wrapped in TLS (Transport Layer Security); HTTPS is the same request inside it. TLS encrypts the request in flight, so someone on the network between you and the provider cannot read or change it. It does not cover what the provider does after the request arrives, such as logs and retention, and it does not protect a key or a file stored on your own machine.</p></div>
+    <div class="callout"><h3>Encryption covers the channel, not what happens after</h3><p>A request travels over TCP, the basic delivery rules that move bytes between two machines. For an <code class="inline-code">https</code> address, that connection is wrapped in TLS (Transport Layer Security); HTTPS is the same request inside it. TLS encrypts the request in flight, so someone on the network between you and the provider cannot read or change it. It does not cover what the provider does after the request arrives, such as logs and retention, and it does not protect a key or a file stored on your own machine.</p></div>
     <div class="two-col">
-      <div class="mini-card box box--md"><span class="tag">WHAT YOU CAN CONTROL</span><h2 class="subhead">Before it leaves</h2><p>What you include in the message. Which provider you call. Whether a tool runs locally. What you redact first. Whether the action is allowed at all.</p></div>
-      <div class="mini-card box box--md"><span class="tag">WHAT YOU CANNOT CONTROL AFTERWARDS</span><h2 class="subhead">Once it is sent</h2><p>Retention, logs, who processes it downstream, and whatever the provider's policy allows. You are relying on terms, not on architecture.</p></div>
+      <div class="mini-card box box--md"><span class="tag">WHAT YOU CAN CONTROL</span><h3>Before it leaves</h3><p>What you include in the message. Which provider you call. Whether a tool runs locally. What you redact first. Whether the action is allowed at all.</p></div>
+      <div class="mini-card box box--md"><span class="tag">WHAT YOU CANNOT CONTROL AFTERWARDS</span><h3>Once it is sent</h3><p>Retention, logs, who processes it downstream, and whatever the provider's policy allows. You are relying on terms, not on architecture.</p></div>
     </div>
-    <div class="callout"><h2 class="subhead">The agent-harness also keeps state on your machine</h2><p>Not everything stays in the folder you pointed at. An agent-harness typically keeps some of its own state outside the project folder, such as a home config or log directory: session transcripts, approvals you saved, allow and deny rules, and memory notes. That is local storage on your machine, not a copy at the provider, though it can outlive the project folder you delete. Where it lives and what it keeps depend on the harness.</p></div>
+    <div class="callout"><h3>The agent-harness also keeps state on your machine</h3><p>Not everything stays in the folder you pointed at. An agent-harness typically keeps some of its own state outside the project folder, such as a home config or log directory: session transcripts, approvals you saved, allow and deny rules, and memory notes. That is local storage on your machine, not a copy at the provider, though it can outlive the project folder you delete. Where it lives and what it keeps depend on the harness.</p></div>
     <p class="caption">The provider slide in the running example covers how subscriptions and API keys differ. {{ref:run-local|Local vs rented}} of the Run locally section covers the other end: what changes when the model runs on your {{ref:run-local|own machine}}.</p>
   </details>
-  <div class="callout"><h2 class="subhead">Every boundary is a decision</h2><p>In the folder example:</p><ul class="plain-list">
+  <div class="callout"><h3>Every boundary is a decision</h3><p>In the folder example:</p><ul class="plain-list">
     <li>The file <em>names</em> go to the {{ref:model|model}} when you list them.</li>
     <li>The file <em>contents</em> go if you extract text from them.</li>
     <li>The result of a cloud listing goes back into the model's {{ref:context|context}} on the next turn.</li>
@@ -625,11 +625,11 @@ invoice_042.pdf</pre></div>
   <p>These layers are code and settings written by people. The agent-harness also decides what happens when a step fails: retry it or stop the run. It is a {{ref:harness|control boundary}}, not an infallible guardian: it reduces risk, it cannot guarantee correctness.</p>
   <div class="steps">
     <div class="step-row box box--md"><span class="step-no">1</span><div>{{glyph:clock}}<h2 class="subhead">Cap the {{ref:loop|loop}}</h2><p>Count the iterations and stop at ten. A {{ref:model|model}} that never says "done" then costs you ten calls, not a weekend.</p></div></div>
-    <div class="step-row box box--md"><span class="step-no">2</span><div>{{glyph:check}}<h2 class="subhead">Allow-list and path checks</h2><p>The checks you built on {{ref:tool-request|the tool request slide}} and {{ref:mock-tool|the mock tool slide}}: only listed tools, listed files, and destinations inside the folder.</p></div></div>
-    <div class="step-row box box--md"><span class="step-no">3</span><div>{{glyph:eye}}<h2 class="subhead">Redact before you send</h2><p>Patterns for email addresses, card numbers, long digit strings. Replace them with a placeholder, and accept that a pattern will miss things.</p></div></div>
-    <div class="step-row box box--md"><span class="step-no">4</span><div>{{glyph:key}}<h2 class="subhead">Scope the credential</h2><p>Read-only if read-only is enough, one folder rather than an account, and a separate key for the agent-harness rather than your personal one.</p></div></div>
-    <div class="step-row box box--md"><span class="step-no">5</span><div>{{glyph:lock}}<h2 class="subhead">Put the command in a sandbox</h2><p>The operating system limits what a running command can touch, so a mistake stays inside a limited area. It is distinct from the approval prompt (which asks you before a command runs) and the allow and deny rule (which decides which commands may run at all). In some harnesses it is off until you enable it. It reduces accidents; it is not a guarantee.</p></div></div>
-    <div class="step-row box box--md"><span class="step-no">6</span><div>{{glyph:hand}}<h2 class="subhead">Put a human at the door</h2><p>Print the plan and read one line from the keyboard before anything irreversible. One <code class="inline-code">input</code> call, as on {{ref:folder-loop|the folder loop slide}}. The answer comes from the person, not from the model.</p></div></div>
+    <div class="step-row box box--md"><span class="step-no">2</span><div>{{glyph:check}}<h3>Allow-list and path checks</h3><p>The checks you built on {{ref:tool-request|the tool request slide}} and {{ref:mock-tool|the mock tool slide}}: only listed tools, listed files, and destinations inside the folder.</p></div></div>
+    <div class="step-row box box--md"><span class="step-no">3</span><div>{{glyph:eye}}<h3>Redact before you send</h3><p>Patterns for email addresses, card numbers, long digit strings. Replace them with a placeholder, and accept that a pattern will miss things.</p></div></div>
+    <div class="step-row box box--md"><span class="step-no">4</span><div>{{glyph:key}}<h3>Scope the credential</h3><p>Read-only if read-only is enough, one folder rather than an account, and a separate key for the agent-harness rather than your personal one.</p></div></div>
+    <div class="step-row box box--md"><span class="step-no">5</span><div>{{glyph:lock}}<h3>Put the command in a sandbox</h3><p>The operating system limits what a running command can touch, so a mistake stays inside a limited area. It is distinct from the approval prompt (which asks you before a command runs) and the allow and deny rule (which decides which commands may run at all). In some harnesses it is off until you enable it. It reduces accidents; it is not a guarantee.</p></div></div>
+    <div class="step-row box box--md"><span class="step-no">6</span><div>{{glyph:hand}}<h3>Put a human at the door</h3><p>Print the plan and read one line from the keyboard before anything irreversible. One <code class="inline-code">input</code> call, as on {{ref:folder-loop|the folder loop slide}}. The answer comes from the person, not from the model.</p></div></div>
   </div>
   <details>
     <summary>What each layer stops, and what it cannot</summary>
@@ -650,7 +650,7 @@ invoice_042.pdf</pre></div>
     <li>The human gate is the approval prompt.</li>
   </ul>
   <p>The operating system's own folder permission sits outside the agent-harness. A sandbox is another operating-system boundary: it limits what a running command can touch. {{ref:review|The review slide}} sets all five mechanisms side by side.</p>
-  <div class="callout"><h2 class="subhead">Intermediaries add a layer, and are one too</h2><p>Some {{ref:providers|providers}} and {{ref:model-routing|routing services}} let you define request-level rules: block certain patterns, strip personal data, restrict which upstream provider handles a request, cap spend. Use them where they fit. They are not a substitute for the layers above, and any intermediary is another party in the {{ref:data-edges|data path}}, so know what it logs.</p></div>
+  <div class="callout"><h3>Intermediaries add a layer, and are one too</h3><p>Some {{ref:providers|providers}} and {{ref:model-routing|routing services}} let you define request-level rules: block certain patterns, strip personal data, restrict which upstream provider handles a request, cap spend. Use them where they fit. They are not a substitute for the layers above, and any intermediary is another party in the {{ref:data-edges|data path}}, so know what it logs.</p></div>
   <h2>Check yourself</h2>
   <p>Four questions about the layers above. They are not four more layers.</p>
   <div class="steps">
@@ -680,8 +680,8 @@ invoice_042.pdf</pre></div>
 
   <div class="callout"><h2 class="subhead">A protocol is a contract about shape, not a new capability</h2><p>Name, description, input schema, result. MCP, the Model Context Protocol, is one published standard for that contract. If every tool server describes itself that way, one harness can use all of them without new code for each. That is the entire benefit. The capability is the service. The protocol is only how it is announced.</p></div>
   <div class="two-col">
-    <div class="mini-card box box--md"><span class="tag">WHAT THE PROTOCOL STANDARDIZES</span><h2 class="subhead">The boring, useful parts</h2><p>How a tool is described. How a call is made. How errors come back. How a client discovers what a server offers.</p></div>
-    <div class="mini-card box box--md"><span class="tag">WHAT IT CANNOT STANDARDIZE</span><h2 class="subhead">The parts you still judge</h2><p>Whether the service is honest, whether the tool is safe, whether your data is handled well, and whether the scope it asks for is the scope it needs.</p></div>
+    <div class="mini-card box box--md"><span class="tag">WHAT THE PROTOCOL STANDARDIZES</span><h3>The boring, useful parts</h3><p>How a tool is described. How a call is made. How errors come back. How a client discovers what a server offers.</p></div>
+    <div class="mini-card box box--md"><span class="tag">WHAT IT CANNOT STANDARDIZE</span><h3>The parts you still judge</h3><p>Whether the service is honest, whether the tool is safe, whether your data is handled well, and whether the scope it asks for is the scope it needs.</p></div>
   </div>
   <div class="callout warning"><p><b>Installing a tool server is installing software that can reach your accounts.</b> Read what scopes it asks for. A connector you have not read is a credential you handed to a stranger, and the protocol does not vouch for the implementer.</p></div>
   <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Point</th><th>Your own tool</th><th>A published tool</th></tr></thead><tbody>
