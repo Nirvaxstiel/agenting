@@ -96,6 +96,16 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .blob { display: block; margin: var(--s3) auto var(--s2); }
 .blob text { font-family: var(--mono); font-size: var(--fs-sm); fill: var(--tok-num); font-variant-numeric: tabular-nums; }
 .arrow { color: var(--ink-5); font-size: var(--fs-lg); font-weight: var(--weight-bold); }
+/* Modality glyphs: text, image and voice drawn inline, no image files. */
+.glyph { display: inline-block; color: var(--accent); vertical-align: middle; }
+.glyph text { font-family: var(--mono); font-size: 11px; fill: currentColor; }
+/* A disclosure the reader opens for the parts of a slide that are optional. */
+details { margin: var(--s6) 0; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+summary { padding: var(--s5) var(--s6); cursor: pointer; color: var(--ink); font-weight: var(--weight-bold); }
+summary::marker { color: var(--accent); }
+details[open] > summary { border-bottom: 1px solid var(--line); }
+details > p, details > .table-wrap { margin-inline: var(--s6); }
+details > p:last-child { margin-bottom: var(--s5); }
 /* A diff: removed lines on the danger family, added lines on the good (select)
    family, each with a sign, the line, and an inlay hint that says what the
    line means. Hints take ink-3, the faintest step that clears 4.5:1 on both
