@@ -367,12 +367,12 @@
                   <strong>Agent-harness</strong>
                   <span>The system that does the work.</span>
                   <div class="pill-row">
-                    <span class="pill box box--pill">execution loop</span>
-                    <span class="pill box box--pill">context and state</span>
-                    <span class="pill box box--pill">tools</span>
-                    <span class="pill box box--pill">memory</span>
-                    <span class="pill box box--pill">permissions</span>
-                    <span class="pill box box--pill">orchestration</span>
+                    <span class="pill">execution loop</span>
+                    <span class="pill">context and state</span>
+                    <span class="pill">tools</span>
+                    <span class="pill">memory</span>
+                    <span class="pill">permissions</span>
+                    <span class="pill">orchestration</span>
                   </div>
                 </div>
               </div>
@@ -444,9 +444,9 @@
             <h2>A small decision model can return a bounded answer</h2>
             <p>Instead of asking for an essay, the AI app can ask a <span class="kw">classifier</span> to choose from a fixed set of labels. Those labels are the legal answers. One of them is the fallback.</p>
             <div class="three-col">
-              <div class="mini-card box box--md"><span class="tag">LEGAL ANSWERS</span><h3>A fixed label set</h3><div class="pill-row"><span class="pill box box--pill active">INVOICE</span><span class="pill box box--pill active">RECEIPT</span><span class="pill box box--pill active">IMAGE</span><span class="pill box box--pill active">DOCUMENT</span><span class="pill box box--pill active">SPREADSHEET</span><span class="pill box box--pill fallback">REVIEW</span></div><p>These are the only answers the classifier may return. A reply outside the list is invalid.</p></div>
-              <div class="mini-card box box--md"><span class="tag">FALLBACK STATE</span><h3>Thrown back for review</h3><p>If the model cannot determine a category, it throws the file back with <span class="pill box box--pill fallback inline">REVIEW</span>. The default you configured decides what happens next: manual review, or the main model reviews it. The app does not force a guess.</p></div>
-              <div class="mini-card box box--md"><span class="tag">CONFIDENCE</span><h3>High confidence proceeds</h3><p>Classifier models often return a confidence level with the label. High confidence can start the next step. Low confidence prompts more questions, asks the model again, or sends the file to <span class="pill box box--pill fallback inline">REVIEW</span>.</p><div class="pill-row"><span class="pill box box--pill active">INVOICE 0.94</span><span class="pill box box--pill fallback">DOCUMENT 0.41</span></div><p class="caption">A clear invoice scored 0.94 and proceeds. A scan scored 0.41 and asks again.</p></div>
+              <div class="mini-card box box--md"><span class="tag">LEGAL ANSWERS</span><h3>A fixed label set</h3><div class="pill-row"><span class="pill active">INVOICE</span><span class="pill active">RECEIPT</span><span class="pill active">IMAGE</span><span class="pill active">DOCUMENT</span><span class="pill active">SPREADSHEET</span><span class="pill fallback">REVIEW</span></div><p>These are the only answers the classifier may return. A reply outside the list is invalid.</p></div>
+              <div class="mini-card box box--md"><span class="tag">FALLBACK STATE</span><h3>Thrown back for review</h3><p>If the model cannot determine a category, it throws the file back with <span class="pill fallback inline">REVIEW</span>. The default you configured decides what happens next: manual review, or the main model reviews it. The app does not force a guess.</p></div>
+              <div class="mini-card box box--md"><span class="tag">CONFIDENCE</span><h3>High confidence proceeds</h3><p>Classifier models often return a confidence level with the label. High confidence can start the next step. Low confidence prompts more questions, asks the model again, or sends the file to <span class="pill fallback inline">REVIEW</span>.</p><div class="pill-row"><span class="pill active">INVOICE 0.94</span><span class="pill fallback">DOCUMENT 0.41</span></div><p class="caption">A clear invoice scored 0.94 and proceeds. A scan scored 0.41 and asks again.</p></div>
             </div>
             <p>The {{ref:harness|harness}} can then route each result through ordinary application code. A fixed set of labels makes the response easier to validate and use.</p>
             <div class="callout warning"><p><b>A constrained answer is not a guaranteed correct answer.</b> The model can still choose the wrong category, and confidence scores can help prioritize review without being proof. Keep ambiguous files in a {{ref:review|review}} queue rather than forcing a guess.</p></div>
@@ -461,9 +461,9 @@
               <div class="diagram-row diagram-fan"><span class="arrow" aria-hidden="true">↙</span><span class="arrow" aria-hidden="true">↓</span><span class="arrow" aria-hidden="true">↘</span></div>
               <div class="branch-grid diagram-set">
                 <div class="branch" data-node="prepare"><strong>Prepare folders</strong><span>Invoices · Images · Documents</span></div>
-                <span class="branch-join pill box box--pill" aria-hidden="true">AND</span>
+                <span class="branch-join pill" aria-hidden="true">AND</span>
                 <div class="branch" data-node="check"><strong>Check destinations</strong><span>Names · duplicates · conflicts</span></div>
-                <span class="branch-join pill box box--pill" aria-hidden="true">AND</span>
+                <span class="branch-join pill" aria-hidden="true">AND</span>
                 <div class="branch" data-node="review"><strong>Review uncertain files</strong><span>Do not guess or overwrite</span></div>
               </div>
               <div class="diagram-row diagram-link"><span class="arrow" aria-hidden="true">↓</span></div>
@@ -764,7 +764,7 @@
             <p class="lead">Before a model answers, it can work through the problem privately. The <span class="kw">reasoning effort</span> setting decides how much of that work it does, and on most providers every token of it is on the bill.</p>
             <h2>The names differ by provider and app</h2>
             <p>The common ladder is none, minimal, low, medium and high, with extra tiers at the top sold as maximum or ultra. Some providers accept a <span class="kw">token budget</span> instead of a name. Each model supports a subset, so read the provider's list for the model you chose. A gateway can normalize the names for you.</p>
-            <div class="pill-row"><span class="pill box box--pill">none</span><span class="pill box box--pill">minimal</span><span class="pill box box--pill">low</span><span class="pill box box--pill">medium</span><span class="pill box box--pill">high</span><span class="pill box box--pill">maximum</span></div>
+            <div class="pill-row"><span class="pill">none</span><span class="pill">minimal</span><span class="pill">low</span><span class="pill">medium</span><span class="pill">high</span><span class="pill">maximum</span></div>
             <h2>What it does</h2>
             <h3>Reasoning tokens</h3>
             <div class="two-col">

@@ -133,7 +133,7 @@ details > p:last-child, details > .callout:last-child, details > .two-col:last-c
 .slide-content .kw { color: var(--accent-dark); font-weight: var(--weight-semibold); }
 .slide-content .kw.ref { text-decoration: underline; text-decoration-color: var(--marker); text-decoration-thickness: 2px; text-underline-offset: .2em; }
 .pill-row, .concept-links { display: flex; flex-wrap: wrap; gap: var(--s3); margin: var(--s5) 0; }
-.pill { display: inline-flex; align-items: center; gap: var(--s1); padding: var(--s1) var(--s3); color: var(--ink-3); font-size: var(--fs-xs); font-weight: var(--weight-semibold); }
+.pill { display: inline-flex; align-items: center; gap: var(--s1); padding: var(--s1) var(--s3); border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--surface); color: var(--ink-3); font-size: var(--fs-xs); font-weight: var(--weight-semibold); }
 .pill.active { border-color: var(--select-line); background: var(--select); color: var(--accent-dark); }
 .pill.fallback { border-color: var(--warning-border); background: var(--warning-soft); color: var(--warning-ink); }
 /* A pill inside a sentence keeps the label look but gives up its vertical
