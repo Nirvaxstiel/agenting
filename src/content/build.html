@@ -779,26 +779,28 @@ turn 4   9 messages   the reply says done; the loop stops</pre></div>
     <div class="mini-card box box--md"><span class="tag">PREDICTABLE?</span><h3>Conditions, not judgement</h3><p>If the steps can be written as conditions, a script can hold them. If each case needs judgement, the {{ref:model|model}} keeps that part.</p></div>
     <div class="mini-card box box--md"><span class="tag">RELIABLE?</span><h3>Same input, same result</h3><p>Fixed rules, no drift between runs. That is the reason to move work into code.</p></div>
   </div>
-  <p>Three questions decide every file. Drawn as a {{ref:plan|DAG}}, the rule has one start and three ends, and no step depends on itself.</p>
-  <div class="diagram">
-    <div class="diagram-row solo"><div class="diagram-box emphasis"><strong>Sort one file</strong><span>the rule, before any code</span></div></div>
+  <p>Three questions decide every file. Drawn as a {{ref:plan|DAG}}, the rule has one start and three ends. Writing the branches down is also how a rule corrects itself: a contradiction or a missing case shows up while you are still describing it, before anything runs.</p>
+  <div class="diagram" data-link="shape">
+    <div class="diagram-row solo"><div class="diagram-box emphasis" data-node="start"><strong>Sort one file</strong><span>the rule, before any code</span></div></div>
     <div class="diagram-row diagram-fan"><span class="arrow" aria-hidden="true">↓</span></div>
     <div class="branch-grid">
-      <div class="branch"><strong>Name carries a date?</strong><span>yes: rename it, move it to dated/</span></div>
-      <div class="branch"><strong>No date, and it is a scan?</strong><span>yes: leave it alone</span></div>
-      <div class="branch"><strong>No date, and not a scan?</strong><span>uncertain: report it, do not guess</span></div>
+      <div class="branch" data-node="date"><strong>Name carries a date?</strong><span>yes: rename it, move it to dated/</span></div>
+      <div class="branch" data-node="scan"><strong>No date, and it is a scan?</strong><span>yes: leave it alone</span></div>
+      <div class="branch" data-node="other"><strong>No date, and not a scan?</strong><span>uncertain: report it, do not guess</span></div>
     </div>
+    <div class="diagram-row diagram-link"><span class="arrow" aria-hidden="true">↓</span></div>
   </div>
-  <div class="runbox"><div class="window-head"><span>The same rule, written as conditions</span><span>shape, not code</span></div><pre class="runbox-body" data-lang="data">sort one file:
-  name carries a date?
-    yes -> rename it, move it to dated/
-    no  -> is it a scan?
-             yes -> leave it alone
-             no  -> uncertain, report it
-  target already exists?
-    yes -> stop and report the collision
-    no  -> done</pre></div>
-  <p class="caption">The picture and the text are the same rule. Writing the branches down is also how a rule corrects itself: a contradiction or a missing case shows up while you are still describing it, before anything runs. Every branch that holds on every run is a script. A branch that needs judgement stays with the model, and a branch that must never bend becomes a hook or a deny rule.</p>
+  <div class="code" role="list" data-link="shape" aria-label="The same rule, written as conditions"><div class="window-head"><span>The same rule, written as conditions</span><span>shape, not code</span></div>
+    <div class="code-line" role="listitem" data-node="start"><span class="code-text">sort one file:</span></div>
+    <div class="code-line" role="listitem" data-node="date"><span class="code-text">  name carries a date?</span></div>
+    <div class="code-line" role="listitem" data-node="date"><span class="code-text">    yes -&gt; rename it, move it to dated/</span></div>
+    <div class="code-line" role="listitem" data-node="scan"><span class="code-text">    no  -&gt; is it a scan?</span></div>
+    <div class="code-line" role="listitem" data-node="scan"><span class="code-text">             yes -&gt; leave it alone</span></div>
+    <div class="code-line" role="listitem" data-node="other"><span class="code-text">             no  -&gt; uncertain, report it</span></div>
+    <div class="code-line" role="listitem"><span class="code-text">  target already exists?</span></div>
+    <div class="code-line" role="listitem"><span class="code-text">    yes -&gt; stop and report the collision</span></div>
+    <div class="code-line" role="listitem"><span class="code-text">    no  -&gt; done</span></div>
+  </div>
   <h2>Who is responsible for what</h2>
   <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Part</th><th>Responsibility</th></tr></thead><tbody>
     <tr><td data-label="Part">Model</td><td data-label="Responsibility">Interprets ambiguous requests.</td></tr>
