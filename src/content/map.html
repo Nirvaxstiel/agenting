@@ -1,5 +1,22 @@
 <article data-key="combined-demo" data-tip="The combined demo is one weekly task followed through the moves: a full-sentence request, a script for the deterministic steps, and a worker for the part that needs judgement." data-rail="One task, step by step" data-note="From an instruction to a system that keeps its history" class="slide" data-kicker="THE WHOLE MAP · CAPSTONE" data-title="One task, step by step" data-subtitle="Each move answers a cost the previous one created.">
   <p class="lead">A task that comes back every week is where to start. Done once in full sentences, its predictable parts can become a {{ref:instructions-to-software|script}} and one independent part can go to a {{ref:delegation|worker}}. Skip any move whose cost is not repaid.</p>
+  <div class="diagram">
+    <div class="diagram-row">
+      <div class="diagram-box"><strong>Ask</strong><span>in full sentences</span></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="diagram-box"><strong>Script</strong><span>the fixed steps</span></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="diagram-box"><strong>Skill</strong><span>when it applies</span></div>
+    </div>
+    <div class="diagram-row">
+      <div class="diagram-box"><strong>Delegate</strong><span>the part that needs judgement</span></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="diagram-box"><strong>Worktree</strong><span>a folder per worker</span></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="diagram-box emphasis"><strong>Commit</strong><span>keep the history</span></div>
+    </div>
+  </div>
+  <p class="diagram-key">Six moves, read top row then bottom row. Each one answers a cost the previous move created.</p>
   <div class="steps">
     <div class="step-row box box--md"><span class="step-no">1</span><div><h2 class="subhead">Ask in full sentences</h2><p>Long instructions get the task done once: right for a first run, wasteful when the same paragraph is retyped every week.</p></div></div>
     <div class="step-row box box--md"><span class="step-no">2</span><div><h2 class="subhead">Find the deterministic steps</h2><p>Watch one run and mark what follows fixed rules: rename, move, check for a collision. Skip it when every case needs judgement.</p></div></div>
@@ -26,7 +43,7 @@
   <div class="atlas-grid">
     <section class="concept-panel">
       <div class="concept-head">
-        <div><strong>How the pieces connect</strong><br><span class="caption">Select a point: its paths light up and its details open beside the map.</span></div>
+        <div><strong>How the pieces connect</strong><p class="caption">Select a point: its paths light up and its details open beside the map.</p></div>
         <button class="control button" type="button" id="conceptReset">Reset map</button>
       </div>
       <div class="concept-scroll" tabindex="0" role="group" aria-label="Concept map, scrolls sideways">
