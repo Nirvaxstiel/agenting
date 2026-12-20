@@ -51,7 +51,7 @@
 /* Two runboxes side by side in a .two-col (the same work written two ways): the
    grid owns the gap, so the boxes drop their own margin, and a second body in one
    box (the code, then the value it prints) is separated by a hairline. */
-.two-col > .runbox { margin: 0; }
+.two-col > .runbox, .two-col > .code, .two-col > .diagram { margin: 0; }
 .runbox-body + .runbox-body { border-top: 1px solid var(--line); }
 /* The shell bar over a code block: the head bleeds to the block edges, and a
    window with a head takes the shell line as its border whichever surface it is
