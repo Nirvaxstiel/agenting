@@ -587,6 +587,7 @@
             </div>
             <p>The goal is not to preserve stale context for the sake of caching. It is to supply the right information with sensible reuse.</p>
             <div class="callout"><p><b>In our folder example:</b> the harness does not need to send every full document to the model. It can {{ref:inspect|inspect}} metadata first, extract only relevant sections, and retrieve a saved naming preference when needed.</p></div>
+            <p>A rule that repeats every week and can be written as conditions does not have to be retyped into context at all. It can leave the prompt and become a script: {{ref:instructions-to-software|the folder task written as conditions}}.</p>
             <p><b>What changes:</b> everything on this slide changes what the model sees in one call and none of it changes the {{ref:weights|model file}}. <button class="button button--accent" type="button" data-go="{{num:what-model-is}}">Open {{slide:what-model-is}}</button></p>
           </article>
 

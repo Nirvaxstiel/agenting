@@ -779,6 +779,16 @@ turn 4   9 messages   the reply says done; the loop stops</pre></div>
     <div class="mini-card box box--md"><span class="tag">PREDICTABLE?</span><h3>Conditions, not judgement</h3><p>If the steps can be written as conditions, a script can hold them. If each case needs judgement, the {{ref:model|model}} keeps that part.</p></div>
     <div class="mini-card box box--md"><span class="tag">RELIABLE?</span><h3>Same input, same result</h3><p>Fixed rules, no drift between runs. That is the reason to move work into code.</p></div>
   </div>
+  <div class="runbox"><div class="window-head"><span>The folder task, written as conditions</span><span>shape, not code</span></div><pre class="runbox-body" data-lang="data">sort one file:
+  name carries a date?
+    yes -> rename it, move it to dated/
+    no  -> is it a scan?
+             yes -> leave it alone
+             no  -> uncertain, report it
+  target already exists?
+    yes -> stop and report the collision
+    no  -> done</pre></div>
+  <p class="caption">Read as branches, the procedure is a decision you can check line by line. Every branch that holds on every run is a script. A branch that needs judgement stays with the model, and a branch that must never bend becomes a hook or a deny rule.</p>
   <h2>Who is responsible for what</h2>
   <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Part</th><th>Responsibility</th></tr></thead><tbody>
     <tr><td data-label="Part">Model</td><td data-label="Responsibility">Interprets ambiguous requests.</td></tr>
