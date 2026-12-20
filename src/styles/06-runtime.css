@@ -58,7 +58,8 @@
    (.runbox or .code), so the code sits under a dark IDE bar rather than in a
    bare sheet. The .shell class is gone: the head in the markup is the marker. */
 .code > .window-head { margin: calc(-1 * var(--s4)) calc(-1 * var(--s5)) var(--s4); }
-.runbox:has(> .window-head), .code:has(> .window-head) { border-color: var(--shell-line); }
+.diagram > .window-head { margin: calc(-1 * var(--s7)) calc(-1 * var(--s7)) 0; }
+.runbox:has(> .window-head), .code:has(> .window-head), .diagram:has(> .window-head) { border-color: var(--shell-line); }
 .code .prompt { color: var(--accent-dark); }
 .loop-demo { margin: var(--s6) 0; padding: var(--s6); }
 .loop-demo-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); margin-bottom: var(--s5); }

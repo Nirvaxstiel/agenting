@@ -781,6 +781,7 @@ turn 4   9 messages   the reply says done; the loop stops</pre></div>
   </div>
   <p>Three questions decide every file. Drawn as a {{ref:plan|DAG}}, the rule has one start and three ends. Writing the branches down is also how a rule corrects itself: a contradiction or a missing case shows up while you are still describing it, before anything runs.</p>
   <div class="diagram" data-link="shape">
+    <div class="window-head"><span>The folder rule</span><span>drawn, for you</span></div>
     <div class="diagram-row solo"><div class="diagram-box emphasis" data-node="start"><strong>Sort one file</strong><span>the rule, before any code</span></div></div>
     <div class="diagram-row diagram-fan"><span class="arrow" aria-hidden="true">↓</span></div>
     <div class="branch-grid">
@@ -789,17 +790,23 @@ turn 4   9 messages   the reply says done; the loop stops</pre></div>
       <div class="branch" data-node="other"><strong>No date, and not a scan?</strong><span>uncertain: report it, do not guess</span></div>
     </div>
     <div class="diagram-row diagram-link"><span class="arrow" aria-hidden="true">↓</span></div>
+    <p class="diagram-key">A file that moves gets one more check:</p>
+    <div class="branch-grid">
+      <div class="branch" data-node="guard"><strong>Target already exists</strong><span>stop and report the collision</span></div>
+      <div class="branch" data-node="guard"><strong>No existing target</strong><span>done</span></div>
+    </div>
+    <div class="diagram-row diagram-link"><span class="arrow" aria-hidden="true">↓</span></div>
   </div>
-  <div class="code" role="list" data-link="shape" aria-label="The same rule, written as conditions"><div class="window-head"><span>The same rule, written as conditions</span><span>shape, not code</span></div>
+  <div class="code" role="list" data-link="shape" aria-label="The folder rule, written as conditions"><div class="window-head"><span>The folder rule</span><span>written, for the agent</span></div>
     <div class="code-line" role="listitem" data-node="start"><span class="code-text">sort one file:</span></div>
     <div class="code-line" role="listitem" data-node="date"><span class="code-text">  name carries a date?</span></div>
     <div class="code-line" role="listitem" data-node="date"><span class="code-text">    yes -&gt; rename it, move it to dated/</span></div>
     <div class="code-line" role="listitem" data-node="scan"><span class="code-text">    no  -&gt; is it a scan?</span></div>
     <div class="code-line" role="listitem" data-node="scan"><span class="code-text">             yes -&gt; leave it alone</span></div>
     <div class="code-line" role="listitem" data-node="other"><span class="code-text">             no  -&gt; uncertain, report it</span></div>
-    <div class="code-line" role="listitem"><span class="code-text">  target already exists?</span></div>
-    <div class="code-line" role="listitem"><span class="code-text">    yes -&gt; stop and report the collision</span></div>
-    <div class="code-line" role="listitem"><span class="code-text">    no  -&gt; done</span></div>
+    <div class="code-line" role="listitem" data-node="guard"><span class="code-text">  target already exists?</span></div>
+    <div class="code-line" role="listitem" data-node="guard"><span class="code-text">    yes -&gt; stop and report the collision</span></div>
+    <div class="code-line" role="listitem" data-node="guard"><span class="code-text">    no  -&gt; done</span></div>
   </div>
   <h2>Who is responsible for what</h2>
   <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Part</th><th>Responsibility</th></tr></thead><tbody>
