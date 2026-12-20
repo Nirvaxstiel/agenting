@@ -103,31 +103,31 @@
     if decision["action"] == "done":
         break
     result = TOOLS[decision["action"]](**fields)</pre>
-                <figcaption><b>A script you run</b><span>A file, a loop and a model call. Build takes this shape apart.</span><button class="button button--accent" type="button" data-go="{{num:whole-program}}">Open {{slide:whole-program}}</button></figcaption>
+                <figcaption><h3>A script you run</h3><p class="caption">A file, a loop and a model call. Build takes this shape apart.</p><button class="button button--accent" type="button" data-go="{{num:whole-program}}">Open {{slide:whole-program}}</button></figcaption>
               </figure>
               <figure class="iface box box--md">
                 <img src="assets/interfaces/terminal-codex-cli.webp" alt="A terminal window running Codex CLI: a prompt, an inline diff of a Python file, a test run and a passing result." loading="lazy">
-                <figcaption><b>A terminal: Codex CLI</b><span>Prompt, marked changes and output in one text stream. Work happens on your machine.</span><a href="https://github.com/openai/codex" target="_blank" rel="noopener">Source: openai/codex</a></figcaption>
+                <figcaption><h3>A terminal: Codex CLI</h3><p class="caption">Prompt, marked changes and output in one text stream. Work happens on your machine.</p><a href="https://github.com/openai/codex" target="_blank" rel="noopener">Source: openai/codex</a></figcaption>
               </figure>
               <figure class="iface box box--md">
                 <img src="assets/interfaces/editor-vscode-copilot.webp" alt="A VS Code window with a web app open in the integrated browser and a chat panel on the right showing an agent session with completed steps and one changed file." loading="lazy">
-                <figcaption><b>An editor panel: VS Code with Copilot</b><span>An agent panel beside your editor. Changes arrive as marked lines you can review.</span><a href="https://code.visualstudio.com/docs/agents/quickstart" target="_blank" rel="noopener">Source: Microsoft docs</a></figcaption>
+                <figcaption><h3>An editor panel: VS Code with Copilot</h3><p class="caption">An agent panel beside your editor. Changes arrive as marked lines you can review.</p><a href="https://code.visualstudio.com/docs/agents/quickstart" target="_blank" rel="noopener">Source: Microsoft docs</a></figcaption>
               </figure>
               <figure class="iface box box--md">
                 <img src="assets/interfaces/desktop-codex-app.webp" alt="A desktop application window with a sidebar of threads and a conversation pane showing a request and an agent reply." loading="lazy">
-                <figcaption><b>A desktop app: Codex in the ChatGPT desktop app</b><span>A sidebar of threads and a conversation pane. The same loop with a window around it.</span><a href="https://openai.com/codex/" target="_blank" rel="noopener">Source: OpenAI</a></figcaption>
+                <figcaption><h3>A desktop app: Codex in the ChatGPT desktop app</h3><p class="caption">A sidebar of threads and a conversation pane. The same loop with a window around it.</p><a href="https://openai.com/codex/" target="_blank" rel="noopener">Source: OpenAI</a></figcaption>
               </figure>
               <figure class="iface box box--md">
                 <img src="assets/interfaces/chat-claude-slack.webp" alt="A Slack thread where a user mentions an assistant and it replies with a checklist of steps it ran and a link to open the session." loading="lazy">
-                <figcaption><b>A chat app: Claude in Slack</b><span>An agent connected to a Slack workspace: it reads allowed channels and posts what it did.</span><a href="https://claude.com/product/tag" target="_blank" rel="noopener">Source: Anthropic</a></figcaption>
+                <figcaption><h3>A chat app: Claude in Slack</h3><p class="caption">An agent connected to a Slack workspace: it reads allowed channels and posts what it did.</p><a href="https://claude.com/product/tag" target="_blank" rel="noopener">Source: Anthropic</a></figcaption>
               </figure>
               <figure class="iface box box--md">
                 <img src="assets/interfaces/cloud-copilot-app.webp" alt="A desktop session and a phone showing the same agent session, with the phone saying it is connected to the session." loading="lazy">
-                <figcaption><b>A cloud session: GitHub Copilot app</b><span>The same <span class="kw">session</span> (one task the agent is working on) on desktop and phone.</span><a href="https://github.com/features/copilot" target="_blank" rel="noopener">Source: GitHub</a></figcaption>
+                <figcaption><h3>A cloud session: GitHub Copilot app</h3><p class="caption">The same <span class="kw">session</span> (one task the agent is working on) on desktop and phone.</p><a href="https://github.com/features/copilot" target="_blank" rel="noopener">Source: GitHub</a></figcaption>
               </figure>
               <figure class="iface box box--md">
                 <img src="assets/interfaces/platform-github-issue.webp" alt="A GitHub issue page with a New session menu open, offering to start an agent session from the issue." loading="lazy">
-                <figcaption><b>A platform: a GitHub issue</b><span>A session started from a GitHub issue. It runs against that project, not a folder on your laptop.</span><a href="https://github.com/features/copilot" target="_blank" rel="noopener">Source: GitHub</a></figcaption>
+                <figcaption><h3>A platform: a GitHub issue</h3><p class="caption">A session started from a GitHub issue. It runs against that project, not a folder on your laptop.</p><a href="https://github.com/features/copilot" target="_blank" rel="noopener">Source: GitHub</a></figcaption>
               </figure>
             </div>
             <p class="caption">Screenshots as of December 2026. All {{num:interfaces}} run the same loop.</p>
@@ -408,14 +408,14 @@
 <article data-key="tools" data-tip="A tool is an interface the agent-harness calls to act in the world, such as listing files or running a command. Having a tool is separate from being allowed to use it." data-rail="Tools and access" data-note="How software reaches your files" class="slide" data-kicker="UNDERSTAND · TOOLS AND ACCESS" data-title="Tools are how the AI app interacts with the world" data-subtitle="A tool is a capability exposed through an interface. The agent-harness decides when and how to call it.">
             <p class="lead">For the folder task, the AI app needs {{ref:capabilities|capabilities}} such as listing files, reading selected content, creating folders, moving files, and checking the result. Those capabilities are exposed as <span class="kw">tools</span>.</p>
             <div class="three-col">
-              <div class="mini-card box box--md"><span class="tag">READ</span><h2 class="sub-title">List and inspect</h2><p>Find filenames, file types, sizes, and selected contents.</p></div>
-              <div class="mini-card box box--md"><span class="tag">PREPARE</span><h2 class="sub-title">Create folders</h2><p>Make destinations such as Invoices, Images, and Receipts.</p></div>
-              <div class="mini-card box box--md"><span class="tag">CHANGE</span><h2 class="sub-title">Move or rename</h2><p>Perform approved file operations and report their results.</p></div>
+              <div class="mini-card box box--md">{{glyph:doc}}<span class="tag">READ</span><h2 class="sub-title">List and inspect</h2><p>Find filenames, file types, sizes, and selected contents.</p></div>
+              <div class="mini-card box box--md">{{glyph:folder}}<span class="tag">PREPARE</span><h2 class="sub-title">Create folders</h2><p>Make destinations such as Invoices, Images, and Receipts.</p></div>
+              <div class="mini-card box box--md">{{glyph:file}}<span class="tag">CHANGE</span><h2 class="sub-title">Move or rename</h2><p>Perform approved file operations and report their results.</p></div>
             </div>
             <h2>A tool is an interface, not magic</h2>
             <p>A filesystem tool might call the operating system's {{ref:first-run-access|API}}, the set of calls that system offers for files. A browser tool might use browser automation. A calendar tool might call a web API, the set of calls that service offers over the network. The {{ref:model|model}} does not need to understand the operating system's internal implementation. It needs a clear description of the available capability.</p>
             <div class="diagram" data-edges="harness>interface,interface>os"><div class="diagram-row"><div class="diagram-box emphasis" data-node="harness"><strong>{{ref:harness|Harness}}</strong><span>Chooses a tool call</span></div><span class="arrow">→</span><div class="diagram-box" data-node="interface"><strong>Tool interface</strong><span>Defined inputs and outputs</span></div><span class="arrow">→</span><div class="diagram-box" data-node="os"><strong>Operating system</strong><span>Performs the operation</span></div></div></div>
-            <h2>Access is a separate question</h2>
+            <h2>{{glyph:lock}} Access is a separate question</h2>
             <p>Having a tool available does not mean it should have unrestricted access. The user may grant access to one folder, require {{ref:review|confirmation}} before moving files, or prohibit deletion entirely.</p>
             <div class="callout warning"><p><b>Common roadblock:</b> the AI app says it cannot access the folder. This may mean it was not granted {{ref:review|permission}}, the wrong directory was selected, or the operating system blocked the operation. The answer is not to bypass the restriction. Check the selected path and grant only the access needed.</p></div>
           </article>
@@ -497,6 +497,7 @@
               <tr><td data-label="Mechanism">Credential scope</td><td data-label="Who sets it">Whoever issues the key or token</td><td data-label="What it decides">What a remote tool or account can reach.</td></tr>
             </tbody></table></div>
             <p>They stack, not substitute. The operating system boundary is outermost. Inside it, harness policy and the lists decide what is attempted, the approval prompt asks before a permitted action runs, and credential scope limits anything that reaches a remote service. A list the harness does not enforce changes nothing. A prompt helps only if you read it.</p>
+            <div class="diagram"><div class="diagram-row solo"><div class="branch"><strong>Operating system permission (outermost)</strong><div class="branch-grid"><div class="branch"><strong>Harness policy and allow/deny lists</strong><span>which commands and files may be touched at all</span></div><div class="branch"><strong>Approval prompt</strong><span>asks you before a change runs</span></div><div class="branch"><strong>Credential scope</strong><span>what the key may reach and be billed for</span></div></div></div></div></div>
             <h2>Use deterministic checks</h2>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Validate the destination</h3><p>Confirm it is inside the folder the user selected.</p></div></div>
@@ -662,15 +663,29 @@
               <div class="mini-card box box--md"><span class="tag">INFERENCE RESPONSE</span><p>The output the model computes from the input, without changing the model.</p></div>
             </div>
             <div class="diagram" data-edges="harness>gateway,gateway>model"><div class="diagram-row"><div class="diagram-box" data-node="harness"><strong>Your agent-harness</strong><span>Application and tools</span></div><span class="arrow">→</span><div class="diagram-box emphasis" data-node="gateway"><strong>Provider or gateway</strong><span>Authentication · routing · billing</span></div><span class="arrow">→</span><div class="diagram-box" data-node="model"><strong>Model</strong><span>Inference response</span></div></div></div>
-            <h2>Already paying for a provider?</h2>
-            <p>You may be able to use an existing subscription or identity with another client, but the provider has to support that connection. Common arrangements include:</p>
-            <div class="steps">
-              <div class="step-row box box--md"><span class="step-no">A</span><div><h3>Use the provider's own app</h3><p>The provider supplies the model, authentication, and harness together.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">B</span><div><h3>Use a supported integration or runtime bridge</h3><p>Use an app the provider officially supports, where the provider still runs the model.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">C</span><div><h3>Use documented API or OAuth credentials</h3><p>A key issued for a program, or OAuth, a sign-in that lets a website ask you to approve another app. Some providers let an independent harness authenticate directly. A credential is only useful where the provider allows that key to be used and what it may charge to it.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">D</span><div><h3>Use another inference provider or gateway</h3><p>Services such as cloud model platforms or aggregators may offer compatible models, different prices, and different data policies.</p></div></div>
-            </div>
-            <div class="callout"><p><b>For example:</b> Anthropic offers Claude Code, an AI app and the agent-harness behind it, and it prompts a browser login. An agent-harness that supports a provider integration can sign you in the same way and holds the token behind the scenes. Other times you open the provider or gateway site, such as OpenRouter, create an API key in its settings, and paste it into the harness. When both are offered, the browser sign-in is the friendlier route. It is the same flow that {{ref:first-run-access|the connect-a-model slide}} describes.</p></div>
+            <details>
+              <summary>If you already pay for a provider: four arrangements</summary>
+              <p>You may be able to use an existing subscription or identity with another client, but the provider has to support that connection. Common arrangements include:</p>
+              <div class="two-col">
+                <div class="mini-card box box--md">
+                  <h3>Use the provider's own app</h3>
+                  <p>The provider supplies the model, authentication, and harness together.</p>
+                </div>
+                <div class="mini-card box box--md">
+                  <h3>Use a supported integration or runtime bridge</h3>
+                  <p>Use an app the provider officially supports, where the provider still runs the model.</p>
+                </div>
+                <div class="mini-card box box--md">
+                  <h3>Use documented API or OAuth credentials</h3>
+                  <p>A key issued for a program, or OAuth, a sign-in that lets a website ask you to approve another app. Some providers let an independent harness authenticate directly. A credential is only useful where the provider allows that key to be used and what it may charge to it.</p>
+                </div>
+                <div class="mini-card box box--md">
+                  <h3>Use another inference provider or gateway</h3>
+                  <p>Services such as cloud model platforms or aggregators may offer compatible models, different prices, and different data policies.</p>
+                </div>
+              </div>
+              <div class="callout"><p><b>For example:</b> Anthropic offers Claude Code, an AI app and the agent-harness behind it, and it prompts a browser login. An agent-harness that supports a provider integration can sign you in the same way and holds the token behind the scenes. Other times you open the provider or gateway site, such as OpenRouter, create an API key in its settings, and paste it into the harness. When both are offered, the browser sign-in is the friendlier route. It is the same flow that {{ref:first-run-access|the connect-a-model slide}} describes.</p></div>
+            </details>
             <div class="callout warning"><p><b>Do not assume one credential works everywhere.</b> An ID token identifies a login, and an access token authorizes specified access. Here a token means a credential string, not the unit of text a model is billed in, and neither is automatically a universal API key. Use supported sign-in and credential flows rather than copying private session access tokens.</p></div>
             <h2>Compare the whole task cost</h2>
             <p>A flat {{ref:subscription-economics|subscription}} can be good value for heavy usage. Metered API pricing can be more flexible when usage is occasional or you want to choose cheaper models for routine work and stronger models only when needed.</p>
@@ -749,6 +764,7 @@
             <p class="lead">Before a model answers, it can work through the problem privately. The <span class="kw">reasoning effort</span> setting decides how much of that work it does, and on most providers every token of it is on the bill.</p>
             <h2>The names differ by provider and app</h2>
             <p>The common ladder is none, minimal, low, medium and high, with extra tiers at the top sold as maximum or ultra. Some providers accept a <span class="kw">token budget</span> instead of a name. Each model supports a subset, so read the provider's list for the model you chose. A gateway can normalize the names for you.</p>
+            <div class="pill-row"><span class="pill box box--pill">none</span><span class="pill box box--pill">minimal</span><span class="pill box box--pill">low</span><span class="pill box box--pill">medium</span><span class="pill box box--pill">high</span><span class="pill box box--pill">maximum</span></div>
             <h2>What it does</h2>
             <h2 class="subhead">Reasoning tokens</h2>
             <div class="two-col">
@@ -764,6 +780,11 @@
             <h2>The trap: overthinking</h2>
             <p>More thinking is not steadily better. A 2024 study found that models reviewing their own reasoning without outside feedback make it worse, not better (<a href="https://doi.org/10.48550/arxiv.2310.01798" target="_blank" rel="noopener">arXiv 2310.01798</a>, ICLR 2024).</p>
             <p>A NeurIPS 2025 paper, “Does Thinking More Always Help?”, reports accuracy rising from 82.2% to 87.3% and then falling to 70.3% as average thinking tokens grew from 385 to 1,100 to 15,980 (<a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/fc067ac218430c409d6f65403328f740-Abstract-Conference.html" target="_blank" rel="noopener">NeurIPS 2025</a>). Past a point, more effort turns a correct answer into a wrong one: the model can second-guess a right answer or reinforce its own wrong assumption.</p>
+            <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Average thinking tokens</th><th>Accuracy</th></tr></thead><tbody>
+              <tr><td data-label="Average thinking tokens">385</td><td data-label="Accuracy">82.2%</td></tr>
+              <tr><td data-label="Average thinking tokens">1,100</td><td data-label="Accuracy">87.3%</td></tr>
+              <tr><td data-label="Average thinking tokens">15,980</td><td data-label="Accuracy">70.3%</td></tr>
+            </tbody></table></div>
             <h2>The method</h2>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Baseline</h3><p>Start at the default or a middle level. Run your own task.</p></div></div>
@@ -776,6 +797,24 @@
 
 <article data-key="model-routing" data-tip="Model routing is choosing a different model for each step of a task, with a fallback when one fails. A small model can sort files while a stronger one drafts the plan." data-rail="Choosing a model per task" data-note="Routing, fallback, trade-offs" class="slide" data-kicker="UNDERSTAND · MODEL ROUTING" data-title="Send each task to the model it needs" data-subtitle="Different steps require different strengths. Routing chooses which model answers each one.">
             <p class="lead">Not every step needs the same {{ref:model|model}}. Sorting files needs a small, fast model, or none at all. Drafting a plan and reviewing the result may need the strongest model you can reach. Choosing a model for each role is called <span class="kw">routing</span>.</p>
+            <div class="diagram" data-edges="sort>router,router>small,draft>router2,router2>strong">
+              <div class="diagram-row">
+                <div class="diagram-box" data-node="sort"><strong>Step: sort files</strong><span>small, repetitive</span></div>
+                <span class="arrow" aria-hidden="true">→</span>
+                <div class="diagram-box emphasis" data-node="router"><strong>Router</strong><span>the component that makes the choice</span></div>
+                <span class="arrow" aria-hidden="true">→</span>
+                <div class="diagram-box" data-node="small"><strong>Small model</strong><span>cheaper, faster</span></div>
+              </div>
+              <div class="diagram-row">
+                <div class="diagram-box" data-node="draft"><strong>Step: draft the plan</strong><span>longer reasoning</span></div>
+                <span class="arrow" aria-hidden="true">→</span>
+                <div class="diagram-box emphasis" data-node="router2"><strong>Router</strong><span>the same choice, per task</span></div>
+                <span class="arrow" aria-hidden="true">→</span>
+                <div class="diagram-box" data-node="strong"><strong>Strong model</strong><span>the strongest you can reach</span></div>
+              </div>
+              <div class="diagram-row diagram-link"><span class="arrow" aria-hidden="true">↓</span></div>
+              <div class="diagram-row solo"><div class="diagram-box"><strong>Fallback model or provider</strong><span>a second route when the first refuses or fails</span></div></div>
+            </div>
             <h2>Route by the role of the task</h2>
             <div class="three-col">
               <div class="mini-card box box--md"><span class="tag">DECIDE</span><h3>Bounded choices</h3><p>A classifier or narrow model for a label, branch or ranking.</p></div>
