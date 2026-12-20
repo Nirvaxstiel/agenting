@@ -55,7 +55,15 @@
               <tr><td data-label="Element">Meets the OSI definition</td><td data-label="Open weights">not necessarily</td><td data-label="Open Source AI">by definition</td></tr>
             </tbody></table></div>
             <h2>The license belongs to the exact release</h2>
-            <p>Examples as of December 2026: Apache 2.0 on Qwen3 (April 2025) and gpt-oss (August 2025); MIT on DeepSeek-R1 (January 2025); the Llama 4 Community License (April 2025), with a 700 million monthly user threshold, a notice rule and an EU limit on multimodal models; the Gemma Terms of Use, with a prohibited-use policy. Families change terms: DeepSeek V3 was custom, R1 was MIT. Read the license on the checkpoint you download.</p>
+            <p>Examples as of December 2026:</p>
+            <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Model</th><th>Released</th><th>License</th><th>Terms worth reading</th></tr></thead><tbody>
+              <tr><td data-label="Model">Qwen3</td><td data-label="Released">April 2025</td><td data-label="License">Apache 2.0</td><td data-label="Terms worth reading">No extra terms stated here.</td></tr>
+              <tr><td data-label="Model">gpt-oss</td><td data-label="Released">August 2025</td><td data-label="License">Apache 2.0</td><td data-label="Terms worth reading">No extra terms stated here.</td></tr>
+              <tr><td data-label="Model">DeepSeek-R1</td><td data-label="Released">January 2025</td><td data-label="License">MIT</td><td data-label="Terms worth reading">No extra terms stated here.</td></tr>
+              <tr><td data-label="Model">Llama 4</td><td data-label="Released">April 2025</td><td data-label="License">Llama 4 Community License</td><td data-label="Terms worth reading">A 700 million monthly user threshold, a notice rule and an EU limit on multimodal models.</td></tr>
+              <tr><td data-label="Model">Gemma</td><td data-label="Released">Not stated in this guide</td><td data-label="License">Gemma Terms of Use</td><td data-label="Terms worth reading">A prohibited-use policy.</td></tr>
+            </tbody></table></div>
+            <p class="caption">Families change terms: DeepSeek V3 was custom, R1 was MIT. Read the license on the checkpoint you download.</p>
             <h2>Where the file comes from</h2>
             <p>Hugging Face (more than 3 million public models, August 2026), the Ollama library (about 283 model families on 19 December 2026, third-party), vendor releases from Meta, Qwen, DeepSeek, OpenAI and others, and mirrors such as ModelScope. Some pages are gated: you accept terms first. A download is a snapshot, and a {{ref:quantization|quantized copy}} is different numbers; each {{ref:modalities|modality}} is a separate file with its own terms.</p>
             <p>The Chatbot Arena gap between top closed and top open narrowed from 8.04 percent (January 2024) to 1.70 percent (February 2025), Stanford AI Index. Preference is not your task; fit ({{ref:size|size}}), terms and your own examples decide. {{ref:run-local|Running a model locally}} starts with the model card.</p>
@@ -63,6 +71,17 @@
 
 <article data-key="matmul" data-tip="The tokenizer splits input text into tokens and maps each to a number, and matrix multiplication is the arithmetic inside each layer." data-rail="Matrix multiplication" data-note="The one operation, repeated" class="slide" data-kicker="RUN LOCALLY · THE OPERATION" data-title="Matrix multiplication, over and over" data-subtitle="Once loaded, a model is arithmetic: numbers in, weighted sums, then the same pattern across many layers.">
             <p class="lead">Once the numbers are loaded, {{ref:providers|inference}} is arithmetic. The input is turned into numbers, multiplied against the {{ref:weights|weights}}, and combined. The result moves to the next layer, and the pattern repeats.</p>
+            <div class="diagram cols-4" data-edges="text>vectors,vectors>layers,layers>scores">
+              <div class="diagram-row">
+                <div class="diagram-box" data-node="text">{{glyph:doc}}<strong>Text</strong><span>tokens and identifiers</span></div>
+                <span class="arrow">→</span>
+                <div class="diagram-box" data-node="vectors"><strong>Vectors</strong><span>numbers per token</span></div>
+                <span class="arrow">→</span>
+                <div class="diagram-box emphasis" data-node="layers">{{glyph:matrix}}<strong>Layers</strong><span>multiply, add, repeat</span></div>
+                <span class="arrow">→</span>
+                <div class="diagram-box" data-node="scores"><strong>Scores</strong><span>one per vocabulary token</span></div>
+              </div>
+            </div>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">1</span><div><h2 class="subhead">Text becomes identifiers</h2><p>The {{ref:weights|tokenizer}} splits the input into pieces called tokens and replaces each piece with a number from its fixed vocabulary.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">2</span><div><h2 class="subhead">Identifiers become vectors</h2><p>Each identifier is mapped to a <span class="kw">vector</span> (a list of numbers, one per token), so a sentence becomes a set of vectors.</p></div></div>
@@ -79,17 +98,6 @@
             <h2>The same operation, a huge number of times</h2>
             <p>There is no separate machinery for grammar, facts, or reasoning. The arithmetic is the process, and the “meaning” is encoded in the weights. That is what makes the computation uniform: the same kind of multiply-and-add is issued again and again.</p>
             <p>A graphics processor helps because it contains many small units that perform these multiplications at the same time. It also helps because each generated token requires reading the weights from memory, so the rate at which that memory can be read is often the practical limit.</p>
-            <div class="diagram cols-4">
-              <div class="diagram-row">
-                <div class="diagram-box"><strong>Text</strong><span>tokens and identifiers</span></div>
-                <span class="arrow">→</span>
-                <div class="diagram-box"><strong>Vectors</strong><span>numbers per token</span></div>
-                <span class="arrow">→</span>
-                <div class="diagram-box emphasis"><strong>Layers</strong><span>multiply, add, repeat</span></div>
-                <span class="arrow">→</span>
-                <div class="diagram-box"><strong>Scores</strong><span>one per vocabulary token</span></div>
-              </div>
-            </div>
             <div class="callout"><p>Storing those numbers in fewer bits changes both the {{ref:size|size of the file}} and how fast it can be read. That is {{ref:quantization|quantization}}.</p></div>
           </article>
 
@@ -109,17 +117,27 @@
             <h2>The trade, and why it is not free</h2>
             <p>Lower bits buy three things:</p>
             <div class="three-col">
-              <div class="mini-card box box--md"><span class="tag">DISK</span><h3>Smaller download</h3><p>A smaller download and less disk used.</p></div>
-              <div class="mini-card box box--md"><span class="tag">MEMORY</span><h3>Smaller footprint</h3><p>A smaller <span class="kw">memory footprint</span>.</p></div>
-              <div class="mini-card box box--md"><span class="tag">SPEED</span><h3>Faster generation</h3><p>Often faster {{ref:generation|generation}}, because fewer bytes are read from memory for each token.</p></div>
+              <div class="mini-card box box--md">{{glyph:disk}}<span class="tag">DISK</span><h3>Smaller download</h3><p>A smaller download and less disk used.</p></div>
+              <div class="mini-card box box--md">{{glyph:mem}}<span class="tag">MEMORY</span><h3>Smaller footprint</h3><p>A smaller <span class="kw">memory footprint</span>.</p></div>
+              <div class="mini-card box box--md">{{glyph:gauge}}<span class="tag">SPEED</span><h3>Faster generation</h3><p>Often faster {{ref:generation|generation}}, because fewer bytes are read from memory for each token.</p></div>
             </div>
             <p>They cost accuracy, and the cost is not uniform. Some models tolerate 4-bit variants well and show little change on everyday writing. Others degrade visibly on multi-step arithmetic, code, rare languages, or long documents where small errors compound. The same model can look unchanged on casual tasks and less dependable on the tasks you care about most.</p>
-            <div class="pill-row"><span class="pill box box--pill">16-bit</span><span class="pill box box--pill">8-bit</span><span class="pill box box--pill">4-bit</span><span class="pill box box--pill">rounding error</span><span class="pill box box--pill">less memory read</span></div>
+            <div class="pill-row"><span class="pill box box--pill">16-bit · 14 GB</span><span class="pill box box--pill">8-bit · 7 GB</span><span class="pill box box--pill">4-bit · 3.5 GB</span></div>
             <div class="callout warning"><p><b>“No quality loss” is always a claim about particular tests.</b> A 4-bit file is a different set of numbers from the 16-bit file, and benchmarks check a narrow set of tasks. If your work depends on precision, keep the higher-precision file for those tasks and compare on your own examples.</p></div>
           </article>
 
 <article data-key="size" data-tip="Model size is whether a model fits in memory: the weights plus working memory for the context and runtime overhead. On some machines unified memory serves both RAM and VRAM." data-rail="Size and hardware" data-note="What your machine can run" class="slide" data-kicker="RUN LOCALLY · SIZE AND HARDWARE" data-title="Model size, quality, and what your machine can run" data-subtitle="A larger model is not automatically the better choice. One that fits in memory without moving data to disk usually answers faster than one that does not.">
             <p class="lead">The useful question is not which model is best in general. It is which model fits the memory you have, leaves room for the conversation, and answers quickly enough for the work.</p>
+            <div class="diagram">
+              <div class="diagram-row">
+                <div class="diagram-box emphasis"><strong>Weights</strong><span>bytes per weight times the parameters</span></div>
+                <span class="arrow">→</span>
+                <div class="diagram-box"><strong>Working memory</strong><span>the prompt and every token so far</span></div>
+                <span class="arrow">→</span>
+                <div class="diagram-box"><strong>Runtime margin</strong><span>overhead the runtime keeps</span></div>
+              </div>
+              <p class="diagram-key">All three sit in memory at once, so the sum has to fit the capacity you can assign.</p>
+            </div>
             <h2>Estimating memory before downloading</h2>
             <p>Start with bytes per parameter times the parameter count. Add <span class="kw">working memory</span> for the {{ref:context|context}}, meaning the {{ref:generation|tokens}} in the prompt and every token generated so far. Each of those tokens needs state that the model keeps during the request, and that state grows with length. Add a margin for the runtime. If you know those three figures, you can predict whether a model fits before spending an hour on the download.</p>
             <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Model size</th><th>{{ref:weights|Weights}} at {{ref:quantization|4-bit}}</th><th>Weights at 16-bit</th><th>Fits where</th></tr></thead><tbody>
@@ -132,7 +150,7 @@
             <p>A CPU uses system memory (<span class="kw">RAM</span>). A graphics card has its own memory (<span class="kw">VRAM</span>), which is much faster for this kind of arithmetic and much smaller. Some machines share one pool between processor and graphics. If the model is larger than VRAM, the runtime can keep part of it on the GPU and part in system memory. That works, but it is slower.</p>
             <p>If the model does not fit in memory at all, the operating system may move pieces to disk. Performance then falls sharply, because reading from a drive is an order of magnitude slower than reading from memory.</p>
             <h2>Unified memory</h2>
-            <p>Some machines replace separate graphics memory with one pool of RAM shared by the CPU and GPU: <span class="kw">unified memory</span>. Apple uses it on its Apple silicon Macs, and its Metal documentation describes a GPU that shares all memory with the CPU and reports a recommended working-set size. AMD's Ryzen AI Max processors map one pool rather than separate VRAM, and NVIDIA's GB10 chip shares 128 GB between CPU and GPU.</p>
+            <p>Some machines replace separate graphics memory with one pool of RAM shared by the CPU and GPU: <span class="kw">unified memory</span>. Apple uses it on its Apple silicon Macs, and its Metal documentation describes a GPU that shares all memory with the CPU and reports a recommended working-set size. AMD's Ryzen AI Max processors map one pool rather than separate VRAM, and NVIDIA's GB10 chip shares 128 GB between CPU and GPU ({{ref:hardware|the machines and speeds compared}}).</p>
             <p>For a local model this changes the arithmetic. The weights sit in the shared pool, so the memory figure is the ceiling on which models fit, and memory bandwidth sets how fast they run. It does not compare one to one with a dedicated card's VRAM. You pay for it in the machine price and in the RAM option you buy.</p>
             <div class="three-col">
               <div class="mini-card box box--md"><span class="tag">CAPACITY</span><h3>Assignable share</h3><p>Not the total on the box.</p></div>
@@ -165,14 +183,16 @@
             </tbody></table></div>
             <p>Unified memory is larger and slower; it holds a 70B a 32 GB card cannot.</p>
             <h2>What fits, and how fast</h2>
-            <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Model</th><th>4-bit download (Ollama, 19 December 2026)</th><th>Holds it</th><th>Speed (tok/s at 16k: 20+ fast, 8 to 20 usable, under 8 slow. Source: CanRun, 11 December 2026)</th></tr></thead><tbody>
-              <tr><td data-label="Model">8B (qwen3:8b)</td><td data-label="4-bit download (Ollama, 19 December 2026)">5.2 GB</td><td data-label="Holds it">8 GB GPU, 16 GB laptop</td><td data-label="Speed (tok/s at 16k: 20+ fast, 8 to 20 usable, under 8 slow. Source: CanRun, 11 December 2026)">fast: 145 tok/s (RTX 5090)</td></tr>
-              <tr><td data-label="Model">32B (qwen3:32b)</td><td data-label="4-bit download (Ollama, 19 December 2026)">20 GB</td><td data-label="Holds it">24 GB GPU for a short context, 32 GB comfortable</td><td data-label="Speed (tok/s at 16k: 20+ fast, 8 to 20 usable, under 8 slow. Source: CanRun, 11 December 2026)">fast: 51 tok/s (RTX 5090)</td></tr>
-              <tr><td data-label="Model">70B (llama3.3:70b)</td><td data-label="4-bit download (Ollama, 19 December 2026)">43 GB</td><td data-label="Holds it">48 GB GPU, 64 to 128 GB unified</td><td data-label="Speed (tok/s at 16k: 20+ fast, 8 to 20 usable, under 8 slow. Source: CanRun, 11 December 2026)">usable: 13 tok/s ceiling at 546 GB/s, 28 on RTX PRO 6000</td></tr>
-              <tr><td data-label="Model">120B MoE (gpt-oss:120b, 5.1B active)</td><td data-label="4-bit download (Ollama, 19 December 2026)">65 GB</td><td data-label="Holds it">80 GB GPU, 128 GB unified</td><td data-label="Speed (tok/s at 16k: 20+ fast, 8 to 20 usable, under 8 slow. Source: CanRun, 11 December 2026)">faster than 65 GB suggests: 5.1B read per token</td></tr>
+            <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Model</th><th>4-bit download (Ollama, 19 December 2026)</th><th>Holds it</th><th>Speed at 16k (tok/s)</th></tr></thead><tbody>
+              <tr><td data-label="Model">8B (qwen3:8b)</td><td data-label="4-bit download (Ollama, 19 December 2026)">5.2 GB</td><td data-label="Holds it">8 GB GPU, 16 GB laptop</td><td data-label="Speed at 16k (tok/s)">fast: 145 tok/s (RTX 5090)</td></tr>
+              <tr><td data-label="Model">32B (qwen3:32b)</td><td data-label="4-bit download (Ollama, 19 December 2026)">20 GB</td><td data-label="Holds it">24 GB GPU for a short context, 32 GB comfortable</td><td data-label="Speed at 16k (tok/s)">fast: 51 tok/s (RTX 5090)</td></tr>
+              <tr><td data-label="Model">70B (llama3.3:70b)</td><td data-label="4-bit download (Ollama, 19 December 2026)">43 GB</td><td data-label="Holds it">48 GB GPU, 64 to 128 GB unified</td><td data-label="Speed at 16k (tok/s)">usable: 13 tok/s ceiling at 546 GB/s, 28 on RTX PRO 6000</td></tr>
+              <tr><td data-label="Model">120B MoE (gpt-oss:120b, 5.1B active)</td><td data-label="4-bit download (Ollama, 19 December 2026)">65 GB</td><td data-label="Holds it">80 GB GPU, 128 GB unified</td><td data-label="Speed at 16k (tok/s)">faster than 65 GB suggests: 5.1B read per token</td></tr>
             </tbody></table></div>
-            <h2>Corrections</h2>
+            <p class="caption">Speed (tok/s at 16k: 20+ fast, 8 to 20 usable, under 8 slow. Source: CanRun, 11 December 2026)</p>
+            <details><summary>Why published files run larger than the arithmetic</summary>
             <p>Published files run larger than the weights-only arithmetic on {{ref:quantization|quantization}}: 5.2 GB for an 8B 4-bit file, not about 4 GB, and 43 GB for a 70B, not 35 GB, because files carry extra bits per weight and metadata. Use the context you will really run: a runtime may default to a longer one and cost tens of GB more (third-party, Ollama 0.40.16). Speeds are single-stream or arithmetic. As {{ref:run-local|run locally}} says, measure on your machine.</p>
+            </details>
           </article>
 
 <article data-key="modalities" data-tip="A modality is the kind of data a model handles: text, image, or both. A text model emits tokens, and an image model removes noise in denoising steps." data-rail="Language vs image models" data-note="Different builds, different failures" class="slide" data-kicker="RUN LOCALLY · MODALITIES" data-title="Language models and image models are not built the same way" data-subtitle="One predicts the next token, the other produces pixels in a different way, and each is good at a different job and fails differently.">
@@ -188,6 +208,19 @@
             <p>During generation it begins with random noise and takes a series of steps that each move the image toward something that fits the prompt. The prompt is read by a <span class="kw">text encoder</span>, which is a separate component. It supplies a direction for each step. The resulting numbers are then decoded into pixels.</p>
             <div class="diagram">
               <div class="diagram-row">
+                <div class="diagram-box"><strong>Random noise</strong></div>
+                <span class="arrow">→</span>
+                <div class="diagram-box emphasis"><strong>Denoising steps</strong><span>each step moves the image toward the prompt</span></div>
+                <span class="arrow">→</span>
+                <div class="diagram-box"><strong>Pixels</strong><span>decoded from the numbers</span></div>
+              </div>
+              <p class="diagram-key">The prompt is read by a separate text encoder, which supplies a direction for each step.</p>
+            </div>
+            <h2>What each cannot do</h2>
+            <p>A language model cannot draw. It produces tokens, so the closest it gets is text that describes a picture or code that would draw one, which something else must run. An image model cannot hold a conversation: it produces an image per request and has no mechanism for turn-taking, follow-up questions, or remembering a discussion.</p>
+            <p>A product that appears to do both is usually several models behind one interface. The {{ref:harness|harness}} decides which model receives which part of the request, and the reply may be assembled from more than one output.</p>
+            <div class="diagram">
+              <div class="diagram-row">
                 <div class="diagram-box"><strong>Your request</strong><span>text prompt</span></div>
                 <span class="arrow">→</span>
                 <div class="diagram-box emphasis"><strong>Harness</strong><span>decides which model is needed</span></div>
@@ -201,9 +234,6 @@
                 <div class="branch"><strong>Image model</strong><span>produces an image, in a series of steps</span></div>
               </div>
             </div>
-            <h2>What each cannot do</h2>
-            <p>A language model cannot draw. It produces tokens, so the closest it gets is text that describes a picture or code that would draw one, which something else must run. An image model cannot hold a conversation: it produces an image per request and has no mechanism for turn-taking, follow-up questions, or remembering a discussion.</p>
-            <p>A product that appears to do both is usually several models behind one interface. The {{ref:harness|harness}} decides which model receives which part of the request, and the reply may be assembled from more than one output.</p>
             <div class="callout good"><p><b>When a result disappoints, name the stage.</b> If the picture does not match the request, the rewriting text model or the prompt itself may be the cause, not the image model. If the text describes an image accurately but no image is produced, the image model may not have been called at all.</p></div>
             <h2>Why the distinction matters locally</h2>
             <p>Each <span class="kw">modality</span> has its own file size, memory requirement, and license. A local setup that handles text well may still need a separate download to generate an image or {{ref:audio|transcribe audio}}, with its own hardware needs and its own quality trade-offs. Software that combines them is a convenience, not evidence that one model can do everything.</p>
@@ -237,19 +267,21 @@
             <p>Running speech {{ref:run-local|locally}} makes that pipeline literal: each stage is a separate file to download, and all of them have to fit in memory. A few newer speech models are end-to-end: one model takes audio in and returns audio out, with no separate stages. The pipeline below is the common local arrangement, and the one that shows where each error comes from.</p>
             <div class="diagram cols-4">
               <div class="diagram-row">
-                <div class="diagram-box"><strong>Microphone</strong><span>audio recording</span></div>
+                <div class="diagram-box">{{glyph:mic}}<strong>Microphone</strong><span>audio recording</span></div>
                 <span class="arrow">→</span>
-                <div class="diagram-box emphasis"><strong>Speech-to-text</strong><span>audio becomes a transcript</span></div>
+                <div class="diagram-box emphasis">{{glyph:voice}}<strong>Speech-to-text</strong><span>audio becomes a transcript</span></div>
                 <span class="arrow">→</span>
-                <div class="diagram-box"><strong>Language model</strong><span>optional: interprets the text</span></div>
+                <div class="diagram-box">{{glyph:chip}}<strong>Language model</strong><span>optional: interprets the text</span></div>
                 <span class="arrow">→</span>
-                <div class="diagram-box"><strong>Text-to-speech</strong><span>text becomes audio</span></div>
+                <div class="diagram-box">{{glyph:speaker}}<strong>Text-to-speech</strong><span>text becomes audio</span></div>
               </div>
             </div>
+            <details><summary>What each speech model takes, returns and is used for</summary>
             <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Stage</th><th>Input</th><th>Output</th><th>Where it is used</th></tr></thead><tbody>
               <tr><td data-label="Stage">Speech-to-text</td><td data-label="Input">Audio</td><td data-label="Output">Transcript, sometimes with timing</td><td data-label="Where it is used">Dictation, captions, voice commands passed to an agent</td></tr>
               <tr><td data-label="Stage">Text-to-speech</td><td data-label="Input">Text</td><td data-label="Output">Audio, often with a chosen voice</td><td data-label="Where it is used">Reading an answer aloud, spoken notifications</td></tr>
             </tbody></table></div>
+            </details>
             <p>Neither is the language model. A <span class="kw">speech-to-text</span> model has no idea what the words mean as a conversation. It maps sounds to text.</p>
             <p>A <span class="kw">text-to-speech</span> model does not reason about the answer. It turns text into sound. If the transcript then goes to a language model, that is a third stage, and a fourth might turn the reply back into speech.</p>
             <h2>Where speech-to-text goes wrong</h2>
@@ -287,12 +319,13 @@
               <div class="step-row box box--md"><span class="step-no">3</span><div><p>Is the task within what a model that fits your hardware can do?</p></div></div>
               <div class="step-row box box--md"><span class="step-no">4</span><div><p>Is your usage steady enough for a subscription, or occasional enough for metered API calls?</p></div></div>
             </div>
-            <h2>A smallest first run</h2>
+            <details><summary>A smallest first run</summary>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Choose a runtime</h3><p>Ollama, llama.cpp and vLLM are open-source examples with different interfaces and hardware assumptions. LM Studio is a commercial example with a graphical interface. These names are examples of the kind.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Download a small quantized model</h3><p>A 7B model at 4-bit is about 3.5 GB before overhead. Leave room on disk for the model file and the runtime. Each model carries its own license, and some licenses restrict commercial use, so read the model card before you rely on it.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">3</span><div><h3>Run offline and measure</h3><p>Note tokens per second and memory use on a prompt that resembles your own work. Those two numbers answer the memory and speed questions on the {{ref:size|size and hardware}} slide.</p></div></div>
             </div>
+            </details>
             <p>Mixing is a valid arrangement. Some people run a local model for routine or sensitive work and use a rented provider for tasks that need more capability, choosing per task. Others prefer one arrangement and accept its limits. One view, offered as an opinion rather than a recommendation: start with whichever you can observe and debug most easily, because a setup you understand is easier to judge.</p>
             <div class="callout good"><p>Convenience has a price, and control has a cost. Use the estimates on these slides with your own hardware and your own tasks. The choice stays with you.</p></div>
           </article>
