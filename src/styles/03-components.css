@@ -10,7 +10,7 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 /* One caption: the quiet second line under a head, in the rail, the inspector,
    the case bar footer, the concept graph and the interface strip. Every local
    rule that used to repeat the ink-4 / fs-sm pair reads this one declaration. */
-.caption, .nav-desc, .panel-intro, .panel-card span, .diagram-box span, .branch span, .cmdk-meta, .cmdk-empty, .panel-empty { color: var(--ink-4); font-size: var(--fs-sm); }
+.caption, .nav-desc, .panel-intro, .panel-card span, .diagram-box span, .branch span, .cmdk-meta, .cmdk-empty, .panel-empty, .slide-content .diagram-key, .slide-content .code-legend, .slide-content .entry-platform, .slide-content .switch-question { color: var(--ink-4); font-size: var(--fs-sm); }
 /* A boxed surface owns its padding: a child's own outer margin would add to the
    padding on one side only and make two boxes with the same padding read
    differently. The first and last child of every box loses its outer margin,
@@ -46,7 +46,7 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .three-col { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--s5); margin: var(--s6) 0; }
 .mini-card { min-width: 0; padding: var(--s6) var(--s6); }
 .tag { display: inline-block; margin-bottom: var(--s3); color: var(--accent-dark); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wider); text-shadow: var(--shadow-label); text-transform: uppercase; }
-.steps { display: grid; gap: var(--s3); margin: var(--s6) 0; }
+.steps, .switches { display: grid; gap: var(--s3); margin: var(--s6) 0; }
 .step-row { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: var(--s5); align-items: start; padding: var(--s6) var(--s6); border-left: 3px solid var(--ornament); }
 .step-no { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-sm); background: var(--select); color: var(--accent-dark); font: var(--weight-heavy) var(--fs-xs) var(--mono); }
 .step-row p { margin: .15rem 0 0; font-size: var(--fs-base); }
@@ -56,8 +56,6 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .step-cmd { display: grid; gap: var(--s1); justify-items: start; }
 .step-cmd-when { color: var(--ink-4); font-size: var(--fs-xs); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
 .step-cmd-line { width: 100%; padding: var(--s2) var(--s3); border: 1px solid var(--line); background: var(--surface-sunken); color: var(--ink-2); font: var(--fs-sm)/var(--leading-normal) var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
-/* An inline token inside a step: a command name, a slash command, a key. */
-.step-code { padding: .05em .3em; border: 1px solid var(--line); background: var(--surface-sunken); color: var(--accent-dark); font: var(--fs-md) var(--mono); }
 .file-window { overflow: hidden; }
 .file-window .table-wrap { margin: 0; border: 0; border-radius: 0; }
 .file-window table { width: 100%; border-collapse: collapse; }
@@ -86,7 +84,7 @@ kbd { display: inline-block; padding: .1rem var(--s1); border: 1px solid var(--l
 .diagram-fan { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); column-gap: .6rem; }
 .diagram-fan > .arrow { justify-self: center; }
 .diagram .branch-grid { margin: 0; }
-.diagram-key { margin: var(--s3) 0 var(--s5); color: var(--ink-4); font-size: var(--fs-sm); }
+.diagram-key { margin: var(--s3) 0 var(--s5); }
 .diagram-box { width: 100%; max-width: 240px; min-width: 0; min-height: 96px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .3rem; padding: var(--s6) var(--s6); border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); text-align: center; }
 .diagram-box strong { font-size: var(--fs-md); }
 .diagram-box.emphasis { border: 1px solid var(--accent); background: var(--select); }
@@ -118,12 +116,10 @@ details > p:last-child { margin-bottom: var(--s5); }
 .diff-del { border-left-color: var(--danger-line); background: var(--danger-soft); }
 .diff-add { border-left-color: var(--good-line); background: var(--select); }
 .diff-add .diff-sign, .diff-add .diff-text { color: var(--accent-dark); }
-/* The execution loop as a numbered ladder: mono lines, an accent step number,
-   and the return step set off by a dashed rule with the loop glyph. */
-.inline-code { padding: .08rem var(--s1); color: var(--accent-dark); font: var(--fs-md) var(--mono); }
-/* Inline code reads as a keyword chip: accent ink on the warm tint, overriding
-   the .box--soft fill that the markup also carries. Measured light 7.28:1, dark
-   12.51:1. */
+/* Inline code reads as a keyword chip: accent ink on the warm tint, with its
+   hairline border and square corner declared here so the markup is one class.
+   Measured light 7.28:1, dark 12.51:1. */
+.inline-code { padding: .08rem var(--s1); border: 1px solid var(--line); border-radius: var(--r-xs); color: var(--accent-dark); font: var(--fs-md) var(--mono); }
 .slide-content .inline-code { background: var(--chip-bg); }
 /* Two keyword marks, separated at rest:
    - .kw is editorial emphasis for a central term with no slide to point at:
@@ -136,7 +132,7 @@ details > p:last-child { margin-bottom: var(--s5); }
      ring on interaction. */
 .slide-content .kw { color: var(--accent-dark); font-weight: var(--weight-semibold); }
 .slide-content .kw.ref { text-decoration: underline; text-decoration-color: var(--marker); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-.pill-row { display: flex; flex-wrap: wrap; gap: var(--s3); margin: var(--s5) 0; }
+.pill-row, .concept-links { display: flex; flex-wrap: wrap; gap: var(--s3); margin: var(--s5) 0; }
 .pill { display: inline-flex; align-items: center; gap: var(--s1); padding: var(--s1) var(--s3); color: var(--ink-3); font-size: var(--fs-xs); font-weight: var(--weight-semibold); }
 .pill.active { border-color: var(--select-line); background: var(--select); color: var(--accent-dark); }
 .pill.fallback { border-color: var(--warning-border); background: var(--warning-soft); color: var(--warning-ink); }
@@ -155,49 +151,53 @@ details > p:last-child { margin-bottom: var(--s5); }
 .chooser-tab[aria-selected="true"] { border-color: var(--select-line); background: var(--select); color: var(--accent-dark); }
 .chooser-panel[hidden] { display: none; }
 .chooser-panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.guides-entry + .guides-entry { margin-top: var(--s8); padding-top: var(--s6); border-top: 1px solid var(--line); }
-.guides-head { display: grid; gap: var(--s2); margin-bottom: var(--s3); }
-.guides-name { margin: 0; font-size: var(--fs-xl); letter-spacing: var(--tracking-tight); }
-.guides-platform { margin: 0; color: var(--ink-4); font-size: var(--fs-sm); }
+.entry + .entry { margin-top: var(--s8); padding-top: var(--s6); border-top: 1px solid var(--line); }
+.entry-head { display: grid; gap: var(--s2); margin-bottom: var(--s3); }
+.entry-name { margin: 0; font-size: var(--fs-xl); letter-spacing: var(--tracking-tight); }
+.entry-platform { margin: 0; }
 /* The two way out of a guide: the vendor's website for a download, and the
    vendor's own walkthrough for anyone who would rather follow theirs. */
-.guides-links { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); margin: 0; font-size: var(--fs-md); }
-.guides-entry .steps { margin: var(--s4) 0; }
-.guides-look { margin: var(--s4) 0; }
-.guides-entry .callout { margin: var(--s5) 0; }
-.guides-source { margin: var(--s3) 0 0; }
+.entry-links { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); margin: 0; font-size: var(--fs-md); }
+.entry .steps { margin: var(--s4) 0; }
+.entry-look { margin: var(--s4) 0; }
+.entry .callout { margin: var(--s5) 0; }
+.entry-source { margin: var(--s3) 0 0; }
 /* Delegation schools on the overview slide: equal weight for every school,
    same surface and type, no hue per school and no warning colour for cost.
    The preference gets one small signal: the caption above the chooser and a
    quiet chip on the recommended tab. */
 .school-prefer { margin: var(--s4) 0 var(--s3); color: var(--accent-dark); font-weight: var(--weight-semibold); }
-.school-entry + .school-entry { margin-top: var(--s8); padding-top: var(--s6); border-top: 1px solid var(--line); }
 .slide-content .school-line { margin: 0; color: var(--ink-2); font-size: var(--fs-lg); line-height: var(--leading-relaxed); }
-.school-entry .table-wrap { margin: var(--s5) 0; }
-.school-entry .table-wrap th { width: 1%; white-space: nowrap; }
-.school-entry .table-wrap td p { margin: 0; color: var(--ink-3); font-size: var(--fs-base); }
+.entry .table-wrap { margin: var(--s5) 0; }
+.entry .table-wrap th { width: 1%; white-space: nowrap; }
+.entry .table-wrap td p { margin: 0; color: var(--ink-3); font-size: var(--fs-base); }
 .school-example { margin: var(--s4) 0; color: var(--ink-3); }
 .school-example b { color: var(--ink-2); }
-.school-source { margin: var(--s3) 0 0; }
 .chooser-tab.is-preferred::before { content: "preferred"; margin-right: var(--s1); padding: 0 var(--s1); border-radius: var(--r-xs); background: var(--select); color: var(--accent-dark); font-size: var(--fs-xs); font-weight: var(--weight-semibold); letter-spacing: normal; }
 /* Switch table on the settings slide: one box per switch, with the app route
-   and the command line route side by side and the command strips underneath. */
-.switches-entry + .switches-entry { margin-top: var(--s8); padding-top: var(--s6); border-top: 1px solid var(--line); }
-.switches { display: grid; gap: var(--s3); margin: var(--s6) 0; }
-.switch-row { display: grid; gap: var(--s2); padding: var(--s6) var(--s6); }
+   and the command line route side by side and the command strips underneath.
+   The .switches container shares the .steps grid declared above. */
+/* The settings switch row and the static term-pair card share one geometry: a
+   heading over two labelled cells. The switch- prefix belongs to the settings
+   switcher that 13-switches.js renders; a term-pair card is pair-row. */
+.switch-row, .pair-row { display: grid; gap: var(--s2); padding: var(--s6) var(--s6); }
 .switch-row h3 { margin: 0; font-size: var(--fs-lg); }
-.slide-content .switch-question { margin: 0; color: var(--ink-4); font-size: var(--fs-sm); }
-.switch-cols { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--s4); }
-.switch-cell { display: grid; gap: var(--s2); align-content: start; }
-.switch-cell p { margin: 0; font-size: var(--fs-base); }
-.switch-cell-label { color: var(--marker-ink); font-size: var(--fs-xs); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-wide); text-shadow: var(--shadow-label); text-transform: uppercase; }
-.switch-source { margin: 0; }
+.slide-content .switch-question { margin: 0; }
+.switch-cols, .pair-cols { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--s4); }
+.switch-cell, .pair-cell { display: grid; gap: var(--s2); align-content: start; }
+.switch-cell p, .pair-cell p { margin: 0; font-size: var(--fs-base); }
+.switch-cell-label, .pair-label { color: var(--marker-ink); font-size: var(--fs-xs); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-wide); text-shadow: var(--shadow-label); text-transform: uppercase; }
 /* Where settings live: a native disclosure at the end of each harness entry,
    closed by default so the switch table stays short. */
-.switch-where { margin: var(--s4) 0 0; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); }
-.switch-where > summary { padding: var(--s3) var(--s4); color: var(--ink-2); font-size: var(--fs-base); font-weight: var(--weight-semibold); cursor: pointer; }
-.switch-where > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.switch-where[open] > summary { border-bottom: 1px solid var(--line); }
+/* A compact disclosure: the native details shell at list density, shared by
+   the settings entries and the profile quiz. */
+.compact { border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); }
+.compact > summary { padding: var(--s3) var(--s4); color: var(--ink-2); font-size: var(--fs-base); font-weight: var(--weight-semibold); cursor: pointer; }
+.compact > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.compact[open] > summary { border-bottom: 1px solid var(--line); }
+/* Where settings live: a compact disclosure at the end of each harness entry,
+   closed by default so the switch table stays short. */
+.switch-where { margin: var(--s4) 0 0; }
 .switch-where-body { display: grid; gap: var(--s3); padding: var(--s4); }
 .switch-where-body p { margin: 0; font-size: var(--fs-base); }
 .switch-where .table-wrap { margin: 0; }
@@ -211,7 +211,6 @@ td { color: var(--ink-3); }
 /* A table cell that holds several items lists them instead of chaining them. */
 td ul { margin: 0; padding-left: 1.1em; }
 td li + li { margin-top: .2rem; }
-.concept-links { display: flex; flex-wrap: wrap; gap: var(--s3); margin: var(--s5) 0; }
 /* The in-prose jump button: one look for the code-block anchor (.script-ref)
    and the slide jump. Accent text on the shared .button shell. */
 .button--accent, .script-ref a { padding: var(--s1) var(--s4); color: var(--accent-dark); font-size: var(--fs-md); font-weight: var(--weight-bold); }
@@ -223,12 +222,12 @@ td li + li { margin-top: .2rem; }
 .iface-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); margin: var(--s5) 0 var(--s4); align-items: start; }
 .iface { margin: 0; display: flex; flex-direction: column; overflow: hidden; }
 .iface img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); background: var(--surface-soft); }
-.iface-code { margin: 0; padding: var(--s4) var(--s5); border-bottom: 1px solid var(--line); background: var(--surface-sunken); color: var(--ink-2); font: var(--fs-sm)/var(--leading-normal) var(--mono); white-space: pre-wrap; }
-.iface figcaption { padding: var(--s3) var(--s4) var(--s4); }
-.iface figcaption b { display: block; margin-bottom: .15rem; font-size: var(--fs-md); }
-.iface figcaption span { display: block; color: var(--ink-3); font-size: var(--fs-sm); line-height: var(--leading-normal); }
-.iface figcaption a { display: inline-block; margin-top: var(--s2); }
-.iface figcaption a { color: var(--accent-dark); font-size: var(--fs-sm); border-radius: var(--r-sm); }
+.iface .runbox-body { border-bottom: 1px solid var(--line); background: var(--surface-sunken); }
+figcaption { padding: var(--s3) var(--s4) var(--s4); }
+figcaption > b { display: block; margin-bottom: .15rem; font-size: var(--fs-md); }
+figcaption > span { display: block; color: var(--ink-3); font-size: var(--fs-sm); line-height: var(--leading-normal); }
+figcaption a { display: inline-block; margin-top: var(--s2); }
+figcaption a { color: var(--accent-dark); font-size: var(--fs-sm); border-radius: var(--r-sm); }
 /* An external reference is a link, not a button: a small outbound marker that
    nudges on hover, with the same wipe underline the other controls share. */
 a[href^="http"]::before {
@@ -247,7 +246,6 @@ a[href^="http"]:hover::before { transform: translate(1px, -1px); }
    features on the opening slide. Square corners, 2px accent border, the
    card hard shadow; the rows reuse the row hover and press from 09-motion. */
 .route-card { position: relative; margin: var(--s6) 0; padding: var(--s6); border: 2px solid var(--accent); border-radius: var(--r-md); background: var(--surface); box-shadow: var(--shadow-hard); }
-.slide-content .route-card h3 { margin: 0 0 var(--s2); }
 .slide-content .route-intro { margin: 0 0 var(--s5); color: var(--ink-3); font-size: var(--fs-base); }
 .route-begin { min-height: 44px; padding: var(--s3) var(--s6); border-width: 2px; border-color: var(--accent-dark); background: var(--accent-dark); color: var(--ink-inverse); font-size: var(--fs-md); font-weight: var(--weight-bold); box-shadow: var(--shadow-hard-press); }
 .route-card .route-begin::after { background: var(--accent); }
@@ -264,10 +262,7 @@ a[href^="http"]:hover::before { transform: translate(1px, -1px); }
 /* Profile quiz in the start block: a native disclosure whose summary reports
    the saved profile, the questions as native radio groups, and the scored
    result in the shared good callout with the close matches and switch buttons. */
-.profile-quiz { margin: var(--s5) 0 var(--s6); border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); }
-.profile-quiz > summary { padding: var(--s3) var(--s4); color: var(--ink-2); font-size: var(--fs-base); font-weight: var(--weight-semibold); cursor: pointer; }
-.profile-quiz > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.profile-quiz[open] > summary { border-bottom: 1px solid var(--line); }
+.profile-quiz { margin: var(--s5) 0 var(--s6); }
 .quiz-body { display: grid; gap: var(--s5); padding: var(--s4); }
 .profile-quiz .callout { margin: 0; }
 .profile-quiz .callout:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

@@ -35,7 +35,7 @@
     try { localStorage.setItem(STORAGE_KEY, id); } catch (error) { /* the choice still holds for this page view */ }
   }
 
-  const details = el('details', 'profile-quiz');
+  const details = el('details', 'profile-quiz compact');
   const summary = el('summary');
   const body = el('div', 'quiz-body');
   const result = el('div', 'callout good');

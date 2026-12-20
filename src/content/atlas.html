@@ -97,7 +97,7 @@
             <p>Each can do the same job. They differ in where you type, where the work runs, and what you review afterwards. None is more an agent-harness than another: an agent-harness is a program that keeps asking, acting and checking, not a kind of window. The data model used later in the guide follows your local copy: in the hosted interfaces above, channel, repository or workspace content is processed on that platform's infrastructure under its terms, not in a folder on your computer.</p>
             <div class="iface-grid">
               <figure class="iface box box--md">
-                <pre class="iface-code" data-lang="python">while True:
+                <pre class="runbox-body" data-lang="python">while True:
     reply = ask_model(MESSAGES)
     decision = json.loads(reply)
     if decision["action"] == "done":
@@ -204,18 +204,18 @@
 
 <article data-key="first-run-access" data-tip="An API key is a credential the app presents to a provider, billed per token, and the alternative to signing in through a browser. A gateway is a service in the middle that forwards requests to a provider." data-rail="First run: connect a model" data-note="A free offering, an existing account, or a gateway key" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Connect a model" data-subtitle="Three routes reach a model. Which one fits depends on what you already pay for and what the provider's data policy allows.">
             <p class="lead">{{ref:first-run-install|The app you installed}} typically prompts you to connect a model the first time you open it. Follow those instructions. Usually that means a browser sign-in: the app opens a page, you log in or approve the request, and the app then lists the models you can use. That is the same whether you use OpenCode, OpenAI, Anthropic, Nous, OpenRouter or whatever you already pay for.</p>
-            <div class="switch-row box box--md">
+            <div class="pair-row box box--md">
               <h2 class="subhead">Provider</h2>
-              <div class="switch-cols">
-                <div class="switch-cell"><span class="switch-cell-label">THE COMPANY</span><p>The company that runs the model.</p></div>
-                <div class="switch-cell"><span class="switch-cell-label">WHAT THE APP CALLS</span><p>Its <span class="kw">API</span>: the set of calls or actions the service offers. A provider's API is what the app calls to reach its models.</p></div>
+              <div class="pair-cols">
+                <div class="pair-cell"><span class="pair-label">THE COMPANY</span><p>The company that runs the model.</p></div>
+                <div class="pair-cell"><span class="pair-label">WHAT THE APP CALLS</span><p>Its <span class="kw">API</span>: the set of calls or actions the service offers. A provider's API is what the app calls to reach its models.</p></div>
               </div>
             </div>
-            <div class="switch-row box box--md">
+            <div class="pair-row box box--md">
               <h2 class="subhead">Key</h2>
-              <div class="switch-cols">
-                <div class="switch-cell"><span class="switch-cell-label">WHAT IT IS</span><p>A long password the app sends so the company can bill the account.</p></div>
-                <div class="switch-cell"><span class="switch-cell-label">WHERE IT COMES FROM</span><p>You create it on the provider's website, in its account settings. It looks like a long random string.</p></div>
+              <div class="pair-cols">
+                <div class="pair-cell"><span class="pair-label">WHAT IT IS</span><p>A long password the app sends so the company can bill the account.</p></div>
+                <div class="pair-cell"><span class="pair-label">WHERE IT COMES FROM</span><p>You create it on the provider's website, in its account settings. It looks like a long random string.</p></div>
               </div>
             </div>
             <div class="three-col">
@@ -226,7 +226,7 @@
             <div class="callout"><p><b>If no provider is connected, the model list is empty.</b> That is the app telling you it has no model to call yet. If the app asks for a key instead of a browser sign-in:</p>
             <ul class="plain-list">
               <li><b>Create the key on the provider's website</b>, in its account settings or keys page. OpenRouter, the gateway example this guide names, keeps its keys at <a href="https://openrouter.ai/keys">openrouter.ai/keys</a>.</li>
-              <li><b>Copy it once, then paste it where the app asks.</b> In OpenCode that is Settings then Providers, or <code class="step-code">/connect</code> in a terminal.</li>
+              <li><b>Copy it once, then paste it where the app asks.</b> In OpenCode that is Settings then Providers, or <code class="inline-code">/connect</code> in a terminal.</li>
               <li><b>Pick a model the key covers.</b> The model list then appears. The key stays in the app's settings, not in the copy folder.</li>
             </ul><p class="caption">Page and label wording is as of Dec 2026.</p></div>
             <p>A model can also run on your own machine. For a first run that is an ordeal of hardware and upkeep, and the {{ref:run-local|Local vs rented}} slide in the Run locally track sets out what it gives and what it takes on.</p>
@@ -282,11 +282,11 @@
             <h2>Just start: accept the defaults</h2>
             <p>Most defaults are fine for a first run. The one change that matters is making a write ask for approval. Defaults as of Dec 2026:</p>
             <div class="table-wrap table-wrap--stack"><table><thead><tr><th>AI app</th><th>Built-in default</th><th>The one change</th></tr></thead><tbody>
-              <tr><td data-label="AI app">OpenCode</td><td data-label="Built-in default">Allows every action, but asks on <code class="step-code">.env</code> and <code class="step-code">.env.*</code> reads</td><td data-label="The one change">Add a <code class="step-code">permissions</code> rule for edits set to <code class="step-code">ask</code> in <code class="step-code">opencode.jsonc</code> (the snippet is in the OpenCode tab)</td></tr>
-              <tr><td data-label="AI app">Claude Code</td><td data-label="Built-in default">Starts in Auto mode and runs without routine prompts (v2.1.283 and later)</td><td data-label="The one change">Choose Manual, or set <code class="step-code">permissions.defaultMode</code> to <code class="step-code">default</code></td></tr>
-              <tr><td data-label="AI app">GitHub Copilot</td><td data-label="Built-in default">A new session starts in Manual or Assisted, depending on what is configured. Check with <code class="step-code">/permissions show</code></td><td data-label="The one change">Choose Ask every time, or run <code class="step-code">/permissions manual</code></td></tr>
-              <tr><td data-label="AI app">OpenAI Codex</td><td data-label="Built-in default">The app defaults to Approve for me. The CLI starts read-only on a folder it does not trust</td><td data-label="The one change">Choose Ask for approval, or run <code class="step-code">codex -a on-request -s workspace-write</code></td></tr>
-              <tr><td data-label="AI app">Hermes Agent</td><td data-label="Built-in default">Approvals default to smart, which auto-approves low-risk commands</td><td data-label="The one change">Set <code class="step-code">/approvals manual</code>, or <code class="step-code">approvals.mode</code> to <code class="step-code">manual</code></td></tr>
+              <tr><td data-label="AI app">OpenCode</td><td data-label="Built-in default">Allows every action, but asks on <code class="inline-code">.env</code> and <code class="inline-code">.env.*</code> reads</td><td data-label="The one change">Add a <code class="inline-code">permissions</code> rule for edits set to <code class="inline-code">ask</code> in <code class="inline-code">opencode.jsonc</code> (the snippet is in the OpenCode tab)</td></tr>
+              <tr><td data-label="AI app">Claude Code</td><td data-label="Built-in default">Starts in Auto mode and runs without routine prompts (v2.1.283 and later)</td><td data-label="The one change">Choose Manual, or set <code class="inline-code">permissions.defaultMode</code> to <code class="inline-code">default</code></td></tr>
+              <tr><td data-label="AI app">GitHub Copilot</td><td data-label="Built-in default">A new session starts in Manual or Assisted, depending on what is configured. Check with <code class="inline-code">/permissions show</code></td><td data-label="The one change">Choose Ask every time, or run <code class="inline-code">/permissions manual</code></td></tr>
+              <tr><td data-label="AI app">OpenAI Codex</td><td data-label="Built-in default">The app defaults to Approve for me. The CLI starts read-only on a folder it does not trust</td><td data-label="The one change">Choose Ask for approval, or run <code class="inline-code">codex -a on-request -s workspace-write</code></td></tr>
+              <tr><td data-label="AI app">Hermes Agent</td><td data-label="Built-in default">Approvals default to smart, which auto-approves low-risk commands</td><td data-label="The one change">Set <code class="inline-code">/approvals manual</code>, or <code class="inline-code">approvals.mode</code> to <code class="inline-code">manual</code></td></tr>
             </tbody></table></div>
             <p>Skip for now: the deny list and the visibility toggles. Both can wait until after one task, because each app already ships defaults of its own. First run needs only the approval change and a quick look at the model picker.</p>
             <p>The table below gives the app route and the command line route for each {{ref:harness|agent-harness}} listed. Pick yours, or choose All to compare.</p>
@@ -309,20 +309,20 @@
             <p class="lead">A <span class="kw">model</span> takes one kind of input and produces another kind of output. A <b>language model</b> is the common case: text in, text out. You send a request, and it returns a response: an explanation, a {{ref:classify|classification}}, a {{ref:plan|plan}}, or a request to use a {{ref:tools|tool}}.</p>
             <div class="diagram" data-edges="request>model,model>response">
               <div class="diagram-row">
-                <div class="diagram-box" data-node="request"><svg class="glyph" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="6" y="3" width="20" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="16" y="20" text-anchor="middle">{ }</text><path d="M11 25h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><strong>Text in</strong><span>your request</span></div>
+                <div class="diagram-box" data-node="request">{{glyph:doc}}<strong>Text in</strong><span>your request</span></div>
                 <span class="arrow" aria-hidden="true">→</span>
                 <div class="diagram-box emphasis" data-node="model"><strong>Model</strong><span>interprets and proposes</span></div>
                 <span class="arrow" aria-hidden="true">→</span>
-                <div class="diagram-box" data-node="response"><svg class="glyph" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="6" y="3" width="20" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="16" y="20" text-anchor="middle">{ }</text><path d="M11 25h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><strong>Text out</strong><span>an answer, or an action request</span></div>
+                <div class="diagram-box" data-node="response">{{glyph:doc}}<strong>Text out</strong><span>an answer, or an action request</span></div>
               </div>
             </div>
             <details>
               <summary>Other kinds of model</summary>
               <p>Text is not the only input a model takes. An image model takes a text prompt and returns a picture. A voice model takes text and returns speech. In each case the model is one part of the job: something else has to turn text into tokens, and something else again has to turn the model's numbers into pixels or sound.</p>
               <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Kind</th><th>Input</th><th>Output</th><th>What else it needs</th></tr></thead><tbody>
-                <tr><td data-label="Kind"><svg class="glyph" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="6" y="3" width="20" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="16" y="20" text-anchor="middle">{ }</text><path d="M11 25h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Language model</td><td data-label="Input">text</td><td data-label="Output">text</td><td data-label="What else it needs">A tokeniser splits the text into tokens, and a decoder turns the tokens back into text.</td></tr>
-                <tr><td data-label="Kind"><svg class="glyph" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect x="4" y="6" width="24" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="11" cy="12.5" r="2.2" fill="currentColor"/><path d="M6.5 23l6-6 4.5 4.5 3-3L25.5 23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> Image model</td><td data-label="Input">text prompt</td><td data-label="Output">pixels</td><td data-label="What else it needs">A text encoder reads the prompt, a series of denoising steps turns noise into numbers, and a decoder turns the numbers into pixels.</td></tr>
-                <tr><td data-label="Kind"><svg class="glyph" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M4 16h3l2-7 3 14 3-11 3 8 2-4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg> Voice model</td><td data-label="Input">text</td><td data-label="Output">speech</td><td data-label="What else it needs">A text encoder turns the words into units, and a vocoder turns the units into an audio waveform.</td></tr>
+                <tr><td data-label="Kind">{{glyph:doc}} Language model</td><td data-label="Input">text</td><td data-label="Output">text</td><td data-label="What else it needs">A tokeniser splits the text into tokens, and a decoder turns the tokens back into text.</td></tr>
+                <tr><td data-label="Kind">{{glyph:image}} Image model</td><td data-label="Input">text prompt</td><td data-label="Output">pixels</td><td data-label="What else it needs">A text encoder reads the prompt, a series of denoising steps turns noise into numbers, and a decoder turns the numbers into pixels.</td></tr>
+                <tr><td data-label="Kind">{{glyph:voice}} Voice model</td><td data-label="Input">text</td><td data-label="Output">speech</td><td data-label="What else it needs">A text encoder turns the words into units, and a vocoder turns the units into an audio waveform.</td></tr>
               </tbody></table></div>
               <p>{{ref:modalities|The Run locally track}} compares a language model with an image model in more detail.</p>
             </details>
@@ -425,10 +425,10 @@
             <div class="diagram" data-edges="folder>inventory,inventory>next"><div class="diagram-row"><div class="diagram-box" data-node="folder"><strong>Folder</strong><span>{{word:files}} files</span></div><span class="arrow">→</span><div class="diagram-box emphasis" data-node="inventory"><strong>Inventory</strong><span>Name · type · size · date</span></div><span class="arrow">→</span><div class="diagram-box" data-node="next"><strong>Next step</strong><span>Choose what needs inspection</span></div></div></div>
             <h2>Different files need different treatment</h2>
             <div class="table-wrap table-wrap--stack"><table><thead><tr><th>File</th><th>What we can learn cheaply</th><th>Possible next step</th></tr></thead><tbody>
-              <tr><td data-label="File"><code class="inline-code box box--xs box--soft">IMG_2024_0821.jpg</code></td><td data-label="What we can learn cheaply">Image type, dimensions, date</td><td data-label="Possible next step">Use metadata or inspect image if needed</td></tr>
-              <tr><td data-label="File"><code class="inline-code box box--xs box--soft">budget-final-v3.xlsx</code></td><td data-label="What we can learn cheaply">Spreadsheet type, sheet names</td><td data-label="Possible next step">Inspect only relevant workbook details</td></tr>
-              <tr><td data-label="File"><code class="inline-code box box--xs box--soft">invoice_042.pdf</code></td><td data-label="What we can learn cheaply">PDF type, page count</td><td data-label="Possible next step">Extract selected text if {{ref:classify|classification}} needs it</td></tr>
-              <tr><td data-label="File"><code class="inline-code box box--xs box--soft">unknown.bin</code></td><td data-label="What we can learn cheaply">Unrecognized extension</td><td data-label="Possible next step">Leave untouched for {{ref:review|review}}</td></tr>
+              <tr><td data-label="File"><code class="inline-code">IMG_2024_0821.jpg</code></td><td data-label="What we can learn cheaply">Image type, dimensions, date</td><td data-label="Possible next step">Use metadata or inspect image if needed</td></tr>
+              <tr><td data-label="File"><code class="inline-code">budget-final-v3.xlsx</code></td><td data-label="What we can learn cheaply">Spreadsheet type, sheet names</td><td data-label="Possible next step">Inspect only relevant workbook details</td></tr>
+              <tr><td data-label="File"><code class="inline-code">invoice_042.pdf</code></td><td data-label="What we can learn cheaply">PDF type, page count</td><td data-label="Possible next step">Extract selected text if {{ref:classify|classification}} needs it</td></tr>
+              <tr><td data-label="File"><code class="inline-code">unknown.bin</code></td><td data-label="What we can learn cheaply">Unrecognized extension</td><td data-label="Possible next step">Leave untouched for {{ref:review|review}}</td></tr>
             </tbody></table></div>
             <p>Metadata may be enough for obvious cases, but other files need text extraction or visual inspection, and an image-only scan may not contain machine-readable text at all.</p>
             <div class="callout"><p>The {{ref:model|model}} can only reason from {{ref:context|information it receives}}. The harness should select relevant information rather than sending the entire folder indiscriminately.</p></div>
@@ -438,7 +438,7 @@
 <article data-key="classify" data-tip="Classification is sorting files into a fixed set of labels. Plain rules settle obvious cases, and a model is used only where meaning has to be inferred." data-rail="Classify and decide" data-note="Rules, models, and uncertainty" class="slide" data-kicker="UNDERSTAND · CLASSIFICATION" data-title="Classify what you can, and keep uncertainty visible" data-subtitle="An ordinary rule settles obvious facts. A model earns its place only where meaning has to be inferred.">
             <p class="lead">A file extension is often enough to identify a broad type. A {{ref:model|model}} becomes useful when the app needs to infer meaning: is this PDF an invoice, a contract, a statement, or something else?</p>
             <div class="two-col">
-              <div class="mini-card box box--md"><span class="tag">DETERMINISTIC CODE</span><h2 class="sub-title">Use rules for known facts</h2><p><span class="kw">Deterministic</span> means the same input always gives the same output, with no judgement involved. A <code class="inline-code box box--xs box--soft">.jpg</code> file is an image format and a file's size can be read directly, so no language model is needed for those checks.</p></div>
+              <div class="mini-card box box--md"><span class="tag">DETERMINISTIC CODE</span><h2 class="sub-title">Use rules for known facts</h2><p><span class="kw">Deterministic</span> means the same input always gives the same output, with no judgement involved. A <code class="inline-code">.jpg</code> file is an image format and a file's size can be read directly, so no language model is needed for those checks.</p></div>
               <div class="mini-card box box--md"><span class="tag">MODEL-BASED INTERPRETATION</span><h2 class="sub-title">Use a {{ref:model|model}} for meaning</h2><p>Document text may indicate that a PDF is an invoice or that a scanned page is a receipt.</p></div>
             </div>
             <h2>A small decision model can return a bounded answer</h2>
@@ -569,14 +569,14 @@
             <p class="caption">Illustrative. Saving the note changes what the harness can put into a later request; it does not change the model file.</p>
             <div class="callout warning"><p><b>Persistence is not truth.</b> A stored note can be stale, incomplete, irrelevant or wrong, and a summary can lose the detail that mattered. Retrieval is a guess about relevance, so the model receives what was kept and retrieved, not a record of what happened.</p></div>
             <h2>Retrieval should match the problem</h2>
-            <p>Sometimes a filename search or a plain text search with a {{ref:tool-basics|tool}} such as <code class="inline-code box box--xs box--soft">grep</code> is enough. For code, a search that understands structure can find matches. Full-text search, databases, or a retrieval method that matches on meaning may help when the information is harder to locate.</p>
+            <p>Sometimes a filename search or a plain text search with a {{ref:tool-basics|tool}} such as <code class="inline-code">grep</code> is enough. For code, a search that understands structure can find matches. Full-text search, databases, or a retrieval method that matches on meaning may help when the information is harder to locate.</p>
             <p>Retrieval-augmented generation (RAG) is one useful pattern: retrieve relevant information and supply it to the model. It is not a mandatory layer for every AI app.</p>
             <h2>Why context size and reuse matter</h2>
-            <div class="switch-row box box--md">
+            <div class="pair-row box box--md">
               <h2 class="subhead">Token and prompt</h2>
-              <div class="switch-cols">
-                <div class="switch-cell"><span class="switch-cell-label">WHAT A TOKEN IS</span><p>A small piece of text a model reads and writes. Sending irrelevant information costs tokens and can bury important details.</p></div>
-                <div class="switch-cell"><span class="switch-cell-label">WHAT A PROMPT IS</span><p>The text sent to the model. A stable prompt prefix can be cached by some {{ref:providers|providers}}, which lowers cost on repeated calls.</p></div>
+              <div class="pair-cols">
+                <div class="pair-cell"><span class="pair-label">WHAT A TOKEN IS</span><p>A small piece of text a model reads and writes. Sending irrelevant information costs tokens and can bury important details.</p></div>
+                <div class="pair-cell"><span class="pair-label">WHAT A PROMPT IS</span><p>The text sent to the model. A stable prompt prefix can be cached by some {{ref:providers|providers}}, which lowers cost on repeated calls.</p></div>
               </div>
             </div>
             <p>The goal is not to preserve stale context for the sake of caching. It is to supply the right information with sensible reuse.</p>
@@ -640,11 +640,11 @@
 
 <article data-key="providers" data-tip="A provider is the company that runs a model, and a gateway is a service in the middle that forwards requests to it and handles authentication, routing, and billing. Inference is the model's output, computed from the input." data-rail="Models, providers, money" data-note="Subscriptions and API access" class="slide" data-kicker="UNDERSTAND · PROVIDERS AND ECONOMICS" data-title="The model, the provider, the harness, and the bill" data-subtitle="An AI app, a model, and the service that hosts the model are not the same product.">
             <p class="lead">An agent-harness sends a request to a model endpoint and gets back an inference response. The software that serves the model behind that endpoint is the <span class="kw">inference engine</span>: the model vendor, a cloud platform, an aggregator, or a {{ref:run-local|local engine}} on your own machine. A {{ref:first-run-access|gateway}} or aggregator is a service in the middle that forwards requests to a model provider and may handle billing.</p>
-            <div class="switch-row box box--md">
+            <div class="pair-row box box--md">
               <h2 class="subhead">Endpoint and inference response</h2>
-              <div class="switch-cols">
-                <div class="switch-cell"><span class="switch-cell-label">ENDPOINT</span><p>A URL that accepts a request and returns a reply. The model vendor, a cloud platform, an aggregator or a local service can run it.</p></div>
-                <div class="switch-cell"><span class="switch-cell-label">INFERENCE RESPONSE</span><p>The output the model computes from the input, without changing the model.</p></div>
+              <div class="pair-cols">
+                <div class="pair-cell"><span class="pair-label">ENDPOINT</span><p>A URL that accepts a request and returns a reply. The model vendor, a cloud platform, an aggregator or a local service can run it.</p></div>
+                <div class="pair-cell"><span class="pair-label">INFERENCE RESPONSE</span><p>The output the model computes from the input, without changing the model.</p></div>
               </div>
             </div>
             <div class="diagram" data-edges="harness>gateway,gateway>model"><div class="diagram-row"><div class="diagram-box" data-node="harness"><strong>Your agent-harness</strong><span>Application and tools</span></div><span class="arrow">→</span><div class="diagram-box emphasis" data-node="gateway"><strong>Provider or gateway</strong><span>Authentication · routing · billing</span></div><span class="arrow">→</span><div class="diagram-box" data-node="model"><strong>Model</strong><span>Inference response</span></div></div></div>
@@ -686,7 +686,7 @@
             </table></div>
             <p>We recommend the first school, Subagents, as a starting point. That is a preference, not a finding. The tabs below describe the others as their users do, so you can pick the shape that fits how your work splits.</p>
             <p class="caption school-prefer">Where this guide starts: Subagents. One workable default, not the answer.</p>
-            <p>So much parallel work needs a way to manage the workers and their conflicts. If you already know Git, {{ref:worktrees|worktrees}} are one answer: a separate working directory and branch for each worker. If you are not a developer, telling your agent to run <code class="inline-code box box--xs box--soft">git init</code> for a project and to use a worktree for each subagent already gets most of the benefit. Not sure it worked? Ask the agent to show <code class="inline-code box box--xs box--soft">git status</code> and the log. If it says this is not a repository, nothing was set up.</p>
+            <p>So much parallel work needs a way to manage the workers and their conflicts. If you already know Git, {{ref:worktrees|worktrees}} are one answer: a separate working directory and branch for each worker. If you are not a developer, telling your agent to run <code class="inline-code">git init</code> for a project and to use a worktree for each subagent already gets most of the benefit. Not sure it worked? Ask the agent to show <code class="inline-code">git status</code> and the log. If it says this is not a repository, nothing was set up.</p>
             <h2>What a school is</h2>
             <p>A school is a convention people fall into, not a specification. Each carries its own opinions, and each bends to fit the work. This guide documents what each school is, who it suits, and what kind of work it solves for.</p>
             <p>Three points hold whatever the school:</p>
@@ -715,11 +715,11 @@
               <tr><td data-label="Source"><a href="https://openrouter.ai/models" target="_blank" rel="noopener">OpenRouter</a></td><td data-label="What it measures">Prices per model and per provider, throughput (tokens per second), context and supported parameters (settings a request can change), plus free variants.</td><td data-label="What to remember">A catalog with live prices, not an evaluation.</td></tr>
             </tbody></table></div>
             <h2>Reading a score</h2>
-            <div class="switch-row box box--md">
+            <div class="pair-row box box--md">
               <h2 class="subhead">Index and benchmark</h2>
-              <div class="switch-cols">
-                <div class="switch-cell"><span class="switch-cell-label">INDEX</span><p>A small set of tests chosen by someone else, run at settings that may not match yours. The {{ref:reasoning-effort|effort}} setting alone can move a score a long way.</p></div>
-                <div class="switch-cell"><span class="switch-cell-label">BENCHMARK</span><p>A standard test set run against many models. A benchmark can rule a model out, but only your own task can rule one in.</p></div>
+              <div class="pair-cols">
+                <div class="pair-cell"><span class="pair-label">INDEX</span><p>A small set of tests chosen by someone else, run at settings that may not match yours. The {{ref:reasoning-effort|effort}} setting alone can move a score a long way.</p></div>
+                <div class="pair-cell"><span class="pair-label">BENCHMARK</span><p>A standard test set run against many models. A benchmark can rule a model out, but only your own task can rule one in.</p></div>
               </div>
             </div>
             <h2>One strong indicator: cost per completed task</h2>
@@ -738,11 +738,11 @@
             <h2>The names differ by provider and app</h2>
             <p>The common ladder is none, minimal, low, medium and high, with extra tiers at the top sold as maximum or ultra. Some providers accept a <span class="kw">token budget</span> instead of a name. Each model supports a subset, so read the provider's list for the model you chose. A gateway can normalize the names for you.</p>
             <h2>What it does</h2>
-            <div class="switch-row box box--md">
+            <div class="pair-row box box--md">
               <h2 class="subhead">Reasoning tokens</h2>
-              <div class="switch-cols">
-                <div class="switch-cell"><span class="switch-cell-label">WHAT THEY ARE</span><p>The model produces hidden reasoning first, then the visible answer. The hidden part is billed as reasoning tokens.</p></div>
-                <div class="switch-cell"><span class="switch-cell-label">WHAT THEY COST</span><p>Usually billed as output tokens, they add <span class="kw">latency</span> (waiting time), and on most providers they count against the output limit.</p></div>
+              <div class="pair-cols">
+                <div class="pair-cell"><span class="pair-label">WHAT THEY ARE</span><p>The model produces hidden reasoning first, then the visible answer. The hidden part is billed as reasoning tokens.</p></div>
+                <div class="pair-cell"><span class="pair-label">WHAT THEY COST</span><p>Usually billed as output tokens, they add <span class="kw">latency</span> (waiting time), and on most providers they count against the output limit.</p></div>
               </div>
             </div>
             <p>Some apps show a summary of the thinking and some show nothing. Whether a provider exposes that summary, reports the tokens separately or counts them in the limit differs between providers. The cost appears on the bill either way.</p>

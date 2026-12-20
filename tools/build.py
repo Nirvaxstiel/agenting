@@ -34,6 +34,35 @@ JS_KEY = re.compile(r'"\{\{num:([A-Za-z0-9_-]+)\}\}"(\s*:)')
 JS_NUM = re.compile(r'"\{\{num:([A-Za-z0-9_-]+)\}\}"')
 ARTICLE = re.compile(r"<article\b([^>]*)>(.*?)</article>", re.S)
 REF = re.compile(r"\{\{ref:([A-Za-z0-9_-]+)\|([^{}]*)\}\}")
+GLYPH = re.compile(r"\{\{glyph:([a-z0-9-]+)\}\}")
+# One catalogue of inline glyphs. The markup is the same 32x32 stroke drawing
+# everywhere, so a change is made here and not in each slide.
+GLYPH_SVG = '<svg class="glyph" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">%s</svg>'
+GLYPHS = {
+    "doc": '<rect x="6" y="3" width="20" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="16" y="20" text-anchor="middle">{ }</text><path d="M11 25h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    "image": '<rect x="4" y="6" width="24" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="11" cy="12.5" r="2.2" fill="currentColor"/><path d="M6.5 23l6-6 4.5 4.5 3-3L25.5 23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+    "voice": '<path d="M4 16h3l2-7 3 14 3-11 3 8 2-4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>',
+    "folder": '<path d="M4 8h9l3 3h12v15H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+    "file": '<path d="M8 4h11l5 5v19H8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M19 4v5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+    "key": '<circle cx="10" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15 16h13M23 16v5M28 16v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    "lock": '<rect x="7" y="14" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 14v-4a5 5 0 0 1 10 0v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    "eye": '<path d="M3 16c5-8 21-8 26 0-5 8-21 8-26 0Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16" cy="16" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 27L27 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    "clock": '<circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 9v7l5 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    "check": '<path d="M6 17l7 7L26 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    "hand": '<path d="M10 18V8a2 2 0 0 1 4 0v7M14 15V6a2 2 0 0 1 4 0v9M18 15V8a2 2 0 0 1 4 0v10a9 9 0 0 1-9 9 8 8 0 0 1-8-8v-5a2 2 0 0 1 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+    "note": '<rect x="6" y="4" width="20" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 11h12M10 16h12M10 21h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    "search": '<circle cx="14" cy="14" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M20 20l8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    "person": '<circle cx="16" cy="10" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 28a11 11 0 0 1 22 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    "server": '<rect x="4" y="6" width="24" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="18" width="24" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.3" fill="currentColor"/><circle cx="9" cy="22" r="1.3" fill="currentColor"/>',
+    "tool": '<circle cx="16" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l2.8 2.8M21.7 21.7l2.8 2.8M24.5 7.5l-2.8 2.8M10.3 21.7l-2.8 2.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    "mic": '<rect x="12" y="4" width="8" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 15a8 8 0 0 0 16 0M16 23v5M11 28h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    "chip": '<rect x="7" y="7" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 4v3M16 4v3M20 4v3M12 25v3M16 25v3M20 25v3M4 12h3M4 16h3M4 20h3M25 12h3M25 16h3M25 20h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    "speaker": '<path d="M5 12h6l7-6v20l-7-6H5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M22 12a6 6 0 0 1 0 8M25 9a10 10 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    "disk": '<rect x="4" y="8" width="24" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+    "mem": '<rect x="4" y="10" width="24" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 22v4M13 22v4M19 22v4M24 22v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    "gauge": '<path d="M5 22a11 11 0 1 1 22 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M16 22l7-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    "matrix": '<rect x="6" y="6" width="20" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 6v20M6 16h20" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+}
 ATTR_VALUE = re.compile(r'="[^"]*"')
 ATTR_MARKUP = re.compile(r'="[^"]*<[A-Za-z/!][^"]*"')
 GUIDES = CONTENT / "install.data.js"
@@ -697,6 +726,12 @@ def resolve_html(text, indexes, counts, where, refs=None):
             refs[key] = refs.get(key, 0) + 1
         return f'<a class="kw ref" data-go="{number}" href="#slide-{number}">{escape_html(label, quote=False)}</a>'
     text = REF.sub(ref_repl, text)
+    def glyph_repl(match):
+        name = match.group(1)
+        if name not in GLYPHS:
+            raise BuildError(f"{where}: unknown glyph '{name}' in glyph token")
+        return GLYPH_SVG % GLYPHS[name]
+    text = GLYPH.sub(glyph_repl, text)
     return resolve_text(text, indexes, counts, where)
 
 

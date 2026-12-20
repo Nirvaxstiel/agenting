@@ -104,8 +104,8 @@
 /* Only the wide desktop column is justified, and hyphenation keeps the word
    gaps even: a narrower column stretches a line into rivers. */
 @media (min-width: 1121px) {
-  .slide-content p:not(.two-col *, .three-col *, .mini-card *, .iface-grid *, .branch-grid *, .route-card *, .steps *, .guides *, .table-wrap *),
-  .slide-content li:not(.two-col *, .three-col *, .mini-card *, .iface-grid *, .branch-grid *, .route-card *, .steps *, .guides *, .table-wrap *) { text-align: justify; hyphens: auto; hyphenate-limit-chars: 7 4 3; }
+  .slide-content p:not(.two-col *, .three-col *, .mini-card *, .iface-grid *, .branch-grid *, .route-card *, .steps *, .entry *, .table-wrap *),
+  .slide-content li:not(.two-col *, .three-col *, .mini-card *, .iface-grid *, .branch-grid *, .route-card *, .steps *, .entry *, .table-wrap *) { text-align: justify; hyphens: auto; hyphenate-limit-chars: 7 4 3; }
 }
 /* Above 1120px the document is the one reading scroller: the shell grows with
    the article, the rail and the inspector column pin to the viewport, and the

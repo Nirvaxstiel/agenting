@@ -15,23 +15,23 @@
    (or the reverse-video nav slab) and skip the hover wipe, so hovering a
    neighbour never stacks two fills or reads as a second selection.
    The wipe sits on ::after; the active nav rule stays on ::before. */
-.nav-item, .row, .button, .tool-button, .chooser-tab, .panel-card, .iface figcaption a, .brand {
+.nav-item, .row, .button, .tool-button, .chooser-tab, .panel-card, figcaption a, .brand {
   position: relative; overflow: hidden; isolation: isolate;
   transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
-.nav-item::after, .row::after, .button::after, .tool-button::after, .chooser-tab::after, .panel-card::after, .iface figcaption a::after, .brand::after {
+.nav-item::after, .row::after, .button::after, .tool-button::after, .chooser-tab::after, .panel-card::after, figcaption a::after, .brand::after {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
   background: var(--hover); transform: scaleX(0); transform-origin: left center;
   transition: transform var(--dur-mid) var(--ease); pointer-events: none;
 }
-:is(.nav-item, .row, .button, .tool-button, .chooser-tab, .panel-card, .iface figcaption a, .brand):hover:where(:not([aria-current="step"]):not([aria-selected="true"]):not(:disabled))::after { transform: scaleX(1); }
-:is(.nav-item, .row, .button, .tool-button, .chooser-tab, .panel-card, .iface figcaption a, .brand):hover:where(:not([aria-current="step"]):not([aria-selected="true"]):not(:disabled)) {
+:is(.nav-item, .row, .button, .tool-button, .chooser-tab, .panel-card, figcaption a, .brand):hover:where(:not([aria-current="step"]):not([aria-selected="true"]):not(:disabled))::after { transform: scaleX(1); }
+:is(.nav-item, .row, .button, .tool-button, .chooser-tab, .panel-card, figcaption a, .brand):hover:where(:not([aria-current="step"]):not([aria-selected="true"]):not(:disabled)) {
   transform: translate(1px,1px); box-shadow: var(--shadow-hard-press); border-color: var(--line-strong); color: var(--accent-dark);
 }
 .control.primary::after { background: var(--accent); }
 .control.primary:hover { border-color: var(--accent-dark); color: var(--ink-inverse); }
-:is(.nav-item, .row, .button, .tool-button, .chooser-tab, .panel-card, .iface figcaption a, .brand):active:where(:not(:disabled)) { transform: translate(2px,2px); box-shadow: var(--shadow-hard-down); }
-:is(.nav-item, .row, .button, .tool-button, .chooser-tab, .panel-card, .iface figcaption a, .brand):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:is(.nav-item, .row, .button, .tool-button, .chooser-tab, .panel-card, figcaption a, .brand):active:where(:not(:disabled)) { transform: translate(2px,2px); box-shadow: var(--shadow-hard-down); }
+:is(.nav-item, .row, .button, .tool-button, .chooser-tab, .panel-card, figcaption a, .brand):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* An external reference is a link, not a button: on hover it lifts toward the
    pointer on the quieter nested shadow instead of pressing away, and its
@@ -39,11 +39,11 @@
 a[href^="http"] {
   padding: 0 .32em; margin: 0 -.32em; border-radius: var(--r-xs);
 }
-a[href^="http"]:hover, .iface figcaption a[href^="http"]:hover {
+a[href^="http"]:hover, figcaption a[href^="http"]:hover {
   transform: translate(-1px,-1px); box-shadow: var(--shadow-nested); color: var(--accent-dark);
 }
 a[href^="http"]:hover::before { transform: translate(2px,-2px); }
-a[href^="http"]:active, .iface figcaption a[href^="http"]:active {
+a[href^="http"]:active, figcaption a[href^="http"]:active {
   transform: translate(1px,1px); box-shadow: var(--shadow-hard-down);
 }
 

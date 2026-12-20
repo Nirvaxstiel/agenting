@@ -7,16 +7,16 @@
   if (!guides || !mount) return;
 
   function guideEntry(guide) {
-    const entry = createElement('div', 'guides-entry');
-    const head = createElement('div', 'guides-head');
-    head.append(createElement('h3', 'guides-name', guide.name));
-    const platform = createElement('p', 'guides-platform');
+    const entry = createElement('div', 'entry');
+    const head = createElement('div', 'entry-head');
+    head.append(createElement('h3', 'entry-name', guide.name));
+    const platform = createElement('p', 'entry-platform');
     platform.append(...richText(guide.platform));
     head.append(platform);
-    const links = [['guides-site', 'Website and downloads', guide.website], ['', 'Step-by-step guide', guide.stepsPage]]
+    const links = [['', 'Website and downloads', guide.website], ['', 'Step-by-step guide', guide.stepsPage]]
       .filter(([, , href]) => href);
     if (links.length) {
-      const row = createElement('p', 'guides-links');
+      const row = createElement('p', 'entry-links');
       for (const [className, label, href] of links) {
         const link = createElement('a', className, label);
         link.href = href;
@@ -44,7 +44,7 @@
     entry.append(steps);
 
     if (guide.lookFor) {
-      const look = createElement('p', 'guides-look');
+      const look = createElement('p', 'entry-look');
       look.append(createElement('b', '', 'Look for: '), ...richText(guide.lookFor));
       entry.append(look);
     }
@@ -55,7 +55,7 @@
       caveat.append(paragraph);
       entry.append(caveat);
     }
-    const foot = createElement('p', 'guides-source caption');
+    const foot = createElement('p', 'entry-source caption');
     foot.append(document.createTextNode(guide.date ? guide.date + '.' : ''));
     entry.append(foot);
     return entry;

@@ -14,9 +14,9 @@
   ];
 
   function schoolEntry(school) {
-    const entry = createElement('div', 'school-entry');
-    const head = createElement('div', 'guides-head');
-    head.append(createElement('h3', 'guides-name', school.fullName));
+    const entry = createElement('div', 'entry');
+    const head = createElement('div', 'entry-head');
+    head.append(createElement('h3', 'entry-name', school.fullName));
     const oneLineText = createElement('p', 'school-line');
     oneLineText.append(...richText(school.oneLine));
     head.append(oneLineText);
@@ -44,7 +44,7 @@
     example.append(createElement('b', '', 'One example: '), ...richText(school.example));
     entry.append(example);
 
-    const source = createElement('p', 'school-source caption');
+    const source = createElement('p', 'entry-source caption');
     const link = createElement('a', '', school.sourceLabel);
     link.href = school.source;
     link.target = '_blank';

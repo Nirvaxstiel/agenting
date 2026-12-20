@@ -11,7 +11,7 @@ window.DeckUi = {
     const nodes = [];
     String(text || '').split('`').forEach((part, index) => {
       if (!part) return;
-      nodes.push(index % 2 ? window.DeckUi.el('code', 'step-code', part) : document.createTextNode(part));
+      nodes.push(index % 2 ? window.DeckUi.el('code', 'inline-code', part) : document.createTextNode(part));
     });
     return nodes;
   },
@@ -83,7 +83,7 @@ window.DeckChooser = function createChooser(mount, options) {
   const tablist = createElement('div', 'chooser-tabs');
   tablist.setAttribute('role', 'tablist');
   tablist.setAttribute('aria-label', label || 'Choices');
-  const panelHost = createElement('div', 'chooser-panels');
+  const panelHost = createElement('div');
 
   const tabs = {};
   const panels = {};

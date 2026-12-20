@@ -31,7 +31,6 @@
     }));
     if (count > LISTED) {
       const more = document.createElement('li');
-      more.className = 'update-more';
       more.textContent = `and ${count - LISTED} more`;
       list.append(more);
     }

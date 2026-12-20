@@ -34,7 +34,7 @@
     }
     if (columns.childElementCount) row.append(columns);
     if (item.source) {
-      const source = createElement('p', 'switch-source caption');
+      const source = createElement('p', 'entry-source caption');
       const link = createElement('a', '', 'Docs');
       link.href = item.source;
       link.target = '_blank';
@@ -48,16 +48,16 @@
 
   function starterBlock(startHere) {
     if (!startHere || !Array.isArray(startHere.items) || !startHere.items.length) return null;
-    const block = createElement('div', 'mini-card box box--md switch-starter');
+    const block = createElement('div', 'mini-card box box--md');
     block.append(createElement('span', 'tag', 'OPTIONAL ADDITIONS YOU CAN CONSIDER'));
     for (const option of startHere.items) {
-      const row = createElement('div', 'switch-starter-item');
+      const row = createElement('div');
       row.append(createElement('span', 'tag', option.kind === 'community' ? 'COMMUNITY' : 'OFFICIAL'));
       const text = createElement('p');
       text.append(...richText(option.text || ''));
       row.append(text);
       if (option.source) {
-        const source = createElement('p', 'switch-source caption');
+        const source = createElement('p', 'entry-source caption');
         const link = createElement('a', '', option.sourceLabel || 'Source');
         link.href = option.source;
         link.target = '_blank';
@@ -73,7 +73,7 @@
 
   function snippetBlock(snippet) {
     if (!snippet || !Array.isArray(snippet.lines) || !snippet.lines.length) return null;
-    const box = createElement('div', 'runbox switch-snippet');
+    const box = createElement('div', 'runbox');
     const head = createElement('div', 'window-head');
     head.append(createElement('span', '', snippet.title || ''));
     head.append(createElement('span', '', snippet.sub || ''));
@@ -84,11 +84,11 @@
 
   function whereBlock(where) {
     if (!where) return null;
-    const details = createElement('details', 'switch-where');
+    const details = createElement('details', 'switch-where compact');
     details.append(createElement('summary', '', 'Where these settings live'));
     const body = createElement('div', 'switch-where-body');
     if (where.app) {
-      const app = createElement('p', 'switch-where-app');
+      const app = createElement('p');
       app.append(...richText(where.app));
       body.append(app);
     }
@@ -105,7 +105,7 @@
       for (const file of where.files) {
         const row = createElement('tr');
         const name = createElement('td');
-        name.append(createElement('code', 'step-code', file.name || ''));
+        name.append(createElement('code', 'inline-code', file.name || ''));
         row.append(name);
         for (const os of ['macos', 'linux', 'windows']) {
           row.append(createElement('td', '', file[os] || ''));
@@ -117,7 +117,7 @@
       body.append(wrap);
     }
     if (where.note) {
-      const note = createElement('p', 'switch-where-note caption');
+      const note = createElement('p', 'caption');
       note.append(...richText(where.note));
       body.append(note);
     }
@@ -126,18 +126,18 @@
   }
 
   function harnessEntry(harness) {
-    const entry = createElement('div', 'switches-entry');
-    const head = createElement('div', 'guides-head');
-    head.append(createElement('h3', 'guides-name', harness.name));
+    const entry = createElement('div', 'entry');
+    const head = createElement('div', 'entry-head');
+    head.append(createElement('h3', 'entry-name', harness.name));
     if (harness.scope) {
-      const scope = createElement('p', 'guides-platform');
+      const scope = createElement('p', 'entry-platform');
       scope.append(...richText(harness.scope));
       head.append(scope);
     }
-    const links = [['guides-site', harness.docsLabel || 'Docs', harness.docs], ['', harness.setupLabel || 'Setup guide', harness.setup]]
+    const links = [['', harness.docsLabel || 'Docs', harness.docs], ['', harness.setupLabel || 'Setup guide', harness.setup]]
       .filter(([, , href]) => href);
     if (links.length) {
-      const row = createElement('p', 'guides-links');
+      const row = createElement('p', 'entry-links');
       for (const [className, label, href] of links) {
         const link = createElement('a', className, label);
         link.href = href;
@@ -158,7 +158,7 @@
     if (starter) entry.append(starter);
     const where = whereBlock(harness.where);
     if (where) entry.append(where);
-    entry.append(createElement('p', 'guides-source caption', harness.date || ''));
+    entry.append(createElement('p', 'entry-source caption', harness.date || ''));
     return entry;
   }
 
