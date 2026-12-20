@@ -163,10 +163,10 @@
             <div class="callout"><p>“Please organize the files in this folder. Group invoices, receipts, images, spreadsheets, and documents into suitable folders. Use clearer names when the purpose is obvious. Do not delete anything. Leave uncertain files untouched and show me what needs {{ref:review|review}}.”</p></div>
             <h2>Define success before starting</h2>
             <div class="steps">
-              <div class="step-row box box--md"><span class="step-no">✓</span><div><p>Files are grouped into sensible folders.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">✓</span><div><p>Uncertain files are left alone.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">✓</span><div><p>Nothing is deleted or silently overwritten.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">✓</span><div><p>You receive a report of what changed.</p></div></div>
+              <div class="step-row box box--md"><span class="tick" aria-hidden="true"></span><div><p>Files are grouped into sensible folders.</p></div></div>
+              <div class="step-row box box--md"><span class="tick" aria-hidden="true"></span><div><p>Uncertain files are left alone.</p></div></div>
+              <div class="step-row box box--md"><span class="tick" aria-hidden="true"></span><div><p>Nothing is deleted or silently overwritten.</p></div></div>
+              <div class="step-row box box--md"><span class="tick" aria-hidden="true"></span><div><p>You receive a report of what changed.</p></div></div>
             </div>
             <p class="caption">This is a teaching example. The filenames and eventual outcome are illustrative. No files on your computer are accessed or changed by this page. To try the task yourself, recreate these {{word:files}} files, or a smaller set of your own, in a scratch folder. Any scratch folder with a few files works just as well. The first run starts with {{ref:first-run-install|installing one AI app on that folder}}.</p>
           </article>
@@ -204,19 +204,15 @@
 
 <article data-key="first-run-access" data-tip="An API key is a credential the app presents to a provider, billed per token, and the alternative to signing in through a browser. A gateway is a service in the middle that forwards requests to a provider." data-rail="First run: connect a model" data-note="A free offering, an existing account, or a gateway key" class="slide" data-kicker="UNDERSTAND · FIRST RUN" data-title="Connect a model" data-subtitle="Three routes reach a model. Which one fits depends on what you already pay for and what the provider's data policy allows.">
             <p class="lead">{{ref:first-run-install|The app you installed}} typically prompts you to connect a model the first time you open it. Follow those instructions. Usually that means a browser sign-in: the app opens a page, you log in or approve the request, and the app then lists the models you can use. That is the same whether you use OpenCode, OpenAI, Anthropic, Nous, OpenRouter or whatever you already pay for.</p>
-            <div class="pair-row box box--md">
-              <h2 class="subhead">Provider</h2>
-              <div class="pair-cols">
-                <div class="pair-cell"><span class="pair-label">THE COMPANY</span><p>The company that runs the model.</p></div>
-                <div class="pair-cell"><span class="pair-label">WHAT THE APP CALLS</span><p>Its <span class="kw">API</span>: the set of calls or actions the service offers. A provider's API is what the app calls to reach its models.</p></div>
-              </div>
+            <h2 class="subhead">Provider</h2>
+            <div class="two-col">
+              <div class="mini-card box box--md"><span class="tag">THE COMPANY</span><p>The company that runs the model.</p></div>
+              <div class="mini-card box box--md"><span class="tag">WHAT THE APP CALLS</span><p>Its <span class="kw">API</span>: the set of calls or actions the service offers. A provider's API is what the app calls to reach its models.</p></div>
             </div>
-            <div class="pair-row box box--md">
-              <h2 class="subhead">Key</h2>
-              <div class="pair-cols">
-                <div class="pair-cell"><span class="pair-label">WHAT IT IS</span><p>A long password the app sends so the company can bill the account.</p></div>
-                <div class="pair-cell"><span class="pair-label">WHERE IT COMES FROM</span><p>You create it on the provider's website, in its account settings. It looks like a long random string.</p></div>
-              </div>
+            <h2 class="subhead">Key</h2>
+            <div class="two-col">
+              <div class="mini-card box box--md"><span class="tag">WHAT IT IS</span><p>A long password the app sends so the company can bill the account.</p></div>
+              <div class="mini-card box box--md"><span class="tag">WHERE IT COMES FROM</span><p>You create it on the provider's website, in its account settings. It looks like a long random string.</p></div>
             </div>
             <div class="three-col">
               <div class="mini-card box box--md"><span class="tag">NO EXTRA SUBSCRIPTION</span><h2 class="sub-title">Use what the app's company offers</h2><p>The company behind the app may offer free models, a free tier or a trial inside the app. Signing in or creating an account with that company may be required. What is free, the limits and the region depend on the company and can change. It is enough for this run on the copy.</p></div>
@@ -230,8 +226,12 @@
               <li><b>Pick a model the key covers.</b> The model list then appears. The key stays in the app's settings, not in the copy folder.</li>
             </ul><p class="caption">Page and label wording is as of Dec 2026.</p></div>
             <p>A model can also run on your own machine. For a first run that is an ordeal of hardware and upkeep, and the {{ref:run-local|Local vs rented}} slide in the Run locally track sets out what it gives and what it takes on.</p>
+            <details>
+              <summary>If your key is refused: 401, 403, 429, and the no-account route</summary>
             <div class="callout"><p><b>No account anywhere yet?</b> Take the first route. With no account, it is enough for this run: find a free service you can trust, get an account, and go from there.</p><p>In this example we use OpenCode: <a href="https://opencode.ai/docs/models/">its model catalog</a>, a <a href="https://opencode.ai/docs/console/models/">Console page where some models are marked Free for a limited time</a>, and <a href="https://opencode.ai/docs/console/go/">Go</a>. The prices and free offers are as of Dec 2026. Most providers follow the same browser sign-in the app just asked for.</p></div>
-            <div class="callout warning"><p><b>The pattern behind all three:</b> what you pay for is tied to one app and a list of models. A consumer subscription is not automatically a key that another app can use. One provider's terms as of December 2026 tie its free models to its own app. In that arrangement another harness may be refused even with a key. The exact error varies:</p><ul class="plain-list"><li><b>401</b> means the key is missing or wrong.</li><li><b>403</b> means the key is valid but this model or app is not allowed.</li><li><b>429</b> means too many requests for now.</li><li><b>A plain plan error</b> is another case.</li></ul><p>Check your own provider's terms. {{ref:providers|Providers and what your plan allows}} covers the boundary. When one of these appears, the <a href="#slide-{{num:first-run-access}}~rb-{{num:first-run-access}}-2">401, 403 and 429 roadblock</a> says what to try for each.</p></div>
+            <div class="callout warning"><p><b>The pattern behind all three:</b> what you pay for is tied to one app and a list of models. A consumer subscription is not automatically a key that another app can use. One provider's terms as of December 2026 tie its free models to its own app. In that arrangement another harness may be refused even with a key. The exact error varies:</p><ul class="plain-list"><li><b>401</b> means the key is missing or wrong.</li><li><b>403</b> means the key is valid but this model or app is not allowed.</li><li><b>429</b> means too many requests for now.</li><li><b>A plain plan error</b> is another case.</li></ul><p>Check your own provider's terms. {{ref:providers|Providers and what your plan allows}} covers the boundary.</p></div>
+            </details>
+            <p>When one of those errors appears, the <a href="#slide-{{num:first-run-access}}~rb-{{num:first-run-access}}-2">401, 403 and 429 roadblock</a> says what to try for each.</p>
             <h2>Check the data policy before anything private</h2>
             <p>Every route sends the request, and whatever the {{ref:harness|agent-harness}} includes with it, to a model provider. Before pointing a model at anything private, read that provider's data policy:</p>
             <ul class="plain-list">
@@ -271,9 +271,9 @@
             <p>Reverse the change: delete the new file, or remove the added line, in the app if it offers that. If the app has no <span class="kw">undo</span>, use your file manager. The copy makes mistakes free, so confirm the folder is back the way it was. A change you can read and reverse is the whole success condition, and prose describing the work is not.</p>
             <div class="callout warning"><p><b>If the app cannot see the folder, the permission is the cause.</b> Check that the copy was selected and that the operating system granted access when it asked. Grant only that folder. Do not widen access to the whole computer to make the message disappear.</p></div>
             <div class="steps">
-              <div class="step-row box box--md"><span class="step-no">✓</span><div><p>The change appears in a diff you can read.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">✓</span><div><p>The changed path sits inside the copy.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">✓</span><div><p>Undo restores the folder.</p></div></div>
+              <div class="step-row box box--md"><span class="tick" aria-hidden="true"></span><div><p>The change appears in a diff you can read.</p></div></div>
+              <div class="step-row box box--md"><span class="tick" aria-hidden="true"></span><div><p>The changed path sits inside the copy.</p></div></div>
+              <div class="step-row box box--md"><span class="tick" aria-hidden="true"></span><div><p>Undo restores the folder.</p></div></div>
             </div>
           </article>
 
@@ -446,7 +446,7 @@
             <div class="three-col">
               <div class="mini-card box box--md"><span class="tag">LEGAL ANSWERS</span><h3>A fixed label set</h3><div class="pill-row"><span class="pill box box--pill active">INVOICE</span><span class="pill box box--pill active">RECEIPT</span><span class="pill box box--pill active">IMAGE</span><span class="pill box box--pill active">DOCUMENT</span><span class="pill box box--pill active">SPREADSHEET</span><span class="pill box box--pill fallback">REVIEW</span></div><p>These are the only answers the classifier may return. A reply outside the list is invalid.</p></div>
               <div class="mini-card box box--md"><span class="tag">FALLBACK STATE</span><h3>Thrown back for review</h3><p>If the model cannot determine a category, it throws the file back with <span class="pill box box--pill fallback inline">REVIEW</span>. The default you configured decides what happens next: manual review, or the main model reviews it. The app does not force a guess.</p></div>
-              <div class="mini-card box box--md"><span class="tag">CONFIDENCE</span><h3>High confidence proceeds</h3><p>Classifier models often return a confidence level with the label. High confidence can start the next step. Low confidence prompts more questions, asks the model again, or sends the file to <span class="pill box box--pill fallback inline">REVIEW</span>.</p><div class="pill-row"><span class="pill box box--pill active">INVOICE 0.94</span><span class="pill box box--pill active">DOCUMENT 0.41</span></div><p class="caption">A clear invoice scored 0.94 and proceeds. A scan scored 0.41 and asks again.</p></div>
+              <div class="mini-card box box--md"><span class="tag">CONFIDENCE</span><h3>High confidence proceeds</h3><p>Classifier models often return a confidence level with the label. High confidence can start the next step. Low confidence prompts more questions, asks the model again, or sends the file to <span class="pill box box--pill fallback inline">REVIEW</span>.</p><div class="pill-row"><span class="pill box box--pill active">INVOICE 0.94</span><span class="pill box box--pill fallback">DOCUMENT 0.41</span></div><p class="caption">A clear invoice scored 0.94 and proceeds. A scan scored 0.41 and asks again.</p></div>
             </div>
             <p>The {{ref:harness|harness}} can then route each result through ordinary application code. A fixed set of labels makes the response easier to validate and use.</p>
             <div class="callout warning"><p><b>A constrained answer is not a guaranteed correct answer.</b> The model can still choose the wrong category, and confidence scores can help prioritize review without being proof. Keep ambiguous files in a {{ref:review|review}} queue rather than forcing a guess.</p></div>
@@ -510,7 +510,7 @@
 
 <article data-key="execute" data-tip="Execution runs the approved tool calls. Verification checks the result on disk instead of trusting the model's claim." data-rail="Execute and verify" data-note="The loop in real life" class="slide" data-kicker="UNDERSTAND · EXECUTION AND VERIFICATION" data-title="Now the harness performs the approved work" data-subtitle="Tool calls change the real folder, their results update what has been done so far, and verification checks what actually happened.">
             <p class="lead">Once the {{ref:plan|plan}} passes validation and any required {{ref:review|approval}} is received, the {{ref:harness|harness}} starts invoking the filesystem {{ref:tools|tools}}. It does not trust the {{ref:model|model}}'s statement that the job is complete.</p>
-            <div class="callout good"><p><b>Try it in your copy:</b> paste the request from {{ref:request|your first agent task}} into the app and compare what it does with the six slides above.</p></div>
+            <div class="callout good"><p><b>Try it in your copy:</b> paste the request from {{ref:request|your first agent task}} into the app and compare what it does with {{ref:inspect|inspection}}, {{ref:classify|classification}}, {{ref:plan|the plan}} and {{ref:review|review}}.</p></div>
             <p>Verification means inspecting the resulting folder or checking {{ref:tool-result|tool results}}, not just asking the model whether it thinks the job succeeded.</p>
             <div class="diagram cols-4" data-edges="propose>checks,checks>runs,runs>result,result>verify">
               <div class="diagram-row"><div class="diagram-box" data-node="propose"><strong>Model proposes</strong><span>Move file A to Invoices</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box emphasis" data-node="checks"><strong>Harness checks</strong><span>Path · permission · collision</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box" data-node="runs"><strong>Tool runs</strong><span>Operating system changes file</span></div></div>
@@ -534,6 +534,13 @@
 <article data-key="obstacles" data-tip="A roadblock is an interruption in the loop, such as a locked file or a name collision. Recovery reports completed work and inspects the folder before retrying." data-rail="When things go wrong" data-note="Common roadblocks" class="slide" data-kicker="UNDERSTAND · ROADBLOCKS" data-title="The normal path has interruptions" data-subtitle="A useful system is not one where nothing goes wrong. It is one that notices, explains, and recovers safely.">
             <p class="lead">Real workflows encounter mundane problems: {{ref:review|access denied}}, a file is open in another application, a document is unreadable, a destination already exists, or the process stops halfway through.</p>
             <p>These are not side issues. They are part of the system's job.</p>
+            <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Roadblock</th><th>What you see</th><th>Recovery</th></tr></thead><tbody>
+              <tr><td data-label="Roadblock">Access denied</td><td data-label="What you see">a permission error on a file or folder</td><td data-label="Recovery">Stop, name the file and the permission, and ask. Grant only the access the task needs.</td></tr>
+              <tr><td data-label="Roadblock">A file is open in another application</td><td data-label="What you see">a lock or a write error</td><td data-label="Recovery">Name the file, wait for it to close, and retry that step only.</td></tr>
+              <tr><td data-label="Roadblock">A document is unreadable</td><td data-label="What you see">an empty or garbled read</td><td data-label="Recovery">Skip it, keep it out of the summary, and list it as left for review.</td></tr>
+              <tr><td data-label="Roadblock">A destination already exists</td><td data-label="What you see">a name collision</td><td data-label="Recovery">Choose another name or skip. Never overwrite silently.</td></tr>
+              <tr><td data-label="Roadblock">The process stops halfway through</td><td data-label="What you see">some files moved, then an error</td><td data-label="Recovery">Report the completed work, inspect the folder, and retry only what is left.</td></tr>
+            </tbody></table></div>
             <div class="callout warning"><p>Do not respond to an error by running a {{ref:tool-basics|command}} you cannot explain, wherever it came from, or by granting an application access to the entire computer. Understand what failed and grant only the access needed.</p></div>
             <h2>Recovery should preserve state</h2>
             <p>If eight files were moved before the ninth operation failed, the {{ref:first-run-install|AI app}} should report those eight completed operations and the one failure. It should {{ref:inspect|inspect}} the current folder before retrying. It must not assume that restarting means starting from zero.</p>
@@ -572,12 +579,10 @@
             <p>Sometimes a filename search or a plain text search with a {{ref:tool-basics|tool}} such as <code class="inline-code">grep</code> is enough. For code, a search that understands structure can find matches. Full-text search, databases, or a retrieval method that matches on meaning may help when the information is harder to locate.</p>
             <p>Retrieval-augmented generation (RAG) is one useful pattern: retrieve relevant information and supply it to the model. It is not a mandatory layer for every AI app.</p>
             <h2>Why context size and reuse matter</h2>
-            <div class="pair-row box box--md">
-              <h2 class="subhead">Token and prompt</h2>
-              <div class="pair-cols">
-                <div class="pair-cell"><span class="pair-label">WHAT A TOKEN IS</span><p>A small piece of text a model reads and writes. Sending irrelevant information costs tokens and can bury important details.</p></div>
-                <div class="pair-cell"><span class="pair-label">WHAT A PROMPT IS</span><p>The text sent to the model. A stable prompt prefix can be cached by some {{ref:providers|providers}}, which lowers cost on repeated calls.</p></div>
-              </div>
+            <h2 class="subhead">Token and prompt</h2>
+            <div class="two-col">
+              <div class="mini-card box box--md"><span class="tag">WHAT A TOKEN IS</span><p>A small piece of text a model reads and writes. Sending irrelevant information costs tokens and can bury important details.</p></div>
+              <div class="mini-card box box--md"><span class="tag">WHAT A PROMPT IS</span><p>The text sent to the model. A stable prompt prefix can be cached by some {{ref:providers|providers}}, which lowers cost on repeated calls.</p></div>
             </div>
             <p>The goal is not to preserve stale context for the sake of caching. It is to supply the right information with sensible reuse.</p>
             <div class="callout"><p><b>In our folder example:</b> the harness does not need to send every full document to the model. It can {{ref:inspect|inspect}} metadata first, extract only relevant sections, and retrieve a saved naming preference when needed.</p></div>
@@ -586,6 +591,17 @@
 
 <article data-key="prompting" data-tip="Prompting is writing the request: the goal, the material, the limits, and a pass or fail check." data-rail="Writing the request" data-note="Goal, material, limits, check" class="slide" data-kicker="UNDERSTAND · INSTRUCTIONS" data-title="How to ask for the result you want" data-subtitle="A clear goal, the limits that matter and a check to pass do more than a longer request.">
             <p class="lead">The agent-harness sees the {{ref:request|request}} and whatever files and tools it is given. Four things it cannot infer: the goal, the material it cannot see, the boundaries, and the check that says the result passed. Anthropic's Claude Code guide (December 2026) names the same parts.</p>
+            <div class="diagram cols-4">
+              <div class="diagram-row">
+                <div class="diagram-box"><strong>Goal</strong><span>what done looks like</span></div>
+                <span class="arrow" aria-hidden="true">→</span>
+                <div class="diagram-box"><strong>Material</strong><span>files and facts it cannot see</span></div>
+                <span class="arrow" aria-hidden="true">→</span>
+                <div class="diagram-box"><strong>Limits</strong><span>what it must not do</span></div>
+                <span class="arrow" aria-hidden="true">→</span>
+                <div class="diagram-box emphasis"><strong>Check</strong><span>how it says the result passed</span></div>
+              </div>
+            </div>
             <h2>Examples over adjectives</h2>
             <p>Google's prompt design guide says a prompt without examples is less effective, and clear examples can replace instructions. "Be careful" names no condition; "do not delete anything" does. OpenAI's guide (December 2026) says general models need explicit instructions, while reasoning models do better with a high-level goal, like a senior coworker (one vendor's analogy, not a rule).</p>
             <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Instead of</th><th>Try</th><th>What it adds</th></tr></thead><tbody>
@@ -640,12 +656,10 @@
 
 <article data-key="providers" data-tip="A provider is the company that runs a model, and a gateway is a service in the middle that forwards requests to it and handles authentication, routing, and billing. Inference is the model's output, computed from the input." data-rail="Models, providers, money" data-note="Subscriptions and API access" class="slide" data-kicker="UNDERSTAND · PROVIDERS AND ECONOMICS" data-title="The model, the provider, the harness, and the bill" data-subtitle="An AI app, a model, and the service that hosts the model are not the same product.">
             <p class="lead">An agent-harness sends a request to a model endpoint and gets back an inference response. The software that serves the model behind that endpoint is the <span class="kw">inference engine</span>: the model vendor, a cloud platform, an aggregator, or a {{ref:run-local|local engine}} on your own machine. A {{ref:first-run-access|gateway}} or aggregator is a service in the middle that forwards requests to a model provider and may handle billing.</p>
-            <div class="pair-row box box--md">
-              <h2 class="subhead">Endpoint and inference response</h2>
-              <div class="pair-cols">
-                <div class="pair-cell"><span class="pair-label">ENDPOINT</span><p>A URL that accepts a request and returns a reply. The model vendor, a cloud platform, an aggregator or a local service can run it.</p></div>
-                <div class="pair-cell"><span class="pair-label">INFERENCE RESPONSE</span><p>The output the model computes from the input, without changing the model.</p></div>
-              </div>
+            <h2 class="subhead">Endpoint and inference response</h2>
+            <div class="two-col">
+              <div class="mini-card box box--md"><span class="tag">ENDPOINT</span><p>A URL that accepts a request and returns a reply. The model vendor, a cloud platform, an aggregator or a local service can run it.</p></div>
+              <div class="mini-card box box--md"><span class="tag">INFERENCE RESPONSE</span><p>The output the model computes from the input, without changing the model.</p></div>
             </div>
             <div class="diagram" data-edges="harness>gateway,gateway>model"><div class="diagram-row"><div class="diagram-box" data-node="harness"><strong>Your agent-harness</strong><span>Application and tools</span></div><span class="arrow">→</span><div class="diagram-box emphasis" data-node="gateway"><strong>Provider or gateway</strong><span>Authentication · routing · billing</span></div><span class="arrow">→</span><div class="diagram-box" data-node="model"><strong>Model</strong><span>Inference response</span></div></div></div>
             <h2>Already paying for a provider?</h2>
@@ -660,7 +674,7 @@
             <div class="callout warning"><p><b>Do not assume one credential works everywhere.</b> An ID token identifies a login, and an access token authorizes specified access. Here a token means a credential string, not the unit of text a model is billed in, and neither is automatically a universal API key. Use supported sign-in and credential flows rather than copying private session access tokens.</p></div>
             <h2>Compare the whole task cost</h2>
             <p>A flat {{ref:subscription-economics|subscription}} can be good value for heavy usage. Metered API pricing can be more flexible when usage is occasional or you want to choose cheaper models for routine work and stronger models only when needed.</p>
-            <p>Compare total task cost, quality, latency (waiting time), limits, and data handling, not just the price of one token (a token is a small piece of text: the unit a model is billed in). {{ref:subscription-economics|Paying for agents}} covers the arrangements people assemble from these parts.</p>
+            <p>Compare total task cost, quality, latency (waiting time), limits, and data handling, not just the price of one {{ref:context|token}}. {{ref:subscription-economics|Paying for agents}} covers the arrangements people assemble from these parts.</p>
           </article>
 
 <article data-key="delegation" data-tip="Delegation is handing part of a task to separate workers: a subagent has its own context, tools and model, and a swarm is several of them working at once." data-rail="Delegation and swarms" data-note="When multiple workers help" class="slide" data-kicker="UNDERSTAND · ORCHESTRATION" data-title="There are several ways to split the work" data-subtitle="Every school splits the same job on the same terms: one owner of the result, and a coordination cost that comes with it.">
@@ -715,12 +729,10 @@
               <tr><td data-label="Source"><a href="https://openrouter.ai/models" target="_blank" rel="noopener">OpenRouter</a></td><td data-label="What it measures">Prices per model and per provider, throughput (tokens per second), context and supported parameters (settings a request can change), plus free variants.</td><td data-label="What to remember">A catalog with live prices, not an evaluation.</td></tr>
             </tbody></table></div>
             <h2>Reading a score</h2>
-            <div class="pair-row box box--md">
-              <h2 class="subhead">Index and benchmark</h2>
-              <div class="pair-cols">
-                <div class="pair-cell"><span class="pair-label">INDEX</span><p>A small set of tests chosen by someone else, run at settings that may not match yours. The {{ref:reasoning-effort|effort}} setting alone can move a score a long way.</p></div>
-                <div class="pair-cell"><span class="pair-label">BENCHMARK</span><p>A standard test set run against many models. A benchmark can rule a model out, but only your own task can rule one in.</p></div>
-              </div>
+            <h2 class="subhead">Index and benchmark</h2>
+            <div class="two-col">
+              <div class="mini-card box box--md"><span class="tag">INDEX</span><p>A small set of tests chosen by someone else, run at settings that may not match yours. The {{ref:reasoning-effort|effort}} setting alone can move a score a long way.</p></div>
+              <div class="mini-card box box--md"><span class="tag">BENCHMARK</span><p>A standard test set run against many models. A benchmark can rule a model out, but only your own task can rule one in.</p></div>
             </div>
             <h2>One strong indicator: cost per completed task</h2>
             <p>Cost is not everyone's main concern, but when it is, this is the clearest signal. Count what a finished task costs, not what one call costs. A cheap model that needs three tries, or a strong review step, can cost more than a mid-priced one that works first time. Too expensive is no good, and not good enough is no good either. Most apps show what a run cost. If yours does not, multiply the calls by the per-call price.</p>
@@ -738,12 +750,10 @@
             <h2>The names differ by provider and app</h2>
             <p>The common ladder is none, minimal, low, medium and high, with extra tiers at the top sold as maximum or ultra. Some providers accept a <span class="kw">token budget</span> instead of a name. Each model supports a subset, so read the provider's list for the model you chose. A gateway can normalize the names for you.</p>
             <h2>What it does</h2>
-            <div class="pair-row box box--md">
-              <h2 class="subhead">Reasoning tokens</h2>
-              <div class="pair-cols">
-                <div class="pair-cell"><span class="pair-label">WHAT THEY ARE</span><p>The model produces hidden reasoning first, then the visible answer. The hidden part is billed as reasoning tokens.</p></div>
-                <div class="pair-cell"><span class="pair-label">WHAT THEY COST</span><p>Usually billed as output tokens, they add <span class="kw">latency</span> (waiting time), and on most providers they count against the output limit.</p></div>
-              </div>
+            <h2 class="subhead">Reasoning tokens</h2>
+            <div class="two-col">
+              <div class="mini-card box box--md"><span class="tag">WHAT THEY ARE</span><p>The model produces hidden reasoning first, then the visible answer. The hidden part is billed as reasoning tokens.</p></div>
+              <div class="mini-card box box--md"><span class="tag">WHAT THEY COST</span><p>Usually billed as output tokens, they add <span class="kw">latency</span> (waiting time), and on most providers they count against the output limit.</p></div>
             </div>
             <p>Some apps show a summary of the thinking and some show nothing. Whether a provider exposes that summary, reports the tokens separately or counts them in the limit differs between providers. The cost appears on the bill either way.</p>
             <h2>Raise it or drop it</h2>

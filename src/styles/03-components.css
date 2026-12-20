@@ -102,8 +102,8 @@ details { margin: var(--s6) 0; border: 1px solid var(--line); border-radius: var
 summary { padding: var(--s5) var(--s6); cursor: pointer; color: var(--ink); font-weight: var(--weight-bold); }
 summary::marker { color: var(--accent); }
 details[open] > summary { border-bottom: 1px solid var(--line); }
-details > p, details > .table-wrap { margin-inline: var(--s6); }
-details > p:last-child { margin-bottom: var(--s5); }
+details > p, details > .table-wrap, details > .two-col, details > .three-col, details > .callout, details > .steps, details > ul { margin-inline: var(--s6); }
+details > p:last-child, details > .callout:last-child, details > .two-col:last-child, details > .table-wrap:last-child { margin-bottom: var(--s5); }
 /* A diff: removed lines on the danger family, added lines on the good (select)
    family, each with a sign, the line, and an inlay hint that says what the
    line means. Hints take ink-3, the faintest step that clears 4.5:1 on both
@@ -177,16 +177,15 @@ details > p:last-child { margin-bottom: var(--s5); }
 /* Switch table on the settings slide: one box per switch, with the app route
    and the command line route side by side and the command strips underneath.
    The .switches container shares the .steps grid declared above. */
-/* The settings switch row and the static term-pair card share one geometry: a
-   heading over two labelled cells. The switch- prefix belongs to the settings
-   switcher that 13-switches.js renders; a term-pair card is pair-row. */
-.switch-row, .pair-row { display: grid; gap: var(--s2); padding: var(--s6) var(--s6); }
+/* The settings switch row: a heading over two labelled cells, rendered by
+   13-switches.js. A static term-pair card is a .two-col of .mini-card. */
+.switch-row { display: grid; gap: var(--s2); padding: var(--s6) var(--s6); }
 .switch-row h3 { margin: 0; font-size: var(--fs-lg); }
 .slide-content .switch-question { margin: 0; }
-.switch-cols, .pair-cols { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--s4); }
-.switch-cell, .pair-cell { display: grid; gap: var(--s2); align-content: start; }
-.switch-cell p, .pair-cell p { margin: 0; font-size: var(--fs-base); }
-.switch-cell-label, .pair-label { color: var(--marker-ink); font-size: var(--fs-xs); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-wide); text-shadow: var(--shadow-label); text-transform: uppercase; }
+.switch-cols { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--s4); }
+.switch-cell { display: grid; gap: var(--s2); align-content: start; }
+.switch-cell p { margin: 0; font-size: var(--fs-base); }
+.switch-cell-label { color: var(--marker-ink); font-size: var(--fs-xs); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-wide); text-shadow: var(--shadow-label); text-transform: uppercase; }
 /* Where settings live: a native disclosure at the end of each harness entry,
    closed by default so the switch table stays short. */
 /* A compact disclosure: the native details shell at list density, shared by
