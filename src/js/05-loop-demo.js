@@ -56,8 +56,11 @@
       description.textContent = descriptionText;
       button.append(labelText, description);
       button.addEventListener('click', () => {
-        const found = FRAMES.findIndex((frame) => frame.stage === i);
-        position = found === -1 ? 0 : found;
+        const turn = position >= 0 ? FRAMES[position].turn : 1;
+        const found = FRAMES.findIndex((frame) => frame.turn === turn && frame.stage === i);
+        const later = FRAMES.findIndex((frame, index) => index > position && frame.stage === i);
+        if (found !== -1) position = found;
+        else if (later !== -1) position = later;
         render();
       });
       stagesEl.append(button);

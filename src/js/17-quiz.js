@@ -1,7 +1,8 @@
 /* Profile quiz: five single-choice situation questions scored against the
-   profile registry (content/profiles.data.js). The top match and the close
-   ones are shown with their percentages, and choosing a profile sets the
-   active path through Deck.setPath and is kept across visits. */
+   profile registry (content/profiles.data.js). The disclosure starts collapsed
+   by default so the form does not dominate the slide. The top match and the
+   close ones are shown with their percentages, and choosing a profile sets
+   the active path through Deck.setPath and is kept across visits. */
 (() => {
   const registry = window.DECK_PROFILES;
   const mount = document.querySelector('[data-quiz-mount]');
@@ -164,19 +165,38 @@
     return [el('p', '', profile.sentence), el('p', 'caption', profile.description)];
   }
 
+  function maxScores() {
+    const ceiling = {};
+    profiles.forEach((profile) => { ceiling[profile.id] = 0; });
+    questions.forEach((question) => {
+      const best = {};
+      (question.answers || []).forEach((answer) => {
+        Object.keys(answer.weights || {}).forEach((id) => {
+          if (Object.prototype.hasOwnProperty.call(ceiling, id)) {
+            best[id] = Math.max(best[id] || 0, answer.weights[id]);
+          }
+        });
+      });
+      Object.keys(best).forEach((id) => { ceiling[id] += best[id]; });
+    });
+    return ceiling;
+  }
+
   function renderScored(scores) {
+    const ceiling = maxScores();
+    const pctOf = (id) => Math.round(100 * (scores[id] || 0) / Math.max(ceiling[id] || 0, 1));
     const ranked = profiles
       .map((profile, order) => ({ profile, order, score: scores[profile.id] || 0 }))
       .sort((a, b) => b.score - a.score || a.order - b.order);
     const top = ranked[0];
-    const best = top.score || 1;
+    const topPct = pctOf(top.profile.id);
     const others = ranked.slice(1)
-      .map((entry) => ({ profile: entry.profile, pct: Math.round(100 * entry.score / best) }))
-      .filter((entry) => entry.pct >= CLOSE_PCT)
+      .map((entry) => ({ profile: entry.profile, pct: pctOf(entry.profile.id) }))
+      .filter((entry) => entry.pct >= CLOSE_PCT && topPct - entry.pct <= 20)
       .slice(0, CLOSE_MAX);
 
     const verdict = el('p', 'lead');
-    verdict.append('You sound most like ', el('strong', '', top.profile.name), ` (${Math.round(100 * top.score / best)}%)`);
+    verdict.append('You sound most like ', el('strong', '', top.profile.name), ` (${topPct}% match)`);
     const nodes = [verdict, ...profileLines(top.profile)];
     if (others.length) {
       const also = el('p', 'caption');
@@ -250,7 +270,7 @@
   });
 
   mount.replaceChildren(details);
-  details.open = true;
+  details.open = false; /* stays collapsed until the reader opens it */
   showStep(0);
   const saved = stored();
   if (saved) renderStored(saved);

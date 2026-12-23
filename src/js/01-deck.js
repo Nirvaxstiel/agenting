@@ -128,7 +128,7 @@
     }
     allPaths().forEach((path) => {
       if (path.id === 'whole' || path.id === 'route') {
-        rows.push({ slide: path.name, kind: 'profile', snippet: path.sentence || '', pathId: path.id, profileId: null, current: path.id === activePath });
+        rows.push({ slide: path.name, kind: 'path', snippet: path.sentence || '', pathId: path.id, profileId: null, current: path.id === activePath });
         return;
       }
       const laneProfile = profileById(path.id);

@@ -45,7 +45,7 @@
 
 <article data-key="open-weights" data-tip="Open weights are a trained model published under stated terms, so the file can be downloaded and run. Open source AI also releases the training code and data information." data-rail="Open weights" data-note="Licenses and where the file comes from" class="slide" data-kicker="RUN LOCALLY · WHERE THE FILE COMES FROM" data-title="Open weights, and where the file comes from" data-subtitle="A downloadable file is not the same as open source, and the license on that exact file decides what you may do.">
             <p class="lead">A closed-weight model is reached through the vendor's app or API; the parameters are not released. An open-weight model publishes the trained {{ref:weights|parameters}} under stated terms. That is all "open weights" guarantees: the file is downloadable. It does not say you may modify, redistribute or use it commercially.</p>
-            <p>Stanford Law's guide asks five questions: visible, obtainable, gated, terms, and the Open Source Initiative's definition.</p>
+            <p>Stanford Law's guide asks five questions of a release: is the page publicly visible, are the files obtainable, is it gated, what terms are stated, and does it meet the Open Source Initiative's definition (Stanford Law School, <a href="https://ailearninghub.law.stanford.edu/open-models-hugging-face/what-open-means-here/">What &ldquo;Open&rdquo; Means Here</a>, observed October 2026). Each question has its own answer, so this slide takes them in turn: the definition below, the stated terms in the table, and the gate when you reach the download page.</p>
             <h2>Open weights vs. open source AI</h2>
             <p>The Open Source AI Definition (OSI, version 1.0) asks for three things: data information detailed enough to build an equivalent system, the complete training and inference code, and the parameters. Most open-weight releases publish parameters only, so they are open weights, not open source. That is a legitimate release, a different claim.</p>
             <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Element</th><th>Open weights</th><th>Open Source AI</th></tr></thead><tbody>
@@ -55,18 +55,18 @@
               <tr><td data-label="Element">Meets the OSI definition</td><td data-label="Open weights">not necessarily</td><td data-label="Open Source AI">by definition</td></tr>
             </tbody></table></div>
             <h2>The license belongs to the exact release</h2>
-            <p>Examples as of December 2026:</p>
+            <p>Examples as of December 2026. The license field answers the stated-terms question. The other four are checked on the model page and against the definition.</p>
             <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Model</th><th>Released</th><th>License</th><th>Terms worth reading</th></tr></thead><tbody>
               <tr><td data-label="Model">Qwen3</td><td data-label="Released">April 2025</td><td data-label="License">Apache 2.0</td><td data-label="Terms worth reading">No extra terms stated here.</td></tr>
               <tr><td data-label="Model">gpt-oss</td><td data-label="Released">August 2025</td><td data-label="License">Apache 2.0</td><td data-label="Terms worth reading">No extra terms stated here.</td></tr>
               <tr><td data-label="Model">DeepSeek-R1</td><td data-label="Released">January 2025</td><td data-label="License">MIT</td><td data-label="Terms worth reading">No extra terms stated here.</td></tr>
               <tr><td data-label="Model">Llama 4</td><td data-label="Released">April 2025</td><td data-label="License">Llama 4 Community License</td><td data-label="Terms worth reading">A 700 million monthly user threshold, a notice rule and an EU limit on multimodal models.</td></tr>
-              <tr><td data-label="Model">Gemma</td><td data-label="Released">Not stated in this guide</td><td data-label="License">Gemma Terms of Use</td><td data-label="Terms worth reading">A prohibited-use policy.</td></tr>
+              <tr><td data-label="Model">Gemma 3</td><td data-label="Released">March 2025</td><td data-label="License">Gemma Terms of Use</td><td data-label="Terms worth reading">A prohibited-use policy.</td></tr>
             </tbody></table></div>
             <p class="caption">Families change terms: DeepSeek V3 was custom, R1 was MIT. Read the license on the checkpoint you download.</p>
             <h2>Where the file comes from</h2>
             <p>Hugging Face (more than 3 million public models, August 2026), the Ollama library (about 283 model families on 19 December 2026, third-party), vendor releases from Meta, Qwen, DeepSeek, OpenAI and others, and mirrors such as ModelScope. Some pages are gated: you accept terms first. A download is a snapshot, and a {{ref:quantization|quantized copy}} is different numbers; each {{ref:modalities|modality}} is a separate file with its own terms.</p>
-            <p>The Chatbot Arena gap between top closed and top open narrowed from 8.04 percent (January 2024) to 1.70 percent (February 2025), Stanford AI Index. Preference is not your task; fit ({{ref:size|size}}), terms and your own examples decide. {{ref:run-local|Running a model locally}} starts with the model card.</p>
+            <p>Preference votes put the top open and top closed models closer than they once were: the Chatbot Arena gap narrowed from 8.04 percent (January 2024) to 1.70 percent (February 2025), Stanford AI Index. A preference score is still not your task, so fit ({{ref:size|size}}), terms and your own examples decide. {{ref:run-local|Running a model locally}} starts with the model card.</p>
           </article>
 
 <article data-key="matmul" data-tip="The tokenizer splits input text into tokens and maps each to a number, and matrix multiplication is the arithmetic inside each layer." data-rail="Matrix multiplication" data-note="The one operation, repeated" class="slide" data-kicker="RUN LOCALLY · THE OPERATION" data-title="Matrix multiplication, over and over" data-subtitle="Once loaded, a model is arithmetic: numbers in, weighted sums, then the same pattern across many layers.">
@@ -84,7 +84,7 @@
             </div>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">1</span><div><h2 class="subhead">Text becomes identifiers</h2><p>The {{ref:weights|tokenizer}} splits the input into pieces called tokens and replaces each piece with a number from its fixed vocabulary.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Identifiers become vectors</h3><p>Each identifier is mapped to a <span class="kw">vector</span> (a list of numbers, one per token), so a sentence becomes a set of vectors.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Identifiers become vectors</h3><p>Each identifier is mapped to a <span class="kw">vector</span>, a list of numbers for that token, so a sentence becomes a set of vectors.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">3</span><div><h3>Vectors meet weight matrices</h3><p>Each vector is multiplied by matrices of weights, the results are added, and a fixed function squashes the result.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">4</span><div><h3>Repeat through the layers</h3><p>The output of one layer is the input of the next. The model’s depth is this repetition. One component inside a layer, called <span class="kw">attention</span>, lets each position in the input use information from the other positions.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">5</span><div><h3>Score the next token</h3><p>The final layer produces one score for every token in the vocabulary. A selection rule turns those scores into the next token.</p></div></div>
@@ -173,7 +173,7 @@
           </article>
 
 <article data-key="hardware" data-tip="Hardware here is memory capacity and bandwidth: capacity decides whether a model fits, and bandwidth decides how fast each token is produced." data-rail="Machines and speed" data-note="Capacity and bandwidth" class="slide" data-kicker="RUN LOCALLY · HARDWARE" data-title="Which machine holds which model, and how fast" data-subtitle="Memory capacity decides whether the model runs. Memory bandwidth decides how many tokens a second you get.">
-            <p class="lead">{{ref:size|Size}} separates RAM, VRAM and unified memory. Capacity answers "does it fit"; bandwidth answers "how fast". Each token reads the active weights once, so the ceiling is roughly bandwidth over bytes per token. Real runtimes reach roughly 45 to 80 percent of that ceiling (MLX, October 2026).</p>
+            <p class="lead">{{ref:size|Memory}} answers two questions with two numbers: capacity says whether the model fits, and bandwidth says how fast each token arrives. Each token reads the active weights once, so the ceiling is roughly bandwidth over bytes per token. Real runtimes reach roughly 45 to 80 percent of that ceiling (MLX, October 2026).</p>
             <h2>Four machines</h2>
             <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Machine</th><th>Capacity</th><th>Bandwidth</th><th>Note</th></tr></thead><tbody>
               <tr><td data-label="Machine">RTX 5090 (2025), dedicated</td><td data-label="Capacity">32 GB GDDR7</td><td data-label="Bandwidth">1,792 GB/s</td><td data-label="Note">575 W, and a 70B does not fit</td></tr>
@@ -181,7 +181,7 @@
               <tr><td data-label="Machine">Ryzen AI Max+ 395 (2025), unified</td><td data-label="Capacity">up to 128 GB</td><td data-label="Bandwidth">256 GB/s</td><td data-label="Note">96 GB assignable to GPU</td></tr>
               <tr><td data-label="Machine">GB10 in DGX Spark (October 2025), unified</td><td data-label="Capacity">128 GB</td><td data-label="Bandwidth">273 GB/s</td><td data-label="Note">$3,999, with NVIDIA claiming 200B at 4-bit</td></tr>
             </tbody></table></div>
-            <p>Unified memory is larger and slower; it holds a 70B a 32 GB card cannot.</p>
+            <p>Unified memory trades bandwidth for capacity, so those machines hold a 70B that a 32 GB card cannot.</p>
             <h2>What fits, and how fast</h2>
             <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Model</th><th>4-bit download (Ollama, 19 December 2026)</th><th>Holds it</th><th>Speed at 16k (tok/s)</th></tr></thead><tbody>
               <tr><td data-label="Model">8B (qwen3:8b)</td><td data-label="4-bit download (Ollama, 19 December 2026)">5.2 GB</td><td data-label="Holds it">8 GB GPU, 16 GB laptop</td><td data-label="Speed at 16k (tok/s)">fast: 145 tok/s (RTX 5090)</td></tr>
@@ -197,7 +197,7 @@
 
 <article data-key="modalities" data-tip="A modality is the kind of data a model handles: text, image, or both. A text model emits tokens, and an image model removes noise in denoising steps." data-rail="Language vs image models" data-note="Different builds, different failures" class="slide" data-kicker="RUN LOCALLY · MODALITIES" data-title="Language models and image models are not built the same way" data-subtitle="One predicts the next token, the other produces pixels in a different way, and each is good at a different job and fails differently.">
             <p class="lead">A language {{ref:model|model}} produces {{ref:generation|tokens}} from a vocabulary of text. Most image models today produce pixels by starting from noise and removing it step by step. That is one approach, {{ref:generation|diffusion}}, and it is the common one. Other architectures exist. They are trained for different targets, structured differently, and fail in different ways.</p>
-            <p>A multimodal chat model is a third thing: it accepts an image as input and still answers in text. It does not generate pictures. A dedicated image model generates images and does not hold a conversation. The rest of this slide is about the dedicated kind.</p>
+            <p>A multimodal chat model answers in text, and many also accept an image as input. Some models can produce images or audio too, either natively or by calling a separate model. A dedicated image model generates images and does not hold a conversation. The rest of this slide is about the dedicated kind.</p>
             <p>Running either one {{ref:run-local|locally}} means a separate file to download, a separate memory cost and a separate license.</p>
             <div class="two-col">
               <div class="mini-card box box--md"><span class="tag">LANGUAGE MODEL</span><h2 class="subhead">Predicts the next token</h2><p>Input: text. Output: a score for every token in a vocabulary, then one chosen token at a time. Failure mode: fluent, well-formed text that is wrong, out of date, or internally inconsistent.</p></div>
@@ -218,7 +218,7 @@
             </div>
             <h2>What each cannot do</h2>
             <p>A language model cannot draw. It produces tokens, so the closest it gets is text that describes a picture or code that would draw one, which something else must run. An image model cannot hold a conversation: it produces an image per request and has no mechanism for turn-taking, follow-up questions, or remembering a discussion.</p>
-            <p>A product that appears to do both is usually several models behind one interface. The {{ref:harness|harness}} decides which model receives which part of the request, and the reply may be assembled from more than one output.</p>
+            <p>A product that appears to do both often uses several models behind one interface. The {{ref:harness|harness}} decides which model receives which part of the request, and the reply may be assembled from more than one output.</p>
             <div class="diagram">
               <div class="diagram-row">
                 <div class="diagram-box"><strong>Your request</strong><span>text prompt</span></div>
@@ -241,7 +241,6 @@
 
 <article data-key="generation" data-tip="Generation is producing the output: a text model emits one token at a time, and an image model removes noise in denoising steps. Each unit is billed differently." data-rail="Tokens vs diffusion" data-note="Two ways to generate" class="slide" data-kicker="RUN LOCALLY · GENERATION" data-title="One token at a time, or a whole image at once" data-subtitle="Text arrives piece by piece while an image is assembled over steps, and the two costs are counted in different units.">
             <p class="lead">When you run a text model {{ref:run-local|locally}}, the unit you watch is the <span class="kw">token</span>: time and memory per token. Text streams out a token at a time, and each token is conditioned on everything before it. An image {{ref:model|model}} works in a different unit, the {{ref:modalities|denoising step}}.</p>
-            <p>An image has no final form until its denoising steps are nearly finished. A preview of the intermediate result is not the output.</p>
             <h2>Text generation, one token at a time</h2>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">1</span><div><h3>The prompt is processed</h3><p>The whole prompt is read in one pass, building the state the model will use for every following token.</p></div></div>
@@ -251,7 +250,7 @@
             </div>
             <p>The first token can arrive quickly because only the prompt has to be processed. The rest arrive at a steady rate, so a longer answer takes longer in direct proportion to its length. <span class="kw">Streaming</span> makes the wait feel shorter because you read as it goes, but the total time still grows with the number of tokens. Feeding the growing answer back in is also why {{ref:context-grows|context length}} costs something: there is more state to carry with each token.</p>
             <h2>Diffusion image generation</h2>
-            <p>An image {{ref:modalities|model}} works in steps, not tokens: each step is a refinement pass over the whole image, so the cost is counted in steps and resolution rather than output length. {{ref:modalities|How denoising works}} is on the image model slide.</p>
+            <p>An image {{ref:modalities|model}} works in steps, not tokens, so the cost is counted in steps and resolution rather than output length. {{ref:modalities|How denoising works}} is on the image model slide. The two units compare like this:</p>
             <div class="table-wrap table-wrap--stack"><table><thead><tr><th></th><th>Text: tokens</th><th>Image: steps</th></tr></thead><tbody>
               <tr><td data-label="Point">What one unit produces</td><td data-label="Text: tokens">One token appended to the answer</td><td data-label="Image: steps">One refinement pass over the whole image</td></tr>
               <tr><td data-label="Point">What determines the cost</td><td data-label="Text: tokens">Output length and context carried</td><td data-label="Image: steps">Number of steps and image resolution</td></tr>

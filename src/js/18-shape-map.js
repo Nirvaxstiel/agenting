@@ -15,13 +15,19 @@
     elements.forEach((element) => {
       element.querySelectorAll('[data-node]').forEach((node) => nodes.push(node));
     });
-    const shade = (name, on) => {
-      nodes.forEach((node) => node.classList.toggle('is-linked', on && node.dataset.node === name));
+    let pinned = '';
+    const shade = (name) => {
+      const active = name || pinned;
+      nodes.forEach((node) => node.classList.toggle('is-linked', !!active && node.dataset.node === active));
     };
     nodes.forEach((node) => {
       const name = node.dataset.node;
-      node.addEventListener('mouseenter', () => shade(name, true));
-      node.addEventListener('mouseleave', () => shade(name, false));
+      node.addEventListener('mouseenter', () => shade(name));
+      node.addEventListener('mouseleave', () => shade(''));
+      node.addEventListener('click', () => {
+        pinned = pinned === name ? '' : name;
+        shade('');
+      });
     });
   });
 })();

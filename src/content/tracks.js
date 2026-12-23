@@ -112,7 +112,6 @@ window.DECK_TRACKS = {
       "{{num:instructions-to-software}}": 8,
       "{{num:context-grows}}": 8,
       "{{num:version-control}}": 4,
-      "{{num:version-control-storage}}": 8,
       "{{num:worktrees}}": 8,
       "{{num:combined-demo}}": 8,
       "{{num:whole-program}}": 0,

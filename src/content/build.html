@@ -1,6 +1,6 @@
 <article data-key="bare-bones" data-tip="A bare-bones agent-harness is a loop that asks a model what to do next and the state it keeps between turns. Written down, that pair can pause, resume, and stop." data-rail="The bare bones" data-note="What an agent is, with nothing added" class="slide" data-kicker="BUILD · THE BARE BONES" data-title="This is all an agent is" data-subtitle="A loop, the state it carries, and the layers every product adds around it.">
   <p class="lead">Strip an agent-harness to its bare bones and two things remain: a loop that asks a {{ref:model|model}} what to do next, and the state it keeps between turns. That is the whole of it. Every product in this market starts from something this small.</p>
-  <div class="code" data-lang="python"><div class="window-head"><span>A working agent-harness</span><span>Python</span></div><pre class="code-text">STATE = {"messages": MESSAGES, "step": 0}
+  <div class="code" data-lang="python"><div class="window-head"><span>A minimal agent-harness</span><span>Python</span></div><pre class="code-text">STATE = {"messages": MESSAGES, "step": 0}
 
 while STATE["step"] < 10:                          # a limit, so it can stop
     reply = ask_model(STATE["messages"])           # 1. ask the model
@@ -484,31 +484,31 @@ else:
 
 <article data-key="folder-loop" data-tip="The folder loop is the whole folder example mapped onto the loop: each phase is a function, with the extra check it needs." data-rail="Back to the folder" data-note="The running example mapped to functions" class="slide" data-kicker="BUILD · BACK TO THE FOLDER" data-title="The same loop, with the folder's {{word:files}} files" data-subtitle="Each step in the running example is one function in your loop, plus the small addition it still needs.">
   <p class="lead">The first half of the guide described an AI app that {{ref:inspect|inspects}} a folder, {{ref:classify|classifies}} the files, {{ref:plan|plans}}, asks for {{ref:review|review}}, then acts and verifies.</p>
-  <div class="diagram">
+  <div class="diagram" data-edges="inspect>classify,classify>plan,plan>review,review>act,act>verify,verify>inspect" data-edge-labels="verify>inspect:next pass">
     <div class="diagram-row">
-      <div class="diagram-box emphasis"><strong>Inspect</strong><span>list_folder</span></div>
-      <span class="arrow">→</span>
-      <div class="diagram-box"><strong>Classify</strong><span>the model's labels</span></div>
-      <span class="arrow">→</span>
-      <div class="diagram-box"><strong>Plan</strong><span>a list of actions</span></div>
+      <div class="diagram-box emphasis" data-node="inspect"><strong>Inspect</strong><span>read the folder</span></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="diagram-box" data-node="classify"><strong>Classify</strong><span>label each file</span></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="diagram-box" data-node="plan"><strong>Plan</strong><span>a list to review</span></div>
     </div>
-    <div class="diagram-return"><span class="arrow">↓</span><span>the plan you review</span></div>
+    <div class="diagram-row diagram-link"><span class="arrow" aria-hidden="true">↓</span></div>
     <div class="diagram-row">
-      <div class="diagram-box"><strong>Review</strong><span>a human answers</span></div>
-      <span class="arrow">→</span>
-      <div class="diagram-box emphasis"><strong>Act</strong><span>move_file, with checks</span></div>
-      <span class="arrow">→</span>
-      <div class="diagram-box emphasis"><strong>Verify</strong><span>list_folder again</span></div>
+      <div class="diagram-box" data-node="review"><strong>Review</strong><span>a person reads the plan</span></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="diagram-box emphasis" data-node="act"><strong>Act</strong><span>apply the list</span></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="diagram-box emphasis" data-node="verify"><strong>Verify</strong><span>read the folder again</span></div>
     </div>
-    <div class="diagram-return"><span class="arrow">↩</span><span>The {{ref:loop|loop}} from {{ref:loop|the finished loop slide}} covers <b>Inspect, Act and Verify</b>. <b>Classify, Plan and Review</b> are small additions you make around it.</span></div>
+    <div class="diagram-return"><span class="arrow" aria-hidden="true">↩</span><span><b>Verify</b> closes the loop: the next pass starts at <b>Inspect</b>. The {{ref:loop|loop}} from {{ref:loop|the finished loop slide}} covers <b>Inspect, Act and Verify</b>. <b>Classify, Plan and Review</b> are small additions you make around it.</span></div>
   </div>
   <div class="three-col">
-    <div class="mini-card box box--md"><span class="tag">INSPECT</span><h2 class="subhead">list_folder, a tool</h2><p>Returns the names in the folder. In the walkthrough it is a two-file mock, and a real one lists the folder's {{word:files}} files.</p><p>Reads {{ref:inspect|metadata}} first: cheap, and nothing leaves the machine.</p></div>
-    <div class="mini-card box box--md"><span class="tag">CLASSIFY</span><h3>The model's reply</h3><p>Constrained to a small set of labels, so it can be confidently wrong. Keep a <code class="inline-code">review</code> label instead of forcing a guess.</p></div>
-    <div class="mini-card box box--md"><span class="tag">PLAN</span><h3>A list of actions</h3><p>A reply containing a list of actions. Validate the whole list before running any of it.</p></div>
-    <div class="mini-card box box--md"><span class="tag">REVIEW</span><h3>A human at the keyboard</h3><p>Print the plan, then read one line from the keyboard. This is the call you would add: a function call, not a prompt, because the answer comes from the person at the keyboard, not from the model.</p></div>
-    <div class="mini-card box box--md"><span class="tag">ACT</span><h3>move_file, with checks</h3><p>With the checks from {{ref:mock-tool|the mock tool slide}}: name listed, inside the base folder, destination free. Refuse an unlisted name or a path outside the folder. Refuse to overwrite. Never delete.</p></div>
-    <div class="mini-card box box--md"><span class="tag">VERIFY</span><h3>list_folder, again</h3><p>Call <code class="inline-code">list_folder</code> again afterwards. Do not accept the model's claim that it worked.</p></div>
+    <div class="mini-card box box--md"><span class="tag">INSPECT</span><h2 class="subhead">list_folder, a tool</h2><p>Returns the names in the folder, which become the input to the first model call. In the walkthrough it is a two-file mock, and a real one lists the folder's {{word:files}} files.</p><p>Reads {{ref:inspect|metadata}} first: the read itself is local and cheap, and the names it returns enter the message list for the next call.</p></div>
+    <div class="mini-card box box--md"><span class="tag">CLASSIFY</span><h3>The model's reply</h3><p>A model call returns the labels, constrained to a small set, so it can be confidently wrong. Check: keep a <code class="inline-code">review</code> label instead of forcing a guess.</p></div>
+    <div class="mini-card box box--md"><span class="tag">PLAN</span><h3>A list of actions</h3><p>A model call returns a list of actions. Check: validate the whole list before running any of it.</p></div>
+    <div class="mini-card box box--md"><span class="tag">REVIEW</span><h3>input(), a human at the keyboard</h3><p>Print the plan, then read one line from the keyboard with <code class="inline-code">input()</code>. This is the call you would add: a function call, not a prompt, because the answer comes from the person at the keyboard, not from the model.</p></div>
+    <div class="mini-card box box--md"><span class="tag">ACT</span><h3>move_file, with checks</h3><p>Runs one move per action. With the checks from {{ref:mock-tool|the mock tool slide}}: name listed, inside the base folder, destination free. Refuse an unlisted name or a path outside the folder. Refuse to overwrite. Never delete.</p></div>
+    <div class="mini-card box box--md"><span class="tag">VERIFY</span><h3>list_folder, again</h3><p>Call <code class="inline-code">list_folder</code> again afterwards and compare the result with the plan. Do not accept the model's claim that it worked.</p></div>
   </div>
   <p>These two calls are not in the loop on {{ref:whole-program|the whole program slide}} yet:</p>
   <div class="code" data-lang="python">
@@ -558,7 +558,7 @@ invoice_042.pdf</pre></div>
 </article>
 
 <article data-key="services" data-tip="A connector is a tool whose network request carries a credential from the environment, not from the prompt. The model asks for the service, and the connector proves who is asking." data-rail="External capabilities" data-note="Connectors and credentials" class="slide" data-kicker="BUILD · CONNECTING TO SERVICES" data-title="External capabilities: the same call, with credentials" data-subtitle="Connectors, integrations and MCP servers: the names vary. A tool call goes out with credentials attached, and a result comes back.">
-  <p class="lead">The {{ref:tools|tools}} you write yourself stop at what you can write. When a service has something you need, such as your mail, your calendar or a document store, someone exposes a tool for it, and your {{ref:loop|loop}} calls that instead. Products use connector, integration and MCP server loosely; in this guide a connector is the tool your loop calls, usually over the MCP (Model Context Protocol) protocol, and the process on the other side is its tool server, called an MCP server.</p>
+  <p class="lead">The {{ref:tools|tools}} you write yourself stop at what you can write. When a service has something you need, such as your mail, your calendar or a document store, someone exposes a tool for it, and your {{ref:loop|loop}} calls that instead. Products use connector, integration and MCP server loosely; in this guide a connector is the tool your loop calls, usually over the MCP (Model Context Protocol) protocol, and the thing on the other side is its tool server, called an MCP server. That server is either a local program you run or a hosted endpoint you authorize.</p>
   <div class="diagram">
     <div class="diagram-row"><div class="diagram-box"><strong>Your loop</strong><span>tool name + arguments</span></div><span class="arrow">→</span><div class="diagram-box emphasis"><strong>Connector</strong><span>holds the credentials</span></div><span class="arrow">→</span><div class="diagram-box"><strong>External service</strong><span>does the work</span></div></div>
     <div class="diagram-return"><span class="arrow">↩</span><span><b>Result</b> returns to your program, which appends it to the messages and asks again</span></div>
@@ -663,7 +663,7 @@ invoice_042.pdf</pre></div>
 
 <article data-key="protocol" data-tip="MCP is one published standard for describing tools: an agent-harness can then use many outside tool servers without new code for each." data-rail="Why a protocol exists" data-note="A published tool for a system you do not reach" class="slide" data-kicker="BUILD · WHY MCP EXISTS" data-title="Why a protocol exists at all" data-subtitle="A published tool speaks to a system you do not reach directly. MCP is the contract, and the tool server is the process that offers the tool.">
   <p class="lead">You could write a {{ref:tools|tool}} for your {{ref:services|cloud storage}}. You would first have to learn its authentication, its endpoints, its pagination (fetching results a page at a time), its error codes and its rate limits, and then keep it working when any of that changes. Someone who has already done that can publish the tool instead.</p>
-  <p>A tool server, also called an MCP server, is the connector's process: a small program that offers tools.</p>
+  <p>A tool server, also called an MCP server, offers tools. A local server is a small program you run on your machine; a remote server is a hosted endpoint you authorize, often with OAuth, so the vendor holds the credential.</p>
   <div class="diagram">
     <div class="diagram-row solo"><div class="diagram-box emphasis"><strong>{{ref:harness|Your agent-harness}}</strong><span>one loop, one tool list</span></div></div>
     <div class="diagram-row diagram-fan"><span class="arrow" aria-hidden="true">↙</span><span class="arrow" aria-hidden="true">↘</span></div>
@@ -683,7 +683,7 @@ invoice_042.pdf</pre></div>
     <div class="mini-card box box--md"><span class="tag">WHAT THE PROTOCOL STANDARDIZES</span><h3>The boring, useful parts</h3><p>How a tool is described. How a call is made. How errors come back. How a client discovers what a server offers.</p></div>
     <div class="mini-card box box--md"><span class="tag">WHAT IT CANNOT STANDARDIZE</span><h3>The parts you still judge</h3><p>Whether the service is honest, whether the tool is safe, whether your data is handled well, and whether the scope it asks for is the scope it needs.</p></div>
   </div>
-  <div class="callout warning"><p><b>Installing a tool server is installing software that can reach your accounts.</b> Read what scopes it asks for. A connector you have not read is a credential you handed to a stranger, and the protocol does not vouch for the implementer.</p></div>
+  <div class="callout warning"><p><b>A local tool server is software that can reach your accounts; a remote one is a host you authorize.</b> Read what scopes it asks for. A connector you have not read is a credential you handed to a stranger, and the protocol does not vouch for the implementer.</p></div>
   <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Point</th><th>Your own tool</th><th>A published tool</th></tr></thead><tbody>
     <tr><td data-label="Point">Who writes it</td><td data-label="Your own tool">You</td><td data-label="A published tool">Someone else</td></tr>
     <tr><td data-label="Point">Who maintains it</td><td data-label="Your own tool">You, when the API changes</td><td data-label="A published tool">The publisher, for as long as they keep it up</td></tr>
@@ -737,8 +737,9 @@ invoice_042.pdf</pre></div>
   <div class="callout good"><p><b>Everything in the list goes to the model provider on every call.</b> That includes project files, loaded skills, retrieved memory notes and tool results, so those leave your machine with the request, not only the question you typed. {{ref:data-edges|What leaves your machine}} lists the boundaries.</p></div>
 </article>
 
-<article data-key="context-grows" data-tip="Context length is the size of the message list. Every turn appends the model's reply and the tool result, so each request carries the whole history again." data-rail="The context keeps growing" data-note="Every turn sends the whole list again" class="slide" data-kicker="BUILD · THE GROWING LIST" data-title="The context keeps growing" data-subtitle="Every turn sends the whole list again, so each request is longer than the last.">
+<article data-key="context-grows" data-tip="Context length is the token count of the whole request: system prompt, tool descriptions, messages and tool results. Every turn appends the model's reply and the tool result, so each request carries the whole history again." data-rail="The context keeps growing" data-note="Every turn sends the whole list again" class="slide" data-kicker="BUILD · THE GROWING LIST" data-title="The context keeps growing" data-subtitle="Every turn sends the whole list again, so each request is longer than the last.">
   <p class="lead">The {{ref:loop|loop}} from {{ref:loop|the finished loop slide}} adds to the list on every turn: the {{ref:model|model}}'s reply, then the {{ref:tool-result|tool result}}. Nothing is removed. The next call carries the whole history with it.</p>
+  <p>What counts is tokens, not messages: the instructions, tool descriptions, every message and every tool result all occupy the window. One long tool result can outweigh many short turns.</p>
   <div class="code" data-lang="python">
     <div class="code-line"><span class="code-text">for turn in range(10):</span><span class="code-note">The loop from {{ref:loop|the finished loop slide}}, with one print added.</span></div>
     <div class="code-line"><span class="code-text">    print(turn, len(MESSAGES), &quot;messages&quot;)</span><span class="code-note">Count what is about to be sent.</span></div>
@@ -779,7 +780,7 @@ turn 4   9 messages   the reply says done; the loop stops</pre></div>
     <div class="mini-card box box--md"><span class="tag">PREDICTABLE?</span><h3>Conditions, not judgement</h3><p>If the steps can be written as conditions, a script can hold them. If each case needs judgement, the {{ref:model|model}} keeps that part.</p></div>
     <div class="mini-card box box--md"><span class="tag">RELIABLE?</span><h3>Same input, same result</h3><p>Fixed rules, no drift between runs. That is the reason to move work into code.</p></div>
   </div>
-  <p>Three questions decide every file. Drawn as a {{ref:plan|DAG}}, the rule has one start and three ends. Writing the branches down is also how a rule corrects itself: a contradiction or a missing case shows up while you are still describing it, before anything runs.</p>
+  <p>The rule reads as a decision tree: one start, four ends, and a guard on the one branch that moves a file. Writing the branches down is also how a rule corrects itself: a contradiction or a missing case shows up while you are still describing it, before anything runs.</p>
   <div class="two-col">
   <div class="diagram" data-link="shape" data-edges="start>date,start>scan,start>other,date>guard,guard>exists,guard>free" data-edge-labels="date>guard:one more check">
     <div class="window-head"><span>The folder rule</span><span>drawn, for you</span></div>
@@ -795,25 +796,25 @@ turn 4   9 messages   the reply says done; the loop stops</pre></div>
     <div class="diagram-row diagram-fan"><span class="arrow" aria-hidden="true">↓</span></div>
     <div class="branch-grid">
       <div class="branch" data-node="exists"><strong>Yes</strong><span>stop and report the collision</span></div>
-      <div class="branch" data-node="free"><strong>No</strong><span>done</span></div>
+      <div class="branch" data-node="free"><strong>No</strong><span>rename it and move it, done</span></div>
     </div>
   </div>
   <div class="code" role="list" data-link="shape" aria-label="The folder rule, written as conditions"><div class="window-head"><span>The folder rule</span><span>written, for the agent</span></div>
     <div class="code-line" role="listitem" data-node="start"><span class="code-text">sort one file:</span></div>
     <div class="code-line" role="listitem" data-node="date"><span class="code-text">  name carries a date?</span></div>
-    <div class="code-line" role="listitem" data-node="date"><span class="code-text">    yes -&gt; rename it, move it to dated/</span></div>
+    <div class="code-line" role="listitem" data-node="guard"><span class="code-text">    yes -&gt; target already exists?</span></div>
+    <div class="code-line" role="listitem" data-node="exists"><span class="code-text">             yes -&gt; stop, report the collision</span></div>
+    <div class="code-line" role="listitem" data-node="free"><span class="code-text">             no  -&gt; rename it, move it to dated/</span></div>
     <div class="code-line" role="listitem" data-node="scan"><span class="code-text">    no  -&gt; is it a scan?</span></div>
     <div class="code-line" role="listitem" data-node="scan"><span class="code-text">             yes -&gt; leave it alone</span></div>
     <div class="code-line" role="listitem" data-node="other"><span class="code-text">             no  -&gt; uncertain, report it</span></div>
-    <div class="code-line" role="listitem" data-node="guard"><span class="code-text">  target already exists?</span></div>
-    <div class="code-line" role="listitem" data-node="exists"><span class="code-text">    yes -&gt; stop, report the collision</span></div>
-    <div class="code-line" role="listitem" data-node="free"><span class="code-text">    no  -&gt; done</span></div>
   </div>
   </div>
+  <p class="caption">Point at a box or a line to highlight its match on the other side.</p>
   <h2>Who is responsible for what</h2>
   <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Part</th><th>Responsibility</th></tr></thead><tbody>
     <tr><td data-label="Part">Model</td><td data-label="Responsibility">Interprets ambiguous requests.</td></tr>
-    <tr><td data-label="Part">Agent-harness</td><td data-label="Responsibility">Recognizes when a procedure applies, and checks permissions and execution. The harness binds the model to reality, and the behavior that makes possible is what an agent is.</td></tr>
+    <tr><td data-label="Part">Agent-harness</td><td data-label="Responsibility">Recognizes when a procedure applies, and checks permissions and execution. The harness binds the model to reality; the system carrying out the task is what people call an agent.</td></tr>
     <tr><td data-label="Part">Skill</td><td data-label="Responsibility">Explains how and when to use a procedure.</td></tr>
     <tr><td data-label="Part">Script</td><td data-label="Responsibility">Performs deterministic operations.</td></tr>
     <tr><td data-label="Part">Tool</td><td data-label="Responsibility">Accesses external capabilities.</td></tr>
@@ -833,7 +834,7 @@ turn 4   9 messages   the reply says done; the loop stops</pre></div>
     <tr><td data-label="Term">Merge</td><td data-label="What it is">Combining two lines into one</td><td data-label="Why it matters">Finished work joins the shared line</td></tr>
   </tbody></table></div>
   <h2>Why a diff is meaningful</h2>
-  <p>A <span class="kw">diff</span> compares two versions and shows lines that were added and removed. For text that is the whole substance of the change, so a person can review it. A {{ref:version-control-storage|binary file}} (an image, a spreadsheet, a compiled program) generally offers no meaningful diff or merge: version control stores the new bytes and cannot say what changed inside.</p>
+  <p>A <span class="kw">diff</span> compares two versions and shows lines that were added and removed. For text that is the whole substance of the change, so a person can review it. A <span class="kw">binary file</span> (an image, a spreadsheet, a compiled program) generally offers no meaningful diff or merge: version control stores the new bytes and cannot say what changed inside.</p>
   <div class="code" data-lang="diff"><div class="window-head"><span>The same line, changed</span><span>diff</span></div>
     <div class="code-line diff-del"><span class="code-text">- move invoice_042.pdf Invoices/</span><span class="code-note">The old line.</span></div>
     <div class="code-line diff-add"><span class="code-text">+ move invoice_042.pdf Invoices/2024/</span><span class="code-note">The new line. A reviewer sees what changed.</span></div>
@@ -859,21 +860,7 @@ turn 4   9 messages   the reply says done; the loop stops</pre></div>
   </div>
   <div class="callout warning"><p><b>An agent-harness makes many changes quickly.</b> Commit a checkpoint before it starts, not after. The work becomes a diff you can review, a change you can attribute to one run, and a state you can revert to when the result is wrong.</p><p>Observable, attributable, reversible: set this up before the first agent, not later. If you never let the agent write without approval, a commit is optional. If you do, it is the only undo that covers a whole run.</p></div>
   <div class="callout warning"><p><b>Keep secrets out of the repository.</b> Version control records every file you commit, including a key pasted into one or an <code class="inline-code">.env</code> file that holds one. Put those files in <code class="inline-code">.gitignore</code>, a list of files Git should not track, before the first commit, and read keys from environment variables as {{ref:call|the call slide}} shows. If a key is ever committed, deleting the file is not enough: it stays in history, so revoke the key and replace it.</p></div>
-</article>
-
-<article data-key="version-control-storage" data-tip="A binary file is one Git cannot review as text, such as an image or a compiled program. Git LFS keeps a small pointer file in history and stores the large bytes separately." data-rail="Large files and LFS" data-note="Optional: large files in Git" class="slide" data-kicker="BUILD · LARGE FILES AND LFS" data-title="Large binary files: pointers instead of copies" data-subtitle="Git LFS keeps pointer files in the repository and the bytes in separate storage. It moves large files efficiently. It does not make them mergeable.">
-  <p class="caption">Optional. Skip this slide unless you store large files in a repository.</p>
-  <p class="lead">A {{ref:version-control|commit}} saves a snapshot of every changed file. When a large <span class="kw">binary file</span> changes, that means a whole new copy inside the history, and the repository grows with every version. {{ref:version-control|Git}} was designed for text, where a change is a few lines, not a 200 MB media file.</p>
-  <h2>How LFS changes where the bytes live</h2>
-  <p><span class="kw">Git LFS</span> (Large File Storage) is an extension for Git. Selected files are replaced in the repository by a small <span class="kw">pointer file</span>: a few lines of text naming the content and its size. The real content is stored outside the repository, in separate storage, and fetched when you check the files out. History then holds pointers, which are cheap to store, clone and compare.</p>
-  <div class="table-wrap table-wrap--stack"><table><thead><tr><th>What LFS gives you</th><th>What it does not give you</th></tr></thead><tbody>
-    <tr><td data-label="What LFS gives you">A smaller repository and a faster clone</td><td data-label="What it does not give you">A diff or a merge for binary content</td></tr>
-    <tr><td data-label="What LFS gives you">Large files tracked without bloating history</td><td data-label="What it does not give you">Storage for those bytes: they live in external storage, with its own quota and cost</td></tr>
-    <tr><td data-label="What LFS gives you">On-demand download of content</td><td data-label="What it does not give you">A guarantee that every hosting service or tool supports the extension</td></tr>
-  </tbody></table></div>
-  <div class="callout warning"><p><b>LFS moves bytes. It does not solve merging.</b> Two people editing the same image or document still cannot merge their versions automatically: one copy wins, or the team coordinates who edits first. If {{ref:review|review}} needs to see the change inside a binary, or the workflow needs parallel edits to one file, a different tool or a separate asset store fits better.</p></div>
-  <h2>When LFS is not enough</h2>
-  <p>Adopt it before large files enter history, because converting later rewrites history. If the files are generated build outputs, keep them out of the repository entirely. If they must be edited side by side, the answer is a system built for that kind of file, not version control. LFS solves size. It does not change what a binary is.</p>
+  <div class="callout warning"><p><b>Large binary files grow history with every version.</b> Each commit saves a new copy of every changed file, so an image, a spreadsheet or a compiled program adds its whole size again at every change. <span class="kw">Git LFS</span> (Large File Storage) replaces selected files in the repository with a small <span class="kw">pointer file</span> and keeps the bytes in separate storage, which makes history cheaper to store and clone. It does not make binaries diffable or mergeable: two people editing the same image still cannot merge their versions automatically. Keep generated build outputs out of the repository, and set up tracking before large files enter history, because converting later rewrites it.</p></div>
 </article>
 
 <article data-key="worktrees" data-tip="A worktree is a separate folder checked out from the same repository on its own branch, so two workers do not collide. A branch alone does not separate them, because both workers share one folder." data-rail="Worktrees" data-note="One repository, parallel work" class="slide" data-kicker="BUILD · WORKTREES" data-title="Worktrees: one repository, several working folders" data-subtitle="A worktree is a second working directory on the same repository, so independent work gets its own environment.">

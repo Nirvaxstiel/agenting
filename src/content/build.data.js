@@ -616,42 +616,6 @@ Object.assign(window.DECK_SLIDES, {
    ]
   ]
  },
- "{{num:version-control-storage}}": {
-  "state": [
-   [
-    "Current step",
-    "LARGE FILES AND LFS"
-   ],
-   [
-    "What Git stores well",
-    "Text, line by line"
-   ],
-   [
-    "What LFS stores in the repository",
-    "Pointer files"
-   ],
-   [
-    "Where the content goes",
-    "Separate storage"
-   ],
-   [
-    "What LFS does not fix",
-    "Diff and merge of binaries"
-   ]
-  ],
-  "roadblocks": [
-   [
-    "A checkout leaves a small text file where the image should be",
-    "The pointer file was committed but its content was never fetched from external storage.",
-    "Check that LFS is installed and the file pattern is tracked, then fetch the content."
-   ],
-   [
-    "The repository still grows with every version of a large file",
-    "The file was committed before LFS tracking was set up.",
-    "Set up tracking before large files enter history; converting existing history rewrites it."
-   ]
-  ]
- },
  "{{num:worktrees}}": {
   "state": [
    [

@@ -1,4 +1,13 @@
 <article data-key="intro" data-tip="The agent-harness is the loop and plumbing that turn a query into a pursuit. The harness binds the model to reality, and the pursuit that makes possible is what an agent is. An AI app is the packaging you open to reach it." data-rail="Your AI subscription can do more" data-note="The problem we're solving" class="slide active" data-kicker="UNDERSTAND · START HERE" data-title="Your AI subscription can do more" data-subtitle="AI agents are everywhere. Understanding what you're actually using is still harder than it should be.">
+            <p class="lead">You want to try AI agents, but the entry point is confusing. People talk about these words as though everyone already knows how the pieces fit together: {{ref:model|models}}, {{ref:harness|agent-harnesses}}, {{ref:tools|tools}}, {{ref:context|memory}}, {{ref:protocol|MCP}}, {{ref:delegation|subagents}}, {{ref:providers|gateways}}, {{ref:subscription-economics|subscriptions}}, {{ref:first-run-access|API keys}} and {{ref:delegation|swarms}}.</p>
+            <div class="callout good">
+              <h2 class="subhead">{{ref:harness|What is an agent-harness?}}</h2>
+              <p>Hover the heading for the short answer, or open {{ref:harness|the agent-harness slide}} for the definition, the picture and the loop.</p>
+            </div>
+            <div class="two-col">
+              <div class="mini-card box box--md"><span class="tag">THE PACKAGING YOU OPEN</span><h3>AI app</h3><p>A command line, a terminal interface, a web page, a desktop window. The <b>AI app</b> is how you reach the system. It is a way in, not a second system behind the glass.</p></div>
+              <div class="mini-card box box--md"><span class="tag">THE SYSTEM THAT DOES THE WORK</span><h3>Agent-harness</h3><p>The <b>harness</b> binds the model to reality: it gathers the context, calls the model, reads the reply, checks permissions, runs the tools, and keeps state. <b>Agent</b> names the same system seen as pursuing the objective you set.</p></div>
+            </div>
             <div class="route-card start-block">
               <h2 class="subhead">Start here</h2>
               <p class="route-intro">Follow the route in order, answer {{word:questions}} questions to find the profile that fits you, or pick one of the profiles below.</p>
@@ -75,15 +84,6 @@
               </div>
               <p class="caption">No sign-up, no affiliate links, no product ranking. This page reads nothing on your computer.</p>
             </div>
-            <p class="lead">You want to try AI agents, but the entry point is confusing. People talk about these words as though everyone already knows how the pieces fit together: {{ref:model|models}}, {{ref:harness|agent-harnesses}}, {{ref:tools|tools}}, {{ref:context|memory}}, {{ref:protocol|MCP}}, {{ref:delegation|subagents}}, {{ref:providers|gateways}}, {{ref:subscription-economics|subscriptions}}, {{ref:first-run-access|API keys}} and {{ref:delegation|swarms}}.</p>
-            <div class="callout good">
-              <h3>{{ref:harness|What is an agent-harness?}}</h3>
-              <p>Hover the heading for the short answer, or open {{ref:harness|the agent-harness slide}} for the definition, the picture and the loop.</p>
-            </div>
-            <div class="two-col">
-              <div class="mini-card box box--md"><span class="tag">THE PACKAGING YOU OPEN</span><h3>AI app</h3><p>A command line, a terminal interface, a web page, a desktop window. The <b>AI app</b> is how you reach the system. It is a way in, not a second system behind the glass.</p></div>
-              <div class="mini-card box box--md"><span class="tag">THE SYSTEM THAT DOES THE WORK</span><h3>Agent-harness</h3><p>The <b>harness</b> binds the model to reality: it gathers the context, calls the model, reads the reply, checks permissions, runs the tools, and keeps state. <b>Agent</b> names the behaviour that makes possible: pursuing the objective you set.</p></div>
-            </div>
             <p>If you already read code: here is the shape of a working agent-harness, {{ref:bare-bones|a Python script}} of about ten lines. That is all an agent-harness is, and all it is required to be.</p>
             <p>This guide is for someone who wants one ordinary task done and is willing to learn the vocabulary. It assumes a computer you can install software on, an afternoon to read, and that you will check the result yourself.</p>
             <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Track</th><th>What it does</th></tr></thead><tbody>
@@ -102,7 +102,10 @@
     decision = json.loads(reply)
     if decision["action"] == "done":
         break
-    result = TOOLS[decision["action"]](**fields)</pre>
+    fields = {k: v for k, v in decision.items() if k != "action"}
+    result = TOOLS[decision["action"]](**fields)
+    MESSAGES.append({"role": "assistant", "content": reply})
+    MESSAGES.append({"role": "user", "content": json.dumps(result)})</pre>
                 <figcaption><h3>A script you run</h3><p class="caption">A file, a loop and a model call. Build takes this shape apart.</p><button class="button button--accent" type="button" data-go="{{num:whole-program}}">Open {{slide:whole-program}}</button></figcaption>
               </figure>
               <figure class="iface box box--md">
@@ -134,7 +137,7 @@
             <h2>What you should get out of it</h2>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">01</span><div><p>What an AI model does, and does not do.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">02</span><div><p>The AI app that connects a model to tools and real work.</p></div></div>
+              <div class="step-row box box--md"><span class="step-no">02</span><div><p>The agent-harness that connects a model to tools and real work.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">03</span><div><p>Where context, memory, permissions, and {{ref:delegation|orchestration}} fit.</p></div></div>
               <div class="step-row box box--md"><span class="step-no">04</span><div><p>A sensible choice about what to install, subscribe to, or connect.</p></div></div>
             </div>
@@ -211,7 +214,7 @@
             </div>
             <h3>Key</h3>
             <div class="two-col">
-              <div class="mini-card box box--md"><span class="tag">WHAT IT IS</span><p>A long password the app sends so the company can bill the account.</p></div>
+              <div class="mini-card box box--md"><span class="tag">WHAT IT IS</span><p>A long secret the app sends so the provider knows which account is asking; usage is billed to that account.</p></div>
               <div class="mini-card box box--md"><span class="tag">WHERE IT COMES FROM</span><p>You create it on the provider's website, in its account settings. It looks like a long random string.</p></div>
             </div>
             <div class="three-col">
@@ -251,8 +254,8 @@
               <div class="step-row box box--md"><span class="tick tick--done" aria-hidden="true"></span><div><p>Your copy is open.</p></div></div>
               <div class="step-row box box--md"><span class="tick" aria-hidden="true"></span><div><p>Issue one tiny command.</p></div></div>
             </div>
-            <p>One tiny task that leaves a visible mark is the check. The app reads the folder, proposes a change, and waits for you to approve it. You approve, it changes one file, and you read what changed.</p>
-            <p>That is one pass through the {{ref:loop|loop}} the guide describes later in Build. This is not the full folder request yet. It only proves that the AI app can read your folder, propose an action, and change something under your review.</p>
+            <p>One tiny task that leaves a visible mark is the check. The app reads the folder, proposes a change, and applies it under its current approval setting. Some apps ask before writing; some write immediately until you change the setting, which {{ref:first-run-settings|the next slide}} covers. In both cases, read what changed.</p>
+            <p>That is one pass through the {{ref:loop|loop}} the guide describes later in Build. This is not the full folder request yet. It only proves that the AI app can read your folder, propose an action, and change something you can inspect.</p>
             <h2>One tiny task</h2>
             <div class="callout"><p>“Create a file named hello.txt in this folder with the line ‘Hello from the first run’, then tell me what you changed.” Any equally small task works, such as adding a line to an existing note in the copy.</p></div>
             <p>A {{ref:version-control|diff}} shows the lines a change adds or removes. Creating hello.txt looks like this:</p>
@@ -328,13 +331,13 @@
             </details>
             <div class="two-col">
               <div class="mini-card box box--md"><span class="tag">THE MODEL CAN</span><h2 class="subhead">Interpret and propose</h2><p>Understand the request, reason about supplied information, classify a document, draft a plan, or request a tool action.</p></div>
-              <div class="mini-card box box--md"><span class="tag">THE MODEL DOES NOT AUTOMATICALLY</span><h3>Control your computer</h3><p>Read your Downloads folder, create directories, move files, or enforce local {{ref:review|permissions}} unless an {{ref:first-run-install|AI app}} provides those capabilities.</p></div>
+              <div class="mini-card box box--md"><span class="tag">THE MODEL DOES NOT AUTOMATICALLY</span><h3>Control your computer</h3><p>Read your Downloads folder, create directories, move files, or enforce local {{ref:review|permissions}} unless an {{ref:harness|agent-harness}} provides those capabilities.</p></div>
             </div>
             <div class="callout warning"><p><b>Important distinction:</b> a model can describe an action without having performed it. Always distinguish a proposed action, an attempted action, and a {{ref:execute|verified result}}.</p></div>
           </article>
 
 <article data-key="harness" data-tip="The agent-harness is the loop and plumbing that call a model, use tools, and reach the outside world. The harness binds the model to reality, and the pursuit that makes possible is what an agent is." data-rail="The agent-harness" data-note="What it is, and the loop it runs" class="slide" data-kicker="UNDERSTAND · THE AGENT-HARNESS" data-title="The agent-harness" data-subtitle="An AI app is the packaging you open to reach it, and the model is served by an inference engine outside it.">
-            <p class="lead">An <span class="kw">agent</span> pursues an objective. That pursuit is a behaviour. The <span class="kw">harness</span> is what makes the behaviour possible: it binds the {{ref:model|model}} to reality, with files, {{ref:tools|tools}}, a {{ref:context|context}} and a check on the result, so an instruction can become a change in the world. A system that can carry out an instruction like that is agentic, so the machinery that carries it out is the same thing as the pursuit. Agent and harness are one machine seen from two sides, the way electricity and magnetism are one field seen from two sides. In text, this guide writes it as one word: agent-harness.</p>
+            <p class="lead">An <span class="kw">agent</span> pursues an objective. The <span class="kw">harness</span> is the machinery that makes that pursuit real: it binds the {{ref:model|model}} to reality, with files, {{ref:tools|tools}}, a {{ref:context|context}} and a check on the result, so an instruction can become a change in the world. A system that can carry out an instruction like that is agentic, and the same system is what people call an agent. This guide writes the pair as one word: agent-harness.</p>
             <p>None of it needs consciousness or human-like independence. Here, <span class="kw">agency</span> is the practical ability to pursue an objective through decisions and actions.</p>
             <h2>One request becomes a controlled {{ref:loop|loop}}</h2>
             <p>The agent-harness repeatedly calls the {{ref:model|model}}. One call may not finish the task, so it sends the result back to the model and goes again. It runs until the task is complete, blocked, stopped by you, or handed back to a person.</p>
@@ -395,7 +398,13 @@
               </div>
             </div>
             <p class="diagram-key">An AI app may ship the agent-harness inside it, or be a thin interface to one already running elsewhere. Either way one system does the work, and one boundary separates it from the model.</p>
-            <p>Two agent-harnesses using the same model can behave very differently, because they assemble context, expose tools, enforce permissions, and run the loop differently. If you only need text back, a chat app is the right tool. This guide is about needing a change in a folder.</p>
+            <p>Two agent-harnesses using the same model can behave very differently, because they assemble context, expose tools, enforce permissions, and run the loop differently. {{ref:request|The folder task}} makes that difference observable instead of asserted: same model, same request, two tool lists.</p>
+            <div class="two-col">
+              <div class="mini-card box box--md"><span class="tag">HARNESS A · LIST ONLY</span><h3>Stops and asks</h3><p>It exposes a <code class="inline-code">list</code> tool and no way to change a file, so it inventories the {{word:files}} files, proposes the folders and moves, and hands the work back to you.</p></div>
+              <div class="mini-card box box--md"><span class="tag">HARNESS B · LIST AND MOVE</span><h3>Acts</h3><p>It exposes <code class="inline-code">list</code> and <code class="inline-code">move</code>, and the move is permitted. After the same inventory it carries out the clear moves and reports the {{word:left-for-review}} files it left for {{ref:review|review}}.</p></div>
+            </div>
+            <p class="caption">What changed between the two runs is the tool list and the permission, not the model.</p>
+            <p>If you only need text back, a chat app is the right tool. This guide is about needing a change in a folder.</p>
             <p>In the Build section, the {{ref:whole-program|program}} you write is the agent-harness.</p>
             <div class="callout good"><p><b>The division of labor:</b> the model proposes, the agent-harness decides what is allowed and runs it, and tools are what touch the outside world.</p><ul class="plain-list">
               <li><b>Without the agent-harness,</b> a proposal changes nothing.</li>
@@ -405,7 +414,7 @@
             <p>Whether an AI app suggests or acts is a configuration, not a category: it depends on the tools the agent-harness exposes and the permissions you grant.</p>
           </article>
 
-<article data-key="tools" data-tip="A tool is an interface the agent-harness calls to act in the world, such as listing files or running a command. Having a tool is separate from being allowed to use it." data-rail="Tools and access" data-note="How software reaches your files" class="slide" data-kicker="UNDERSTAND · TOOLS AND ACCESS" data-title="Tools are how the AI app interacts with the world" data-subtitle="A tool is a capability exposed through an interface. The agent-harness decides when and how to call it.">
+<article data-key="tools" data-tip="A tool is an interface the agent-harness calls to act in the world, such as listing files or running a command. Having a tool is separate from being allowed to use it." data-rail="Tools and access" data-note="How software reaches your files" class="slide" data-kicker="UNDERSTAND · TOOLS AND ACCESS" data-title="Tools are how the agent-harness interacts with the world" data-subtitle="A tool is a capability exposed through an interface. The agent-harness decides when and how to call it.">
             <p class="lead">For the folder task, the AI app needs {{ref:capabilities|capabilities}} such as listing files, reading selected content, creating folders, moving files, and checking the result. Those capabilities are exposed as <span class="kw">tools</span>.</p>
             <div class="three-col">
               <div class="mini-card box box--md">{{glyph:doc}}<span class="tag">READ</span><h2 class="subhead">List and inspect</h2><p>Find filenames, file types, sizes, and selected contents.</p></div>
@@ -446,7 +455,7 @@
             <div class="three-col">
               <div class="mini-card box box--md"><span class="tag">LEGAL ANSWERS</span><h3>A fixed label set</h3><div class="pill-row"><span class="pill active">INVOICE</span><span class="pill active">RECEIPT</span><span class="pill active">IMAGE</span><span class="pill active">DOCUMENT</span><span class="pill active">SPREADSHEET</span><span class="pill fallback">REVIEW</span></div><p>These are the only answers the classifier may return. A reply outside the list is invalid.</p></div>
               <div class="mini-card box box--md"><span class="tag">FALLBACK STATE</span><h3>Thrown back for review</h3><p>If the model cannot determine a category, it throws the file back with <span class="pill fallback inline">REVIEW</span>. The default you configured decides what happens next: manual review, or the main model reviews it. The app does not force a guess.</p></div>
-              <div class="mini-card box box--md"><span class="tag">CONFIDENCE</span><h3>High confidence proceeds</h3><p>Classifier models often return a confidence level with the label. High confidence can start the next step. Low confidence prompts more questions, asks the model again, or sends the file to <span class="pill fallback inline">REVIEW</span>.</p><div class="pill-row"><span class="pill active">INVOICE 0.94</span><span class="pill fallback">DOCUMENT 0.41</span></div><p class="caption">A clear invoice scored 0.94 and proceeds. A scan scored 0.41 and asks again.</p></div>
+              <div class="mini-card box box--md"><span class="tag">CONFIDENCE</span><h3>High confidence proceeds</h3><p>A dedicated classifier returns a probability with the label, and an LLM API can return token probabilities (logprobs). A chat model asked how sure it is returns an uncalibrated number. Where a real score exists, high confidence can start the next step; low confidence asks again or sends the file to <span class="pill fallback inline">REVIEW</span>.</p><div class="pill-row"><span class="pill active">INVOICE 0.94</span><span class="pill fallback">DOCUMENT 0.41</span></div><p class="caption">A clear invoice scored 0.94 and proceeds. A scan scored 0.41 and asks again.</p></div>
             </div>
             <p>The {{ref:harness|harness}} can then route each result through ordinary application code. A fixed set of labels makes the response easier to validate and use.</p>
             <div class="callout warning"><p><b>A constrained answer is not a guaranteed correct answer.</b> The model can still choose the wrong category, and confidence scores can help prioritize review without being proof. Keep ambiguous files in a {{ref:review|review}} queue rather than forcing a guess.</p></div>
@@ -456,14 +465,14 @@
 
 <article data-key="plan" data-tip="A plan is a task graph of dependencies drawn before any file moves. A cycle means the plan depends on itself, so it has to be rejected or repaired." data-rail="Make a plan" data-note="DAGs and task dependencies" class="slide" data-kicker="UNDERSTAND · PLANNING" data-title="Make a plan before doing the work" data-subtitle="A task graph shows which jobs exist, what depends on what, and which branches can proceed independently.">
             <p class="lead">Now the AI app knows what is in the folder and has tentative {{ref:classify|classifications}}. It should not immediately start moving files. First, it should work out the operations and their dependencies.</p>
-            <div class="diagram cols-2" data-edges="inventory>classify,classify>prepare,classify>check,classify>review,prepare>reviewplan,check>reviewplan,review>reviewplan,reviewplan>execute" data-edge-labels="check>reviewplan:collects all the outputs to review">
-              <div class="diagram-row"><div class="diagram-box emphasis" data-node="inventory"><strong>{{ref:inspect|Inventory files}}</strong><span>Gather facts</span></div><span class="arrow" aria-hidden="true">↓</span><div class="diagram-box" data-node="classify"><strong>Classify files</strong><span>Choose likely categories</span></div></div>
-              <div class="diagram-row diagram-fan"><span class="arrow" aria-hidden="true">↙</span><span class="arrow" aria-hidden="true">↓</span><span class="arrow" aria-hidden="true">↘</span></div>
+            <div class="diagram" data-edges="inventory>classify,classify>prepare,prepare>check,check>review,review>reviewplan,reviewplan>execute">
+              <div class="diagram-row"><div class="diagram-box emphasis" data-node="inventory"><strong>{{ref:inspect|Inventory files}}</strong><span>Gather facts</span></div><span class="arrow" aria-hidden="true">→</span><div class="diagram-box" data-node="classify"><strong>Classify files</strong><span>Choose likely categories</span></div></div>
+              <div class="diagram-row diagram-link"><span class="arrow" aria-hidden="true">↓</span></div>
               <div class="branch-grid diagram-set">
-                <div class="branch" data-node="prepare"><strong>Prepare folders</strong><span>Invoices · Images · Documents</span></div>
-                <span class="branch-join pill" aria-hidden="true">AND</span>
+                <div class="branch" data-node="prepare"><strong>Create destination folders</strong><span>Invoices · Images · Documents</span></div>
+                <span class="branch-join pill" aria-hidden="true">then</span>
                 <div class="branch" data-node="check"><strong>Check destinations</strong><span>Names · duplicates · conflicts</span></div>
-                <span class="branch-join pill" aria-hidden="true">AND</span>
+                <span class="branch-join pill" aria-hidden="true">then</span>
                 <div class="branch" data-node="review"><strong>Review uncertain files</strong><span>Do not guess or overwrite</span></div>
               </div>
               <div class="diagram-row diagram-link"><span class="arrow" aria-hidden="true">↓</span></div>
@@ -471,9 +480,15 @@
               <div class="diagram-row diagram-link"><span class="arrow" aria-hidden="true">↓</span></div>
               <div class="diagram-row solo"><div class="diagram-box" data-node="execute"><strong>Execute and verify</strong><span>Approved operations only</span></div></div>
             </div>
-            <p class="diagram-key"><span class="arrow" aria-hidden="true">↓</span> reads <b>depends on</b>: the box at the tail must finish before the box at the head starts. <b>AND</b> reads <b>a set, not a choice</b>: all three branches belong to the plan, and their arrows collect all the outputs to review.</p>
+            <p class="diagram-key"><span class="arrow" aria-hidden="true">↓</span> reads <b>depends on</b>: the box at the tail must finish before the box at the head starts. The <b>then</b> chips mark the order along the row: destination folders exist before their contents are checked, the collision check finishes before any move, and flagged files see a person before they are acted on.</p>
             <h2>This dependency map is a DAG</h2>
             <p>A <span class="kw">directed acyclic graph (DAG)</span> is a way to represent tasks and their prerequisites. Independent branches can be considered or executed separately. A cycle would mean the plan depends on itself, so the {{ref:harness|harness}} should reject or repair that graph before {{ref:execute|execution}}.</p>
+            <div class="callout warning"><p><b>An invalid plan:</b> suppose the graph says “move the file” depends on “check the destination”, and “check the destination” depends on “move the file”. Each task waits for the other, so neither can start. That is a cycle, and a graph with one is not a DAG.</p></div>
+            <div class="diagram" data-edges="move>check,check>move">
+              <div class="diagram-row"><div class="diagram-box" data-node="move"><strong>Move the file</strong><span>Waits for the check</span></div><span class="arrow" aria-hidden="true">↔</span><div class="diagram-box" data-node="check"><strong>Check the destination</strong><span>Waits for the move</span></div></div>
+            </div>
+            <p>When a plan contains a cycle, the harness rejects it or repairs it before execution. A repair breaks the loop, for example by checking the planned destination before the move or by creating the folder first and then checking inside it. A plan that cannot be repaired goes back to the {{ref:model|model}} or to you.</p>
+            <p>Reviewing uncertain files needs only the classifications, so in a real plan that branch can start alongside folder creation. The row shows one valid sequence, and the rule that matters is that the review finishes before any flagged file is acted on.</p>
             <div class="two-col">
               <div class="mini-card box box--md"><span class="tag">PLANNING MODEL</span><h3>Draft the work</h3><p>A capable {{ref:model|model}} can turn the request into tasks, dependencies, and completion conditions.</p></div>
               <div class="mini-card box box--md"><span class="tag">DECISION MODEL</span><h3>Help choose a branch</h3><p>A smaller {{ref:classify|classifier}} can select a known route, rank likely causes, or identify which branch deserves attention first.</p></div>
@@ -484,20 +499,31 @@
 
 <article data-key="review" data-tip="Review is the checks and approvals before a write: the destination stays inside the folder, nothing collides or is deleted, and actions that need a person wait for approval." data-rail="Review before action" data-note="Permissions and guardrails" class="slide" data-kicker="UNDERSTAND · REVIEW" data-title="Access control decides what the app may do" data-subtitle="The harness must enforce the user's boundaries even when a model proposes something else.">
             <p class="lead">Before file operations begin, the {{ref:harness|harness}} can show a <span class="kw">preview</span>: which folders will be created, which files will move, which names will change, and which files will be left alone.</p>
+            <p>For {{ref:request|the folder task}}, a preview before any change reads like this:</p>
+            <div class="file-window box box--md">
+              <div class="window-head"><span>Preview</span><span>nothing changed yet</span></div>
+              <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Action</th><th>Files</th><th>What it means</th></tr></thead><tbody>
+                <tr><td data-label="Action">Create folders</td><td data-label="Files">Invoices, Receipts, Images, Documents, Spreadsheets</td><td data-label="What it means">New empty destinations, with nothing moved into them yet.</td></tr>
+                <tr><td data-label="Action">Move, name unchanged</td><td data-label="Files">meeting-notes.docx → Documents/, contract-draft.pdf → Documents/, notes.txt → Documents/, budget-final-v3.xlsx → Spreadsheets/</td><td data-label="What it means">The name already reads clearly, so only the path changes.</td></tr>
+                <tr><td data-label="Action">Move and rename</td><td data-label="Files">invoice_042.pdf → Invoices/invoice-042.pdf, receipt_9382.png → Receipts/receipt-9382.png, statement_May.pdf → Receipts/statement-may.pdf, IMG_2024_0821.jpg → Images/2024-08-21-photo.jpg, IMG_2024_0902.jpg → Images/2024-09-02-photo.jpg</td><td data-label="What it means">Each rename is listed in advance and written into the final report.</td></tr>
+                <tr><td data-label="Action">Leave for review</td><td data-label="Files">scan_0007.pdf (unclear contents), unknown.bin (unknown type), duplicate_invoice.pdf (possible duplicate of invoice_042.pdf)</td><td data-label="What it means">Untouched until a person decides, and a collision is named rather than overwritten.</td></tr>
+              </tbody></table></div>
+            </div>
+            <p class="caption">Illustrative preview for the {{word:files}} example files: {{word:likely-moves}} files move and {{word:left-for-review}} stay for review. The preview itself changes nothing on disk.</p>
             <div class="two-col">
               <div class="mini-card box box--md allowed"><span class="tag">ALLOWED</span><h2 class="subhead">Within the request</h2><p>Create destination folders, move clearly classified files, and report proposed renames after validation.</p></div>
               <div class="mini-card box box--md stop"><span class="tag">NOT ALLOWED</span><h3>Outside the request</h3><p>Delete files, overwrite existing files, or make uncertain changes without additional <span class="kw">approval</span>.</p></div>
             </div>
             <h2>Mechanisms called permission</h2>
             <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Mechanism</th><th>Who sets it</th><th>What it decides</th></tr></thead><tbody>
-              <tr><td data-label="Mechanism">Operating system permission</td><td data-label="Who sets it">The operating system</td><td data-label="What it decides">Whether the app may open the folder. A harness setting cannot widen it.</td></tr>
+              <tr><td data-label="Mechanism">Operating system permission</td><td data-label="Who sets it">The operating system</td><td data-label="What it decides">What your user account may open. On its own it does not confine the app to one folder; a sandbox, container or separate account does.</td></tr>
               <tr><td data-label="Mechanism">Harness policy</td><td data-label="Who sets it">The harness (shipped or configured)</td><td data-label="What it decides">Which actions it will attempt, such as refusing deletion.</td></tr>
               <tr><td data-label="Mechanism">Allow and deny list</td><td data-label="Who sets it">You, in the harness settings</td><td data-label="What it decides">Which tools and commands are allowed or refused.</td></tr>
               <tr><td data-label="Mechanism">Approval prompt</td><td data-label="Who sets it">You, at the moment of action</td><td data-label="What it decides">Whether one change goes ahead after its details are shown.</td></tr>
               <tr><td data-label="Mechanism">Credential scope</td><td data-label="Who sets it">Whoever issues the key or token</td><td data-label="What it decides">What a remote tool or account can reach.</td></tr>
             </tbody></table></div>
-            <p>They stack, not substitute. The operating system boundary is outermost. Inside it, harness policy and the lists decide what is attempted, the approval prompt asks before a permitted action runs, and credential scope limits anything that reaches a remote service. A list the harness does not enforce changes nothing. A prompt helps only if you read it.</p>
-            <div class="diagram"><div class="diagram-row solo"><div class="branch"><strong>Operating system permission (outermost)</strong><div class="branch-grid"><div class="branch"><strong>Harness policy and allow/deny lists</strong><span>which commands and files may be touched at all</span></div><div class="branch"><strong>Approval prompt</strong><span>asks you before a change runs</span></div><div class="branch"><strong>Credential scope</strong><span>what the key may reach and be billed for</span></div></div></div></div></div>
+            <p>They stack, not substitute. The operating system sets a floor: what your account may touch. Unless the app runs in a sandbox, container or separate account, that floor is everything you can open, so harness policy and the lists are what keep the work inside the chosen folder. The approval prompt asks before a permitted action runs, and credential scope limits anything that reaches a remote service. A list the harness does not enforce changes nothing. A prompt helps only if you read it.</p>
+            <div class="diagram"><div class="diagram-row solo"><div class="branch"><strong>Operating system: what your account may touch (the floor)</strong><span>without a sandbox or separate account, that is everything you can open</span><div class="branch-grid"><div class="branch"><strong>Harness policy and allow/deny lists</strong><span>which commands and files may be touched at all</span></div><div class="branch"><strong>Approval prompt</strong><span>asks you before a change runs</span></div><div class="branch"><strong>Credential scope</strong><span>what the key may reach and be billed for</span></div></div></div></div></div>
             <h2>Use deterministic checks</h2>
             <div class="steps">
               <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Validate the destination</h3><p>Confirm it is inside the folder the user selected.</p></div></div>
@@ -634,7 +660,7 @@
               <tr><td data-label="Cost">More chances of unexpected behavior</td><td data-label="What happens">Every new tool, plugin and instruction is another path not tested with the others.</td></tr>
             </tbody></table></div>
             <h2>Available is not the same as loaded</h2>
-            <p>A capability can be available to the agent-harness without being in every request.</p>
+            <p>A capability can be available to the agent-harness without being in every request. Every addition can add to the {{ref:context|context}} when it loads, and the loading rules differ: a skill waits to be matched, a memory waits to be retrieved.</p>
             <div class="three-col">
               <div class="mini-card box box--md"><span class="tag">A PATTERN</span><h3><span class="kw">Progressive disclosure</span></h3><p>Some agent-harnesses use this pattern: keep the name or description in context and load the full details only when the task needs them.</p></div>
               <div class="mini-card box box--md"><span class="tag">DOCUMENTS AND MEMORY</span><h3>Selective retrieval</h3><p>Fetch the few items that match this request instead of everything that exists.</p></div>
@@ -644,16 +670,16 @@
             <div class="callout good"><p><b>The question:</b> does this capability improve the result enough to justify the additional complexity? <button class="button button--accent" type="button" data-go="{{num:context-grows}}">Open {{slide:context-grows}}</button> shows the list growing.</p></div>
           </article>
 
-<article data-key="catalog" data-tip="The catalog is what people hook up: what each addition adds, where it comes from, and what you trust when you install it." data-rail="What people hook up" data-note="What you install, and what it comes from" class="slide" data-kicker="UNDERSTAND · CAPABILITIES" data-title="What people actually hook up" data-subtitle="What each addition adds, where it comes from, and what you are trusting when you install it.">
-            <p class="lead">{{ref:capabilities|Capabilities}} is about cost. This one is the list of additions. The table cuts the same additions by what you install and where it comes from: an instruction is text, a {{ref:tools|tool}} is an action, a plugin is a package, a memory provider is storage and recall, a connector is a tool with a credential. Names below are examples as of December 2026, not recommendations.</p>
-            <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Kind</th><th>Examples</th><th>What it adds</th><th>Where it comes from</th></tr></thead><tbody>
-              <tr><td data-label="Kind">Instructions and skills</td><td data-label="Examples"><ul><li>a project file (AGENTS.md, CLAUDE.md)</li><li>a {{ref:where-text-goes|SKILL.md}} folder with instructions and optional scripts</li></ul></td><td data-label="What it adds"><ul><li>procedures and rules, loaded when the task matches</li><li>no new model or tool</li></ul></td><td data-label="Where it comes from"><ul><li>you</li><li>the repo</li><li>shared skill repos</li><li>a local skills folder</li></ul></td></tr>
-              <tr><td data-label="Kind">Tools</td><td data-label="Examples"><ul><li>{{ref:protocol|MCP servers}} for files, git, memory, web search or a database</li><li>a custom tool in your plugin</li></ul></td><td data-label="What it adds"><ul><li>new actions and data</li><li>the model sees the description and input schema, not the credential</li></ul></td><td data-label="Where it comes from"><ul><li>the service</li><li>a community author</li><li>npm or PyPI</li><li>the MCP Registry</li></ul></td></tr>
-              <tr><td data-label="Kind">Plugins</td><td data-label="Examples"><ul><li>a Claude Code plugin (commands, subagents, servers, hooks)</li><li>an OpenCode plugin</li></ul></td><td data-label="What it adds">packaging and sharing for the rows above, not a new capability</td><td data-label="Where it comes from"><ul><li>marketplaces (a git repo with a catalog file)</li><li>npm</li><li>local folders</li></ul></td></tr>
-              <tr><td data-label="Kind">Memory and retrieval</td><td data-label="Examples"><ul><li>a memory provider such as Mem0, Letta or Zep/Graphiti</li><li>a notes file</li></ul></td><td data-label="What it adds">recall across sessions, and a choice about what to keep or drop</td><td data-label="Where it comes from"><ul><li>vendor or self-hosted</li><li>your own database</li><li>a plugin</li></ul></td></tr>
-              <tr><td data-label="Kind">Connectors</td><td data-label="Examples">a connector to mail, calendar, a drive, a code host or a chat workspace</td><td data-label="What it adds"><ul><li>authenticated access</li><li>the credential stays in the connector and its scope sets the reach</li></ul></td><td data-label="Where it comes from"><ul><li>the service</li><li>a marketplace</li><li>the same {{ref:services|MCP contract}} underneath</li></ul></td></tr>
+<article data-key="catalog" data-tip="The catalog is what people hook up: where each addition comes from, and what you trust when you install it." data-rail="What people hook up" data-note="What you install, and what it comes from" class="slide" data-kicker="UNDERSTAND · CAPABILITIES" data-title="What people actually hook up" data-subtitle="Where each addition comes from, and what you are trusting when you install it.">
+            <p class="lead">{{ref:capabilities|Capabilities}} covers what each addition adds, what it costs and how it loads. This slide is about provenance and trust: an instruction is text, a {{ref:tools|tool}} is an action, a plugin is a package, a memory provider is storage and recall, and a connector is a tool with a credential. For each kind, the table names where it comes from and what you are accepting. Names below are examples as of December 2026, not recommendations.</p>
+            <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Kind</th><th>Examples</th><th>Where it comes from</th><th>What it adds, and what you trust</th></tr></thead><tbody>
+              <tr><td data-label="Kind">Instructions and skills</td><td data-label="Examples"><ul><li>a project file (AGENTS.md, CLAUDE.md)</li><li>a {{ref:where-text-goes|SKILL.md}} folder with instructions and optional scripts</li></ul></td><td data-label="Where it comes from"><ul><li>you</li><li>the repo</li><li>shared skill repos</li><li>a local skills folder</li></ul></td><td data-label="What it adds, and what you trust"><ul><li>text written by you or by the repo's author</li><li>no new model or tool</li></ul></td></tr>
+              <tr><td data-label="Kind">Tools</td><td data-label="Examples"><ul><li>{{ref:protocol|MCP servers}} for files, git, memory, web search or a database</li><li>a custom tool in your plugin</li></ul></td><td data-label="Where it comes from"><ul><li>the service</li><li>a community author</li><li>npm or PyPI</li><li>the MCP Registry</li></ul></td><td data-label="What it adds, and what you trust"><ul><li>the author's code and the access its scope allows</li><li>the model sees the description and input schema, not the credential</li></ul></td></tr>
+              <tr><td data-label="Kind">Plugins</td><td data-label="Examples"><ul><li>a Claude Code plugin (commands, subagents, servers, hooks)</li><li>an OpenCode plugin</li></ul></td><td data-label="Where it comes from"><ul><li>marketplaces (a git repo with a catalog file)</li><li>npm</li><li>local folders</li></ul></td><td data-label="What it adds, and what you trust">packaging and sharing for the rows above, and hooks can add enforcement behavior</td></tr>
+              <tr><td data-label="Kind">Memory and retrieval</td><td data-label="Examples"><ul><li>a memory provider such as Mem0, Letta or Zep/Graphiti</li><li>a notes file</li></ul></td><td data-label="Where it comes from"><ul><li>vendor or self-hosted</li><li>your own database</li><li>a plugin</li></ul></td><td data-label="What it adds, and what you trust">recall across sessions, and a choice about what to keep or drop</td></tr>
+              <tr><td data-label="Kind">Connectors</td><td data-label="Examples">a connector to mail, calendar, a drive, a code host or a chat workspace</td><td data-label="Where it comes from"><ul><li>the service</li><li>a marketplace</li><li>the same {{ref:services|MCP contract}} underneath</li></ul></td><td data-label="What it adds, and what you trust"><ul><li>authenticated access</li><li>the credential stays in the connector and its scope sets the reach</li></ul></td></tr>
             </tbody></table></div>
-            <p>The field is crowded, and the count says nothing about quality. The official MCP Registry opened in preview on 8 September 2025. A third-party crawl counted 38,212 servers on 1 October 2026 and 85,111 on 7 December 2026. The registry checks who owns a namespace, not whether a server is good. Plugins are code and run with the permissions you give them ({{ref:safeguards|safeguards}}). Every row adds to the {{ref:context|context}}. A longer list is not a better setup. The question on {{ref:capabilities|capabilities}} still decides.</p>
+            <p>The field is crowded, and the count says nothing about quality. The official MCP Registry opened in preview on 8 September 2025. A third-party crawl counted 38,212 servers on 1 October 2026 and 85,111 on 7 December 2026. The registry checks who owns a namespace, not whether a server is good. Plugins are code and run with the permissions you give them ({{ref:safeguards|safeguards}}). A longer list is not a better setup. The question on {{ref:capabilities|capabilities}} still decides.</p>
           </article>
 
 <article data-key="providers" data-tip="A provider is the company that runs a model, and a gateway is a service in the middle that forwards requests to it and handles authentication, routing, and billing. Inference is the model's output, computed from the input." data-rail="Models, providers, money" data-note="Subscriptions and API access" class="slide" data-kicker="UNDERSTAND · PROVIDERS AND ECONOMICS" data-title="The model, the provider, the harness, and the bill" data-subtitle="An AI app, a model, and the service that hosts the model are not the same product.">
@@ -699,10 +725,11 @@
             <div class="diagram" data-edges="coordinator>wa,coordinator>wb,coordinator>wc,wa>integrate,wb>integrate,wc>integrate">
               <div class="diagram-row solo"><div class="diagram-box emphasis" data-node="coordinator"><strong>Coordinator</strong><span>Owns the overall task and graph</span></div></div>
               <div class="diagram-row diagram-fan"><span class="arrow" aria-hidden="true">↙</span><span class="arrow" aria-hidden="true">↓</span><span class="arrow" aria-hidden="true">↘</span></div>
-              <div class="branch-grid"><div class="branch" data-node="wa"><strong>Worker A</strong><span>Inspect document files</span></div><div class="branch" data-node="wb"><strong>Worker B</strong><span>Inspect image files</span></div><div class="branch" data-node="wc"><strong>Worker C</strong><span>Check naming conflicts</span></div></div>
+              <div class="branch-grid"><div class="branch" data-node="wa"><strong>Worker A</strong><span>Moves invoices, receipts and statements into Invoices/ and Receipts/</span></div><div class="branch" data-node="wb"><strong>Worker B</strong><span>Moves documents, images and the duplicate invoice into Documents/, Images/ and Invoices/</span></div><div class="branch" data-node="wc"><strong>Worker C</strong><span>Checks names and reports conflicts</span></div></div>
               <div class="diagram-row diagram-link"><span class="arrow" aria-hidden="true">↓</span></div>
               <div class="diagram-row solo"><div class="diagram-box" data-node="integrate"><strong>Coordinator integrates</strong><span>Checks results and dependencies</span></div></div>
             </div>
+            <p class="caption">The overlap is in Invoices/. Worker A moves <code class="inline-code">invoice_042.pdf</code> to <code class="inline-code">Invoices/invoice-042.pdf</code>. Worker B treats <code class="inline-code">duplicate_invoice.pdf</code> as a copy of the same invoice and proposes the same destination. Neither worker sees the other's plan, so Worker C's conflict report and the coordinator's integration step compare the two destinations, find the collision, and hold both files for {{ref:review|review}} instead of letting the second silently overwrite the first.</p>
             <h2>The schools side by side</h2>
             <div class="table-wrap table-wrap--stack"><table>
               <thead><tr><th>School</th><th>Best when</th><th>Main cost</th></tr></thead>
@@ -714,9 +741,8 @@
                 <tr><td data-label="School">Org charts and SOPs</td><td data-label="Best when">Auditable, human-legible responsibility.</td><td data-label="Main cost">Role-play adds little over a plain subagent. Titles can be mostly cosmetic.</td></tr>
               </tbody>
             </table></div>
-            <p>We recommend the first school, Subagents, as a starting point. That is a preference, not a finding. The tabs below describe the others as their users do, so you can pick the shape that fits how your work splits.</p>
+            <p>This guide starts with the first school, Subagents, as a starting point. That is a preference, not a finding. The tabs below describe the others as their users do, so you can pick the shape that fits how your work splits.</p>
             <p class="caption school-prefer">Where this guide starts: Subagents. One workable default, not the answer.</p>
-            <p>So much parallel work needs a way to manage the workers and their conflicts. If you already know Git, {{ref:worktrees|worktrees}} are one answer: a separate working directory and branch for each worker. If you are not a developer, telling your agent to run <code class="inline-code">git init</code> for a project and to use a worktree for each subagent already gets most of the benefit. Not sure it worked? Ask the agent to show <code class="inline-code">git status</code> and the log. If it says this is not a repository, nothing was set up.</p>
             <h2>What a school is</h2>
             <p>A school is a convention people fall into, not a specification. Each carries its own opinions, and each bends to fit the work. This guide documents what each school is, who it suits, and what kind of work it solves for.</p>
             <p>Three points hold whatever the school:</p>
@@ -725,6 +751,7 @@
               <li><b>Relevant {{ref:context|context}} and {{ref:tools|tools}}, not the whole project.</b> A worker in the same {{ref:harness|harness}} starts with no history.</li>
               <li><b>One owner of the final state, with {{ref:review|review}} before integration.</b> Parallel editors need separate files or {{ref:worktrees|worktrees}}.</li>
             </ul>
+            <p>Parallel work needs a way to manage the workers and their conflicts. If you already know Git, {{ref:worktrees|worktrees}} are one answer: a separate working directory and branch for each worker. If you are not a developer, telling your agent to run <code class="inline-code">git init</code> for a project and to use a worktree for each subagent already gets most of the benefit. Not sure it worked? Ask the agent to show <code class="inline-code">git status</code> and the log. If it says this is not a repository, nothing was set up.</p>
             <p>Product details come from each vendor's own documentation unless a study is named. Vendor documentation is a first-party claim, not independent evidence.</p>
             <h2>Inside each school</h2>
             <div data-schools-mount>
@@ -758,6 +785,7 @@
               <li><b>Move up while it fails, down while it passes.</b> This works while a stronger model passes more often. If a step down costs no passes, take it, and stop at the cheapest model that clears your bar.</li>
               <li><b>Write your bar down once.</b> If you want a number, label it illustrative, for example nine of ten runs passing (illustrative).</li>
             </ul>
+            <p class="caption">The same four steps apply to {{ref:reasoning-effort|the reasoning effort dial}}, and only the setting you turn changes.</p>
             <p>That number is what {{ref:model-routing|routing}} compares between models, and what {{ref:subscription-economics|a subscription}} has to beat.</p>
           </article>
 
@@ -787,12 +815,8 @@
               <tr><td data-label="Average thinking tokens">15,980</td><td data-label="Accuracy">70.3%</td></tr>
             </tbody></table></div>
             <h2>The method</h2>
-            <div class="steps">
-              <div class="step-row box box--md"><span class="step-no">1</span><div><h3>Baseline</h3><p>Start at the default or a middle level. Run your own task.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">2</span><div><h3>Floor</h3><p>Keep the lowest level that passes your bar.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">3</span><div><h3>Trim</h3><p>Lower it first when cost or latency is too high, and raise the output limit or lower the effort when an answer is cut off.</p></div></div>
-              <div class="step-row box box--md"><span class="step-no">4</span><div><h3>Compare</h3><p>Compare models at the same level: {{ref:model-capability|capability}} numbers mean little without it.</p></div></div>
-            </div>
+            <p>The measuring method is the one on {{ref:model-capability|judging what a model can do}}: run your own task, start in the middle, and move down while it passes or up while it fails. For effort, the dial is the setting you turn. Start at the default or a middle level, keep the lowest level that clears your bar, lower it first when cost or latency is too high, and raise the output limit or lower the effort when an answer is cut off.</p>
+            <p>Compare models at the same effort level, because {{ref:model-capability|capability}} numbers mean little without it.</p>
             <p>The level is one more input to {{ref:model-routing|routing}}, and one more line in {{ref:subscription-economics|the bill}}.</p>
           </article>
 

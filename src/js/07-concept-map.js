@@ -166,5 +166,5 @@
   });
   if (reset) reset.addEventListener('click', () => select(null));
 
-  select(null);
+  select(byId.harness ? 'harness' : graph.nodes[0].id);
 })();
