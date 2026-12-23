@@ -931,6 +931,7 @@
 <article data-key="starting-point" data-tip="The starting point is one app tried on one real task, judged by what it made possible and what it cost." data-rail="Choose a starting point" data-note="What to try next" class="slide" data-kicker="UNDERSTAND · CHOOSE A STARTING POINT" data-title="Start with one app and one real task" data-subtitle="One app and one real task are enough to begin. The rest can wait for a reason.">
             <p class="lead">{{ref:convenience-cost|What convenience costs}} set out three postures: delegate, understand, automate. If you are delegating a first task, the question is which app to hand it to. {{ref:harness|AI apps}} change often: one that is new this year may be ordinary next year, and no single AI app is best at everything. {{ref:first-run-install|The options table}} names the ones whose current docs this guide could check.</p>
             <div class="callout good"><p><b>You have enough to begin.</b> Pick one option for one task, and judge it on what it made possible and what it cost you. The Build track starts from the {{ref:hello|simplest working program}}. If you want something to show for it, see {{ref:proof|what to show}}.</p></div>
+            <div class="callout"><p><b>Not only dollars and cents.</b> The point is to have fun, push the loop further than you thought you could, and learn faster than you would alone. Do it responsibly: if you cannot afford an xQc-sized bill, cap the spend and keep the check.</p></div>
           </article>
 
 <article data-key="xqc" data-tip="You came here because xQc made this look possible. The bill, as a table: what came from where, where it went, and what each project cost." data-rail="Before you go further" data-note="The xQc bill, in tables" class="slide active" data-kicker="UNDERSTAND · BEFORE YOU GO FURTHER" data-title="I see you: the xQc elephant in the room" data-subtitle="You came here because xQc made building games with AI look possible. Before you go any further, here is what it cost and where it went.">
@@ -944,7 +945,12 @@
     <tr><td data-label="Item">Voice and sound</td><td data-label="Amount">11M credits, in kind</td><td data-label="From">ElevenLabs</td><td data-label="Went to">voices and effects</td><td data-label="Source"><a href="https://pasqualepillitteri.it/en/news/44603/codex-128-subagents-xqc-tibo" target="_blank" rel="noopener">Pillitteri, 20 Dec</a></td></tr>
     <tr><td data-label="Item">For scale</td><td data-label="Amount">about $13 per active day</td><td data-label="From">average Claude Code developer</td><td data-label="Went to">enterprise deployments, a rough guide</td><td data-label="Source"><a href="https://ergini.com/blog/xqc-claude-bill" target="_blank" rel="noopener">Claude Code cost page, via Ergini</a></td></tr>
   </tbody></table></div>
-  <p><b>The rate:</b> $217 an hour at Claude Opus 5.5's $4-per-million input price is roughly 54 million input tokens an hour, or about $0.000004 a token. One night's five Codex studios showed 257 million tokens read, about 253 million of them cached (<a href="https://vibecodelikexqc.com/play" target="_blank" rel="noopener">Marvin Builds, 22 December 2026</a>). {{ref:frontier|The price frontier}} turns that rate into cost per task.</p>
+  <div class="three-col">
+    <div class="mini-card box box--md"><span class="tag">RATE</span><h3>$217 / hour</h3><p>$195.32 in 54 minutes.</p></div>
+    <div class="mini-card box box--md"><span class="tag">TOKENS</span><h3>~54M / hour</h3><p>At $4 per million input tokens, input-heavy; $0.000004 a token.</p></div>
+    <div class="mini-card box box--md"><span class="tag">ONE NIGHT</span><h3>257M tokens</h3><p>Five Codex studios; 253M cached (<a href="https://vibecodelikexqc.com/play" target="_blank" rel="noopener">Marvin Builds</a>).</p></div>
+  </div>
+  <p class="caption">{{ref:frontier|The price frontier}} turns that rate into cost per task.</p>
   <h2>The project ledger</h2>
   <p>No per-project invoice exists. The Claude meter is cumulative across the Roblox work.</p>
   <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Project</th><th>Window</th><th>Tool</th><th>Status</th><th>Reported spend</th></tr></thead><tbody>
@@ -962,7 +968,12 @@
     <tr><td data-label="Score">Audience</td><td data-label="Result">81,540 peak concurrent viewers on 13 December; one clip passed 9.8 million views on X.</td></tr>
     <tr><td data-label="Score">Backlash</td><td data-label="Result">An indie developer accused xQc of cloning their unreleased demo Basement to the Sky (22 December 2026).</td></tr>
   </tbody></table></div>
-  <div class="callout warning"><p><b>The resolution: he bought a show, not a game.</b> If attention was the product, $8,215 for a week of streams and an 81,540 peak may be a bargain, depending on what the streams earn, which is not public. If a game was the product, the score is zero releases. You cannot buy the show at home. The next slides are the version you can afford: {{ref:model-capability|cost per completed task}}, {{ref:model-routing|routing}}, {{ref:reasoning-effort|effort}}, and {{ref:safeguards|a stop rule}}. Copy the loop, not the spend.</p></div>
+  <h2>The resolution</h2>
+  <div class="two-col">
+    <div class="mini-card box box--md"><span class="tag">AS A SHOW</span><h3>May be a bargain</h3><p>$8,215 for a week of streams and an 81,540 peak. Whether it pays depends on stream revenue, which is not public.</p></div>
+    <div class="mini-card box box--md"><span class="tag">AS A GAME</span><h3>Zero releases</h3><p>Prototypes, one deleted build, one copycat accusation. If a game was the product, the score is zero.</p></div>
+  </div>
+  <div class="callout warning"><p><b>You cannot buy the show at home.</b> The next slides are the version you can afford: {{ref:model-capability|cost per completed task}}, {{ref:model-routing|routing}}, {{ref:reasoning-effort|effort}}, and {{ref:safeguards|a stop rule}}. Copy the loop, not the spend.</p></div>
   <p class="diagram-key">The bill scales because every turn resends the whole request, and every extra worker repeats the project read. One agentic coding task averages about 2.00M tokens, input outnumbering output by more than 100 to 1 (<a href="https://arxiv.org/abs/2604.22750" target="_blank" rel="noopener">Bai et al., April 2026</a>).</p>
   <p class="caption">Sources: <a href="https://www.datacamp.com/blog/lessons-from-xqc-vibe-coding-sessions" target="_blank" rel="noopener">DataCamp</a>; <a href="https://streamcentric.co/news/how-xqc-went-viral-bossing-around-ai-agents-while-building-a-roblox-game" target="_blank" rel="noopener">Stream Centric</a>; <a href="https://techorcoffee.com/blog/xqc-built-games-with-ai-agents-live-no-code-needed" target="_blank" rel="noopener">TechorCoffee</a>; <a href="https://explore.atoms.dev/blog/xqc-ai-game-vibe-coding-guide" target="_blank" rel="noopener">Atoms</a>; <a href="https://ergini.com/blog/xqc-claude-bill" target="_blank" rel="noopener">Ergini</a>; <a href="https://pasqualepillitteri.it/en/news/44603/codex-128-subagents-xqc-tibo" target="_blank" rel="noopener">Pillitteri</a>; <a href="https://www.polygon.com/xqc-basement-to-the-sky-indie-game-ai-copycat-controversy/" target="_blank" rel="noopener">Polygon</a>; <a href="https://vibecodelikexqc.com/play" target="_blank" rel="noopener">Marvin Builds</a>; all December 2026.</p>
 </article>
@@ -984,7 +995,7 @@
 </article>
 
 <article data-key="proof" class="slide" data-tip="What to show for a foot in the door: one working loop, one checked task, one failure, one cost note, one README." data-rail="Foot in the door" data-note="Evidence you can show" data-kicker="UNDERSTAND · CHOOSE A STARTING POINT" data-title="What to show when you want in" data-subtitle="A certificate says you finished a course. A working loop, a checked task and a cost note show what you can do.">
-  <p class="lead">If you want a foot in the door, the useful thing to show is not that you know the words. It is that you can take a real task, use an agent on it, check the result, and explain what it cost and where it failed.</p>
+  <p class="lead">For a foot in the door, show what you can do: a real task, an agent, a check, and what it cost and where it failed.</p>
   <h2>Five things to show</h2>
   <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Show</th><th>What it proves</th><th>Build it from</th></tr></thead><tbody>
     <tr><td data-label="Show">One working loop in a public repo</td><td data-label="What it proves">You can make a model act, keep state and stop.</td><td data-label="Build it from">{{ref:bare-bones|bare bones}}, {{ref:whole-program|whole program}}, {{ref:combined-demo|combined demo}}</td></tr>
