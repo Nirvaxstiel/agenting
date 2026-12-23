@@ -10,7 +10,7 @@
         { "name": "The folder task", "slides": ["inspect", "classify", "plan", "review", "execute"] },
         { "name": "Go further", "slides": ["obstacles", "context", "prompting", "capabilities", "catalog", "providers", "delegation", "metas"] },
         { "name": "Routing and economics", "slides": ["model-capability", "model-routing", "reasoning-effort", "subscription-economics"] },
-        { "name": "Choose a starting point", "slides": ["convenience-cost", "wild-ask", "starting-point"] }
+        { "name": "Choose a starting point", "slides": ["convenience-cost", "wild-ask", "starting-point", "proof"] }
       ]
     },
     {
@@ -100,6 +100,12 @@
       "name": "Why is my colleague's result better than mine?",
       "sentence": "Same tool, different results: instructions, context, capabilities, iteration.",
       "keys": ["capabilities", "prompting", "instructions-to-software", "where-text-goes", "context", "review", "delegation", "metas"]
+    },
+    {
+      "id": "door",
+      "name": "I want a foot in the door.",
+      "sentence": "One checked task, one loop, one bill, and what to show.",
+      "keys": ["intro", "request", "inspect", "classify", "plan", "review", "execute", "bare-bones", "whole-program", "xqc", "frontier", "subscription-economics", "proof"]
     },
     {
       "id": "local",

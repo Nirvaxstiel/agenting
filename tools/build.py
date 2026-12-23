@@ -75,7 +75,7 @@ SCHOOL_FIELDS = ("name", "fullName", "oneLine", "split", "suits", "why", "cost",
 PROFILES = CONTENT / "profiles.data.js"
 PROFILE_OBJECT = re.compile(r"window\.DECK_PROFILES\s*=\s*(\{.*\})\s*;\s*$", re.S)
 PROFILE_FIELDS = ("id", "name", "sentence", "description")
-PROFILE_COUNT = 9
+PROFILE_COUNT = 10
 QUESTION_COUNT = 5
 YEAR = re.compile(r"\b(?:19|20)\d{2}\b")
 DATE = re.compile(r"^as of (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}$")

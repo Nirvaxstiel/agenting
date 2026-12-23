@@ -53,6 +53,13 @@
                   <p>One folder task, then more worked examples.</p>
                   <p class="start-links">{{ref:request|request}}, {{ref:inspect|inspect}}, {{ref:classify|classify}}, {{ref:plan|plan}}, {{ref:review|review}}, {{ref:execute|execute}}, {{ref:folder-loop|folder loop}}, {{ref:combined-demo|combined demo}}, {{ref:services|services}}</p>
                 </div>
+                <div class="mini-card box box--md" data-path="door">
+                  <span class="tag">PROOF</span>
+                  <h3>I want something to show to get a foot in the door.</h3>
+                  <p class="caption">The Foot in the Door</p>
+                  <p>One checked task, one working loop, one cost note.</p>
+                  <p class="start-links">{{ref:request|request}}, {{ref:review|review}}, {{ref:bare-bones|bare bones}}, {{ref:xqc|xQc baseline}}, {{ref:proof|what to show}}</p>
+                </div>
                 <div class="mini-card box box--md" data-path="demo-gap">
                   <span class="tag">TASK</span>
                   <h3>Why did the demo work and mine didn't?</h3>
@@ -923,7 +930,7 @@
 
 <article data-key="starting-point" data-tip="The starting point is one app tried on one real task, judged by what it made possible and what it cost." data-rail="Choose a starting point" data-note="What to try next" class="slide" data-kicker="UNDERSTAND · CHOOSE A STARTING POINT" data-title="Start with one app and one real task" data-subtitle="One app and one real task are enough to begin. The rest can wait for a reason.">
             <p class="lead">{{ref:convenience-cost|What convenience costs}} set out three postures: delegate, understand, automate. If you are delegating a first task, the question is which app to hand it to. {{ref:harness|AI apps}} change often: one that is new this year may be ordinary next year, and no single AI app is best at everything. {{ref:first-run-install|The options table}} names the ones whose current docs this guide could check.</p>
-            <div class="callout good"><p><b>You have enough to begin.</b> Pick one option for one task, and judge it on what it made possible and what it cost you. The Build track starts from the {{ref:hello|simplest working program}}.</p></div>
+            <div class="callout good"><p><b>You have enough to begin.</b> Pick one option for one task, and judge it on what it made possible and what it cost you. The Build track starts from the {{ref:hello|simplest working program}}. If you want something to show for it, see {{ref:proof|what to show}}.</p></div>
           </article>
 
 <article data-key="xqc" data-tip="You came here because xQc made this look possible. The bill, as a table: what came from where, where it went, and what each project cost." data-rail="Before you go further" data-note="The xQc bill, in tables" class="slide active" data-kicker="UNDERSTAND · BEFORE YOU GO FURTHER" data-title="I see you: the xQc elephant in the room" data-subtitle="You came here because xQc made building games with AI look possible. Before you go any further, here is what it cost and where it went.">
@@ -974,6 +981,23 @@
   </tbody></table></div>
   <p class="caption">Rates are list prices, not quotes: providers differ, and DeepSeek V4.1 Flash has peak and off-peak pricing ($0.30 in / $1.20 out per million tokens at peak, 50% off off-peak; <a href="https://www.scriptbyai.com/gpt-gemini-claude-pricing/" target="_blank" rel="noopener">Script by AI, 21 December 2026</a>). Cache, batch and long-context tiers move the bill too.</p>
   <div class="callout good"><p><b>Brand is not the price of intelligence.</b> The index is a starting point; measure cost per completed task on your work: {{ref:model-capability|cost per completed task}}, {{ref:model-routing|routing}}.</p></div>
+</article>
+
+<article data-key="proof" class="slide" data-tip="What to show for a foot in the door: one working loop, one checked task, one failure, one cost note, one README." data-rail="Foot in the door" data-note="Evidence you can show" data-kicker="UNDERSTAND · CHOOSE A STARTING POINT" data-title="What to show when you want in" data-subtitle="A certificate says you finished a course. A working loop, a checked task and a cost note show what you can do.">
+  <p class="lead">If you want a foot in the door, the useful thing to show is not that you know the words. It is that you can take a real task, use an agent on it, check the result, and explain what it cost and where it failed.</p>
+  <h2>Five things to show</h2>
+  <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Show</th><th>What it proves</th><th>Build it from</th></tr></thead><tbody>
+    <tr><td data-label="Show">One working loop in a public repo</td><td data-label="What it proves">You can make a model act, keep state and stop.</td><td data-label="Build it from">{{ref:bare-bones|bare bones}}, {{ref:whole-program|whole program}}, {{ref:combined-demo|combined demo}}</td></tr>
+    <tr><td data-label="Show">One before-and-after task</td><td data-label="What it proves">You can define a task, inspect what exists and check the change.</td><td data-label="Build it from">{{ref:request|request}}, {{ref:inspect|inspect}}, {{ref:review|review}}, {{ref:execute|execute}}</td></tr>
+    <tr><td data-label="Show">One failure you caught</td><td data-label="What it proves">You do not trust the model; you verify.</td><td data-label="Build it from">{{ref:safeguards|safeguards}}, {{ref:metas|best-of-N}}, {{ref:review|review}}</td></tr>
+    <tr><td data-label="Show">One cost note</td><td data-label="What it proves">You can read a bill and choose a model on purpose.</td><td data-label="Build it from">{{ref:xqc|xQc bill}}, {{ref:frontier|price frontier}}, {{ref:subscription-economics|subscriptions}}</td></tr>
+    <tr><td data-label="Show">One README</td><td data-label="What it proves">You can explain a trade-off and what you would change.</td><td data-label="Build it from">{{ref:where-text-goes|where text goes}}, {{ref:instructions-to-software|instructions to software}}, {{ref:convenience-cost|convenience cost}}</td></tr>
+  </tbody></table></div>
+  <div class="two-col">
+    <div class="mini-card box box--md"><span class="tag">SAY IT IN 30 SECONDS</span><h3>Loop, task, failure, bill</h3><p>"I built this loop. Here is the task, the check, one failure I caught, and the bill. Here is what I would change next."</p></div>
+    <div class="mini-card box box--md"><span class="tag">LEAVE OUT</span><h3>No proof, no claim</h3><p>Screenshots of agent output with no result. "Fully autonomous" with no stop rule. A demo you cannot run yourself. Keep the failure and the bill; they make the rest credible.</p></div>
+  </div>
+  <div class="callout good"><p><b>Show the work.</b> This is advice, not a hiring rule. The artifacts are the same ones the guide already asks you to make; the reader can check them and decide.</p></div>
 </article>
 
 <article data-key="metas" data-tip="Metas here are repeatable styles around the agent loop: rage prompting and swarms, the Ralph loop, best-of-N with a verifier, and parallel teams. Each trades a cost for a result, and none is the method." data-rail="Metas people try" data-note="Rage prompting, Ralph loops, best-of-N, parallel teams" class="slide" data-kicker="UNDERSTAND · OTHER STYLES" data-title="Other ways people drive agents" data-subtitle="Beyond the five schools, people repeat a few styles. Each trades a different cost for its result, and none is the method.">
