@@ -39,6 +39,8 @@ window.DECK_TRACKS = {
       "{{num:first-run-access}}": 0,
       "{{num:first-run-verify}}": 6,
       "{{num:first-run-settings}}": 0,
+      "{{num:xqc}}": 0,
+      "{{num:frontier}}": 0,
       "{{num:intro}}": 0,
       "{{num:request}}": 0,
       "{{num:model}}": 0,

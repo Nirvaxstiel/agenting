@@ -163,3 +163,7 @@ svg.has-selection .concept-edge:not(.active) { opacity: .35; }
 .link-tip-tag { display: block; margin-bottom: var(--s2); color: var(--marker-ink); font: var(--weight-bold) var(--fs-xs) var(--mono); letter-spacing: var(--tracking-wider); text-shadow: var(--shadow-label); text-transform: uppercase; }
 .link-tip-title { margin: 0; color: var(--ink-1); font-size: var(--fs-base); font-weight: var(--weight-semibold); line-height: var(--leading-tight); }
 .link-tip-sub { margin: var(--s2) 0 0; color: var(--ink-3); font-size: var(--fs-sm); line-height: var(--leading-normal); }
+
+/* Price-frontier scatter on the opening track: keep labels legible on phone. */
+.frontier-chart { overflow-x: auto; }
+.frontier-chart svg { min-width: 640px; }
