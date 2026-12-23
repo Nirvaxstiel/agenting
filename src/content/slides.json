@@ -8,9 +8,9 @@
       "groups": [
         { "name": "Start here", "slides": ["intro", "request", "model", "harness", "tools", "first-run-install", "first-run-access", "first-run-verify", "first-run-settings"] },
         { "name": "The folder task", "slides": ["inspect", "classify", "plan", "review", "execute"] },
-        { "name": "Go further", "slides": ["obstacles", "context", "prompting", "capabilities", "catalog", "providers", "delegation"] },
-        { "name": "Routing and economics", "slides": ["model-capability", "model-routing", "reasoning-effort", "subscription-economics"] },
-        { "name": "Choose a starting point", "slides": ["convenience-cost", "starting-point"] }
+        { "name": "Go further", "slides": ["obstacles", "context", "prompting", "capabilities", "catalog", "providers", "delegation", "metas"] },
+        { "name": "Routing and economics", "slides": ["model-capability", "model-routing", "reasoning-effort", "subscription-economics", "budget"] },
+        { "name": "Choose a starting point", "slides": ["convenience-cost", "wild-ask", "starting-point"] }
       ]
     },
     {
@@ -69,7 +69,7 @@
       "id": "cost",
       "name": "What do I buy, and what does it cost?",
       "sentence": "What you actually choose and pay for.",
-      "keys": ["subscription-economics", "providers", "convenience-cost", "starting-point"]
+      "keys": ["subscription-economics", "budget", "providers", "convenience-cost", "starting-point"]
     },
     {
       "id": "safe",
@@ -99,7 +99,7 @@
       "id": "better",
       "name": "Why is my colleague's result better than mine?",
       "sentence": "Same tool, different results: instructions, context, capabilities, iteration.",
-      "keys": ["capabilities", "prompting", "instructions-to-software", "where-text-goes", "context", "review", "delegation"]
+      "keys": ["capabilities", "prompting", "instructions-to-software", "where-text-goes", "context", "review", "delegation", "metas"]
     },
     {
       "id": "local",
