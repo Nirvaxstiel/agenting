@@ -357,6 +357,7 @@
 
   document.addEventListener('keydown', (event) => {
     const key = (event.key || '').toLowerCase();
+    if (window.MakingOf && window.MakingOf.isOpen()) return;
     if (isOpen() && event.key === 'Tab') { event.preventDefault(); input.focus(); return; }
     if ((event.ctrlKey || event.metaKey) && key === 'k') { event.preventDefault(); toggle(); return; }
     if (event.key === 'Escape' && isOpen()) { close(); return; }

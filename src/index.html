@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="styles/08-scroll.css">
   <link rel="stylesheet" href="styles/08-diagram-edges.css">
   <link rel="stylesheet" href="styles/09-motion.css">
+  <link rel="stylesheet" href="styles/10-making-of.css">
   <script src="js/09-theme.js"></script>
 </head>
 <body>
@@ -117,6 +118,10 @@
     </div>
   </div>
 
+  <footer class="site-footer">
+    <a href="#making-of">The making of this website</a>
+  </footer>
+
   <div class="cmdk-backdrop" id="cmdk" hidden>
     <div class="cmdk card" role="dialog" aria-modal="true" aria-label="Search this guide">
       <div class="cmdk-head">
@@ -136,6 +141,20 @@
     </div>
   </div>
 
+  <dialog class="making card" id="makingOf" aria-labelledby="makingHead">
+    <header class="making-head">
+      <div>
+        <p class="kicker">THE RECORD BEHIND THIS GUIDE</p>
+        <h2 id="makingHead">The making of this website</h2>
+      </div>
+      <button class="control button" id="makingClose" type="button" aria-label="Close the making of this website">Close</button>
+    </header>
+    <div class="making-body">
+      <nav class="making-rail" id="makingRail" aria-label="Making-of chapters"></nav>
+      <div class="making-read" id="makingRead" tabindex="-1"></div>
+    </div>
+  </dialog>
+
   <script src="content/tracks.js"></script>
   <script src="content/atlas.data.js"></script>
   <script src="content/build.data.js"></script>
@@ -147,6 +166,7 @@
   <script src="content/map.data.js"></script>
   <script src="content/map.graph.js"></script>
   <script src="content/frontier.data.js"></script>
+  <script src="content/making-of.data.js"></script>
   <!--@build-->
   <!--@refs-->
   <script src="js/00-scroll.js"></script>
@@ -167,6 +187,7 @@
   <script src="js/17-quiz.js"></script>
   <script src="js/18-shape-map.js"></script>
   <script src="js/19-frontier.js"></script>
+  <script src="js/20-making-of.js"></script>
   <script src="js/06-boot.js"></script>
 </body>
 </html>

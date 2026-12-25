@@ -666,6 +666,8 @@
     /* The palette is a modal above the deck: its keys belong to it, not
        to the slides underneath. */
     if (window.Palette && window.Palette.isOpen()) return;
+    /* The making-of dialog sits above the deck: its keys belong to it. */
+    if (window.MakingOf && window.MakingOf.isOpen()) return;
     const target = event.target;
     /* Widgets that own arrow keys (editable regions, the inspector
        tablist) keep them; the deck navigates from neutral focus only. */

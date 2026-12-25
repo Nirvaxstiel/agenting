@@ -4,6 +4,9 @@
   let appliedHash = null;
 
   const routeFor = (slide, anchor) => `#slide-${slide}${anchor ? '~' + anchor : ''}`;
+  /* The making-of module owns its route shape; routing only asks whether the
+     hash is its own before handing the dialog the hash intact. */
+  const isMakingHash = (hash) => !!(window.MakingOf && window.MakingOf.ownsHash(hash));
   /* The document is the only scroll container at every width: the deck card
      takes its natural height, so a slide change resets the window scroll. */
   const getScrollTop = () => window.scrollY;
@@ -67,8 +70,20 @@
   }
 
   function applyRoute(hash, smooth) {
+    if (isMakingHash(hash)) {
+      /* Keep the outgoing slide's scroll memo, leave the deck where it is, and
+         hand the hash to the making-of dialog (its module loads before boot). */
+      if (appliedHash !== null && appliedHash !== hash && !isMakingHash(appliedHash)) {
+        scrollMemo.set(appliedHash, getScrollTop());
+      }
+      appliedHash = hash;
+      if (window.Deck && !document.querySelector('.slide.active')) window.Deck.go(0);
+      window.MakingOf.show(hash);
+      return;
+    }
+    if (window.MakingOf) window.MakingOf.hide();
     const { slide, anchor } = parseHash(hash);
-    if (appliedHash !== null && appliedHash !== hash) {
+    if (appliedHash !== null && appliedHash !== hash && !isMakingHash(appliedHash)) {
       /* Deck.go has not run yet, so this is still the outgoing slide's
          layout: the memo records where the reader actually was. */
       scrollMemo.set(appliedHash, getScrollTop());
