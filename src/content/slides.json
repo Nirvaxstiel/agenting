@@ -90,6 +90,12 @@
       "keys": ["data-edges", "where-text-goes", "safeguards", "review", "whole-map"]
     },
     {
+      "id": "security",
+      "name": "How do I keep an agent from being hijacked?",
+      "sentence": "I want to know what can go wrong, and what holds.",
+      "keys": ["injection", "rules", "naming", "filters", "gate", "marking", "boundary", "skill-risk", "skill-scan", "skill-review", "ease", "watch", "whole-map"]
+    },
+    {
       "id": "setup",
       "name": "How do I set one up?",
       "sentence": "I want to set one up.",

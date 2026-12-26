@@ -26,6 +26,12 @@ window.DECK_PROFILES = {
       "description": "What leaves your machine, what an agent may run, and how to check its work."
     },
     {
+      "id": "security",
+      "name": "The Gatekeeper",
+      "sentence": "I want to know what can go wrong, and what holds.",
+      "description": "Prompt injection, the layers that hold, and how to vet a skill before you install it."
+    },
+    {
       "id": "setup",
       "name": "The Late Arrival",
       "sentence": "I want to set one up.",
@@ -98,6 +104,7 @@ window.DECK_PROFILES = {
         { "text": "How the loop fits together.", "weights": { "build": 2, "words": 1, "one-job": 2, "setup": 1 } },
         { "text": "How the model itself works, down to the numbers.", "weights": { "weeds": 3, "local": 2 } },
         { "text": "Why someone else's result is better than mine.", "weights": { "better": 2, "demo-gap": 2, "build": 1 } },
+        { "text": "What can go wrong, and what holds it back.", "weights": { "security": 3, "safe": 1 } },
         { "text": "Not sure yet.", "weights": {} }
       ]
     },
@@ -133,7 +140,7 @@ window.DECK_PROFILES = {
         { "text": "Keep it on my own machine as much as possible.", "weights": { "local": 3, "safe": 1 } },
         { "text": "Know exactly what leaves the machine, and when.", "weights": { "safe": 3, "cost": 1 } },
         { "text": "I do not mind the cloud; I want to know the cost.", "weights": { "cost": 3, "setup": 1 } },
-        { "text": "I want to see what it may do before it does it.", "weights": { "safe": 2, "one-job": 1, "build": 1, "door": 1 } },
+        { "text": "I want to see what it may do before it does it.", "weights": { "safe": 2, "security": 2, "one-job": 1, "build": 1, "door": 1 } },
         { "text": "I have not thought about it yet.", "weights": { "words": 1, "setup": 1, "better": 1, "weeds": 1, "local": 1 } },
         { "text": "Not sure yet.", "weights": {} }
       ]
@@ -146,7 +153,7 @@ window.DECK_PROFILES = {
         { "text": "The practical part: instructions, context, tools.", "weights": { "better": 2, "one-job": 2, "safe": 1 } },
         { "text": "The code: the loop and what it calls.", "weights": { "build": 3, "weeds": 1 } },
         { "text": "The math: weights, matrices, quantization.", "weights": { "weeds": 3, "local": 1 } },
-        { "text": "The whole system, with its limits.", "weights": { "safe": 2, "demo-gap": 1, "cost": 1, "door": 1 } },
+        { "text": "The whole system, with its limits.", "weights": { "safe": 2, "security": 2, "demo-gap": 1, "cost": 1, "door": 1 } },
         { "text": "Not sure yet.", "weights": {} }
       ]
     },
@@ -179,7 +186,7 @@ window.DECK_PROFILES = {
       "answers": [
         { "text": "Where in the steps it broke.", "weights": { "demo-gap": 3, "one-job": 1 } },
         { "text": "What the model was shown.", "weights": { "better": 2, "build": 1, "words": 1, "weeds": 1 } },
-        { "text": "What it was allowed to do without asking.", "weights": { "safe": 3, "cost": 1 } },
+        { "text": "What it was allowed to do without asking.", "weights": { "safe": 3, "security": 3, "cost": 1 } },
         { "text": "What the failed run cost.", "weights": { "cost": 2, "one-job": 1 } },
         { "text": "I have not hit this yet.", "weights": { "words": 1, "setup": 1, "local": 1 } },
         { "text": "Not sure yet.", "weights": {} }
