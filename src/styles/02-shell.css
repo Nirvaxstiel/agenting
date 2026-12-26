@@ -76,6 +76,11 @@
    wins on the current slide. */
 .nav-item.is-route:not([aria-current="step"]) { box-shadow: inset 3px 0 0 var(--accent); }
 .nav-item.is-route .nav-num { color: var(--accent-dark); }
+/* The active path's name rides after the slide label as the existing pill
+   (option E, 2026-12-26): hidden off the path, inline on the title line,
+   wrapping under it and clearing the description below. */
+.nav-label .pill { display: none; margin-left: var(--s1); vertical-align: .15em; }
+.nav-item.is-route .nav-label .pill { display: inline-flex; }
 /* A side-quest slide (slides.json "sub") sits indented under the slide before
    it: no number, the label inset one step, the same row hover and focus. */
 .nav-item.is-sub { padding-left: calc(var(--s5) + var(--s6)); }

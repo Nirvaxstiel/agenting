@@ -256,6 +256,9 @@
     const labelWrap = document.createElement('span');
     labelWrap.className = 'nav-label';
     labelWrap.textContent = label;
+    const pathPill = document.createElement('span');
+    pathPill.className = 'pill';
+    labelWrap.append(pathPill);
     if (withDesc && desc) {
       const description = document.createElement('span');
       description.className = 'nav-desc';
@@ -312,12 +315,16 @@
   }
 
   /* The rail and the mobile list mark every stop of the active path with the
-     same is-route accent the route group uses. The whole guide clears it. */
+     same is-route accent the route group uses, and name the path in a pill
+     after the slide label. The whole guide clears both. */
   function applyPathMarks() {
     const path = activePath === 'whole' ? null : pathById(activePath);
     const items = path && Array.isArray(path.items) ? path.items : [];
     document.querySelectorAll('.nav-item[data-go]').forEach((button) => {
-      button.classList.toggle('is-route', items.includes(Number(button.dataset.go)));
+      const onPath = items.includes(Number(button.dataset.go));
+      button.classList.toggle('is-route', onPath);
+      const pill = button.querySelector('.nav-label .pill');
+      if (pill && onPath) pill.textContent = path.name;
     });
   }
 
