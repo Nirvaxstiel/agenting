@@ -1,8 +1,8 @@
-/* Profile quiz registry: eleven reader profiles, each keyed by the path id it
+/* Profile quiz registry: twelve reader profiles, each keyed by the path id it
    stands for, and ten checkbox questions whose answers carry weights per
    profile (pick up to three per question; "Not sure yet." carries no
-   weight). Rendered by js/17-quiz.js into the [data-quiz-mount] slot in the
-   intro start block. Strict JSON on purpose so tools/build.py can load it
+   weight). Rendered by js/17-quiz.js into the [data-quiz-mount] slot on the
+   start slide. Strict JSON on purpose so tools/build.py can load it
    and reject a profile that names no path, a weight that names no profile,
    or a quiz that leaves a profile unreachable. */
 window.DECK_PROFILES = {

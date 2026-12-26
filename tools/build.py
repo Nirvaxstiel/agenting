@@ -513,7 +513,7 @@ def load_security():
 
 
 def load_profiles(paths):
-    """The profile quiz registry: 11 profiles keyed by path id, 10 questions
+    """The profile quiz registry: 12 profiles keyed by path id, 10 questions
     whose answer weights name those profiles, and every profile reachable from
     at least one answer."""
     if not PROFILES.exists():
