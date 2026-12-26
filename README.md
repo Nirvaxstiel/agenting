@@ -11,6 +11,7 @@ The material covers, among other things:
 - the pieces underneath: model, harness, tools, context, providers, and the bill
 - running a model on your own machine
 - where data goes, and what it costs
+- prompt injection, and the layers that hold: the Rule of Two, filters, approvals, data marking, sandboxes, and how to vet a skill before you install it
 
 It is for people who are new, and for people who already use these tools and still cannot get close to what a colleague gets out of them. Same tool, very different results, and the reasons are plain once the loop underneath is visible. A short quiz at the start picks a route for the question you bring, and there are templates beside it if you would rather click one. Reading in order works too.
 

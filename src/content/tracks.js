@@ -123,6 +123,47 @@ window.DECK_TRACKS = {
       "{{num:bare-bones}}": 0
     }
   },
+  "security": {
+    "label": "Security",
+    "caseTitle": "Security",
+    "caseNote": "How a sentence in a file can move an agent, and the layers that hold",
+    "phases": [
+      {
+        "label": "WHAT",
+        "go": "{{num:injection}}"
+      },
+      {
+        "label": "EXAMPLES",
+        "go": "{{num:naming}}"
+      },
+      {
+        "label": "LAYERS",
+        "go": "{{num:filters}}"
+      },
+      {
+        "label": "SKILLS",
+        "go": "{{num:skill-risk}}"
+      },
+      {
+        "label": "CHECK",
+        "go": "{{num:watch}}"
+      }
+    ],
+    "phaseForSlide": {
+      "{{num:rules}}": 0,
+      "{{num:injection}}": 0,
+      "{{num:naming}}": 1,
+      "{{num:filters}}": 2,
+      "{{num:gate}}": 2,
+      "{{num:marking}}": 2,
+      "{{num:boundary}}": 2,
+      "{{num:skill-risk}}": 3,
+      "{{num:skill-scan}}": 3,
+      "{{num:skill-review}}": 3,
+      "{{num:ease}}": 3,
+      "{{num:watch}}": 4
+    }
+  },
   "local": {
     "label": "Run locally",
     "caseTitle": "Run locally",

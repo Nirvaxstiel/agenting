@@ -73,6 +73,8 @@ SCHOOLS = CONTENT / "schools.data.js"
 SCHOOL_OBJECT = re.compile(r"window\.DECK_SCHOOLS\s*=\s*(\{.*\})\s*;\s*$", re.S)
 SCHOOL_FIELDS = ("name", "fullName", "oneLine", "split", "suits", "why", "cost", "example", "source", "sourceLabel")
 PROFILES = CONTENT / "profiles.data.js"
+SECURITY = CONTENT / "security.data.js"
+SECURITY_OBJECT = re.compile(r"window\.DECK_SECURITY\s*=\s*(\{.*\})\s*;\s*$", re.S)
 PROFILE_OBJECT = re.compile(r"window\.DECK_PROFILES\s*=\s*(\{.*\})\s*;\s*$", re.S)
 PROFILE_FIELDS = ("id", "name", "sentence", "description")
 YEAR = re.compile(r"\b(?:19|20)\d{2}\b")
@@ -402,6 +404,112 @@ def load_schools():
             "schools.data.js: 'recommended' may mark at most one school; found " + ", ".join(recommended)
         )
     return schools
+
+
+def load_security():
+    """The Security track registry: dated rows for filters, harnesses, scanners and
+    studies, the ladder, the figures the prose reads, and the demo samples."""
+    if not SECURITY.exists():
+        raise BuildError("security.data.js: missing the security registry")
+    source_text = SECURITY.read_text(encoding="utf-8")
+    match = SECURITY_OBJECT.search(source_text)
+    if not match:
+        raise BuildError("security.data.js: expected window.DECK_SECURITY = { ... };")
+    try:
+        security = json.loads(match.group(1))
+    except json.JSONDecodeError as exc:
+        raise BuildError(f"security.data.js is not valid JSON: {exc}")
+    if not isinstance(security, dict):
+        raise BuildError("security.data.js: the registry must be an object")
+    expected = ("date", "filters", "harnesses", "scanners", "studies", "ladder", "figures", "demo")
+    unknown = sorted(set(security) - set(expected))
+    if unknown:
+        raise BuildError("security.data.js: unknown key(s): " + ", ".join(unknown))
+    if not isinstance(security.get("date"), str) or not DATE.match(security["date"]):
+        raise BuildError("security.data.js: date must look like 'as of Dec 2026'")
+    sections = {
+        "filters": ("name", "what", "limit"),
+        "harnesses": ("control", "where", "catches", "misses"),
+        "scanners": ("name", "method", "limit"),
+        "studies": ("name", "date", "finding"),
+    }
+    for section, fields in sections.items():
+        rows = security.get(section)
+        if not isinstance(rows, list) or not rows:
+            raise BuildError(f"security.data.js: '{section}' must be a non-empty list")
+        for index, row in enumerate(rows, 1):
+            where = f"security.data.js: {section} {index}"
+            if not isinstance(row, dict):
+                raise BuildError(f"{where}: must be an object")
+            unknown_fields = sorted(set(row) - set(fields) - {"source"})
+            if unknown_fields:
+                raise BuildError(f"{where}: unknown field(s): {', '.join(unknown_fields)}")
+            for field in fields + ("source",):
+                value = row.get(field)
+                if not isinstance(value, str) or not value.strip():
+                    raise BuildError(f"{where}: missing {field}")
+            if not row["source"].startswith("https://"):
+                raise BuildError(f"{where}: source must be an https URL")
+    ladder = security.get("ladder")
+    if not isinstance(ladder, list) or not ladder:
+        raise BuildError("security.data.js: 'ladder' must be a non-empty list")
+    for index, rung in enumerate(ladder, 1):
+        where = f"security.data.js: ladder {index}"
+        if not isinstance(rung, dict) or sorted(rung) != ["backed", "promise", "rung"]:
+            raise BuildError(f"{where}: needs rung, backed and promise")
+        for field in ("rung", "backed", "promise"):
+            if not isinstance(rung[field], str) or not rung[field].strip():
+                raise BuildError(f"{where}: missing {field}")
+    figures = security.get("figures")
+    if not isinstance(figures, dict) or not figures:
+        raise BuildError("security.data.js: 'figures' must be a non-empty object")
+    for key, value in figures.items():
+        if not re.fullmatch(r"[a-z0-9-]+", key):
+            raise BuildError(f"security.data.js: figure key '{key}' must be lowercase letters, digits or hyphens")
+        if not isinstance(value, str) or not value.strip():
+            raise BuildError(f"security.data.js: figure '{key}' must be a non-empty string")
+    demo = security.get("demo")
+    if not isinstance(demo, dict):
+        raise BuildError("security.data.js: 'demo' must be an object")
+    if not isinstance(demo.get("note"), str) or not demo["note"].strip():
+        raise BuildError("security.data.js: demo needs a note")
+    rules = demo.get("rules")
+    if not isinstance(rules, list) or not rules:
+        raise BuildError("security.data.js: demo needs rules")
+    rule_ids = set()
+    for index, rule in enumerate(rules, 1):
+        where = f"security.data.js: demo rule {index}"
+        if not isinstance(rule, dict) or sorted(rule) != ["id", "label", "level"]:
+            raise BuildError(f"{where}: needs id, label and level")
+        if rule["level"] not in ("HIGH", "MEDIUM", "LOW"):
+            raise BuildError(f"{where}: level must be HIGH, MEDIUM or LOW")
+        if rule["id"] in rule_ids:
+            raise BuildError(f"{where}: duplicate rule id '{rule['id']}'")
+        rule_ids.add(rule["id"])
+    samples = demo.get("samples")
+    if not isinstance(samples, list) or not samples:
+        raise BuildError("security.data.js: demo needs samples")
+    for index, sample in enumerate(samples, 1):
+        where = f"security.data.js: demo sample {index}"
+        if not isinstance(sample, dict):
+            raise BuildError(f"{where}: must be an object")
+        for field in ("id", "name", "summary", "level", "verdict", "unchecked"):
+            if not isinstance(sample.get(field), str) or not sample[field].strip():
+                raise BuildError(f"{where}: missing {field}")
+        if sample["level"] not in ("high", "medium", "low"):
+            raise BuildError(f"{where}: level must be high, medium or low")
+        hits = sample.get("hits")
+        if not isinstance(hits, list):
+            raise BuildError(f"{where}: hits must be a list")
+        for hit_index, hit in enumerate(hits, 1):
+            hit_where = f"{where} hit {hit_index}"
+            if not isinstance(hit, dict) or sorted(hit) != ["file", "level", "line", "rule", "text"]:
+                raise BuildError(f"{hit_where}: needs rule, level, file, line and text")
+            if hit["rule"] not in rule_ids:
+                raise BuildError(f"{hit_where}: rule '{hit['rule']}' is not in demo.rules")
+            if not isinstance(hit["line"], int) or isinstance(hit["line"], bool):
+                raise BuildError(f"{hit_where}: line must be an integer")
+    return security
 
 
 def load_profiles(paths):
@@ -841,6 +949,7 @@ def main():
     switches = load_switches()
     check_roster(guides, switches)
     load_schools()
+    load_security()
     paths = load_paths(order)
     profiles = load_profiles(paths)
     counts = build_counts(base_counts, tracks, order, articles, guides, switches, profiles)
