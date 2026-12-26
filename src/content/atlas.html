@@ -12,7 +12,7 @@
               <h2 class="subhead">Start here</h2>
               <p class="route-intro">Follow the route in order, answer {{word:questions}} questions to find the profile that fits you, or pick one of the profiles below.</p>
               <div class="start-route-bar">
-                <button type="button" class="button route-begin" data-go="{{num:request}}">Start from scratch <span aria-hidden="true">→</span></button>
+                <button type="button" class="button route-begin" data-path="route" data-go="{{num:intro}}">Start from scratch <span aria-hidden="true">→</span></button>
                 <p class="caption">or {{ref:whole-map|see the whole map}}</p>
               </div>
               <div data-quiz-mount></div>
@@ -21,62 +21,68 @@
                 <div class="mini-card box box--md" data-path="words">
                   <h3>What is an agent?</h3>
                   <p class="caption">The Curious Bystander</p>
-                  <p>Plain words first. The words come next.</p>
+                  <p>I want to understand it first.</p>
                   <p class="start-links">{{ref:model|model}}, {{ref:harness|agent-harness}}, {{ref:tools|tools}}</p>
                 </div>
                 <div class="mini-card box box--md" data-path="cost">
                   <h3>What do I buy, and what does it cost?</h3>
                   <p class="caption">The Meter Watcher</p>
-                  <p>Nothing is sold as an agent: you pick an app and how it reaches a model, and pay the provider.</p>
-                  <p class="start-links">{{ref:subscription-economics|subscription}}, {{ref:providers|providers}}, {{ref:xqc|xQc baseline}}, {{ref:convenience-cost|convenience cost}}, {{ref:starting-point|starting point}}</p>
+                  <p>I am paying for this and not sure what for.</p>
+                  <p class="start-links">{{ref:xqc|xQc baseline}}, {{ref:frontier|price frontier}}, {{ref:providers|providers}}, {{ref:model-capability|capability}}, {{ref:model-routing|routing}}, {{ref:reasoning-effort|reasoning effort}}, {{ref:subscription-economics|subscription}}, {{ref:convenience-cost|convenience cost}}, {{ref:starting-point|starting point}}</p>
                 </div>
                 <div class="mini-card box box--md" data-path="safe">
                   <h3>Is it safe: my files, my data, my money?</h3>
                   <p class="caption">The Basement Vault</p>
-                  <p>What leaves the machine, what may run, and what it costs.</p>
+                  <p>I do not want my data in the cloud.</p>
                   <p class="start-links">{{ref:data-edges|data edges}}, {{ref:where-text-goes|where text goes}}, {{ref:safeguards|safeguards}}, {{ref:review|review}}</p>
                 </div>
                 <div class="mini-card box box--md" data-path="setup">
                   <h3>How do I set one up?</h3>
                   <p class="caption">The Late Arrival</p>
-                  <p>Install one app, connect a model, check it works, set the switches.</p>
-                  <p class="start-links">{{ref:first-run-install|install}}, {{ref:first-run-access|access}}, {{ref:first-run-verify|verify}}, {{ref:first-run-settings|settings}}, {{ref:capabilities|capabilities}}</p>
+                  <p>I want to set one up.</p>
+                  <p class="start-links">{{ref:first-run-install|install}}, {{ref:first-run-access|access}}, {{ref:first-run-verify|verify}}, {{ref:first-run-settings|settings}}, {{ref:capabilities|capabilities}}, {{ref:catalog|catalog}}</p>
                 </div>
                 <div class="mini-card box box--md" data-path="one-job">
                   <h3>How do I use one? Can I have some examples.</h3>
                   <p class="caption">One Real Job</p>
-                  <p>One folder task, then more worked examples.</p>
-                  <p class="start-links">{{ref:request|request}}, {{ref:inspect|inspect}}, {{ref:classify|classify}}, {{ref:plan|plan}}, {{ref:review|review}}, {{ref:execute|execute}}, {{ref:folder-loop|folder loop}}, {{ref:combined-demo|combined demo}}, {{ref:services|services}}</p>
+                  <p>I have one job I need done.</p>
+                  <p class="start-links">{{ref:request|request}}, {{ref:inspect|inspect}}, {{ref:classify|classify}}, {{ref:plan|plan}}, {{ref:review|review}}, {{ref:execute|execute}}, {{ref:wild-ask|the unreasonable ask}}, {{ref:folder-loop|folder loop}}, {{ref:services|services}}, {{ref:combined-demo|combined demo}}</p>
+                </div>
+                <div class="mini-card box box--md" data-path="build">
+                  <h3>How do I build one myself?</h3>
+                  <p class="caption">The Builder</p>
+                  <p>I want to write the loop myself.</p>
+                  <p class="start-links">{{ref:bare-bones|bare bones}}, {{ref:whole-program|whole program}}, {{ref:hello|hello world}}, {{ref:for-loop|for loop}}, {{ref:call|the call}}, {{ref:parsing|parsing}}, {{ref:tool-request|tool request}}, {{ref:mock-tool|mock tool}}, {{ref:tool-result|tool result}}, {{ref:loop|the loop}}, {{ref:combined-demo|combined demo}}</p>
                 </div>
                 <div class="mini-card box box--md" data-path="door">
                   <h3>I want something to show to get a foot in the door.</h3>
                   <p class="caption">The Foot in the Door</p>
-                  <p>One checked task, one working loop, one cost note.</p>
-                  <p class="start-links">{{ref:request|request}}, {{ref:review|review}}, {{ref:bare-bones|bare bones}}, {{ref:xqc|xQc baseline}}, {{ref:proof|what to show}}</p>
+                  <p>I want something to show to get a foot in the door.</p>
+                  <p class="start-links">{{ref:xqc|xQc baseline}}, {{ref:frontier|price frontier}}, {{ref:intro|start here}}, {{ref:request|request}}, {{ref:inspect|inspect}}, {{ref:classify|classify}}, {{ref:plan|plan}}, {{ref:review|review}}, {{ref:execute|execute}}, {{ref:bare-bones|bare bones}}, {{ref:whole-program|whole program}}, {{ref:subscription-economics|subscription}}, {{ref:proof|what to show}}</p>
                 </div>
                 <div class="mini-card box box--md" data-path="demo-gap">
-                  <h3>Why did the demo work and mine didn't?</h3>
+                  <h3>Why did the demo work and mine did not?</h3>
                   <p class="caption">The Demo Believer</p>
-                  <p>The normal path has interruptions: context, integrations, permissions, cost.</p>
+                  <p>The demo worked; mine did not.</p>
                   <p class="start-links">{{ref:obstacles|obstacles}}, {{ref:context|context}}, {{ref:capabilities|capabilities}}, {{ref:protocol|protocol}}</p>
                 </div>
                 <div class="mini-card box box--md" data-path="better">
                   <h3>Why is my colleague's result better than mine?</h3>
                   <p class="caption">The Benchmarker</p>
-                  <p>Same tool, different results: instructions, context, capabilities, iteration.</p>
-                  <p class="start-links">{{ref:prompting|prompting}}, {{ref:capabilities|capabilities}}, {{ref:instructions-to-software|instructions}}, {{ref:where-text-goes|where text goes}}, {{ref:context|context}}, {{ref:review|review}}, {{ref:delegation|delegation}}, {{ref:metas|styles}}</p>
+                  <p>My colleague gets better results than I do.</p>
+                  <p class="start-links">{{ref:prompting|prompting}}, {{ref:context|context}}, {{ref:capabilities|capabilities}}, {{ref:where-text-goes|where text goes}}, {{ref:instructions-to-software|instructions}}, {{ref:review|review}}, {{ref:delegation|delegation}}, {{ref:metas|styles}}</p>
                 </div>
                 <div class="mini-card box box--md" data-path="local">
-                  <h3>I don't want my data in the cloud.</h3>
+                  <h3>Can it run on my own machine?</h3>
                   <p class="caption">The Shed Tinkerer</p>
-                  <p>What stays local and what a local model can run.</p>
-                  <p class="start-links">{{ref:run-local|run locally}}, {{ref:what-model-is|what a model is}}, {{ref:weights|weights}}, {{ref:quantization|quantization}}</p>
+                  <p>I want it running on my own machine.</p>
+                  <p class="start-links">{{ref:what-model-is|what a model is}}, {{ref:weights|weights}}, {{ref:open-weights|open weights}}, {{ref:quantization|quantization}}, {{ref:size|size}}, {{ref:hardware|hardware}}, {{ref:modalities|modalities}}, {{ref:generation|generation}}, {{ref:audio|audio}}, {{ref:run-local|run locally}}</p>
                 </div>
                 <div class="mini-card box box--md" data-path="weeds">
                   <h3>What is a model, really?</h3>
                   <p class="caption">The Receipts Auditor</p>
-                  <p>Weights, matrices, quantization, size.</p>
-                  <p class="start-links">{{ref:what-model-is|what a model is}}, {{ref:weights|weights}}, {{ref:matmul|matmul}}, {{ref:quantization|quantization}}, {{ref:size|size}}, {{ref:whole-map|whole map}}</p>
+                  <p>Show me how it actually works.</p>
+                  <p class="start-links">{{ref:what-model-is|what a model is}}, {{ref:weights|weights}}, {{ref:open-weights|open weights}}, {{ref:matmul|matmul}}, {{ref:quantization|quantization}}, {{ref:size|size}}</p>
                 </div>
               </div>
               <p class="caption">No sign-up, no affiliate links, no product ranking. This page reads nothing on your computer.</p>
@@ -926,6 +932,7 @@
 
 <article data-key="xqc" data-tip="You came here because xQc made this look possible. The bill, as a table: what came from where, where it went, and what each project cost." data-rail="Before you go further" data-note="The xQc bill, in tables" class="slide active" data-kicker="UNDERSTAND · BEFORE YOU GO FURTHER" data-title="I see you: the xQc elephant in the room" data-subtitle="You came here because xQc made building games with AI look possible. Before you go any further, here is what it cost and where it went.">
   <p class="lead">In December 2026 Félix "xQc" Lengyel built games live with Claude Code and Codex, talking and running swarms of agents. Here is the bill.</p>
+  <p class="route-intro">Not sure which lane is yours? <button type="button" class="tool-button" data-quiz-open>Find your profile: {{word:questions}} questions</button></p>
   <div class="callout warning"><p><b>Is it bad?</b> Not as a public experiment. Not as a plan. Copy the loop and the check, not the spend.</p></div>
   <h2>The bill, by source and destination</h2>
   <div class="table-wrap table-wrap--stack"><table><thead><tr><th>Item</th><th>Amount</th><th>From</th><th>Went to</th><th>Source</th></tr></thead><tbody>

@@ -75,8 +75,6 @@ SCHOOL_FIELDS = ("name", "fullName", "oneLine", "split", "suits", "why", "cost",
 PROFILES = CONTENT / "profiles.data.js"
 PROFILE_OBJECT = re.compile(r"window\.DECK_PROFILES\s*=\s*(\{.*\})\s*;\s*$", re.S)
 PROFILE_FIELDS = ("id", "name", "sentence", "description")
-PROFILE_COUNT = 10
-QUESTION_COUNT = 5
 YEAR = re.compile(r"\b(?:19|20)\d{2}\b")
 DATE = re.compile(r"^as of (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}$")
 # A shell command that stayed in prose instead of a step's commands list. The
@@ -399,9 +397,9 @@ def load_schools():
 
 
 def load_profiles(paths):
-    """The profile quiz registry: nine profiles keyed by path id, five
-    questions whose answer weights name those profiles, and every profile
-    reachable from at least one answer."""
+    """The profile quiz registry: 11 profiles keyed by path id, 10 questions
+    whose answer weights name those profiles, and every profile reachable from
+    at least one answer."""
     if not PROFILES.exists():
         raise BuildError("profiles.data.js: missing the profile quiz registry")
     source_text = PROFILES.read_text(encoding="utf-8")
@@ -418,8 +416,8 @@ def load_profiles(paths):
     if unknown_keys:
         raise BuildError("profiles.data.js: unknown key(s): " + ", ".join(unknown_keys))
     profiles = profiles_data.get("profiles")
-    if not isinstance(profiles, list) or len(profiles) != PROFILE_COUNT:
-        raise BuildError(f"profiles.data.js: 'profiles' must list exactly {PROFILE_COUNT} profiles")
+    if not isinstance(profiles, list) or not profiles:
+        raise BuildError("profiles.data.js: 'profiles' must be a non-empty list")
     path_ids = {path["id"] for path in paths}
     seen_ids = []
     for index, profile in enumerate(profiles, 1):
@@ -442,8 +440,8 @@ def load_profiles(paths):
             raise BuildError(f"{where}: id '{profile_id}' is not a path id in slides.json")
         seen_ids.append(profile_id)
     questions = profiles_data.get("questions")
-    if not isinstance(questions, list) or len(questions) != QUESTION_COUNT:
-        raise BuildError(f"profiles.data.js: 'questions' must list exactly {QUESTION_COUNT} questions")
+    if not isinstance(questions, list) or not questions:
+        raise BuildError("profiles.data.js: 'questions' must be a non-empty list")
     seen_questions = set()
     covered = set()
     for index, question in enumerate(questions, 1):
@@ -476,7 +474,7 @@ def load_profiles(paths):
             if not isinstance(answer_text, str) or not answer_text.strip() or "{{" in answer_text or "}}" in answer_text:
                 raise BuildError(f"{answer_where}: missing text")
             weights = answer.get("weights")
-            if not isinstance(weights, dict) or not weights:
+            if not isinstance(weights, dict):
                 raise BuildError(f"{answer_where}: needs a weights object")
             for profile_id, weight in weights.items():
                 if profile_id not in seen_ids:

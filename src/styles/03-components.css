@@ -258,11 +258,12 @@ a[href^="http"]:hover::before { transform: translate(1px, -1px); }
 .start-block .mini-card { display: flex; flex-direction: column; }
 .slide-content .start-links { margin-top: auto; padding-top: var(--s3); color: var(--ink-2); font-size: var(--fs-sm); overflow-wrap: anywhere; }
 /* Profile quiz in the start block: a native disclosure whose summary reports
-   the saved profile, the questions as native radio groups, and the scored
-   result in the shared good callout with the close matches and switch buttons. */
-.profile-quiz { margin: var(--s5) 0 var(--s6); }
+   the saved profile, the questions as native checkbox groups (up to three
+   picks each), and the scored result in the shared good callout with the
+   ranked list of every lane as start buttons. */
+.profile-quiz { margin: var(--s5) 0 var(--s6); scroll-margin-top: 8rem; }
 .quiz-body { display: grid; gap: var(--s5); padding: var(--s4); }
-.profile-quiz .callout { margin: 0; }
+.profile-quiz .callout { margin: 0; scroll-margin-top: 8rem; }
 .profile-quiz .callout:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .slide-content .profile-quiz .callout p { margin: 0; }
 .slide-content .profile-quiz .callout p + p { margin-top: var(--s2); }
@@ -270,7 +271,7 @@ a[href^="http"]:hover::before { transform: translate(1px, -1px); }
 .profile-quiz .button { padding: var(--s2) var(--s4); font-size: var(--fs-md); font-weight: var(--weight-semibold); }
 .profile-quiz .primary { border-color: var(--accent-dark); background: var(--accent-dark); color: var(--ink-inverse); }
 .profile-quiz .primary:hover { border-color: var(--accent-dark); color: var(--ink-inverse); }
-.profile-quiz [type="submit"]:disabled { border-color: var(--line-strong); background: var(--surface-soft); color: var(--ink-4); cursor: not-allowed; }
+.profile-quiz .button:disabled { border-color: var(--line-strong); background: var(--surface-soft); color: var(--ink-4); cursor: not-allowed; }
 .quiz-form { display: grid; gap: var(--s5); }
 .quiz-form[hidden] { display: none; }
 .quiz-question[hidden] { display: none; }
@@ -279,6 +280,7 @@ a[href^="http"]:hover::before { transform: translate(1px, -1px); }
 .quiz-answer { display: flex; align-items: flex-start; gap: var(--s3); padding: var(--s2) var(--s3); border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-soft); color: var(--ink-2); font-size: var(--fs-base); cursor: pointer; }
 .quiz-answer:hover { background: var(--hover); }
 .quiz-answer:has(input:checked) { border-color: var(--select-line); background: var(--select); color: var(--ink-1); }
+.quiz-answer:has(input:disabled) { cursor: not-allowed; opacity: .55; }
 .quiz-answer:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .quiz-answer input { flex: none; margin: .28em 0 0; accent-color: var(--accent-dark); }
 /* The boundary cards on the review slide: the permitted twin takes the good ink

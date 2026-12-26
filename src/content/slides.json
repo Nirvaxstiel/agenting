@@ -62,61 +62,67 @@
     {
       "id": "words",
       "name": "What is an agent?",
-      "sentence": "Plain words first; the vocabulary next.",
+      "sentence": "I want to understand it first.",
       "keys": ["model", "harness", "tools"]
     },
     {
       "id": "cost",
       "name": "What do I buy, and what does it cost?",
-      "sentence": "What you actually choose and pay for.",
-      "keys": ["xqc", "frontier", "subscription-economics", "providers", "convenience-cost", "starting-point"]
+      "sentence": "I am paying for this and not sure what for.",
+      "keys": ["xqc", "frontier", "providers", "model-capability", "model-routing", "reasoning-effort", "subscription-economics", "convenience-cost", "starting-point"]
     },
     {
       "id": "safe",
-      "name": "Is it safe?",
-      "sentence": "What leaves the machine, what may run, what it costs.",
+      "name": "Is it safe: my files, my data, my money?",
+      "sentence": "I do not want my data in the cloud.",
       "keys": ["data-edges", "where-text-goes", "safeguards", "review"]
     },
     {
       "id": "setup",
       "name": "How do I set one up?",
-      "sentence": "Install, connect, verify, set the switches.",
+      "sentence": "I want to set one up.",
       "keys": ["first-run-install", "first-run-access", "first-run-verify", "first-run-settings", "capabilities", "catalog"]
     },
     {
       "id": "one-job",
       "name": "How do I use one? Can I have some examples.",
-      "sentence": "One folder task, then more worked examples.",
-      "keys": ["request", "inspect", "classify", "plan", "review", "execute", "folder-loop", "combined-demo", "services"]
+      "sentence": "I have one job I need done.",
+      "keys": ["request", "inspect", "classify", "plan", "review", "execute", "wild-ask", "folder-loop", "services", "combined-demo"]
+    },
+    {
+      "id": "build",
+      "name": "How do I build one myself?",
+      "sentence": "I want to write the loop myself.",
+      "keys": ["bare-bones", "whole-program", "hello", "for-loop", "call", "parsing", "tool-request", "mock-tool", "tool-result", "loop", "combined-demo"]
     },
     {
       "id": "demo-gap",
       "name": "Why did the demo work and mine did not?",
-      "sentence": "The normal path has interruptions.",
+      "sentence": "The demo worked; mine did not.",
       "keys": ["obstacles", "context", "capabilities", "protocol"]
     },
     {
       "id": "better",
       "name": "Why is my colleague's result better than mine?",
-      "sentence": "Same tool, different results: instructions, context, capabilities, iteration.",
-      "keys": ["capabilities", "prompting", "instructions-to-software", "where-text-goes", "context", "review", "delegation", "metas"]
+      "sentence": "My colleague gets better results than I do.",
+      "keys": ["prompting", "context", "capabilities", "where-text-goes", "instructions-to-software", "review", "delegation", "metas"]
     },
     {
       "id": "door",
-      "name": "I want a foot in the door.",
-      "sentence": "One checked task, one loop, one bill, and what to show.",
-      "keys": ["intro", "request", "inspect", "classify", "plan", "review", "execute", "bare-bones", "whole-program", "xqc", "frontier", "subscription-economics", "proof"]
+      "name": "I want something to show to get a foot in the door.",
+      "sentence": "I want something to show to get a foot in the door.",
+      "keys": ["xqc", "frontier", "intro", "request", "inspect", "classify", "plan", "review", "execute", "bare-bones", "whole-program", "subscription-economics", "proof"]
     },
     {
       "id": "local",
-      "name": "I do not want my data in the cloud.",
-      "sentence": "What stays local and what a local model can run.",
-      "keys": ["what-model-is", "weights", "open-weights", "quantization", "size", "hardware", "run-local"]
+      "name": "Can it run on my own machine?",
+      "sentence": "I want it running on my own machine.",
+      "keys": ["what-model-is", "weights", "open-weights", "quantization", "size", "hardware", "modalities", "generation", "audio", "run-local"]
     },
     {
       "id": "weeds",
       "name": "What is a model, really?",
-      "sentence": "Weights, matrices, quantization, size.",
+      "sentence": "Show me how it actually works.",
       "keys": ["what-model-is", "weights", "open-weights", "matmul", "quantization", "size"]
     }
   ]
