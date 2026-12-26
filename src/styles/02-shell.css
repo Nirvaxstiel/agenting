@@ -135,6 +135,9 @@
 .phase-current { grid-column: 1 / -1; max-width: 100%; margin: 0 0 var(--s2); overflow: hidden; white-space: nowrap; color: var(--marker-ink); font-size: var(--fs-sm); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wide); text-overflow: ellipsis; text-transform: uppercase; }
 .phase-current:empty { display: none; }
 .phase-current::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: .3rem; background: var(--marker); vertical-align: .04em; }
+/* The whole guide keeps its named phase track on desktop, so the caption is
+   only the phone's phase label there; a path always names its current stop. */
+@media (min-width: 761px) { .casebar:not(.has-path) .phase-current { display: none; } }
 /* The route bar reuses the phase track: equal-width steps share the row and
    each label truncates, so any path fits without a scrollbar. */
 .phase-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: var(--s1); min-width: 0; margin-top: var(--s4); }

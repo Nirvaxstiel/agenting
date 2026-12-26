@@ -33,6 +33,7 @@
     prev: byId('prevBtn'), next: byId('nextBtn'),
     profileMenu: byId('profileMenu'), profileSummary: byId('profileSummary'), profileSummaryLabel: byId('profileSummaryLabel'), profilePanel: byId('profilePanel'), phaseTrack: byId('phaseTrack'), phaseCurrent: byId('phaseCurrent'),
     casebarNav: document.querySelector('.casebar-top .control-buttons'),
+    casebar: document.querySelector('.casebar'),
     stepbar: document.querySelector('.mobile-stepbar'), stepbarSearch: byId('mCmdkOpen'),
     railGroups: byId('railGroups'), railPath: byId('railPath'), mobileList: byId('mobileNavList'), mobileNav: byId('mobileNav'), mobileSummary: byId('mobileNavSummary'),
     related: byId('relatedList'), roadblocks: byId('roadblockList'), roadblockDetail: byId('roadblockDetail'), stateList: byId('stateList'),
@@ -338,7 +339,10 @@
     } else {
       const activePhase = (track.phaseForSlide || {})[slideNumber];
       steps = (track.phases || []).map((phase, i) => ({ go: phase.go, label: phase.label, current: activePhase === i, done: activePhase !== undefined && activePhase !== null && i < activePhase }));
+      const currentPhase = steps.find((step) => step.current);
+      caption = currentPhase ? currentPhase.label : '';
     }
+    if (dom.casebar) dom.casebar.classList.toggle('has-path', !!path);
     if (dom.phaseCurrent) dom.phaseCurrent.textContent = caption;
     steps.forEach((step) => {
       const button = document.createElement('button');

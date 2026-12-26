@@ -157,7 +157,7 @@ window.DECK_PROFILES = {
         { "text": "Yes: an employer or a client.", "weights": { "door": 3, "one-job": 1 } },
         { "text": "Yes: my team at work.", "weights": { "better": 2, "cost": 1, "safe": 1 } },
         { "text": "No, this is for me.", "weights": { "words": 1, "one-job": 1, "local": 1 } },
-        { "text": "Not sure yet.", "weights": { "words": 1, "setup": 1 } },
+        { "text": "Not sure who yet, but I want the words and a setup.", "weights": { "words": 1, "setup": 1 } },
         { "text": "I want something to show what is possible.", "weights": { "demo-gap": 1, "build": 1, "door": 1 } },
         { "text": "Not sure yet.", "weights": {} }
       ]
