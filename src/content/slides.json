@@ -26,6 +26,18 @@
       ]
     },
     {
+      "id": "security",
+      "label": "Security",
+      "note": "How a sentence in a file can move an agent, and the layers that hold.",
+      "source": "security.html",
+      "groups": [
+        { "name": "What", "slides": ["injection", "rules"] },
+        { "name": "Layers", "slides": ["naming", "filters", "gate", "marking", "boundary"] },
+        { "name": "Skills", "slides": ["skill-risk", "skill-scan", "skill-review", "ease"] },
+        { "name": "Check", "slides": ["watch"] }
+      ]
+    },
+    {
       "id": "local",
       "label": "Run locally",
       "note": "What a model is made of, and what changes when it runs on your machine.",
