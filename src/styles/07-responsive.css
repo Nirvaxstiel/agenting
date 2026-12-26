@@ -49,9 +49,7 @@
       .phase-track { grid-column: 1 / -1; margin-top: 0; }
       .phase-step { min-height: 44px; align-content: center; }
       .phase-step span:last-child { display: none; }
-      .phase-current { display: block; grid-column: 1 / -1; max-width: 100%; overflow: hidden; margin-top: 0; white-space: nowrap; color: var(--marker-ink); font-size: var(--fs-sm); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wide); text-overflow: ellipsis; text-transform: uppercase; }
-      .phase-current:empty { display: none; }
-      .phase-current::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: .3rem; background: var(--marker); vertical-align: .04em; }
+      .phase-current { margin-bottom: 0; }
       .deck-card { min-height: 600px; }
       .slide-head { padding: var(--s7) var(--s6) var(--s6); }
       .slide-content { padding: var(--s6); }
