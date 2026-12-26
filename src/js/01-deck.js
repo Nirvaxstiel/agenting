@@ -34,7 +34,7 @@
     profileMenu: byId('profileMenu'), profileSummary: byId('profileSummary'), profileSummaryLabel: byId('profileSummaryLabel'), profilePanel: byId('profilePanel'), phaseTrack: byId('phaseTrack'), phaseCurrent: byId('phaseCurrent'),
     casebarNav: document.querySelector('.casebar-top .control-buttons'),
     stepbar: document.querySelector('.mobile-stepbar'), stepbarSearch: byId('mCmdkOpen'),
-    railGroups: byId('railGroups'), mobileList: byId('mobileNavList'), mobileNav: byId('mobileNav'), mobileSummary: byId('mobileNavSummary'),
+    railGroups: byId('railGroups'), railPath: byId('railPath'), mobileList: byId('mobileNavList'), mobileNav: byId('mobileNav'), mobileSummary: byId('mobileNavSummary'),
     related: byId('relatedList'), roadblocks: byId('roadblockList'), roadblockDetail: byId('roadblockDetail'), stateList: byId('stateList'),
   };
 
@@ -123,6 +123,15 @@
 
   function menuRowList() {
     const rows = [];
+    const quizCount = ((window.DECK_PROFILES || {}).questions || []).length;
+    rows.push({
+      slide: 'Take the quiz',
+      kind: 'quiz',
+      snippet: quizCount ? `Find your profile: ${quizCount} questions.` : 'Open the profile quiz on the intro slide.',
+      pathId: null,
+      profileId: null,
+      current: false,
+    });
     if (profileById(storedProfile())) {
       rows.push({ slide: 'Reset profile', kind: 'reset', snippet: 'Clear your profile and go back to the whole guide.', pathId: 'whole', profileId: null, current: false });
     }
@@ -185,6 +194,11 @@
   }
 
   function pickMenuRow(row) {
+    if (row.kind === 'quiz') {
+      closeProfileMenu(true);
+      if (window.Quiz && typeof window.Quiz.open === 'function') window.Quiz.open();
+      return;
+    }
     persistProfile(row.profileId);
     setPath(row.pathId);
     closeProfileMenu(true);
@@ -201,6 +215,7 @@
     if (!path) return false;
     activePath = path.id;
     persistPath(activePath);
+    applyPathMarks();
     renderProfileMenu();
     renderCaseBar(current);
     applyNavState(current);
@@ -296,22 +311,35 @@
     });
   }
 
-  /* The case bar's phase track shows the active path's steps, or the track's
-     own phases when the whole guide is the active path. */
+  /* The rail and the mobile list mark every stop of the active path, and the
+     rail head names the path. The whole guide clears both marks. */
+  function applyPathMarks() {
+    const path = activePath === 'whole' ? null : pathById(activePath);
+    const items = path && Array.isArray(path.items) ? path.items : [];
+    document.querySelectorAll('.nav-item[data-go]').forEach((button) => {
+      button.classList.toggle('in-path', items.includes(Number(button.dataset.go)));
+    });
+    if (dom.railPath) dom.railPath.textContent = path ? `Path: ${path.name}` : '';
+  }
+
+  /* The case bar's phase track shows the active path's steps as numbered
+     stops, or the track's own phases when the whole guide is the active path. */
   function renderCaseBar(slideNumber) {
     const track = trackConfig(trackOf(slideNumber));
     if (!dom.phaseTrack) return;
     dom.phaseTrack.replaceChildren();
     const path = activePath === 'whole' ? null : pathById(activePath);
     let steps;
+    let caption = '';
     if (path && Array.isArray(path.items) && path.items.length) {
       const position = path.items.indexOf(slideNumber);
-      steps = path.items.map((stop, i) => ({ go: stop, label: labelOfSlide(stop), current: i === position, done: position !== -1 && i < position }));
+      steps = path.items.map((stop, i) => ({ go: stop, label: labelOfSlide(stop), text: String(i + 1), current: i === position, done: position !== -1 && i < position }));
+      caption = position !== -1 ? `Stop ${position + 1} of ${path.items.length} · ${labelOfSlide(slideNumber)}` : `Not in this path · ${path.name}`;
     } else {
       const activePhase = (track.phaseForSlide || {})[slideNumber];
       steps = (track.phases || []).map((phase, i) => ({ go: phase.go, label: phase.label, current: activePhase === i, done: activePhase !== undefined && activePhase !== null && i < activePhase }));
     }
-    if (dom.phaseCurrent) dom.phaseCurrent.textContent = '';
+    if (dom.phaseCurrent) dom.phaseCurrent.textContent = caption;
     steps.forEach((step) => {
       const button = document.createElement('button');
       button.type = 'button';
@@ -322,14 +350,11 @@
       const line = document.createElement('span');
       line.className = 'phase-line';
       const label = document.createElement('span');
-      label.textContent = step.label;
+      label.textContent = step.text || step.label;
       button.append(line, label);
       button.classList.toggle('active', step.current);
       button.classList.toggle('done', step.done);
-      if (step.current) {
-        button.setAttribute('aria-current', 'step');
-        if (dom.phaseCurrent) dom.phaseCurrent.textContent = step.label;
-      }
+      if (step.current) button.setAttribute('aria-current', 'step');
       dom.phaseTrack.append(button);
     });
   }
@@ -533,17 +558,26 @@
   }
 
   function step(delta) {
-    focusAfterStep = true;
     const path = activePath === 'whole' ? null : pathById(activePath);
     if (!path || !Array.isArray(path.items) || !path.items.length) {
+      focusAfterStep = true;
       window.Route.goTo(current + delta, null);
       return;
     }
     const items = path.items;
     const position = items.indexOf(current);
+    /* A slide outside the path steps through the manifest order, so Previous
+       and Next never jump back to the first stop from an off-path slide. */
+    if (position === -1) {
+      const target = current + delta;
+      if (target < 0 || target > lastSlide) return;
+      focusAfterStep = true;
+      window.Route.goTo(target, null);
+      return;
+    }
+    focusAfterStep = true;
     let target;
-    if (position === -1) target = items[0];
-    else if (delta > 0) target = position < items.length - 1 ? items[position + 1] : 0;
+    if (delta > 0) target = position < items.length - 1 ? items[position + 1] : 0;
     else target = position > 0 ? items[position - 1] : 0;
     window.Route.goTo(target, null);
   }
@@ -562,6 +596,7 @@
   }
 
   renderNav();
+  applyPathMarks();
   placeProfileMenu();
   renderProfileMenu();
   renderCaseBar(current);
