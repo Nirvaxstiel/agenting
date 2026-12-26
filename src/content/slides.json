@@ -6,7 +6,7 @@
       "note": "One folder, {{word:files}} files, followed from request to verified result.",
       "source": "atlas.html",
       "groups": [
-        { "name": "Start here", "slides": ["xqc", "frontier", "intro", "request", "model", "harness", "tools", "first-run-install", "first-run-access", "first-run-verify", "first-run-settings"] },
+        { "name": "Start here", "slides": ["xqc", "frontier", "places", "intro", "start", "request", "model", "harness", "tools", "first-run-install", "first-run-access", "first-run-verify", "first-run-settings"] },
         { "name": "The folder task", "slides": ["inspect", "classify", "plan", "review", "execute"] },
         { "name": "Go further", "slides": ["obstacles", "context", "prompting", "capabilities", "catalog", "providers", "delegation", "metas"] },
         { "name": "Routing and economics", "slides": ["model-capability", "model-routing", "reasoning-effort", "subscription-economics"] },
@@ -125,5 +125,6 @@
       "sentence": "Show me how it actually works.",
       "keys": ["what-model-is", "weights", "open-weights", "matmul", "quantization", "size", "whole-map"]
     }
-  ]
+  ],
+  "sub": ["start"]
 }

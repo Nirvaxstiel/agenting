@@ -76,6 +76,9 @@
    wins on the current slide. */
 .nav-item.is-route:not([aria-current="step"]) { box-shadow: inset 3px 0 0 var(--accent); }
 .nav-item.is-route .nav-num { color: var(--accent-dark); }
+/* A side-quest slide (slides.json "sub") sits indented under the slide before
+   it: no number, the label inset one step, the same row hover and focus. */
+.nav-item.is-sub { padding-left: calc(var(--s5) + var(--s6)); }
 /* The active item is a square reverse-video slab in its own box: an inset ring
    instead of an outer offset shadow, and a left rule set in from the edge with
    room to the label. Reverse video: the selected item inverts to the accent slab

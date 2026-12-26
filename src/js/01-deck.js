@@ -245,14 +245,14 @@
   const guideName = document.title.split(' · ')[0];
 
   function navItem(item, withDesc) {
-    const [slideNumber, label, desc] = item;
+    const [slideNumber, label, desc, sub] = item;
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'nav-item row';
+    button.className = sub ? 'nav-item row is-sub' : 'nav-item row';
     button.dataset.go = String(slideNumber);
     const numberBadge = document.createElement('span');
     numberBadge.className = 'nav-num';
-    numberBadge.textContent = twoDigit(slideNumber);
+    numberBadge.textContent = sub ? '' : twoDigit(slideNumber);
     const labelWrap = document.createElement('span');
     labelWrap.className = 'nav-label';
     labelWrap.textContent = label;

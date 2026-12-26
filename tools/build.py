@@ -143,7 +143,15 @@ def load_manifest():
                 order.append((key, track_id, source))
     if not order:
         raise BuildError("slides.json: no slides declared")
-    return tracks, order
+    sub = manifest.get("sub", [])
+    if not isinstance(sub, list) or any(not isinstance(key, str) for key in sub):
+        raise BuildError("slides.json: 'sub' must be a list of slide keys")
+    if len(set(sub)) != len(sub):
+        raise BuildError("slides.json: 'sub' repeats a key")
+    for key in sub:
+        if key not in seen_keys:
+            raise BuildError(f"slides.json: 'sub' names unknown slide key '{key}'")
+    return tracks, order, sub
 
 
 ONES = (
@@ -583,12 +591,17 @@ def paths_js(paths):
     return "window.DECK_PATHS = " + json.dumps(paths, ensure_ascii=False, indent=2) + ";"
 
 
-def nav_js(tracks, labels, indexes, counts):
+def nav_js(tracks, labels, indexes, counts, sub):
     track_entries = []
     for track_index, track in enumerate(tracks):
         groups = []
         for group_index, group in enumerate(track["groups"]):
-            items = [[indexes[key], labels[key]["rail"], labels[key]["note"]] for key in group["slides"]]
+            items = []
+            for key in group["slides"]:
+                item = [indexes[key], labels[key]["rail"], labels[key]["note"]]
+                if key in sub:
+                    item.append(1)
+                items.append(item)
             entry = {"name": group["name"], "items": items}
             if track_index == 0 and group_index == 0:
                 entry["route"] = True
@@ -623,7 +636,7 @@ def build_counts(base_counts, tracks, order, articles, guides, switches, profile
         articles, "safeguards", r'<div class="step-row layer-row[\s"]', "safeguard-layers"
     )
     counts["interfaces"] = count_markup(
-        articles, "intro", r'<figure class="iface\s', "interfaces"
+        articles, "places", r'<figure class="iface\s', "interfaces"
     )
     if not guides:
         raise BuildError("derived count 'harnesses': install.data.js has no guides")
@@ -810,7 +823,7 @@ def check_roster(guides, switches):
 
 def main():
     verbose = "--verbose" in sys.argv[1:]
-    tracks, order = load_manifest()
+    tracks, order, sub = load_manifest()
     base_counts = load_counts()
     indexes = {key: i for i, (key, _, _) in enumerate(order)}
 
@@ -864,7 +877,7 @@ def main():
     refs_js.append("};")
     refs_block = (
         "<script>\n" + "\n".join(refs_js) + "\n"
-        + nav_js(tracks, labels, indexes, counts) + "\n"
+        + nav_js(tracks, labels, indexes, counts, sub) + "\n"
         + paths_js(paths) + "\n</script>"
     )
 

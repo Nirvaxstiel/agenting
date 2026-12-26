@@ -43,6 +43,8 @@ window.DECK_TRACKS = {
       "{{num:frontier}}": 0,
       "{{num:proof}}": 0,
       "{{num:intro}}": 0,
+      "{{num:places}}": 0,
+      "{{num:start}}": 0,
       "{{num:request}}": 0,
       "{{num:model}}": 0,
       "{{num:harness}}": 0,
