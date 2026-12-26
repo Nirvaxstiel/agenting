@@ -33,9 +33,8 @@
     prev: byId('prevBtn'), next: byId('nextBtn'),
     profileMenu: byId('profileMenu'), profileSummary: byId('profileSummary'), profileSummaryLabel: byId('profileSummaryLabel'), profilePanel: byId('profilePanel'), phaseTrack: byId('phaseTrack'), phaseCurrent: byId('phaseCurrent'),
     casebarNav: document.querySelector('.casebar-top .control-buttons'),
-    casebar: document.querySelector('.casebar'),
     stepbar: document.querySelector('.mobile-stepbar'), stepbarSearch: byId('mCmdkOpen'),
-    railGroups: byId('railGroups'), railPath: byId('railPath'), mobileList: byId('mobileNavList'), mobileNav: byId('mobileNav'), mobileSummary: byId('mobileNavSummary'),
+    railGroups: byId('railGroups'), mobileList: byId('mobileNavList'), mobileNav: byId('mobileNav'), mobileSummary: byId('mobileNavSummary'),
     related: byId('relatedList'), roadblocks: byId('roadblockList'), roadblockDetail: byId('roadblockDetail'), stateList: byId('stateList'),
   };
 
@@ -312,15 +311,14 @@
     });
   }
 
-  /* The rail and the mobile list mark every stop of the active path, and the
-     rail head names the path. The whole guide clears both marks. */
+  /* The rail and the mobile list mark every stop of the active path with the
+     same is-route accent the route group uses. The whole guide clears it. */
   function applyPathMarks() {
     const path = activePath === 'whole' ? null : pathById(activePath);
     const items = path && Array.isArray(path.items) ? path.items : [];
     document.querySelectorAll('.nav-item[data-go]').forEach((button) => {
-      button.classList.toggle('in-path', items.includes(Number(button.dataset.go)));
+      button.classList.toggle('is-route', items.includes(Number(button.dataset.go)));
     });
-    if (dom.railPath) dom.railPath.textContent = path ? `Path: ${path.name}` : '';
   }
 
   /* The case bar's phase track shows the active path's steps as numbered
@@ -340,9 +338,10 @@
       const activePhase = (track.phaseForSlide || {})[slideNumber];
       steps = (track.phases || []).map((phase, i) => ({ go: phase.go, label: phase.label, current: activePhase === i, done: activePhase !== undefined && activePhase !== null && i < activePhase }));
       const currentPhase = steps.find((step) => step.current);
-      caption = currentPhase ? currentPhase.label : '';
+      /* The phone hides the phase labels, so its caption names the current
+         phase; on wider screens the named track already does that. */
+      caption = mobileQuery.matches && currentPhase ? currentPhase.label : '';
     }
-    if (dom.casebar) dom.casebar.classList.toggle('has-path', !!path);
     if (dom.phaseCurrent) dom.phaseCurrent.textContent = caption;
     steps.forEach((step) => {
       const button = document.createElement('button');
@@ -607,7 +606,7 @@
   applyNavState(current);
   selectPanel('related');
   document.addEventListener('DOMContentLoaded', () => selectPanel(currentPanel));
-  const onMobileChange = () => { closeProfileMenu(false); placeProfileMenu(); renderProfileMenu(); };
+  const onMobileChange = () => { closeProfileMenu(false); placeProfileMenu(); renderProfileMenu(); renderCaseBar(current); };
   if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', onMobileChange);
   else if (mobileQuery.addListener) mobileQuery.addListener(onMobileChange);
   if (dom.profileMenu) {

@@ -49,7 +49,6 @@
 .rail-head { padding: var(--s1) var(--s1) var(--s5); border-bottom: 1px solid var(--line); }
 .rail-head .brand { margin-bottom: var(--s5); white-space: normal; line-height: var(--leading-tight); }
 .rail-head .brand > span:last-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-#railPath { margin: 0; }
 .rail-actions { display: flex; align-items: center; gap: var(--s1); flex-wrap: wrap; min-width: 0; }
 .rail-actions .search-open { flex: 1 1 auto; min-width: 0; gap: var(--s1); padding: var(--s2) var(--s1); }
 .rail-actions .tool-button.icon { min-width: 24px; padding: var(--s2) var(--s1); }
@@ -72,11 +71,11 @@
 .nav-group .nav-item { margin-left: .1rem; }
 .nav-item { position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: 27px minmax(0,1fr); align-items: start; gap: var(--s3); width: 100%; padding: var(--s3) var(--s3) var(--s3) var(--s5); border-radius: var(--r-sm); }
 .nav-item > * { position: relative; z-index: 1; }
-/* The active path marks its stops in the rail and the mobile list: an accent
-   bar on the left edge and a coloured number, declared before the active-item
-   rules so the reverse-video slab still wins on the current slide. */
-.nav-item.in-path:not([aria-current="step"]) { box-shadow: inset 3px 0 0 var(--accent); }
-.nav-item.in-path .nav-num { color: var(--accent-dark); }
+/* The active path marks its stops with the same accent rule the route group
+   uses, declared before the active-item rules so the reverse-video slab still
+   wins on the current slide. */
+.nav-item.is-route:not([aria-current="step"]) { box-shadow: inset 3px 0 0 var(--accent); }
+.nav-item.is-route .nav-num { color: var(--accent-dark); }
 /* The active item is a square reverse-video slab in its own box: an inset ring
    instead of an outer offset shadow, and a left rule set in from the edge with
    room to the label. Reverse video: the selected item inverts to the accent slab
@@ -130,14 +129,12 @@
 .profile-menu > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .profile-panel { position: absolute; z-index: 25; top: calc(100% + var(--s2)); right: 0; display: grid; gap: var(--s1); width: min(26rem, calc(100vw - 3rem)); max-height: 60vh; overflow: auto; padding: var(--s3); border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); box-shadow: var(--shadow-card), var(--shadow-pop); }
 .profile-panel:focus { outline: none; }
-/* The stop caption sits above the phase track on every width: it names the
-   current stop of the active path, or says the slide is not in the path. */
+/* The stop caption sits above the phase track: for a path it names the current
+   stop or says the slide is not in the path; for the whole guide it is the
+   phone's phase label (the named track does that job on wider screens). */
 .phase-current { grid-column: 1 / -1; max-width: 100%; margin: 0 0 var(--s2); overflow: hidden; white-space: nowrap; color: var(--marker-ink); font-size: var(--fs-sm); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wide); text-overflow: ellipsis; text-transform: uppercase; }
 .phase-current:empty { display: none; }
 .phase-current::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: .3rem; background: var(--marker); vertical-align: .04em; }
-/* The whole guide keeps its named phase track on desktop, so the caption is
-   only the phone's phase label there; a path always names its current stop. */
-@media (min-width: 761px) { .casebar:not(.has-path) .phase-current { display: none; } }
 /* The route bar reuses the phase track: equal-width steps share the row and
    each label truncates, so any path fits without a scrollbar. */
 .phase-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: var(--s1); min-width: 0; margin-top: var(--s4); }
